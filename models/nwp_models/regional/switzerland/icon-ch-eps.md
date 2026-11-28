@@ -52,7 +52,7 @@ The systems are designed for the topographically challenging Alpine region, wher
 - **Method:** Local Ensemble Transform Kalman Filter (LETKF), producing an analysis ensemble that supplies the slightly differing initial conditions for the forecast ensemble
 - **Analysis ensemble size:** 40 members + 1 deterministic, run with the ICON-CH1 setup including **SPPT** stochastic physics perturbations (COSMO GM 2026 report)
 - **Cadence / grid:** The analysis ensemble is cycled **hourly** on the ICON-CH1-EPS 1 km / 80-level grid. ICON-CH2-EPS initial conditions are obtained by **upscaling** (interpolating) the ICON-CH1-EPS analysis to the 2.1 km grid every 6 hours
-- **Radar:** Weather-radar data are assimilated via **latent heat nudging (LHN)**, particularly valuable in the first forecast hours
+- **Radar:** Weather-radar data are assimilated via **latent heat nudging (LHN)** of surface precipitation rates from the lowest elevation scans, particularly valuable in the first forecast hours. **From 2 December 2026** (scheduled), 3-D reflectivity volume scans from the five Swiss C-band radars are also assimilated directly, with LHN kept alongside; see *Recent version history*
 - **Observations:** Ground-based stations, radiosoundings, aircraft (AMDAR and Mode-S), wind profilers/radar, wind lidar, and ship/buoy reports
 - **Analysis product:** The KENDA-CH1 analysis is also published separately via Open Data (collection `ch.meteoschweiz.ogd-analysis-kenda-ch1`)
 
@@ -165,14 +165,7 @@ Accumulated fields (`TOT_PREC`, `RAIN_GSP`, `SNOW_GSP`, `GRAU_GSP`, `RUNOFF_S`, 
 - **24 h retention** is the most operationally significant constraint for downstream archiving.
 - **Open Data launch date:** MeteoSwiss dates the public launch of its Open Data offering to **22 May 2025**.
 - **Possible future access route (not public):** MeteoSwiss reports a **pre-operational** DestinE Data-bridge deployment (FDB + Polytope) offering semantic access, feature extraction and an OGC EDR API. Whether this will be exposed publicly is not stated; the STAC route above remains the only open channel.
-- **Announced next release (autumn 2026 — not yet approved):** the COSMO GM 2026 report (status 16 September 2026) lists a release package in parallel testing with final approval pending. Several items would change **output definitions**, not just skill:
-  - revised **gust diagnostic** (`VMAX_10M` series would not be homogeneous across the change);
-  - revised **visibility diagnostic** (day/night; `VIS`);
-  - a new **precipitation-type diagnostic (PTYPE)**, which may appear as a new Open Data parameter;
-  - subgrid radiation–topography corrections with new EXTPAR fields, distinct from the grid-scale slope/shading active since March 2026;
-  - **TERRA-URB** urban scheme; revised APT soil-moisture handling; SSO drag, horizontal shear and Rayleigh damping changes; updated trace-gas concentrations.
-  - **3D radar reflectivity assimilation** (KENDA + EMVORADO) has a separate end-2026 target.
-  Record these under version history only once an ICON Info notice confirms them.
+- **Items from the COSMO GM 2026 release package not in the 2 December 2026 notice:** the report (status 16 September 2026) also listed a new **precipitation-type diagnostic (PTYPE)**, subgrid radiation–topography corrections with new EXTPAR fields, and revised APT soil-moisture handling. The ICON Info for 2 December does not mention them, so they are still unconfirmed. Record them under version history only once a notice confirms them. The rest of that package, including 3-D radar reflectivity assimilation (which the report had given a separate end-2026 target), is in the 2 December release.
 
 ---
 
@@ -180,7 +173,25 @@ Accumulated fields (`TOT_PREC`, `RAIN_GSP`, `SNOW_GSP`, `GRAU_GSP`, `RUNOFF_S`, 
 
 MeteoSwiss announces changes through two channels, both indexed on the [ICON-CH1/2-EPS changelog page](https://opendatadocs.meteoswiss.ch/e-forecast-data/e2-e3-numerical-weather-forecasting-model-changelog): **"ICON Info"** PDF notices for meteorological and assimilation changes, and plain changelog rows for dataset extensions. Notices cover **ICON-CH1-EPS, ICON-CH2-EPS and KENDA-CH1 jointly** — MeteoSwiss upgrades the three as a single model system, so a notice describing analysis changes is also a forecast change. No model version strings are published on Open Data; upgrades are identified there by effective date and occasionally by an ICON repository commit. The **COSMO GM 2026 report** (speaker notes) does give the internal model and DA versions, recorded below.
 
-Note that the changelog lists five rows but records **four** upgrades: the "2026 Q1" row and the "2026-03-24" row link to two revisions of the same notice — the November 2025 advance announcement and the March 2026 confirmation — not to separate changes.
+Note that the changelog lists five rows but records **four** upgrades: the "2026 Q1" row and the "2026-03-24" row link to two revisions of the same notice — the November 2025 advance announcement and the March 2026 confirmation — not to separate changes. Announced changes that have not yet taken effect are listed separately under **"Upcoming changes"** on the same page.
+
+### 2 December 2026 — radar volume assimilation, urban scheme, gusts (scheduled; effective 12 UTC run)
+*Upcoming as of 28 November 2026. Listed under "Upcoming changes" on the changelog page, not yet in the changelog itself. Not yet verified in live data.*
+- **Timing:** takes effect in KENDA-CH1 from the 10 UTC analysis cycle and in ICON-CH1-EPS and ICON-CH2-EPS from the 12 UTC forecast cycle.
+- **Versions:** ICON commit `5248980f`. A new **`localNumberOfExperiment`** GRIB key identifies the configuration: **641** (ICON-CH1-EPS), **743** (ICON-CH2-EPS), **821** (KENDA-CH1). This is the only output change the notice describes. It lists no new, changed or removed parameters and no encoding change.
+- **Radar volume assimilation:** 3-D reflectivity volume scans from the five Swiss C-band radars are assimilated into KENDA-CH1. ICON computes synthetic volume scans from the simulated fields to compare with the observations. Latent heat nudging stays active alongside.
+- **Urban scheme:** a dedicated bulk urban parameterisation replaces the treatment of urban areas as a land-cover class. It covers impervious surface fraction, urban albedo and emissivity, heat storage and anthropogenic heat flux. *(The COSMO GM 2026 report called this TERRA-URB. The notice does not name it.)*
+- **Subgrid-scale orography** recalibrated to reduce 10 m wind underestimation in the Alps: higher critical Froude number in KENDA-CH1 and ICON-CH1-EPS, reduced low-level blocking drag in ICON-CH2-EPS. No values given.
+- **Other physics:** turbulence now includes heating from TKE dissipation, and the separated horizontal shear mode length scale is reduced. Trace gases are updated to present-day values, slightly increasing surface downward longwave. Rayleigh damping is adapted to resolution in ICON-CH1-EPS and KENDA-CH1. Surface fluxes over snow beneath high vegetation are reduced, and a bug in applying snow analysis increments is fixed.
+- **Gust diagnostic changed:** it uses a 10-minute average of the 10 m wind, with a new limiter on the gust increment when the 10 m wind is large (gust fronts, valley winds, ridge standing waves). **`VMAX_10M` series are not homogeneous across this date.**
+- **Night-time visibility diagnostic changed:** the day–night conversion factor is recalibrated, following a DWD change to ICON-D2. Diagnosed night visibility below 500 m (e.g. fog) becomes lower. **`VIS` series are not homogeneous across this date.** MeteoSwiss has not yet verified the impact on visibility skill.
+- **Expected effects (per MeteoSwiss):**
+  - slightly better precipitation up to about +6 h in convective summer situations, with less spurious light rain (minor in winter);
+  - reduced nocturnal 2 m temperature cold bias at urban stations, in summer and winter;
+  - less overestimation of strong gusts on ridges and in thunderstorm outflows, though underestimation may grow slightly where gusts are already underestimated, and gusts are slightly weaker in foehn;
+  - slightly less 10 m wind underestimation in the Alps.
+- No user action required, per the notice.
+- **Source:** [ICON Info, 2 December 2026](https://opendatadocs.meteoswiss.ch/assets/files/2026-12-02%20ICON-Info-d599b4df5be92abc440457a463ef4192.pdf)
 
 ### 12 August 2026 — Adaptive Parameter Tuning (effective 12 UTC run)
 - **Versions:** ICON `icon-2025.10-mch-1.0`, DACE `2.27` (COSMO GM 2026 report). Introduced in KENDA-CH1 at 10 UTC and in both forecast ensembles at 12 UTC.
