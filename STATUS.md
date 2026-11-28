@@ -191,6 +191,21 @@ DWD's old flat download trees for ICON, ICON-EU, ICON-D2, ICON-EPS, ICON-EU-EPS 
 - **Entries:** [ICON Global](./models/nwp_models/global/germany/icon-global.md) · [ICON-EU](./models/nwp_models/regional/germany/icon-eu.md) · [ICON-D2](./models/nwp_models/regional/germany/icon-d2.md) · [ICON-EPS](./models/ensemble_models/global/de/icon-eps.md) · [ICON-EU-EPS](./models/ensemble_models/regional/de/icon-eu-eps.md) · [ICON-D2-EPS](./models/ensemble_models/regional/de/icon-d2-eps.md); also [ICON-D2-RUC](./models/nwp_models/regional/germany/icon-d2-ruc.md) · [ICON-D2-RUC-EPS](./models/ensemble_models/regional/de/icon-d2-ruc-eps.md) · [ICON-ART-EU](./models/air_quality_models/regional/germany/icon-art-eu.md) (VIS removal only)
 - **Authority:** DWD Open Data newsletter, [2 September 2026](https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html)
 
+### ICON-CH1-EPS, ICON-CH2-EPS and KENDA-CH1 (MeteoSwiss) — upgrade scheduled for December 2, 2026 (12 UTC)
+MeteoSwiss upgrades its ICON model system as a single package: KENDA-CH1 from the 10 UTC analysis cycle, and both forecast ensembles from the 12 UTC run. The headline change is **direct assimilation of 3-D reflectivity volume scans** from the five Swiss C-band radars, with latent heat nudging kept alongside. Other changes:
+- a dedicated bulk **urban parameterisation**;
+- recalibrated subgrid-scale orography to reduce 10 m wind underestimation in the Alps;
+- turbulence, trace-gas, Rayleigh-damping and snow changes.
+
+Two **diagnostics change definition**, so their series are not homogeneous across the date:
+- **`VMAX_10M` gusts:** now computed from a 10-minute mean 10 m wind, with a limiter when the wind is strong.
+- **`VIS` night visibility:** the conversion factor is recalibrated, lowering diagnosed night visibility below 500 m.
+
+No parameters are added or removed, and the encoding is unchanged. The one output change is a new `localNumberOfExperiment` GRIB key (641 for ICON-CH1-EPS, 743 for ICON-CH2-EPS, 821 for KENDA-CH1), which can be used to tell the configurations apart. No user action is required. The precipitation-type diagnostic (PTYPE) that the COSMO GM 2026 report had listed for this release is not in the notice.
+- **Entry:** [ICON-CH-EPS](./models/nwp_models/regional/switzerland/icon-ch-eps.md)
+- **Authority:** MeteoSwiss [ICON Info, 2 December 2026](https://opendatadocs.meteoswiss.ch/assets/files/2026-12-02%20ICON-Info-d599b4df5be92abc440457a463ef4192.pdf), listed under "Upcoming changes" on the [ICON-CH1/2-EPS changelog page](https://opendatadocs.meteoswiss.ch/e-forecast-data/e2-e3-numerical-weather-forecasting-model-changelog). ICON commit `5248980f`.
+- **Verification note:** Not yet verified in live data. After the cutover, check that `localNumberOfExperiment` appears in the 12 UTC files. Note that 24-hour retention means the last pre-upgrade files will be gone by December 3.
+
 ---
 
 ## Recent retirements
