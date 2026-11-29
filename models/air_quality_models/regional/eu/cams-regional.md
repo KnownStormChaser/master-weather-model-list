@@ -123,7 +123,7 @@ All 11 models publish their own forecasts and analyses separately on the ADS, fo
 
 ## Version history
 
-### U11 — November 2026
+### U11 — November 2026 (live from the 25 November 2026 forecast)
 - New anthropogenic emissions CAMS_REG v9.1 for reference year 2025, and CAMS-REG-TEMPO v6.1
 - Two new vertical output levels: 20 m and 8000 m
 - Surface definition: gas conversion now uses standard temperature and pressure (293 K, 1013 hPa); aerosols use local conditions
