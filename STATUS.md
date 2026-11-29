@@ -143,6 +143,30 @@ What users gain on the 1 km feeds: a grid 2.5× finer (1300 × 945 points, again
 - **Authority:** GeoSphere Austria news, [A more powerful forecasting system for the Alps-Adriatic region](https://www.geosphere.at/en/news-and-events/news/geosphere-austria-a-more-powerful-forecasting-system-for-the-alps-adriatic-region) (September 22, 2026); shutdown notices on the Data Hub landing pages for [nwp-v2-1h-1km](https://data.hub.geosphere.at/dataset/nwp-v2-1h-1km) and [ensemble-v2-1h-1km](https://data.hub.geosphere.at/dataset/ensemble-v2-1h-1km) ("older versions of this dataset will be shut down on 4 November 2026")
 - **Verification note:** Shutdown confirmed on 2026-11-04 from the live data. Legacy files exist up to the runs above and none after them, and the 1 km feeds carried every run from 06 UTC onward. At the time of checking, the final legacy runs were still downloadable and the Dataset API still listed both v1 datasets, but frozen. The two interpolated 2.5 km datasets already return 404 from the API. **The June swap was never announced on the legacy pages**, which kept describing the old AROME and C-LAEF models until they were deprecated. It was found from the successor-DOI chain between datasets and confirmed by comparing v1 and v2 forecasts for the same run, which agreed to within 1 °C out to +53 h. The 1 km grid, variable sets and ensemble member files were re-verified from the 2026-11-04 runs.
 
+### CAMS European air quality forecasts — upgrade U11, live from November 25, 2026
+The CAMS regional multi-model ensemble (11 models plus the ENSEMBLE median) moved to upgrade U11. Changes:
+- **New anthropogenic emissions:** CAMS_REG v9.1 for reference year 2025, with CAMS-REG-TEMPO v6.1 temporal profiles.
+- **Two new output levels:** 20 m and 8000 m, making 12 in total.
+- **Hazel pollen added**, the seventh pollen type.
+- **Deposition fluxes added:** wet and dry deposition of oxidised sulphur, oxidised nitrogen and reduced nitrogen, surface only.
+- **Surface definition changed:** gas conversion now uses standard temperature and pressure (293 K, 1013 hPa), while aerosols use local conditions. Surface gas concentrations are therefore not strictly homogeneous across the date.
+- **Entry:** [CAMS Regional](./models/air_quality_models/regional/eu/cams-regional.md)
+- **Authority:** ECMWF Confluence, [CAMS Regional: European air quality analysis and forecast data documentation](https://confluence.ecmwf.int/display/CKB/CAMS+Regional%3A+European+air+quality+analysis+and+forecast+data+documentation) (upgrade table, "U11 — November 2026"; no day given)
+- **Verification note:** The start date comes from the live ADS request constraints, checked 2026-11-29. The 20 m and 8000 m levels, hazel pollen and the deposition variables are all offered from the **2026-11-25** forecast onward and for no earlier date. The previous upgrade, U10b (May 2026, adaptation to IFS/CAMS Cycle 50r1), is older than this page's three-month window and is recorded in the entry.
+
+### CEMS Fire Seasonal — updates suspended from November 16, 2026
+Updates to the GEFF seasonal fire danger dataset on the CEMS Early Warning Data Store stopped on November 16, 2026, "until further notice", while ECMWF restructures the MARS archive behind its Global Wildfire datasets. The latest initialisation available is **2026-10-01**. The 2026-11-01 start, normally published on December 5, will not appear until the work finishes. The companion ERA5-driven `cems-fire-historical-v1` dataset, normally updated daily, also stopped, at 2026-11-14.
+
+ECMWF describes these stages:
+- **Retrieval:** all data is retrieved from MARS, estimated at "a few weeks".
+- **Removal:** the existing data is removed and the dataset pages become unavailable for a time.
+- **Re-archiving:** the data is re-archived under the new structure, and older data may take a few days to reappear.
+
+Data values are stated to be identical, but **GRIB keys change**. In ECMWF's sample from the historical dataset, `expver` goes from `0001` to `9999`, and new `forcing`, `timespan` and `modelVersion` (`v4.0`) keys appear. The exact keys for the seasonal dataset after re-ingestion are TBD. Expect a gap in availability, and check ingest code that filters on `expver`.
+- **Entry:** [CEMS Fire Seasonal](./models/fire_danger_models/global/eu/cems-fire-seasonal.md)
+- **Authority:** EWDS dataset notice of November 12, 2026, shown on the dataset page and returned with every API request; ECMWF Confluence, [Upgrade of the Global Wildfire Mars structure](https://confluence.ecmwf.int/spaces/CEMS/pages/738062330/Upgrade+of+the+Global+Wildfire+Mars+structure)
+- **Verification note:** Checked 2026-11-29. The seasonal catalogue was last updated on 2026-11-05 and runs to the 2026-10-01 start, and the historical catalogue was last updated on 2026-11-16 and runs to 2026-11-14. Files retrieved on 2026-11-29 still carry the old keys (`expver` `0001`, `origin` `ecmf_od`).
+
 ### GFSv17 — moved to late 2027
 NOAA's coupled GFS/GDAS v17 upgrade is no longer planned for October 2026. The updated PNS 26-29 (AAA, October 28, 2026) ties the implementation to the move of NWS high-performance computing operations to the commercial cloud, **now anticipated in late 2027**. The science package is unchanged in outline:
 - C1152 (~9 km) FV3 atmosphere, up from C768
@@ -205,6 +229,19 @@ No parameters are added or removed, and the encoding is unchanged. The one outpu
 - **Entry:** [ICON-CH-EPS](./models/nwp_models/regional/switzerland/icon-ch-eps.md)
 - **Authority:** MeteoSwiss [ICON Info, 2 December 2026](https://opendatadocs.meteoswiss.ch/assets/files/2026-12-02%20ICON-Info-d599b4df5be92abc440457a463ef4192.pdf), listed under "Upcoming changes" on the [ICON-CH1/2-EPS changelog page](https://opendatadocs.meteoswiss.ch/e-forecast-data/e2-e3-numerical-weather-forecasting-model-changelog). ICON commit `5248980f`.
 - **Verification note:** Not yet verified in live data. After the cutover, check that `localNumberOfExperiment` appears in the 12 UTC files. Note that 24-hour retention means the last pre-upgrade files will be gone by December 3.
+
+### GloFAS v5.0 — scheduled for December 10, 2026
+The Global Flood Awareness System moves from v4.5 to v5.0. Model changes:
+- **Hydrological model:** open-source LISFLOOD v5.0.0.
+- **Inputs:** revised 0.05° input maps, including soil hydraulic properties, and updated lake and reservoir inputs.
+- **Calibration:** recalibrated at **5,378** in-situ gauging stations, up from 1,995 at v4.0.
+- **Thresholds:** new return-period thresholds based on a 1979–2025 climatology. ECMWF's technical table gives 1980–2025, without explaining the difference.
+- **Unchanged:** the grid stays at 0.05°.
+
+v5.0 has run pre-operationally on the GloFAS Stage Platform (registration required) since the 00 UTC run of November 12, 2026, and the v5 reanalysis is already available as `version_5_0` in `cems-glofas-historical`. **The EWDS datasets change on release day, and existing API requests may break** — see *Format and distribution changes*. EFAS, which has its own version series (v5.6 since February 2026), is not affected.
+- **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
+- **Authority:** EWDS dataset notices of November 26, 2026 (give the December 10 date); ECMWF Confluence, [Pre-operational GloFAS release v5](https://confluence.ecmwf.int/spaces/CEMS/pages/554157279/Pre-operational+GloFAS+release+v5) (stage release; operational "Q4 2026")
+- **Verification note:** Not yet verified in live data. As of 2026-11-29 the forecast and seasonal datasets still serve v4.5 and offer only `operational`, `version_2_x` and `version_3_1`. After the cutover, check the new system-version value, the renamed variables and the GRIB encoding, and re-verify both entries.
 
 ---
 
@@ -451,6 +488,21 @@ The summary is under *Imminent or recent changes*. These are the details that af
 
 - **Entries:** as in the summary item above
 - **Authority:** ECMWF Confluence, [what's new at 0.1°](https://confluence.ecmwf.int/spaces/DAC/pages/738041087/ECMWF+open+data+what+s+new+at+0.1%C2%B0). The re-packing, the added parameters and the AIFS release change are documented only by direct inspection of the files.
+
+### GloFAS on the CEMS Early Warning Data Store — request forms change, December 10, 2026
+Four GloFAS datasets carry EWDS notices dated November 26, 2026 for the v5.0 release. **API requests written for the current forms may stop working after this date.**
+- **All three remaining datasets** (`cems-glofas-forecast`, `cems-glofas-seasonal`, `cems-glofas-reforecast`):
+  - They gain new options, such as "Timespan".
+  - Variables are renamed — "River discharge in the last 24 hours" becomes "Average river discharge in the last 24 hours".
+  - v4 and v5 are both offered.
+- **`cems-glofas-forecast`:** a new forcing key (`ecmwf-ifs` or `ecmwf-aifs`) and a new product type, "AIFS single forecast". This makes the AIFS-forced GloFAS run downloadable for the first time, alongside the IFS ENS-forced ensemble rather than replacing it.
+- **`cems-glofas-seasonal`:** the seasonal reforecast is merged in, so the dataset covers 1981 to real time for both v4 and v5.
+- **`cems-glofas-reforecast`:** two date options, a reference date and a hindcast date (up to 20 years in the past).
+- **`cems-glofas-seasonal-reforecast` is retired on December 10.** Requests to it will stop working, and its data moves into `cems-glofas-seasonal`.
+
+`efas-seasonal` carries no notice and is unaffected.
+- **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
+- **Authority:** EWDS dataset notices of November 26, 2026 (`cads:message` in each dataset's catalogue record, also returned with API requests); ECMWF Confluence, [Pre-operational GloFAS release v5](https://confluence.ecmwf.int/spaces/CEMS/pages/554157279/Pre-operational+GloFAS+release+v5)
 
 ### IFS Cycle 50r2 — postponed to Q2 2027
 ECMWF's migration page now gives **Q2 2027** for Cycle 50r2, which it describes as the move to "full GRIB2 data only". It previously said Q4 2026. The cycle completes ECMWF's migration to GRIB2-native **parameter encoding**. All Open Data files are already GRIB edition 2 with CCSDS packing. The change concerns the six IFS `oper` parameters still described with ECMWF local tables: `tp`, `sf`, `sd`, `tcc`, `ro` and `asn`. **`tp` is among them**, so filters keyed on local-table numbers will break, while `shortName` matching should survive. It affects the 0.25° and 0.1° tiers equally. The IFS wave streams and all AIFS streams already use WMO-standard encoding and are unaffected.
