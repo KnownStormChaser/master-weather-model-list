@@ -18,7 +18,7 @@ GloFAS is managed, technically implemented and developed by the European Commiss
 ## What area it covers
 - **Coverage:** Global except Antarctica
 - **Domain details:** 90°N–60°S, 180°W–180°E, regular latitude–longitude grid on EPSG:4326
-- **Grid dimensions:** 7200 × 3000 at 0.05°. This was first derived from the documented bounds, and has since been confirmed from a converted copy of a real retrieval (cell centres 89.975°N to 59.975°S, 179.975°W to 179.975°E). See the verification note at the end of *Data availability*.
+- **Grid dimensions (verified):** 7200 × 3000 at 0.05° (21,600,000 points), cell centres 89.975°N to 59.975°S and 179.975°W to 179.975°E — confirmed by decoding GRIB2 retrieved directly from EWDS (November 2026). See the verification note at the end of *Data availability*.
 
 ---
 
@@ -30,6 +30,7 @@ GloFAS is managed, technically implemented and developed by the European Commiss
 - **Update frequency / cycles:** 1× daily, 00 UTC
 - **Temporal output resolution:** 24 h (daily mean; discharge is published as "river discharge in the last 24 hours")
 - **Operational system version:** GloFAS v4.5, released 16 April 2026. v4.5 is a minor release affecting the map viewer and reporting point list only, with **no impact on model results**; the modelling chain is unchanged from v4.0.
+- **Upcoming — GloFAS v5.0 on 10 December 2026:** pre-operational on the GloFAS Stage Platform since 12 November 2026. The EWDS request form changes on release day — see *Notes*.
 
 ---
 
@@ -46,7 +47,7 @@ GloFAS is managed, technically implemented and developed by the European Commiss
 - **Driving atmospheric model:** ECMWF IFS ENS (51 members at ~9 km) for lead days 1–15, spliced onto ECMWF extended-range IFS SUBS (~36 km) for days 16–30. Members are paired one-to-one across the splice: ENS member *n* is followed by SUBS member *n*.
 - **Splice detail:** the 30-day configuration uses **one-day-old** extended-range meteorology for days 16–30, because the sub-seasonal run is not available early enough to produce a same-morning 30-day forecast. This is the substantive difference from the newer 46-day configuration, which uses same-day sub-seasonal data.
 - **Discontinuity at day 15:** the resolution change from 9 km to 36 km across the splice can create local discontinuities, most noticeably in complex orography. ECMWF states the ensemble is not expected to suffer major disruption on average.
-- **AI forcing (from v4.4, 10 September 2025):** meteorological fields from **AIFS Single**, ECMWF's deterministic machine-learning forecast at ~28 km, were introduced to force GloFAS out to 15-day lead time. **TBD — whether this supplements or replaces the IFS ENS forcing for the distributed ensemble product is not clear from the documentation**, which describes both as forcing the medium range on the same page. Resolve before relying on the forcing description above for v4.4-and-later cycles. See *Notes* on `AI_MODELS.md`.
+- **AI forcing (from v4.4, 10 September 2025):** meteorological fields from **AIFS Single**, ECMWF's deterministic machine-learning forecast at ~28 km, were introduced to force GloFAS out to 15-day lead time. **This supplements, rather than replaces, the IFS ENS forcing.** The distributed ensemble is IFS-forced, and the AIFS-forced run is a separate deterministic forecast. It is not currently offered on EWDS (the form exposes only `control_forecast` and `ensemble_perturbed_forecasts`). From 10 December 2026, the EWDS dataset notice says the form gains a forcing key (`ecmwf-ifs` or `ecmwf-aifs`) and a new product type, "AIFS single forecast". See *Notes* on `AI_MODELS.md`.
 - **Bias correction / downscaling:** TBD
 
 ---
@@ -61,7 +62,7 @@ GloFAS is managed, technically implemented and developed by the European Commiss
 ## Ensemble configuration
 - **Ensemble size:** 51 (1 control + 50 perturbed)
 - **Source of perturbations:** inherited entirely from the driving ECMWF ensembles — IFS ENS in the first 15 days, IFS SUBS thereafter. The hydrological model itself is not perturbed.
-- **Member packaging:** the EWDS request form exposes `control_forecast` and `ensemble_perturbed_forecasts` as separate product types, so the control is retrieved independently of the perturbed set
+- **Member packaging (verified):** the EWDS request form exposes `control_forecast` and `ensemble_perturbed_forecasts` as separate product types, so the control is retrieved independently of the perturbed set. In the GRIB2, the control is `dataType=cf`, `number=0` and the perturbed members are `dataType=pf`, `number` 1–50, with `totalNumber=51`
 - **Derived products distributed:** none as raw data through EWDS. Return-period exceedance probabilities and flood signals exist as GloFAS-IS viewer products, not as downloadable grids — out of scope.
 
 ---
@@ -92,17 +93,16 @@ Auxiliary data is version-specific. Match the auxiliary file version to the vers
   https://ewds.climate.copernicus.eu/datasets/cems-glofas-forecast
 - **DOI:** https://doi.org/10.24381/cds.ff1aef77
 - **Archive extent:** 2019-11-05 to present
-- **Legacy system versions retrievable:** `version_2_1` and `version_3_1` alongside `operational`. Legacy versions use the `htessel_lisflood` model chain; the operational chain is `lisflood`.
+- **Legacy system versions retrievable:** `version_2_1` (2021–2022 starts, `htessel_lisflood` model chain) and `version_3_1` (2023–2024 starts, `lisflood`) alongside `operational`. The `operational` archive itself spans both chains: `htessel_lisflood` for its earlier years and `lisflood` for current runs.
 - **Access route notes:** retrieval is by API request against the EWDS processes endpoint with an account key, or through the web form. There is no anonymous directory tree.
 
-> **Verification status.** Everything above marked as verified comes from live queries against the EWDS catalogue, request form and constraints endpoints, and from ECMWF's CEMS documentation. No file has been retrieved from EWDS directly, because retrieval requires an authenticated account key.
+> **Verification status.** Verified live against the EWDS catalogue, request form, constraints and dataset notice, and by decoding GRIB2 retrieved directly from EWDS with an account key on 2026-11-29 (2026-11-27 00 UTC run: control discharge on the full grid; all four variables for the perturbed members over a 10° × 5° subset at 24 h and 720 h). Confirmed:
+> - **Grid:** `regular_ll`, **7200 × 3000** (21,600,000 points) at **0.05°**, cell centres from 89.975°N to 59.975°S and 179.975°W to 179.975°E. The GRIB key `longitudeOfFirstGridPointInDegrees` is **180.025**, i.e. the grid is encoded as starting just past the dateline; readers that take that key literally will shift the field by 360°. All four variables share this grid — there is no second grid in the files.
+> - **Encoding:** GRIB2, centre `ecmf`, class `ce`, stream `wfas`, 24-bit simple packing with a bitmap. Discharge is `dis24` (paramId 240024, `stepType=avg`); soil wetness index is `swir` (231026, root zone, instantaneous); runoff water equivalent is `rowe` (231002, accumulated); snow depth water equivalent is `sd` (228141, instantaneous).
+> - **Masking:** 71.2% of points are missing on the full grid, so 28.8% carry data. The mask is identical for discharge and the land-surface variables, so discharge is given on **all land cells in the domain**, not only river pixels.
+> - **Lead times and members:** 30 steps at 24 h to 720 h from the 00 UTC run; control `number=0`, perturbed 1–50, `totalNumber=51`.
 >
-> **Partial file verification from a third-party copy (2026-11-18).** NOAA's STOFS-3D-Pacific stages daily GloFAS retrievals in a public bucket, `s3://noaa-nos-stofs3d-pds/STOFS-3D-Pac/_data/GloFAS/GLOFAS-global-30day_YYYYMMDD.nc` (about 200 MB per day, from 2026-06-22; 123 days present to 2026-11-17, with gaps). These are NetCDF-4 files converted from EWDS GRIB2 with cfgrib 0.9.15.1 / ecCodes 2.48.2, and the source GRIB keys are preserved as attributes. Decoding the 2026-11-17 file confirms:
-> - **Grid:** `regular_ll`, **7200 × 3000** (21,600,000 points) at **0.05°**, cell centres from 89.975°N to 59.975°S and 179.975°W to 179.975°E. The preserved GRIB key `longitudeOfFirstGridPointInDegrees` is **180.025**, i.e. the grid is encoded as starting just past the dateline; readers that take that key literally will shift the field by 360°.
-> - **Discharge parameter:** GRIB2 edition 2, centre `ecmf`, `paramId` **240024**, `shortName` **`dis24`**, "Mean discharge in the last 24 hours", m³ s⁻¹, `stepType = avg` — matching the daily-mean semantics described in *Notes*. Missing values are 3.4028 × 10³⁸ (float max); 28.8% of cells carry data on day 1, i.e. the river pixels.
-> - **Lead times and members:** 30 steps at 24 h to 720 h from the 00 UTC run; `totalNumber = 51`.
->
-> **What the copy cannot show.** NOAA retrieves only the **control member** (`dataType = cf`, `number = 0`) and only discharge, so the perturbed-member packaging, the other three variables, bitmap handling in the raw GRIB2 and packing settings remain unverified. The conversion log also filters the GRIB on `iDirectionIncrement = 50000`, which hints that the retrieved GRIB held messages on more than one grid (TBD). The NetCDF copies carry no CEMS attribution statement. Worth a direct decode pass once an EWDS account is available.
+> **Third-party copy.** NOAA's STOFS-3D-Pacific stages daily GloFAS control-member discharge retrievals in a public bucket, `s3://noaa-nos-stofs3d-pds/STOFS-3D-Pac/_data/GloFAS/GLOFAS-global-30day_YYYYMMDD.nc` (about 200 MB per day, from 2026-06-22). These are NetCDF-4 conversions of EWDS GRIB2 (cfgrib 0.9.15.1 / ecCodes 2.48.2) and match the direct decode above. They carry no CEMS attribution statement.
 
 ---
 
@@ -118,9 +118,16 @@ Auxiliary data is version-specific. Match the auxiliary file version to the vers
 
 - **Discharge accumulation semantics.** The variable is *river discharge in the last 24 hours* — a daily mean over the preceding 24-hour window, not an instantaneous value at the timestamp. A file at lead time 24 h covers the first forecast day, not a snapshot at hour 24.
 
-- **Relationship to other CEMS-Flood datasets.** Companion products on EWDS: `cems-glofas-historical` (ERA5-forced reanalysis, used to derive the climatology), `cems-glofas-reforecast` (medium-range hindcasts), and `cems-glofas-seasonal-reforecast`. All three are historical-only and out of scope as standalone entries. The seasonal sibling is [GloFAS Seasonal](./cems-glofas-seasonal.md). The European counterpart at higher resolution is [EFAS Seasonal](../../regional/eu/efas-seasonal.md); the EFAS medium-range forecast is **not** catalogued, because its public feed is embargoed by 30 days with real-time access restricted to EFAS partners.
+- **GloFAS v5 changes the EWDS request form on 10 December 2026.** A dataset notice dated 26 November 2026 (shown on the dataset page and returned with API requests) says that on release day:
+  - the download form changes, with new options such as "Timespan";
+  - variables are renamed — "River discharge in the last 24 hours" becomes "Average river discharge in the last 24 hours";
+  - v5 becomes available alongside v4;
+  - a new forcing key (`ecmwf-ifs` or `ecmwf-aifs`) and a new product type ("AIFS single forecast") are added.
 
-- **AI relationship.** From v4.4, AIFS Single meteorology forces GloFAS out to 15 days, making this a downstream AI-influenced hydrological product in the same way GIOPS is a downstream AI-influenced ocean product via the GEML-nudged GDPS atmosphere. [`AI_MODELS.md`](../../../../AI_MODELS.md) should index this once the supplement-versus-replace question above is resolved. **Flagged for decision rather than resolved here.**
+  It warns that **API requests written for the current form may stop working after this date**. The v5 model changes per ECMWF's pre-operational page: OS LISFLOOD v5.0.0; revised 0.05° input maps and updated lake and reservoir inputs; recalibration at 5,378 gauging stations; return-period thresholds on a 1979–2025 climatology (the page's technical table says 1980–2025); and the grid stays at 0.05°. **This entry needs a full re-verification after 10 December** — variable names, request keys and the v5 system-version value are all TBD until then. The v5 reanalysis is already live as `version_5_0` in `cems-glofas-historical`.
+- **Relationship to other CEMS-Flood datasets.** Companion products on EWDS: `cems-glofas-historical` (ERA5-forced reanalysis, used to derive the climatology), `cems-glofas-reforecast` (medium-range hindcasts; its form also changes on 10 December, adding a reference date and a hindcast date), and `cems-glofas-seasonal-reforecast` (being retired on 10 December, when its data moves into [GloFAS Seasonal](./cems-glofas-seasonal.md)). All three are historical-only and out of scope as standalone entries. The seasonal sibling is [GloFAS Seasonal](./cems-glofas-seasonal.md). The European counterpart at higher resolution is [EFAS Seasonal](../../regional/eu/efas-seasonal.md); the EFAS medium-range forecast is **not** catalogued, because its public feed is embargoed by 30 days with real-time access restricted to EFAS partners.
+
+- **AI relationship.** From v4.4, AIFS Single meteorology forces a separate deterministic GloFAS run out to 15 days, alongside the IFS ENS-forced ensemble rather than replacing it. Once the "AIFS single forecast" product type appears on EWDS (from 10 December 2026), this becomes an openly downloadable, downstream AI-influenced hydrological product, in the same way GIOPS is a downstream AI-influenced ocean product via the GEML-nudged GDPS atmosphere. Whether and how [`AI_MODELS.md`](../../../../AI_MODELS.md) should index it is **flagged for decision rather than resolved here**.
 
 - **Downstream use in an operational forecast system.** NOAA's [STOFS-3D-Pacific](../../../storm_surge_models/regional/usa/stofs-3d-pacific.md) (operational since 17 August 2026) uses GloFAS discharge as river forcing alongside the U.S. National Water Model and stream gauges. Its daily GloFAS retrievals are mirrored publicly in NOAA's bucket (see the verification note under *Data availability*). That mirror is an internal staging copy of the control member's discharge only, not a distribution channel for this dataset; the EWDS remains the source of record, and the CEMS-FLOODS licence and attribution terms apply to any use of those files.
 
@@ -129,6 +136,7 @@ Auxiliary data is version-specific. Match the auxiliary file version to the vers
 ---
 
 ## Recent version history
+- **Upcoming — v5.0 — 10 December 2026:** OS LISFLOOD v5.0.0, recalibration at 5,378 stations, new return-period thresholds; EWDS form changes (renamed variables, Timespan, forcing key, AIFS single forecast product type); v4 remains retrievable. Pre-operational on the Stage Platform from 12 November 2026.
 - **v4.5 — 16 April 2026:** map viewer and website redesign; 14 reporting points added (Pakistan, Madagascar). No impact on model results.
 - **v4.4 — 10 September 2025:** AIFS Single introduced as meteorological forcing to 15-day lead time.
 - **v4.3 — 4 June 2025:** operational forecast configuration moved to 46-day sub-seasonal; medium-range web products reduced to 15 days; 30-day forecasts retained on EWDS.
@@ -146,6 +154,7 @@ Auxiliary data is version-specific. Match the auxiliary file version to the vers
 - Meteorological forcing: https://confluence.ecmwf.int/display/CEMS/GloFAS+meteorological+forecasts
 - Versioning system: https://confluence.ecmwf.int/display/CEMS/GloFAS+versioning+system
 - Latest operational release: https://confluence.ecmwf.int/display/CEMS/Latest+operational+GloFAS+release
+- Pre-operational GloFAS v5 release: https://confluence.ecmwf.int/spaces/CEMS/pages/554157279/Pre-operational+GloFAS+release+v5
 - Auxiliary data guide: https://confluence.ecmwf.int/display/CEMS/Auxiliary+Data
 - Known issues: https://confluence.ecmwf.int/display/CEMS/GloFAS+-+Known+Issues
 - Web portal: https://www.globalfloods.eu/
