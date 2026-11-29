@@ -16,7 +16,7 @@ Note that SEAS5 is an *operational seasonal prediction* system, not a climate-pr
 
 ## What area it covers
 - **Coverage:** Global
-- **Domain details:** Native atmospheric resolution ~36 km (TCO319). The C3S-distributed subset is regridded to 1° × 1° (grid points centred at half-degree latitude/longitude).
+- **Domain details:** Native atmospheric resolution ~36 km (TCO319). The C3S-distributed subset (`system=51`) is regridded to 1° × 1° (360 × 180 points centred at half-degree latitude/longitude, latitudes 89.5 to −89.5, longitudes 0.5 to 359.5).
 
 ---
 
@@ -52,7 +52,8 @@ Note that SEAS5 is an *operational seasonal prediction* system, not a climate-pr
 
 ## Hindcasts (reforecasts)
 - **Hindcast period:** 1981–2016 (36 years) — extended from the 1981–2010 period used for System 4.
-- **Hindcast ensemble size:** 25 members per start date.
+- **Hindcast ensemble size:** 25 members per start date, confirmed in the CDS for both early and late hindcast years (October 1981, October and November 2016). The CDS serves 25 members for the February/May/August/November starts as well.
+- **2017 pre-operational starts:** The CDS serves 51-member `system=51` data for start dates in 2017 before the 5 November 2017 operational date (confirmed for October 2017). Whether every 2017 start is a 51-member set: TBD.
 - **Reference climatology period:** The 1981–2016 reforecast set defines the model climatology used for anomaly and probability products.
 - **Distributed alongside forecasts?** Yes — the reforecast dataset is publicly distributed through the C3S Climate Data Store alongside the 1° real-time forecasts. In the CDS the hindcast `system` value must match the real-time forecast's (`system=51`).
 
@@ -68,7 +69,7 @@ ENSO is the dominant driver, and SEAS5 delivered substantial improvements in tro
 - Ensemble-mean and probabilistic products (anomalies, tercile probabilities)
 - ENSO/Niño-region SST plumes (seasonal and annual/13-month)
 - Reforecast (hindcast) fields for calibration
-- Formats: GRIB (native and via CDS); ocean variables in netCDF via the CDS `seasonal-monthly-ocean` dataset
+- Formats: GRIB (native and via CDS); ocean variables in netCDF via the CDS `seasonal-monthly-ocean` dataset (netCDF-only, netCDF4/HDF5, delivered as a zip with one file per member; 7 monthly lead times)
 
 Viewer-only siblings (out of scope): the ECMWF seasonal charts and Niño plume graphics on `charts.ecmwf.int`.
 
@@ -76,12 +77,12 @@ Viewer-only siblings (out of scope): the ECMWF seasonal charts and Niño plume g
 
 ## Data availability
 - **Is the data free?** Yes — openly licensed. Access to the full-resolution real-time stream, however, is service-gated (see below).
-- **License:** CC-BY-4.0, plus the ECMWF Terms of Use. Since 1 October 2025 the entire ECMWF Real-time Catalogue is CC-BY-4.0 at maximum resolution with no information cost, permitting redistribution and commercial use with attribution. The C3S-distributed subset additionally carries the Copernicus licence terms.
+- **License:** CC-BY-4.0, plus the ECMWF Terms of Use. Since 1 October 2025 the entire ECMWF Real-time Catalogue is CC-BY-4.0 at maximum resolution with no information cost, permitting redistribution and commercial use with attribution. The C3S-distributed subset is also CC-BY-4.0 on the CDS (the CDS seasonal datasets list CC-BY-4.0 plus an additional licence covering the non-European contributions, which does not apply to SEAS5).
 - **Is the data downloadable?** Yes — via the C3S CDS. Not currently via ECMWF's own open-data portal (see access notes).
 - **Data formats:** GRIB (primary); netCDF for CDS ocean variables
 - **Official download location:**  
   - **C3S Climate Data Store (practical open route, 1° subset):** https://cds.climate.copernicus.eu/datasets/seasonal-original-single-levels — select ECMWF with `system=51`. Requires a free CDS account and per-dataset licence acceptance; retrieval via web form or the `cdsapi` client.
-  - **ECMWF Open Data portal:** https://data.ecmwf.int/forecasts/ — **seasonal products are listed but marked "Not yet available"** (only a sea-surface temperature field, 1–6 months, is catalogued as planned). The portal currently serves IFS/AIFS medium-range and AIFS data only.
+  - **ECMWF Open Data portal:** https://data.ecmwf.int/forecasts/ — **seasonal products are listed but marked "Not yet available"** (only a sea-surface temperature field, 1–6 months, is catalogued as planned). The portal currently serves IFS/AIFS medium-range and AIFS data only; the live directory tree has no seasonal stream (`ifs/0p25/` holds only `enfo`, `oper`, `waef` and `wave`, alongside `aifs-single` and `aifs-ens`; checked November 2026).
   - **Full-resolution real-time stream:** via the Product Requirements Catalogue (Set V-i-a), subject to a Real-time Dissemination Service Agreement and possible service charges.
 - **Access route notes:** ECMWF's own release is 12 UTC on the 5th of each month (brought forward from the 8th); the C3S release of the 1° dataset is 12 UTC on the 6th. There is no anonymous bulk FTP or directory listing for SEAS5 — the CDS API is the open programmatic route. All SEAS5 data served through the CDS is held in ECMWF's MARS archive in GRIB.
 
@@ -89,8 +90,9 @@ Viewer-only siblings (out of scope): the ECMWF seasonal charts and Niño plume g
 
 ## Notes
 - **Open licence, gated delivery.** This is the key nuance: SEAS5 is *openly licensed* (CC-BY-4.0) but the full-resolution real-time stream is *not openly delivered* — it needs a dissemination service agreement. The openly accessible artifact is the 1° subset via the CDS. Worth recording explicitly, since "freely accessible" and "openly licensed" diverge here in the same way flagged for CPTEC/INPE.
-- **Relationship to the C3S entry.** SEAS5 appears inside the C3S seasonal multi-system as `system=51`. This entry documents the ECMWF system in its own right — including the 13-month annual configuration and the native ~36 km resolution, neither of which is part of the C3S 1° multi-system distribution. Cross-reference rather than duplicate.
-- **`system=5` is deprecated.** From November 2022 only `system=51` real-time data is served via the CDS; the older `system=5` hindcasts use a different 1° interpolation and grid definition and should not be mixed with `system=51` forecasts.
+- **Relationship to the C3S entry.** SEAS5 appears inside the C3S seasonal multi-system as `system=51`. This entry documents the ECMWF system in its own right — including the 13-month annual configuration and the native ~36 km resolution, neither of which is part of the C3S 1° multi-system distribution. The CDS does not serve the 13-month runs: February, May, August and November starts stop at 215 days like every other month. Cross-reference rather than duplicate.
+- **`system=5` is deprecated.** From November 2022 only `system=51` real-time data is served via the CDS (the last `system=5` start is October 2022); the older `system=5` hindcasts use a different 1° interpolation and grid definition and should not be mixed with `system=51` forecasts. `system=5` is 360 × 181 points from 90° to −90° starting at 0°; `system=51` is 360 × 180 centred on half-degrees.
+- **Ocean output metadata.** The `seasonal-monthly-ocean` netCDF files describe the system as "IFS (CY43R1, Tco319L91); ocean: NEMOv3.4 (ORCA1_Z71); ice: LIM2 (ORCA1)". The atmosphere matches the configuration above, but the ORCA1/71-level ocean description contradicts the published ORCA 0.25°/75-level configuration (Johnson et al. 2019). The published configuration is kept here; the metadata string may describe the delivered output rather than the model, or may simply be wrong.
 - **SEAS6 is upcoming, not yet operational.** ECMWF's next seasonal system (SEAS6) has been in preparation for several years, tied to IFS Cycle 49r2/50r1 development alongside ERA6 and initialized from the ORAS6 ocean reanalysis, and is expected to move to twice-monthly production. Implementation has slipped from earlier targets (early 2025, then Q1 2026). **This entry should be revisited on the SEAS6 switch** — resolution, hindcast period, ensemble configuration, and release schedule are all expected to change.
 - **Sub-seasonal sibling.** ECMWF's extended-range ENS (day 15–46, "EC46") is a separate system and a separate entry candidate; it shares the open-data licensing situation described above.
 - **Related ECMWF entries** (wire relative links once placement is set): IFS (medium-range), C3S Seasonal Multi-System.
