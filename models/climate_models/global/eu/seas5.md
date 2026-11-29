@@ -81,7 +81,14 @@ Viewer-only siblings (out of scope): the ECMWF seasonal charts and Niño plume g
 - **Is the data downloadable?** Yes — via the C3S CDS. Not currently via ECMWF's own open-data portal (see access notes).
 - **Data formats:** GRIB (primary); netCDF for CDS ocean variables
 - **Official download location:**  
-  - **C3S Climate Data Store (practical open route, 1° subset):** https://cds.climate.copernicus.eu/datasets/seasonal-original-single-levels — select ECMWF with `system=51`. Requires a free CDS account and per-dataset licence acceptance; retrieval via web form or the `cdsapi` client.
+    - **C3S Climate Data Store (practical open route, 1° subset):** select ECMWF with `system=51`. Requires a free CDS account and per-dataset licence acceptance; retrieval via web form or the `cdsapi` client.
+    - Daily and sub-daily, single levels: https://cds.climate.copernicus.eu/datasets/seasonal-original-single-levels
+    - Sub-daily, pressure levels: https://cds.climate.copernicus.eu/datasets/seasonal-original-pressure-levels
+    - Monthly statistics, single levels: https://cds.climate.copernicus.eu/datasets/seasonal-monthly-single-levels
+    - Monthly statistics, pressure levels: https://cds.climate.copernicus.eu/datasets/seasonal-monthly-pressure-levels
+    - Anomalies, single levels: https://cds.climate.copernicus.eu/datasets/seasonal-postprocessed-single-levels
+    - Anomalies, pressure levels: https://cds.climate.copernicus.eu/datasets/seasonal-postprocessed-pressure-levels
+    - Monthly ocean variables: https://cds.climate.copernicus.eu/datasets/seasonal-monthly-ocean
   - **ECMWF Open Data portal:** https://data.ecmwf.int/forecasts/ — **seasonal products are listed but marked "Not yet available"** (only a sea-surface temperature field, 1–6 months, is catalogued as planned). The portal currently serves IFS/AIFS medium-range and AIFS data only; the live directory tree has no seasonal stream (`ifs/0p25/` holds only `enfo`, `oper`, `waef` and `wave`, alongside `aifs-single` and `aifs-ens`; checked November 2026).
   - **Full-resolution real-time stream:** via the Product Requirements Catalogue (Set V-i-a), subject to a Real-time Dissemination Service Agreement and possible service charges.
 - **Access route notes:** ECMWF's own release is 12 UTC on the 5th of each month (brought forward from the 8th); the C3S release of the 1° dataset is 12 UTC on the 6th. There is no anonymous bulk FTP or directory listing for SEAS5 — the CDS API is the open programmatic route. All SEAS5 data served through the CDS is held in ECMWF's MARS archive in GRIB.
