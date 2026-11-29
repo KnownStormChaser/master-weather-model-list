@@ -33,7 +33,7 @@ The system is coordinated by ECMWF on behalf of the European Union (Copernicus A
 
 ## What area it covers
 - **Coverage:** European domain — 25° W to 45° E, 30° N to 72° N (since 12 June 2019; previously 25° W to 45° E, 30° N to 70° N)
-- **ENSEMBLE grid:** 0.1° × 0.1° regular latitude-longitude
+- **ENSEMBLE grid:** 0.1° × 0.1° regular latitude-longitude (700 × 420 cell centres, latitudes 71.95 to 30.05, longitudes 24.95° W to 44.95° E; individual models are delivered on the same grid; confirmed from decoded GRIB, November 2026)
 
 ---
 
@@ -42,7 +42,7 @@ The system is coordinated by ECMWF on behalf of the European Union (Copernicus A
 - **Ensemble approach:** Median of 11 independent air quality models (not a perturbation-based ensemble)
 - **Horizontal resolution:** ~10 km on the common ENSEMBLE grid (0.1°)
 - **Individual model resolutions:** Vary by model (approximately 10 to 20 km native; all interpolated to the common ENSEMBLE grid)
-- **Vertical levels (output):** Surface, 50 m, 100 m, 250 m, 500 m, 750 m, 1000 m, 2000 m, 3000 m, 5000 m (AGL)
+- **Vertical levels (output):** Surface, 20 m, 50 m, 100 m, 250 m, 500 m, 750 m, 1000 m, 2000 m, 3000 m, 5000 m, 8000 m (AGL; 20 m and 8000 m added in U11, November 2026). Pollen and deposition products are surface-only.
 - **Forecast length:** 96 hours (4 days)
 - **Update frequency:** 1× daily (00 UTC base time)
 - **Temporal output resolution:** Hourly (for forecasts)
@@ -61,7 +61,8 @@ Each of the 11 models uses its own chemistry and aerosol schemes; these vary sig
 - **Primary pollutants provided:** O3, NO2, NO, SO2, CO, PM2.5, PM10, NH3, formaldehyde, glyoxal, peroxyacyl nitrates (PANs), non-methane VOCs
 - **Aerosol components and fractions:** Dust (as PM10 fraction), sea salt dry (as PM10 fraction), PM10 from wildfires only, secondary inorganic aerosol (SIA, as PM2.5 fraction), total organic matter (as PM2.5 fraction), nitrate / ammonium / sulfate (as PM2.5 fractions, added December 2024)
 - **Elemental carbon:** Total anthropogenic EC and residential-sector EC (as PM2.5 fractions)
-- **Pollen species:** Alder, birch, grass, mugwort, olive, ragweed — now forecast year-round (previously species-specific seasonal windows)
+- **Pollen species:** Alder, birch, grass, hazel, mugwort, olive, ragweed (hazel added in U11, November 2026) — now forecast year-round (previously species-specific seasonal windows)
+- **Deposition fluxes (U11, November 2026):** Wet and dry deposition of oxidised sulphur, oxidised nitrogen and reduced nitrogen, surface only
 
 ### Species considered experimental
 The following are considered experimental and should be used with caution: SIA, CHOCHO, HCHO, NO, PANs, NMVOC, PM10_WF, PM25_ECtot, PM25_ECres, NH3, DUST, Sea Salt Dry, Total Organic Matter, NO3, NH4, SO4.
@@ -69,7 +70,7 @@ The following are considered experimental and should be used with caution: SIA, 
 ---
 
 ## Emissions
-- **Anthropogenic:** CAMS_REG (current version CAMS_REG v7 for reference year 2023, implemented in November/December 2024; CAMSREG8 for reference year 2024 implemented in November 2025)
+- **Anthropogenic:** CAMS_REG — current version CAMS_REG v9.1 for reference year 2025, with CAMS-REG-TEMPO v6.1 temporal profiles (U11, November 2026). Previously CAMSREG8 for 2024 (U10, November 2025) and CAMS_REG v7 for 2023 (U9, November/December 2024).
 - **Biomass burning:** CAMS GFAS (hourly emissions integrated since the initial U0 upgrade in February 2019)
 - **Biogenic:** Handled by each individual model; inventories vary across the ensemble
 
@@ -91,7 +92,8 @@ Each of the 11 models performs its own daily surface-observation data assimilati
 Hourly 96-hour forecasts and daily analyses of:
 - Gases: O3, NO2, NO, SO2, CO, NH3, HCHO (formaldehyde), CHOCHO (glyoxal), PANs, non-methane VOCs
 - Particulate matter: PM2.5, PM10, and the above-listed PM fraction components
-- Pollen: 6 species (alder, birch, grass, mugwort, olive, ragweed) — surface only
+- Pollen: 7 species (alder, birch, grass, hazel, mugwort, olive, ragweed) — surface only
+- Deposition: wet and dry deposition of oxidised sulphur, oxidised nitrogen and reduced nitrogen — surface only
 
 ### Individual model outputs
 All 11 models publish their own forecasts and analyses separately on the ADS, for users who want a specific model rather than the ensemble median. Individual model outputs are useful for understanding inter-model spread and uncertainty.
@@ -99,17 +101,18 @@ All 11 models publish their own forecasts and analyses separately on the ADS, fo
 ---
 
 ## Data availability
-- **Is the data free?** Yes (registration and Copernicus licence acceptance required)
+- **Is the data free?** Yes (registration and licence acceptance required)
+- **Licence:** CC-BY-4.0 (the only licence listed for the dataset on the ADS)
 - **Is the data downloadable?** Yes
 - **Data formats:**
-  - ENSEMBLE output: NetCDF and GRIB2
-  - Individual model outputs: NetCDF
+  - ENSEMBLE and individual model outputs: GRIB2 and NetCDF (as a zip, `netcdf_zip`) — every model is offered in both formats (individual-model GRIB2 confirmed for CHIMERE, November 2026)
 - **Primary access:** CAMS Atmosphere Data Store (ADS)
   - Web interface: https://ads.atmosphere.copernicus.eu/datasets/cams-europe-air-quality-forecasts?tab=download
   - Programmatic access via CDS API: https://ads.atmosphere.copernicus.eu/how-to-api
+- **Related station-point product:** CAMS European air quality forecasts optimised at observation sites — daily station time series for O3, NO2, PM10 and PM2.5 at several hundred European stations, post-processed from the ENSEMBLE median with Model Output Statistics (raw ensemble values also included); ADS archive from 17 January 2024. https://ads.atmosphere.copernicus.eu/datasets/cams-europe-air-quality-forecasts-optimised-at-observation-sites
 - **Near-real-time subset (ENSEMBLE only, last 3 days, time-critical applications):** ECMWF Data Portal SFTP/HTTPS — https://confluence.ecmwf.int/display/CKB/SFTP+and+HTTPS+access+to+CAMS+European+air+quality+forecast+data
 - **Web Map Service (WMS):** https://confluence.ecmwf.int/display/CKB/WMS+for+CAMS+Global+and+European+air+quality+products
-- **Archive:** The NRT product is maintained as a 3-year rolling archive on the ADS; older data is superseded by reanalysis products.
+- **Archive:** The NRT product is maintained as a 3-year rolling archive on the ADS (23 November 2023 onward as of November 2026); older data is superseded by reanalysis products.
 
 ### Data availability guarantees
 - Ensemble 00–24h and 25–48h forecasts: by 08:00 UTC
@@ -119,6 +122,18 @@ All 11 models publish their own forecasts and analyses separately on the ADS, fo
 ---
 
 ## Version history
+
+### U11 — November 2026
+- New anthropogenic emissions CAMS_REG v9.1 for reference year 2025, and CAMS-REG-TEMPO v6.1
+- Two new vertical output levels: 20 m and 8000 m
+- Surface definition: gas conversion now uses standard temperature and pressure (293 K, 1013 hPa); aerosols use local conditions
+- Hazel pollen added
+- Wet and dry deposition of oxidised sulphur, reduced nitrogen and oxidised nitrogen added (surface only)
+- Improvements in individual models
+
+### U10b — May 2026
+- Adaptation to IFS and CAMS Cycle 50r1
+- Improvements in individual models
 
 ### U10 — November 2025
 - New anthropogenic emissions CAMSREG8 for reference year 2024
@@ -167,6 +182,7 @@ All 11 models publish their own forecasts and analyses separately on the ADS, fo
 - Model outputs are intended for background air pollution at regional scales — they are **not suitable for clinical trials or for fine-scale local (sub-grid) forecasting** near specific sources.
 - A separate **CAMS Regional European air quality reanalysis** product is also available for scientific and long-term studies.
 - Individual model fact sheets (2025) for each of the 11 models are linked from the main documentation page.
+- The ADS GRIB files (ENSEMBLE and individual models) are encoded with Météo-France as originating centre (`lfpw`), not ECMWF.
 
 ---
 
