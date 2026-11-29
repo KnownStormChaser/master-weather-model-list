@@ -20,7 +20,7 @@ The GHG forecast provides daily 5-day forecasts at approximately 9 km resolution
 ## What area it covers
 - **Coverage:** Global
 - **Native grid:** Reduced Gaussian grid O1280 (forecast) / Tco399 (O400) (analysis)
-- **Distributed grid:** Regular latitude-longitude at ~0.10° (forecast) and ~0.25° (analysis)
+- **Distributed grid:** Regular latitude-longitude at 0.1° for the forecast (3600 × 1801 points, latitudes 90 to −90, longitudes 0 to 359.9; confirmed from decoded GRIB, November 2026). The ~0.25° analysis is not distributed on the ADS.
 - **Vertical levels:** 137 hybrid sigma-pressure levels from surface to 0.01 hPa (IFS operational configuration)
 
 ---
@@ -28,15 +28,15 @@ The GHG forecast provides daily 5-day forecasts at approximately 9 km resolution
 ## Basic details
 - **Model type:** Global deterministic atmospheric composition forecast (long-lived greenhouse gases)
 - **Core model:** IFS (Integrated Forecasting System) with greenhouse gas modules developed within CAMS and its precursor projects GEMS and MACC
-- **Current IFS cycle:** CY49R1 (as of time of writing — ECMWF upgrades the IFS cycle approximately once per year)
-- **Tracers:** CO₂ and CH₄
+- **Current IFS cycle:** CY50R1 (since the 12 UTC run on 12 May 2026; ECMWF upgrades the IFS cycle approximately once per year)
+- **Tracers:** CO₂ and CH₄ (the ADS dataset also serves carbon monoxide on model and pressure levels and as a total column, across its whole archive)
 - **Forecast resolution:** ~9 km (approximately 0.10°) — high-resolution forecast
 - **Analysis resolution:** ~25 km (approximately 0.25°) — 4D-Var analysis
-- **Forecast length:** 5 days
-- **Update frequency:** Daily
+- **Forecast length:** 5 days (120 hours), 3-hourly output
+- **Update frequency:** Daily (00 UTC)
 - **Data assimilation:** 4D-Var with satellite column retrievals
 - **Coupling:** Online-coupled GHG tracers within IFS (not externally coupled)
-- **Distribution delay:** Forecast runs a few hours behind real time; some meteorological fields delayed 5 days due to licensing
+- **Distribution delay:** Forecast runs a few hours behind real time; meteorological fields are delayed 5 days (confirmed November 2026: CO₂, CH₄ and CO available to the current day, 2 m temperature only to 5 days earlier)
 - **Documentation:** IFS Documentation Part VIII: Atmospheric Composition
 
 ---
@@ -62,6 +62,9 @@ The GHG forecast uses a **4D-Var data assimilation scheme** to constrain the ini
 - **METOP-C/IASI:**
   - Mid-tropospheric CH₄ (MT-CH₄) — provided by Laboratoire de Météorologie Dynamique (LMD)
   - Mid-tropospheric CO₂ (MT-CO₂) — provided by LMD, using combined IASI/METOP and AMSU measurements
+- **Sentinel-5P/TROPOMI:** CH₄ (assimilated since Cycle 50r1, May 2026)
+
+With 50r1, the EDA-based background error matrix is tapered in the stratosphere for CH₄ and near the surface for CO₂.
 
 The surface fluxes that drive the tracer concentrations are not optimized by the DA system itself; flux optimization is handled separately by the CAMS flux inversion system (a different product) and used as boundary conditions.
 
@@ -78,6 +81,7 @@ The forecast provides gridded CO₂ and CH₄ concentration fields and related m
 - CH₄ volume mixing ratio (surface and multiple pressure levels)
 - CO₂ and CH₄ column-integrated concentrations (total column)
 - CO₂ biogenic fluxes (vegetation uptake and soil release)
+- Carbon monoxide volume mixing ratio (model and pressure levels) and total column CO
 
 ### Meteorological fields
 - Standard IFS atmospheric fields (subject to a 5-day delay for certain fields due to licensing constraints on operational meteorological fields outside the general CAMS data licence)
@@ -95,14 +99,15 @@ The forecast provides gridded CO₂ and CH₄ concentration fields and related m
 ## Data availability
 - **Is the data free?** Yes (registration required for ADS access)
 - **Is the data downloadable?** Yes
-- **Data format:** GRIB and NetCDF
+- **Data format:** GRIB (model-level fields GRIB2, surface fields GRIB1) and NetCDF (as a zip, `netcdf_zip`)
 - **Distribution channel:** Copernicus Atmosphere Data Store (ADS)
 - **Product name on ADS:** CAMS global greenhouse gas forecasts
 - **Dataset identifier:** `cams-global-greenhouse-gas-forecasts`
 - **Official access:** https://ads.atmosphere.copernicus.eu/datasets/cams-global-greenhouse-gas-forecasts
 - **Documentation:** https://confluence.ecmwf.int/pages/viewpage.action?pageId=394237962
-- **Licence:** CAMS data licence (free with registration)
-- **Delivery timing:** Forecast available a few hours behind real time; some meteorological fields held back 5 days due to licensing
+- **Licence:** CC-BY-4.0 (the only licence listed for the dataset on the ADS; free with registration)
+- **Delivery timing:** Forecast available a few hours behind real time; meteorological fields held back 5 days
+- **ADS archive:** 1 March 2024 to present (checked November 2026)
 
 ### Data availability notes
 Some meteorological fields included in the forecast fall outside the general CAMS data licence because they are operational ECMWF NWP outputs. These fields are only made available with a 5-day delay. Users needing real-time meteorological fields should obtain them from a separate source (e.g., ECMWF's open data, IFS AIFS, or GFS) rather than relying on the CAMS GHG forecast.
@@ -112,6 +117,8 @@ Because the ADS is not a 24/7 time-critical operational service in the same sens
 ---
 
 ## Version history
+- **Cycle 50r1 — 12 May 2026 (12 UTC run):** TROPOMI CH₄ assimilated; EDA-based background errors tapered in the stratosphere for CH₄ and near the surface for CO₂; GRIB `generatingProcessIdentifier` 158 → 161.
+
 The CAMS GHG forecast has been continuously operational for roughly a decade, with periodic IFS cycle upgrades (approximately annual) that refresh both the underlying meteorological model and the atmospheric composition modules. Notable references for the model development:
 
 - Agustí-Panareda et al. (2014) — initial development of CO₂ forecasting in IFS
@@ -154,7 +161,8 @@ Unlike the inverse modelling and reanalysis products, the operational CAMS GHG f
 - Technical documentation: https://confluence.ecmwf.int/pages/viewpage.action?pageId=394237962
 - CAMS programme: https://atmosphere.copernicus.eu/
 - ECMWF IFS documentation: https://www.ecmwf.int/en/forecasts/documentation-and-support/changes-ecmwf-model/ifs-documentation
-- IFS CY49R1 Part VIII (Atmospheric Composition): see ECMWF documentation link above
+- IFS Part VIII (Atmospheric Composition) for the current cycle: see ECMWF documentation link above
+- CAMS Cycle 50r1 implementation page: https://confluence.ecmwf.int/display/CKB/Implementation+of+IFS+cycle+50R1+for+CAMS
 
 ### Key references
 - Agustí-Panareda, A., et al. (2014). Forecasting global atmospheric CO₂.
