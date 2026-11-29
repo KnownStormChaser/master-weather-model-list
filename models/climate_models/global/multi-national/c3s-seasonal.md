@@ -101,7 +101,13 @@ Viewer-only siblings (out of scope): the graphical seasonal forecast products on
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB (native; all data held in ECMWF's MARS archive in GRIB). NetCDF is offered as a conversion for the atmospheric datasets but is documented as experimental and not recommended. `seasonal-monthly-ocean` is the exception: it is netCDF-only (netCDF4/HDF5, CF-1.6), delivered as a zip archive with one file per ensemble member.
 - **Official download location:**  
-  - CDS catalogue: https://cds.climate.copernicus.eu/datasets/seasonal-original-single-levels
+  - Daily and sub-daily, single levels: https://cds.climate.copernicus.eu/datasets/seasonal-original-single-levels
+  - Sub-daily, pressure levels: https://cds.climate.copernicus.eu/datasets/seasonal-original-pressure-levels
+  - Monthly statistics, single levels: https://cds.climate.copernicus.eu/datasets/seasonal-monthly-single-levels
+  - Monthly statistics, pressure levels: https://cds.climate.copernicus.eu/datasets/seasonal-monthly-pressure-levels
+  - Anomalies, single levels: https://cds.climate.copernicus.eu/datasets/seasonal-postprocessed-single-levels
+  - Anomalies, pressure levels: https://cds.climate.copernicus.eu/datasets/seasonal-postprocessed-pressure-levels
+  - Monthly ocean variables (BoM, CMCC, DWD, ECMWF, Météo-France and UKMO only): https://cds.climate.copernicus.eu/datasets/seasonal-monthly-ocean
   - CDS API endpoint: `https://cds.climate.copernicus.eu/api` (via the `cdsapi` Python client, with a personal access token in `~/.cdsapirc`)
 - **Access route notes:** No anonymous bulk directory or FTP mirror exists — retrieval is exclusively via the CDS web forms or the CDS API. Terms and conditions must be accepted per dataset before download. Retrievals require the `system` keyword; matching a real-time forecast to the correct hindcast `system` value is essential for computing anomalies correctly.
 
