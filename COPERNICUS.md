@@ -2,20 +2,26 @@
 
 This page indexes all models in this repository that are distributed through the **Copernicus programme**, across four of its services: the Copernicus Marine Service (marine products), the Copernicus Atmosphere Monitoring Service (atmospheric composition), the Copernicus Climate Change Service (long-range prediction), and the Copernicus Emergency Management Service (flood and fire danger forecasting).
 
-Copernicus is the European Union's Earth observation programme, coordinated by the European Commission with implementation by Mercator Ocean International (marine) and ECMWF (atmosphere, climate, and the computational side of emergency management). Products are distributed under standard Copernicus licences with free access after self-registration.
+Copernicus is the European Union's Earth observation programme, coordinated by the European Commission with implementation by Mercator Ocean International (marine) and ECMWF (atmosphere, climate, and the computational side of emergency management). All products are free after self-registration. The licences differ by store (see below).
 
 ### Four data stores, not one
 
-The single most practical thing to know about the Copernicus portfolio is that it is not served from one place. Each service has its own store, its own account, and its own per-dataset licence acceptance:
+The single most practical thing to know about the Copernicus portfolio is that it is not served from one place. Each service has its own store and its own per-dataset licence acceptance. **Accounts are split in two:** the three ECMWF-run stores (ADS, CDS and EWDS) share one ECMWF account and one personal access token, used with the `cdsapi` client, while the Marine Data Store needs a separate Copernicus Marine account (username and password, used with the `copernicusmarine` toolbox; a Copernicus Data Space Ecosystem login also works):
 
 | Service | Store | Products in this repository |
 |---|---|---|
-| Marine (CMEMS) | Marine Data Store (MDS) | 7 wave systems, 1 ocean physics system |
+| Marine (CMEMS) | Marine Data Store (MDS) | 7 wave systems, 9 ocean physics systems, 1 tide and storm surge system |
 | Atmosphere (CAMS) | Atmosphere Data Store (ADS) | 2 global, 1 regional ensemble |
 | Climate Change (C3S) | Climate Data Store (CDS) | 3 seasonal systems |
 | Emergency Management (CEMS) | Early Warning Data Store (EWDS) | 3 flood systems, 1 fire danger system |
 
-The licences differ too — CMEMS and Copernicus general licences for marine and atmosphere, the **CEMS-FLOODS datasets licence** for the flood products, and plain **CC-BY-4.0** for the fire danger product. Only the last carries an SPDX identifier. See each product's entry for the exact terms.
+The licences differ too:
+- **Marine:** the Copernicus Marine licence.
+- **Atmosphere (CAMS) and climate (C3S seasonal):** **CC-BY-4.0**. C3S seasonal also needs an *additional licence to use non-European contributions*, covering the NCEP, JMA, ECCC and BoM systems.
+- **Fire danger:** CC-BY-4.0.
+- **Flood products:** the **CEMS-FLOODS datasets licence**, which is not SPDX-identified.
+
+See each product's entry for the exact terms.
 
 This index exists because Copernicus products are operated by many different national institutes across Europe — the country-and-type directory structure of this repository reflects each product's **operator**, which is often not the country most users would intuitively associate with the product's **coverage area**. For example, the Black Sea wave product is operated by a German institute; the Arctic wave product is operated by Norway; the Iberian-Biscay-Irish wave product is operated by Spain but covers UK and Irish waters. This index makes the full Copernicus portfolio discoverable as a coherent whole.
 
@@ -142,12 +148,87 @@ The Copernicus Marine ocean physics products provide global and regional 3D ocea
 - **Distinctive feature:** Two-tier analysis (NRT-analysis upgraded to best-analysis after ~2-3 weeks); SMOC derived product combining circulation, tides, and Stokes drift
 - **Product ID:** `GLOBAL_ANALYSISFORECAST_PHY_001_024`
 
+
+### Regional
+
+#### [TOPAZ5 — Arctic Ocean](./models/ocean_models/regional/norway/topaz5.md)
+- **Production Unit:** MET Norway (ARC MFC)
+- **Country:** Norway
+- **Model core:** HYCOM 2.2.98
+- **Resolution:** 6.25 km
+- **Forecast length:** 10 days (13 days on Thursdays)
+- **Product ID:** `ARCTIC_ANALYSISFORECAST_PHY_002_001`
+
+#### [BAL MFC-NEMO — Baltic Sea](./models/ocean_models/regional/sweden/bal-mfc-nemo.md)
+- **Production Unit:** SMHI
+- **Country:** Sweden
+- **Model core:** NEMO 4.2.1
+- **Resolution:** ~1 nautical mile (~1.85 km)
+- **Forecast length:** 9 days, twice daily
+- **Product ID:** `BALTICSEA_ANALYSISFORECAST_PHY_003_006`
+
+#### [AMM15 — North-West European Shelf](./models/ocean_models/regional/uk/amm15-nws.md)
+- **Production Unit:** UK Met Office
+- **Country:** United Kingdom
+- **Model core:** NEMO 3.6 (AMM15)
+- **Resolution:** ~1.5 km (delivered on 1/33° × 1/74°)
+- **Forecast length:** 7 days, plus 2 analysis days
+- **Product ID:** `NWSHELF_ANALYSISFORECAST_PHY_004_013`
+
+#### [AMM7 — North-West European Shelf, low resolution](./models/ocean_models/regional/uk/amm7-nws-lr.md)
+- **Production Unit:** UK Met Office
+- **Country:** United Kingdom
+- **Model core:** NEMO 3.6 (AMM7)
+- **Resolution:** ~7 km (1/9° × 1/15°)
+- **Forecast length:** 7 days, plus 2 analysis days
+- **Product ID:** `NWSHELF_ANALYSISFORECAST_PHY_LR_004_001`
+
+#### [IBI-V7 — Iberia-Biscay-Ireland](./models/ocean_models/regional/spain/ibi-phy-005-001.md)
+- **Production Unit:** NOW Systems, with CESGA supercomputing
+- **Country:** Spain
+- **Model core:** NEMO v3.6
+- **Resolution:** 1/36° (~2–3 km)
+- **Forecast length:** 10 days, daily
+- **Product ID:** `IBI_ANALYSISFORECAST_PHY_005_001`
+
+#### [Med-Physics — Mediterranean Sea](./models/ocean_models/regional/italy/med-phy-006-013.md)
+- **Production Unit:** CMCC
+- **Country:** Italy
+- **Model core:** NEMO v4.2
+- **Resolution:** 1/24° (~4 km)
+- **Forecast length:** 10 days, daily
+- **Product ID:** `MEDSEA_ANALYSISFORECAST_PHY_006_013`
+
+#### [BLK-PHY — Black Sea and Marmara Sea](./models/ocean_models/regional/italy/blk-phy-007-001.md)
+- **Production Unit:** CMCC
+- **Country:** Italy
+- **Model cores:** two separate systems under one product ID — NEMO v4.2.2 for the Black Sea (1/40°, ~2.5 km, 10 days) and SHYFEM (U-TSS) for the Marmara Sea (1/160°, ~500 m, 8 days)
+- **Product ID:** `BLKSEA_ANALYSISFORECAST_PHY_007_001`
+
+#### [NWATL — Northwestern Atlantic (CIOPS-East)](./models/ocean_models/regional/canada/ciops-east-copernicus.md)
+- **Production Unit:** NOW Systems (Spain), redistributing ECCC's CIOPS-East
+- **Country:** Canada (modelling) / Spain (delivery)
+- **Model core:** NEMO 3.6
+- **Resolution:** ~2–2.5 km
+- **Forecast length:** 48 hours
+- **Product ID:** `NWATL_ANALYSISFORECAST_PHY_ICE_017_001`
+
+#### [TOPAZ6 — Arctic tides and storm surge](./models/storm_surge_models/regional/norway/topaz6.md)
+- **Production Unit:** MET Norway (ARC MFC)
+- **Country:** Norway
+- **Model core:** HYCOM v2.2.98 with CICE v5.1, no data assimilation
+- **Resolution:** 3 km
+- **Forecast length:** 10 days
+- **Product ID:** `ARCTIC_ANALYSISFORECAST_PHY_TIDE_002_015`
+- **Note:** filed under `storm_surge_models/` because the delivered product is surface sea level and currents at 15-minute cadence, with no 3D ocean state
+
 ### Observations at a glance
 
-GLO12 is currently the only ocean physics product in this index. Worth noting:
-
-- **Peer system outside Copernicus:** GLO12's direct operational peer is NOAA's [Global RTOFS](./models/ocean_models/global/us/rtofs-global.md), which uses HYCOM and CICE v4 instead of NEMO and LIM3. Together GLO12 and RTOFS form the two dominant operational global ocean physics forecasts worldwide. Both run at 1/12° resolution.
-- **Regional ocean physics products exist** within Copernicus Marine — companion products to the wave systems already documented (Mediterranean, Black Sea, Baltic, Arctic, IBI, NWS), each operated by the same Production Unit as the corresponding wave product. These are not yet in this repository but would be natural additions if ocean physics coverage is expanded beyond global.
+- **NEMO dominates, but not everywhere.** Eight of the ten products run NEMO (BLK-PHY only for its Black Sea half). The Arctic products (TOPAZ5, TOPAZ6) run HYCOM, and the Marmara Sea half of BLK-PHY runs the unstructured-mesh SHYFEM model.
+- **One product ID can hide more than one system.** BLK-PHY delivers two unrelated models (NEMO for the Black Sea, SHYFEM for the Marmara Sea) with different resolutions, forecast lengths and delivery times under a single identifier.
+- **Operators run several products.** CMCC runs both the Mediterranean and Black Sea physics, and the UK Met Office runs both North-West Shelf configurations. NOW Systems delivers both IBI and the Canadian-modelled NWATL product.
+- **Not every Copernicus Marine product is European-modelled.** NWATL is ECCC's CIOPS-East, redistributed through Copernicus Marine by a Spanish Production Unit.
+- **Peer system outside Copernicus:** GLO12's direct operational peer is NOAA's [Global RTOFS](./models/ocean_models/global/us/rtofs-global.md), which uses HYCOM and CICE v4 instead of NEMO and LIM3. Both run at 1/12° resolution.
 - **Reanalysis counterpart:** GLORYS12 is GLO12's matching reanalysis covering 1993–present. Not in this repository (operational forecasts only) but worth knowing about for users needing homogeneous long-term datasets.
 - **AI counterpart:** GLONET is Mercator's neural ocean forecast trained on GLORYS12 data; currently a research/development product, not yet a fully operational system.
 
@@ -163,7 +244,7 @@ CAMS runs global atmospheric composition production in **two separate operationa
 
 #### [CAMS Global](./models/air_quality_models/global/eu/cams-global.md)
 - **Production Unit:** ECMWF (on behalf of the EU)
-- **Model core:** IFS (Integrated Forecasting System) with atmospheric composition modules
+- **Model core:** IFS (Integrated Forecasting System) with atmospheric composition modules — Cycle 50r1 since 12 May 2026
 - **Resolution:** ~40 km (TL511), distributed at 0.4°
 - **Forecast length:** 5 days, twice daily
 - **Data assimilation:** 4D-Var with satellite composition retrievals (AOD, O3, CO, NO2, SO2)
@@ -175,9 +256,9 @@ CAMS runs global atmospheric composition production in **two separate operationa
 - **Model core:** IFS (Integrated Forecasting System) with greenhouse gas modules
 - **Resolution:** ~9 km forecast (~0.10°) / ~25 km analysis (~0.25°)
 - **Forecast length:** 5 days, once daily
-- **Data assimilation:** 4D-Var with GOSAT/TANSO and METOP-C/IASI satellite column retrievals (CO₂ and CH₄)
+- **Data assimilation:** 4D-Var with GOSAT/TANSO and METOP-C/IASI satellite column retrievals (CO₂ and CH₄), plus TROPOMI CH₄ since Cycle 50r1 (May 2026)
 - **Coupling:** GHG tracers online-coupled within IFS; biogenic CO₂ fluxes coupled via ECLand/CHTESSEL
-- **Tracers:** CO₂ and CH₄ (long-lived greenhouse gases)
+- **Tracers:** CO₂ and CH₄ (long-lived greenhouse gases); the ADS dataset also serves carbon monoxide
 - **Distribution:** Atmosphere Data Store (ADS), dataset `cams-global-greenhouse-gas-forecasts`
 - **Note:** Separate operational production from CAMS Global. The two systems share the IFS base but assimilate different observations and are distributed as distinct products. The GHG forecast is initialized from a 4-day forecast of the analysis experiment rather than the analysis directly, due to the 2–4 day latency of satellite column retrievals.
 
@@ -191,6 +272,7 @@ CAMS runs global atmospheric composition production in **two separate operationa
 - **Forecast length:** 4 days (96 h), once daily
 - **Data assimilation:** Each model performs independent surface-observation DA
 - **Ensemble design:** Multi-model median, not perturbation-based
+- **Current upgrade:** U11, live from the 25 November 2026 forecast (new emissions, 20 m and 8000 m levels, hazel pollen, deposition fluxes)
 - **Countries:** France, Denmark, Norway, Germany, Poland, Netherlands, Sweden, Italy, Spain, Finland
 
 Note that CAMS Regional is structurally very different from the other Copernicus products in this index: it's an ensemble of eleven independent models rather than a single system, with each contributing model being an operational product in its own right at its home institute.
@@ -202,7 +284,7 @@ The CAMS product portfolio in this index surfaces a few patterns worth knowing:
 - **Shared IFS base, separate production systems.** CAMS Global and CAMS Global GHG Forecasts both run on ECMWF's IFS but are operationally separate — different observations assimilated, different grids, different delivery cadences. They are not different variables of a single forecast.
 - **Regional is structurally different.** CAMS Regional is a median ensemble of 11 independent national models rather than a single forecast system. Its architecture doesn't parallel the global products.
 - **Reanalysis and inversion products are separate families.** The operational forecasts documented here have reanalysis and flux inversion counterparts (CAMS EGG4, CAMS inversion-optimised fluxes) that are outside this repository's operational-forecast scope but are part of the same broader CAMS product family.
-- **N₂O is not in the operational forecast.** The CAMS Global GHG Forecast covers only CO₂ and CH₄. Nitrous oxide (N₂O) is produced as part of the CAMS global inversion product instead.
+- **N₂O is not in the operational forecast.** The CAMS Global GHG Forecast covers CO₂ and CH₄ (and its ADS dataset also serves CO), but not nitrous oxide (N₂O), which is produced as part of the CAMS global inversion product instead.
 
 ---
 
@@ -216,8 +298,8 @@ C3S is the climate branch of Copernicus, coordinated by ECMWF, with products dis
 - **Coordinating Unit:** ECMWF on behalf of the EU
 - **Production:** 9 independently operated fully coupled seasonal systems from 8 centres
 - **Contributing centres:** ECMWF, UK Met Office, Météo-France, DWD, CMCC, NCEP, JMA, ECCC (two systems), BoM
-- **Common delivered grid:** 1° × 1°
-- **Forecast length:** ~6–7 months, varying by system (184 to 217 days)
+- **Common delivered grid:** 1° × 1° for all systems except JMA, which is delivered at 1.25° × 1.25°
+- **Forecast length:** ~6–7 months, varying by system (184 to 215 days)
 - **Ensemble design:** Multi-system; no single fixed total, per-system real-time sizes from 11 to 55
 - **Release schedule:** ECMWF on the 6th of each month at 12 UTC; all other systems on the 10th
 - **Per-contributor terms:** contributions from NCEP, JMA, ECCC and BoM are in-kind from non-European centres and carry an additional licence condition
@@ -226,8 +308,8 @@ C3S is the climate branch of Copernicus, coordinated by ECMWF, with products dis
 #### [SEAS5](./models/climate_models/global/eu/seas5.md)
 - **Production Unit:** ECMWF
 - **Resolution:** TCO319/L91 (~36 km) atmosphere; 0.25° ORCA ocean, 75 levels
-- **Forecast length:** 7 months, extended to 13 months once a season
-- **Ensemble size:** 51 members
+- **Forecast length:** 7 months, extended to 13 months once a season (the 13-month runs are not served on the CDS)
+- **Ensemble size:** 51 members (25 in the 1981–2016 hindcasts)
 - **Note:** ECMWF's own contribution to the C3S multi-system (`system=51`), and separately the driving system for three impact models indexed below — GloFAS Seasonal, EFAS Seasonal, and CEMS Fire Seasonal. SEAS6 is expected; see [`STATUS.md`](./STATUS.md).
 
 ### Regional
@@ -255,7 +337,7 @@ CEMS-Flood comprises the Global and European Flood Awareness Systems, both runni
 - **Forecast length:** 30 days, daily at 00 UTC
 - **Forcing:** IFS ENS days 1–15 spliced onto one-day-old extended-range ENS for days 16–30; AIFS Single added at v4.4
 - **Ensemble size:** 51
-- **Version:** v4.5 (16 April 2026)
+- **Version:** v4.5 (16 April 2026). **v5.0 is due on 10 December 2026**, when the EWDS request form changes and existing API requests may break — see [`STATUS.md`](./STATUS.md)
 - **Note:** the EWDS dataset is the **30-day legacy configuration**. The GloFAS web portal moved to a 46-day sub-seasonal chain at v4.3; ECMWF states users are given continued access to the 30-day forecasts through EWDS.
 
 #### [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
@@ -264,6 +346,7 @@ CEMS-Flood comprises the Global and European Flood Awareness Systems, both runni
 - **Forecast length:** 215 days, monthly from the 1st, published on the 10th
 - **Forcing:** downscaled **runoff** from SEAS5 — not meteorology
 - **Ensemble size:** 51
+- **Version:** v4.5; **v5.0 is due on 10 December 2026**, when the request form changes and the seasonal reforecast (currently a separate dataset) is merged in, covering 1981 to real time — see [`STATUS.md`](./STATUS.md)
 - **Note:** the EWDS description states 123 days; the live request constraints expose 215. The forecast has been 215 days since June 2021.
 
 ### Flood — Europe
@@ -271,6 +354,7 @@ CEMS-Flood comprises the Global and European Flood Awareness Systems, both runni
 #### [EFAS Seasonal](./models/hydrological_models/regional/eu/efas-seasonal.md)
 - **Model core:** LISFLOOD
 - **Resolution:** 1 arcminute (~1.4 km) — the finest hydrological forecast in this repository
+- **Domain:** 22.75°N–72.25°N, 25.25°W–50.25°E (4530 × 2970 points)
 - **Forecast length:** 215 days, monthly from the 1st
 - **Forcing:** SEAS5 meteorology, 51 members
 - **Version:** EFAS v5.6 (25 February 2026); forecasts carry their production version in file metadata
@@ -281,15 +365,16 @@ CEMS-Flood comprises the Global and European Flood Awareness Systems, both runni
 #### [CEMS Fire Seasonal](./models/fire_danger_models/global/eu/cems-fire-seasonal.md)
 - **Model core:** GEFF (Global ECMWF Fire Forecast)
 - **Rating systems:** Canadian FWI (7 indices), US NFDRS (4), Australian McArthur Mark 5 (3)
-- **Resolution:** 1° × 1° per the EWDS documentation — but see the entry, the catalogue bounding box contradicts it
+- **Resolution:** 1° × 1° (360 × 181 points), confirmed from decoded files; the EWDS catalogue bounding box is wrong
 - **Forecast length:** 215 days, monthly from the 1st
 - **Forcing:** SEAS5; 25 members to 2016, 51 from 2017
-- **Licence:** CC-BY-4.0 — the only Copernicus product in this index with an SPDX-identified licence
+- **Licence:** CC-BY-4.0 — unlike the CEMS-FLOODS licence on the flood products
+- **Status:** updates suspended from 16 November 2026 for a MARS archive restructure; the latest start available is 2026-10-01 — see [`STATUS.md`](./STATUS.md)
 - **Note:** explicitly not a real-time service. The reforecast (1981–2016, ERA-Interim-initialised) lives inside the same dataset as the forecast, with the ensemble size and initialisation source both changing at the 2016/2017 boundary.
 
 ### Observations at a glance
 
-- **Two LISFLOOD systems, one model, two resolutions.** GloFAS at 0.05° globally and EFAS at 1 arcminute over Europe run the same hydrological core with independent calibrations — 1995 gauging stations for GloFAS v4.0, 1903 for EFAS v5.0.
+- **Two LISFLOOD systems, one model, two resolutions.** GloFAS at 0.05° globally and EFAS at 1 arcminute over Europe run the same hydrological core with independent calibrations — 1995 gauging stations for GloFAS v4.0 (5,378 from v5.0), 1903 for EFAS v5.0.
 - **The two seasonal flood chains are not the same design.** GloFAS Seasonal is forced with downscaled runoff from SEAS5; EFAS Seasonal is forced with SEAS5 meteorology. Their reference climatologies differ too — 1979–2022 against 1992–2022 — so anomalies from the two are not directly comparable.
 - **Embargo is product-specific, not service-wide.** Within EFAS, the medium-range forecast runs 30 days behind the public feed and the historical simulation 6 days behind, both with real-time access limited to partners, while the seasonal product is current. The CEMS-FLOODS licence's Article 12 restricted-data clause is what makes this possible under a single licence.
 - **The operational daily fire danger forecast has no in-scope channel.** ECMWF directs real-time fire danger users to EFFIS web services, which expose the GEFF fields over WMS only. A WCS request against the EFFIS endpoint returns an error stating the rasters are tile-indexed without WCS metadata, and WCS 1.0.0 exposes only two static layers. The seasonal dataset is the only openly retrievable GEFF product. Canada's [CWFIS](./models/fire_danger_models/regional/canada/cwfis.md) is the national system that does publish an operational gridded forecast, through WCS.
@@ -300,7 +385,7 @@ CEMS-Flood comprises the Global and European Flood Awareness Systems, both runni
 
 Copernicus products also appear in topic-based indexes where relevant:
 
-- [`AI_MODELS.md`](./AI_MODELS.md) — indexes the AI-related models. No Copernicus product in this index is itself AI-based, though ECMWF's AIFS line is adjacent to CAMS Global architecturally, and GloFAS has taken AIFS Single meteorology as forcing to 15-day lead time since v4.4 (10 September 2025) — a downstream AI-influenced relationship not yet indexed there
+- [`AI_MODELS.md`](./AI_MODELS.md) — indexes the AI-related models. No Copernicus product in this index is itself AI-based, though ECMWF's AIFS line is adjacent to CAMS Global architecturally, and GloFAS has run a separate AIFS Single-forced forecast to 15-day lead time since v4.4 (10 September 2025), alongside the IFS ENS-forced ensemble. That run becomes downloadable on EWDS as an "AIFS single forecast" product type from 10 December 2026. It is a downstream AI-influenced relationship not yet indexed there
 - [`STATUS.md`](./STATUS.md) — tracks upcoming implementations and retirements
 
 ---
