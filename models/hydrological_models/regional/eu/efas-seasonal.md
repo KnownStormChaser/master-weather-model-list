@@ -5,7 +5,7 @@ EFAS Seasonal is the long-range configuration of the Copernicus Emergency Manage
 
 It forecasts **discharge**, not water level.
 
-This is the finest-resolution operational hydrological forecast in the catalogue, roughly 3.5 times finer than the global GloFAS chain. It is also, notably, **the only openly available EFAS forecast product**: the EFAS medium-range forecast is embargoed by 30 days with real-time access restricted to EFAS partner institutions, while this seasonal product carries no such restriction — see *Notes*.
+This is the finest-resolution operational hydrological forecast in the catalogue, three times finer than the global GloFAS chain (1 arcminute against 0.05°). It is also, notably, **the only openly available EFAS forecast product**: the EFAS medium-range forecast is embargoed by 30 days with real-time access restricted to EFAS partner institutions, while this seasonal product carries no such restriction — see *Notes*.
 
 > **This entry is filed under `hydrological_models/` rather than `climate_models/`**, following the repository's convention that seasonal forecasts of a phenomenon use the phenomenon's template. It uses `hydrological-model.template.md` with the optional **Long-range configuration** section retained, and points upstream to [SEAS5](../../../climate_models/global/eu/seas5.md) rather than duplicating that system's coupled configuration.
 
@@ -19,8 +19,8 @@ This is the finest-resolution operational hydrological forecast in the catalogue
 
 ## What area it covers
 - **Coverage:** Europe and adjacent regions — from northern Africa to beyond the northern tip of Scandinavia, west into the Atlantic and east to the Caspian Sea. The domain was enlarged at v5.0 to match complete river catchments rather than political boundaries.
-- **Exact domain bounds:** **TBD** — ECMWF documents the extent only qualitatively. No numeric bounding box is published on the CEMS pages, and the EWDS catalogue record is unusable (see *Notes*). Needs reading from a file header or from the auxiliary NetCDF.
-- **Grid dimensions:** TBD — depends on the bounds above
+- **Exact domain bounds (verified):** **22.75°N to 72.25°N, 25.25°W to 50.25°E** (cell edges); cell centres run 72.241667°N to 22.758333°N and 25.241667°W to 50.241667°E. Read from decoded EWDS files (November 2026) — ECMWF documents the extent only qualitatively, and the EWDS catalogue record is unusable (see *Notes*).
+- **Grid dimensions (verified):** 4530 × 2970 (13,454,100 points). The v5.0 auxiliary files use the same grid.
 - **Projection:** EPSG:4326 (regular latitude–longitude) for v5.0 onward. Versions 4.0 and older used ETRS89 Lambert Azimuthal Equal Area (EPSG:3035) — a **projection change, not just a resolution change**, so pre-v5.0 and post-v5.0 files are not directly stackable.
 
 ---
@@ -64,7 +64,7 @@ This is the finest-resolution operational hydrological forecast in the catalogue
 ## Ensemble configuration
 - **Ensemble size:** 51
 - **Source of perturbations:** inherited entirely from SEAS5. The hydrological model is not perturbed.
-- **Member packaging:** no `product_type` selector in the request form — control and perturbed members are not separable at request time
+- **Member packaging (verified):** no `product_type` selector in the request form — every request returns all 51 members, numbered 0–50, all `dataType=fc` in the GRIB2 (no `cf`/`pf` distinction). Whether member 0 is the unperturbed control: TBD
 - **Derived products distributed:** none as raw data. Monthly discharge anomaly categories on EFAS-IS are viewer products — out of scope.
 
 ---
@@ -81,7 +81,7 @@ This is the finest-resolution operational hydrological forecast in the catalogue
 
 ## What it provides
 - **River discharge in the last 24 hours** (m³ s⁻¹, surface level)
-- **Volumetric soil moisture** (three soil levels)
+- **Volumetric soil moisture** (three soil levels; 2020–2023 starts only — see *Notes*)
 - **Snow depth water equivalent** (surface)
 - **Soil wetness index (root zone)** (sub-surface)
 - **Runoff water equivalent (surface plus subsurface)** (surface and sub-surface)
@@ -105,8 +105,8 @@ The request form carries separate auxiliary variable groups for system versions 
   - **Note.** The licence's Article 12 restricted-data clause — access granted only to specific registered users — is what governs the embargoed EFAS medium-range and historical products. It does **not** apply to this dataset.
 - **Is the data downloadable?** Yes
 - **Output geometry:** Gridded fields only
-- **Real-time availability:** **Current, no embargo.** Catalogue temporal extent ran to 2026-08-01 when checked on 2026-08-11, consistent with monthly initialisation. `cads:update_frequency` is `Monthly`. Neither the EWDS record nor the CEMS Model Output page attaches a partner restriction to the seasonal product, in contrast to the EFAS historical and medium-range entries on the same page, which both carry one explicitly.
-- **Data formats:** GRIB and NetCDF-4. The NetCDF-4 files inherit the WMO GRIB2 conventions rather than following CF independently.
+- **Real-time availability:** **Current, no embargo.** Catalogue temporal extent ran to 2026-11-01 when checked on 2026-11-29 (catalogue updated 2026-11-10), consistent with monthly initialisation. `cads:update_frequency` is `Monthly`. Neither the EWDS record nor the CEMS Model Output page attaches a partner restriction to the seasonal product, in contrast to the EFAS historical and medium-range entries on the same page, which both carry one explicitly.
+- **Data formats:** GRIB (the files are **GRIB2**, edition 2 — despite the form label `grib`) and NetCDF-4. The NetCDF-4 files inherit the WMO GRIB2 conventions rather than following CF independently. The v5.0 auxiliary NetCDF files are older CDO-produced CF-1.5 files with `lat`/`lon` coordinate names (e.g. upstream area as `ec_upArea`), unlike the forecast conversions.
   - **Note.** The request form's format values are `grib` / `netcdf` here, against `grib2` / `netcdf` on the GloFAS datasets. Cosmetic, but it will break a request builder shared across the two.
 - **Official download location:**
   https://ewds.climate.copernicus.eu/datasets/efas-seasonal
@@ -114,7 +114,7 @@ The request form carries separate auxiliary variable groups for system versions 
 - **Archive extent:** 2020-11-01 to present
 - **Access route notes:** API request against the EWDS processes endpoint with an account key, or the web form. No anonymous directory tree.
 
-> **Verification status.** Verified live against the EWDS catalogue, request form, constraints and licence endpoints, plus ECMWF CEMS documentation. **No GRIB or NetCDF file was decoded** — EWDS retrieval requires an authenticated account key — so the domain bounds, grid dimensions, GRIB parameter encoding and packing remain unconfirmed. Establishing the numeric domain extent is the highest-value follow-up here, since it is not published anywhere in the documentation.
+> **Verification status.** Verified live against the EWDS catalogue, request form, constraints and licence endpoints, plus ECMWF CEMS documentation, and by decoding files retrieved directly from EWDS on 2026-11-29: full-domain river discharge GRIB2 for the 2026-11-01 start at 24 h, and the v5.0 upstream area auxiliary NetCDF. Confirmed: domain bounds and grid dimensions above; GRIB2, centre `ecmf`, class `ce`, stream `efse`, 24-bit simple packing with a bitmap; discharge `dis24` (paramId 240024, `stepType=avg`) with data at 38.7% of grid points; 51 members numbered 0–50. The other forecast variables were not decoded.
 
 ---
 
@@ -124,11 +124,13 @@ The request form carries separate auxiliary variable groups for system versions 
 
 - **The v5.0 change was a projection change as well as a resolution change.** Pre-v5.0 files are on ETRS89-LAEA (EPSG:3035) in metres; v5.0 onward are on EPSG:4326 in degrees. Auxiliary data follows the same split. Any workflow reading across the September 2023 boundary needs to reproject, not merely regrid.
 
-- **No numeric domain extent is published.** ECMWF describes the domain in prose only. The EWDS catalogue record is worse than unhelpful: it reports `bbox: [0.0, -70.0, 360.0, 70.0]` for a European domain — a global 0–360 box that excludes most of Scandinavia at the top and includes the southern ocean at the bottom. Read the bounds from an auxiliary NetCDF instead.
+- **No numeric domain extent is published.** ECMWF describes the domain in prose only. The EWDS catalogue record is worse than unhelpful: it reports `bbox: [0.0, -70.0, 360.0, 70.0]` for a European domain — a global 0–360 box that excludes most of Scandinavia at the top and includes the southern ocean at the bottom. The actual extent, read from the files, is 22.75°N–72.25°N, 25.25°W–50.25°E.
 
 - **Discharge accumulation semantics.** *River discharge in the last 24 hours* is a daily mean over the preceding window, not an instantaneous value at the timestamp.
 
-- **Documentation gap — soil wetness index availability.** The CEMS Model Output page annotates soil wetness index as available "from EFAS v5.1" and volumetric soil moisture as "EFAS v4 and previous", implying the two variables swapped over. Both appear in the current request form's time-variant group. **TBD — whether volumetric soil moisture is still produced for recent initialisations, or is retained only for the legacy archive.** The historical dataset's note that volumetric soil moisture is "provided until 2024-03-20" suggests the latter.
+- **Volumetric soil moisture is legacy-only.** The CEMS Model Output page annotates soil wetness index as available "from EFAS v5.1" and volumetric soil moisture as "EFAS v4 and previous", implying the two variables swapped over. Both appear in the request form, but the live constraints offer `volumetric_soil_moisture` only for 2020–2023 starts (checked 2026-11-29) — it is retained for the legacy archive, not produced for current forecasts. Use soil wetness index for recent initialisations.
+
+- **Not affected by the GloFAS v5 changeover.** The GloFAS forecast and seasonal datasets carry an EWDS notice about request-form changes on 10 December 2026; this dataset carries no notice (checked 2026-11-29). EFAS has its own version series and has been on v5.x since September 2023, which is why its auxiliary variables already carry `_v5_0` suffixes.
 
 - **Version spread across the archive.** Operational forecasts use whatever EFAS version was current at initialisation, and the version is recorded in file metadata rather than in the request. An archive spanning 2020-11 to present crosses v4.0, v5.0 and the v5.1–v5.6 minors, including the projection change. Do not treat the archive as homogeneous.
 
