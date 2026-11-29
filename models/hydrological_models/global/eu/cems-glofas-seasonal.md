@@ -18,7 +18,7 @@ It forecasts **discharge**, not water level.
 ## What area it covers
 - **Coverage:** Global except Antarctica
 - **Domain details:** 90°N–60°S, 180°W–180°E, regular latitude–longitude grid on EPSG:4326 — identical to the medium-range product
-- **Grid dimensions (computed, not file-verified):** 7200 × 3000 at 0.05°
+- **Grid dimensions:** 7200 × 3000 at 0.05° — the same grid as the medium-range product. Spacing and cell-centre alignment (x.x25 / x.x75°) confirmed from a decoded EWDS subset (November 2026); the full dimensions are taken from the medium-range product's full-grid decode.
 
 ---
 
@@ -30,6 +30,7 @@ It forecasts **discharge**, not water level.
 - **Publication:** made available on the 10th of each month
 - **Temporal output resolution:** 24 h
 - **Operational system version:** GloFAS v4.5 (16 April 2026). Legacy versions `version_2_2` and `version_3_1` remain retrievable.
+- **Upcoming — GloFAS v5.0 on 10 December 2026:** the EWDS request form changes and the seasonal reforecast is merged into this dataset on release day — see *Notes*.
 
 ---
 
@@ -58,7 +59,7 @@ It forecasts **discharge**, not water level.
 ## Ensemble configuration
 - **Ensemble size:** 51
 - **Source of perturbations:** inherited entirely from SEAS5. The hydrological model is not perturbed.
-- **Member packaging:** unlike the medium-range dataset, the request form exposes **no `product_type` selector** — control and perturbed members are not separable at request time
+- **Member packaging (verified):** unlike the medium-range dataset, the request form exposes **no `product_type` selector**, and every request returns all 51 members, numbered 0–50. In the GRIB2 all members carry `dataType=fc` and `totalNumber=0` — there is no `cf`/`pf` distinction in the encoding. Whether member 0 is the unperturbed control: TBD
 - **Derived products distributed:** none as raw data. The monthly discharge anomaly categories shown on GloFAS-IS are viewer products, not downloadable grids — out of scope.
 
 ---
@@ -68,7 +69,7 @@ It forecasts **discharge**, not water level.
 - **Initialization cadence:** 1st of each month
 - **Hindcast (reforecast) period:** 1981–2016 with 25 members, 2017 onward with 51 members, following SEAS5's own reforecast configuration
 - **Reference climatology period:** 1979-01-01 to 2022-12-31 for thresholds and anomalies (GloFAS v4 reference climatology)
-- **Hindcasts distributed alongside forecasts?** No — separate dataset, `cems-glofas-seasonal-reforecast` on EWDS. The seasonal reforecasts are used to derive a **forecast-range-dependent** climatology, so anomaly products are not computed against a single fixed baseline.
+- **Hindcasts distributed alongside forecasts?** Currently no — they are in a separate dataset, `cems-glofas-seasonal-reforecast` on EWDS. **From 10 December 2026 that dataset is retired** and its data moves into this one, which will then cover 1981 to real time for both GloFAS v4 and v5. The seasonal reforecasts are used to derive a **forecast-range-dependent** climatology, so anomaly products are not computed against a single fixed baseline.
 - **Sources of predictability:** TBD — not documented on the public pages. Note the general point that seasonal hydrological skill often leans more on initial catchment storage than on atmospheric predictability, which the range-dependent climatology design implicitly acknowledges.
 
 ---
@@ -90,7 +91,7 @@ Time-invariant ancillary files, required for interpretation and version-matched 
 - **License:** **CEMS-FLOODS datasets licence** — free reproduction, distribution, communication to the public, and adaptation. Attribution required: *"Generated using Copernicus Emergency Management Service information [Year]"*, or *"Contains modified Copernicus Emergency Management Service information [Year]"* for adapted data. No share-alike or non-commercial restriction. The EWDS catalogue API reports `license: other`; the full text is linked below.
 - **Is the data downloadable?** Yes
 - **Output geometry:** Gridded fields only
-- **Real-time availability:** **Current, no embargo.** Catalogue temporal extent ran to 2026-08-01 when checked on 2026-08-11, consistent with monthly initialisation and the documented 10th-of-month publication. `cads:update_frequency` is `Monthly`.
+- **Real-time availability:** **Current, no embargo.** Catalogue temporal extent ran to 2026-11-01 when checked on 2026-11-29 (catalogue updated 2026-11-10), consistent with monthly initialisation and the documented 10th-of-month publication. `cads:update_frequency` is `Monthly`.
 - **Data formats:** GRIB2, and NetCDF-4 offered in the request form
   - **Note — format documentation conflict.** The CEMS Model Output page lists File format as **GRIB2 only** for this dataset, while the live EWDS request form offers both `grib2` and `netcdf`. The form is the operative source; the documentation is stale.
 - **Official download location:**
@@ -99,7 +100,7 @@ Time-invariant ancillary files, required for interpretation and version-matched 
 - **Archive extent:** 2020-12-01 to present
 - **Access route notes:** API request against the EWDS processes endpoint with an account key, or the web form. No anonymous directory tree.
 
-> **Verification status.** Verified live against the EWDS catalogue, request form, constraints and licence endpoints, plus ECMWF CEMS documentation. **No GRIB or NetCDF file was decoded** — EWDS retrieval requires an authenticated account key — so grid dimensions, GRIB parameter encoding, packing and bitmap coverage are documentation-derived and unconfirmed.
+> **Verification status.** Verified live against the EWDS catalogue, request form, constraints, licence and dataset notice, plus ECMWF CEMS documentation, and by decoding GRIB2 retrieved directly from EWDS on 2026-11-29 (2026-11-01 start, all four variables over a 10° × 5° subset at 24 h and 5160 h). Confirmed: 0.05° grid with cell centres on x.x25 / x.x75°; GRIB2, centre `ecmf`, class `ce`, stream `wfse`, 24-bit simple packing with a bitmap; discharge `dis24` (paramId 240024, `stepType=avg`), soil wetness index `swir` (231026), runoff water equivalent `rowe` (231002), snow depth water equivalent `sd` (228141); 51 members numbered 0–50, all `dataType=fc`. The land mask in the subset matches the medium-range product exactly. The full-grid dimensions were not decoded from this dataset directly.
 
 ---
 
@@ -115,9 +116,17 @@ Time-invariant ancillary files, required for interpretation and version-matched 
 
 - **Discharge accumulation semantics.** *River discharge in the last 24 hours* is a daily mean over the preceding window, not an instantaneous value at the timestamp.
 
-- **No control/perturbed split.** Unlike the medium-range dataset, this one has no `product_type` selector in the request form. If the control member is needed separately, it must be identified from the ensemble dimension after retrieval.
+- **No control/perturbed split.** Unlike the medium-range dataset, this one has no `product_type` selector in the request form, and the GRIB2 does not distinguish them either (all members are `dataType=fc`, numbered 0–50). If the control member is needed separately, it must be taken as member 0 after retrieval — TBD whether that is guaranteed.
 
-- **Relationship to other CEMS-Flood datasets.** Medium-range sibling: [GloFAS Forecast](./cems-glofas-forecast.md). European counterpart at 1 arcminute: [EFAS Seasonal](../../regional/eu/efas-seasonal.md). The seasonal hindcast archive (`cems-glofas-seasonal-reforecast`) and the ERA5-forced historical simulation (`cems-glofas-historical`) are historical-only and out of scope as standalone entries.
+- **GloFAS v5 changes this dataset on 10 December 2026.** A dataset notice dated 26 November 2026 (shown on the dataset page and returned with API requests) says that on release day:
+  - the download form changes, with new options such as "Timespan";
+  - variables are renamed — "River discharge in the last 24 hours" becomes "Average river discharge in the last 24 hours";
+  - both system versions (GloFAS v4 and v5) become available;
+  - the seasonal reforecast is merged in, so this dataset will cover 1981 to real time for both versions.
+
+  It warns that **API requests written for the current form may stop working after this date**. ECMWF's pre-operational v5 page does not describe any change to the seasonal configuration itself (SEAS5 forcing, runoff-based design); it covers the shared model changes listed in [GloFAS Forecast](./cems-glofas-forecast.md). **This entry needs a full re-verification after 10 December.**
+
+- **Relationship to other CEMS-Flood datasets.** Medium-range sibling: [GloFAS Forecast](./cems-glofas-forecast.md). European counterpart at 1 arcminute: [EFAS Seasonal](../../regional/eu/efas-seasonal.md). The seasonal hindcast archive (`cems-glofas-seasonal-reforecast`, retired on 10 December 2026 when its data moves into this dataset) and the ERA5-forced historical simulation (`cems-glofas-historical`, which already offers the v5 reanalysis as `version_5_0`) are historical-only and out of scope as standalone entries.
 
 - **AI relationship.** The AIFS Single forcing introduced at GloFAS v4.4 applies to the medium-range chain out to 15 days. This seasonal product is forced by SEAS5 and is **not** AI-influenced on current evidence. If that changes, update [`AI_MODELS.md`](../../../../AI_MODELS.md).
 
@@ -127,6 +136,8 @@ Time-invariant ancillary files, required for interpretation and version-matched 
 
 ## Recent version history
 Shares the GloFAS operational versioning chain — see [GloFAS Forecast](./cems-glofas-forecast.md#recent-version-history) for the full sequence. Points specific to the seasonal product:
+
+- **Upcoming — v5.0 — 10 December 2026:** EWDS form changes (renamed variables, Timespan); v4 and v5 both retrievable; seasonal reforecast merged into this dataset (1981 to real time).
 
 - **v4.3 — 4 June 2025:** CEMS-Flood long-range product design harmonised across EFAS and GloFAS (EFAS from v5.4, 12 March).
 - **v4.0 — 26 July 2023 (major):** seasonal forecasts updated to the newly calibrated higher-resolution hydrological model; resolution 0.1° → 0.05°.
@@ -144,6 +155,7 @@ Full chronology: https://confluence.ecmwf.int/display/CEMS/GloFAS+versioning+sys
 - Sub-seasonal and seasonal forecasting: https://confluence.ecmwf.int/display/CEMS/CEMS-Flood+sub-seasonal+and+seasonal+forecasting
 - Seasonal forecast skill: https://confluence.ecmwf.int/display/CEMS/GloFAS+seasonal+forecast+skill
 - Versioning system: https://confluence.ecmwf.int/display/CEMS/GloFAS+versioning+system
+- Pre-operational GloFAS v5 release: https://confluence.ecmwf.int/spaces/CEMS/pages/554157279/Pre-operational+GloFAS+release+v5
 - Auxiliary data guide: https://confluence.ecmwf.int/display/CEMS/Auxiliary+Data
 - Web portal: https://www.globalfloods.eu/
 - Licence text: https://object-store.os-api.cci2.ecmwf.int/cci2-prod-catalogue/licences/cems-floods/cems-floodsv1_34fd7d51830f6470b596eb16b6cf9a4e36605fe3acf3c2406e021591499e8c32.md
