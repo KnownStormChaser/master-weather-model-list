@@ -19,8 +19,8 @@ ECMWF produces the dataset as the computational centre for fire danger forecasti
 
 ## What area it covers
 - **Coverage:** Global land
-- **Domain details:** regular latitude–longitude grid. **TBD — the domain bounds need file verification**: the EWDS catalogue reports `bbox: [-179.95, -89.95, 179.95, 89.95]`, which is a cell-centre convention consistent with a 0.1° grid and **inconsistent with the 1° resolution the same record documents**. See *Notes*.
-- **Masked areas:** ocean cells are excluded ("Global land"). Nil-value handling is unverified.
+- **Domain details (verified):** regular 1° latitude–longitude grid, 360 × 181 points, latitudes 90 to −90 and longitudes 0 to 359 (grid points on whole degrees, including both poles). The EWDS catalogue's `bbox: [-179.95, -89.95, 179.95, 89.95]` is wrong — see *Notes*.
+- **Masked areas (verified):** ocean points are masked with a GRIB bitmap — 48,330 of 65,160 points are missing, leaving 16,830 land points. ecCodes reports the missing value as 9999; in the NetCDF conversion they are NaN.
 
 ---
 
@@ -30,7 +30,7 @@ ECMWF produces the dataset as the computational centre for fire danger forecasti
 - **Rating systems implemented:** Canadian FWI (7 indices), US NFDRS (4 indices), Australian McArthur Mark 5 (3 indices) — 14 variables total
 - **Forecast length:** 5148 h, **215 daily steps** — verified against the EWDS request constraints
 - **Update frequency / cycles:** monthly, initialised on the 1st
-- **Publication:** documented as monthly on the 5th, one month behind real time. **Observed lag is longer** — see *Notes*.
+- **Publication:** documented as monthly on the 5th, one month behind real time. **Updates are suspended from 16 November 2026** for a MARS archive restructure — see *Notes*.
 - **Valid time convention:** **daily at 12:00 local time.** Lead-time hours run 12, 36, 60 … 5148, i.e. offset 12 hours from initialisation and stepping 24 hours thereafter. This is the fire danger convention of computing indices for local solar noon rather than for a synoptic hour, and it is encoded directly in the lead-time axis.
 - **Release version:** 5 (the only value offered in the request form)
 
@@ -39,8 +39,8 @@ ECMWF produces the dataset as the computational centre for fire danger forecasti
 ## Grid and projection
 - **Grid type:** regular latitude–longitude
 - **Projection / CRS:** EPSG:4326
-- **Horizontal resolution:** **1° × 1°** per the EWDS data description table. Note this is considerably coarser than the ~0.25° figure associated with other GEFF products, and coarser than SEAS5's own ~36 km — flagged as **TBD pending file verification** given the bounding-box conflict described in *Notes*.
-- **Grid dimensions:** TBD
+- **Horizontal resolution (verified):** **1° × 1°**, confirmed from decoded GRIB. Considerably coarser than the ~0.25° figure associated with other GEFF products, and coarser than SEAS5's own ~36 km — it matches the 1° grid used for the C3S distribution of SEAS5, but with a 360 × 181 point layout rather than C3S's 360 × 180 half-degree-centred one.
+- **Grid dimensions (verified):** 360 × 181 (65,160 points)
 
 ---
 
@@ -62,7 +62,7 @@ ECMWF produces the dataset as the computational centre for fire danger forecasti
 ## Ensemble configuration
 - **Ensemble size:** 25 members through December 2016 (reforecast mode), **51 members from 2017 onward**
 - **Source of perturbations:** inherited entirely from SEAS5. GEFF itself is not perturbed.
-- **Member packaging:** TBD — the request form exposes no product-type or member selector, so control and perturbed members are not separable at request time
+- **Member packaging (verified):** every request returns all members in one file, numbered 0–50 (0–24 for reforecast starts); the request form has no member selector. Whether member 0 is the unperturbed control: TBD
 - **Derived products distributed:** none as raw data. Danger class categorisations and anomaly maps on EFFIS and GWIS are viewer products — out of scope.
 
 ---
@@ -110,24 +110,25 @@ No fire behaviour outputs (rate of spread, intensity, fuel consumption) — thos
 - **Is the data downloadable?** Yes
 - **Output geometry:** Gridded fields only
 - **Access mechanism:** EWDS API request against the processes endpoint with an account key, or the web form. No anonymous directory tree.
-- **Data formats:** GRIB, and NetCDF-4 flagged **experimental** in the request form
+- **Data formats (verified):** GRIB2 (class `gw`, stream `mmsf`, type `fc`, product definition template 94, 16-bit simple packing; Fire Weather Index is `fwinx`, paramId 260540). NetCDF is flagged **experimental** in the request form; it is returned as a single NetCDF-4 file (not zipped), converted on the server from the GRIB with cfgrib
 - **Official download location:**
   https://ewds.climate.copernicus.eu/datasets/cems-fire-seasonal
 - **DOI:** https://doi.org/10.24381/cds.b9c753f1
-- **Archive extent:** 1981-02-01 to 2026-06-01 (latest initialisation available when checked on 2026-08-11)
+- **Archive extent:** 1981-02-01 to 2026-10-01 (latest initialisation when checked on 2026-11-29; frozen at that date while updates are suspended — see *Notes*)
 - **FAIR score:** 92 per the catalogue, against 84 for the CEMS-Flood datasets
 
-> **Verification status.** Verified live against the EWDS catalogue, request form, constraints and layout endpoints. **No GRIB or NetCDF file was decoded** — EWDS retrieval requires an authenticated account key — so resolution, grid dimensions, domain bounds, land mask handling and GRIB parameter encoding are documentation-derived and unconfirmed. The resolution conflict noted below makes a decode pass the highest-value follow-up for this entry.
+> **Verification status.** Verified live against the EWDS catalogue, request form and constraints, and by decoding GRIB2 and NetCDF files retrieved with an account key on 2026-11-29 (Fire Weather Index for the 2016-12-01, 2017-01-01 and 2026-10-01 starts, at leads 12 h and 5148 h). Resolution, grid dimensions, domain bounds, land masking, member counts and GRIB encoding are confirmed from those files. The other 13 variables were not decoded individually.
 
 ---
 
 ## Notes
 
-- **Resolution and bounding box contradict each other.** The EWDS data description table states 1° × 1°, but the STAC record's bounding box of ±179.95 / ±89.95 is a cell-centre convention that fits a **0.1°** grid exactly and fits 1° not at all (1° cell centres would run −179.5 to 179.5). One of the two is wrong. Given how routinely the CEMS bounding boxes on this data store are wrong — the GloFAS and EFAS records carry global 0–360 boxes that match neither their grids nor their domains — the resolution table is the more likely of the two to be correct, but neither should be trusted without reading a file header.
+- **The catalogue bounding box is wrong; the 1° resolution is right.** The STAC record's bounding box of ±179.95 / ±89.95 fits a 0.1° cell-centre grid, but the decoded files are on a 1° grid of 360 × 181 points running 90 to −90 and 0 to 359. This matches the pattern of wrong CEMS bounding boxes elsewhere on this data store (the GloFAS and EFAS records carry global 0–360 boxes that match neither their grids nor their domains).
 
 - **Documented forecast horizon is off by one day.** The dataset description states a prediction horizon of "216 days (equivalent to 7 months)". The request constraints expose **215 steps**, running 12 h to 5148 h, which is day 215. Minor, but it will produce an off-by-one in any request builder generating the lead-time list arithmetically.
 
-- **Publication is running behind its own schedule.** The data description states "monthly on the 5th of each month, one month behind real time." As of 2026-08-11 the latest initialisation available was **2026-06-01**, and the catalogue's `updated` timestamp was 2026-07-05. The August 5 update, which would have added the July initialisation, had not appeared. Whether this is a one-off delay or a drift in the schedule is unresolved — worth re-checking rather than treating the documented cadence as reliable.
+- **Updates suspended for a MARS restructure (from 16 November 2026).** Every EWDS request for this dataset returns a notice, dated 12 November 2026, that updates ceased on 16 November 2026 "until further notice" because a new MARS configuration is needed. ECMWF's upgrade page describes the process for the EWDS fire danger datasets: data is retrieved from MARS (estimated at a few weeks), the existing data is removed and the dataset pages become unavailable for a time, then the data is re-archived under the new structure, with older data possibly taking a few days to reappear. ECMWF states the data values will be identical, but GRIB keys change — in its sample, `expver` goes from `0001` to `9999`, and new `forcing`, `timespan` and `modelVersion` keys appear (`modelVersion` `v4.0`). That sample is from the ERA5-driven historical dataset; the exact keys for this seasonal dataset after re-ingestion are TBD. Expect a gap in availability, and no new initialisations (the 2026-11-01 start, normally due 5 December) until the work finishes. The companion `cems-fire-historical-v1` dataset stopped at 2026-11-14.
+- **Publication was back on schedule before the suspension.** On 2026-08-11 the latest initialisation was 2026-06-01, a month behind schedule; by 2026-11-29 the archive ran to 2026-10-01 with a catalogue update on 2026-11-05, matching the documented "5th of each month, one month behind real time" cadence.
 
 - **The reforecast is inside this dataset, not beside it.** Unlike the CEMS-Flood products, where reforecasts live in separate collections, this dataset's archive runs continuously from 1981. The 1981–2016 portion is a 25-member reforecast initialised from ERA-Interim; 2017 onward is a 51-member forecast initialised from operational analysis. There is no flag in the request form distinguishing the two — only the year. Anyone slicing across 2016/2017 changes ensemble size and initialisation source simultaneously.
 
@@ -142,6 +143,7 @@ No fire behaviour outputs (rate of spread, intensity, fuel consumption) — thos
 ---
 
 ## Recent version history
+- **16 November 2026:** Updates suspended for the restructure of the Global Wildfire MARS archive; data to be re-archived under new GRIB keys, with values unchanged. Last initialisation published before the suspension: 2026-10-01.
 - **Release version 5** is the only version offered in the request form; no earlier release versions are retrievable. The dataset was published to the data store on 2023-10-17.
 
 ---
@@ -151,6 +153,7 @@ No fire behaviour outputs (rate of spread, intensity, fuel consumption) — thos
 - EFFIS: https://forest-fire.emergency.copernicus.eu/
 - GWIS: https://gwis.jrc.ec.europa.eu/
 - Licence: https://spdx.org/licenses/CC-BY-4.0
+- Upgrade of the Global Wildfire MARS structure (November 2026): https://confluence.ecmwf.int/spaces/CEMS/pages/738062330/Upgrade+of+the+Global+Wildfire+Mars+structure
 
 ### Key reference
 - Vitolo, C. et al. (2020). ERA5-based global meteorological wildfire danger maps. *Scientific Data*, 7, 216.
