@@ -164,7 +164,7 @@ This has not been confirmed with MET Norway. **If the two are the same run, the 
 
 ### Copernicus Marine regional wave portfolio
 ARCWAM sits alongside the other Copernicus Marine basin-scale regional wave products, each run by a different national institute:
-- **[BALWAM](../finland/balwam.md)** — Baltic Sea (FMI, Finland; WAM Cycle 4.7)
+- **[BAL MFC Wave (formerly BALWAM)](../finland/balwam.md)** — Baltic Sea (FMI, Finland; WAVEWATCH III v7.14 since November 2026)
 - **[MEDWAM](../greece/medwam.md)** — Mediterranean Sea (HCMR, Greece; WAM Cycle 6)
 - **[IBIWAM](../spain/ibiwam.md)** — Iberian-Biscay-Irish waters (Nologin/CESGA, Spain; MFWAM)
 
