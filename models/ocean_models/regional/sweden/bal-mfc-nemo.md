@@ -178,6 +178,8 @@ Distributed as three separate files under `cmems_mod_bal_phy_anfc_static`:
 
 - **Not the same run as the FMI feed.** The [FMI Baltic NEMO open-data feed](../../regional/finland/nemo-baltic-fmi.md) records as **TBD** whether it is the BAL MFC production or an FMI-internal run. This PUM states the BAL MFC production is performed **at SMHI**, which makes the FMI feed a separate run of the same Nemo-Nordic lineage rather than a redistribution of this product. **Partial resolution of that entry's open question** — it does not establish what FMI's configuration is, only that it is not this one.
 
+- **Not DMI's HBM.** DMI, a BAL MFC consortium member, runs its own HBM-based storm surge and ocean system, [DKSS](../../../storm_surge_models/regional/denmark/dkss.md). That is a separate system, not a distribution of this product. HBM was this product's model only before the December 2020 switch to NEMO.
+
 - **Which to use when:** for full 3D Baltic physics with assimilation, this entry. For registration-free Baltic surface fields, the FMI feed — accepting that it is surface-only, quantized, and three cycles deep. For high-resolution Estonian coastal waters, NEMO-EST.
 
 - **Programme context:** see [`COPERNICUS.md`](../../../../COPERNICUS.md) for the full Copernicus Marine portfolio.
