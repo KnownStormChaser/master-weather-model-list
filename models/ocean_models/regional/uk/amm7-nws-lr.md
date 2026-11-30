@@ -13,9 +13,9 @@ The trade-off is temporal: this product ships **daily means only**. There is no 
 
 The official Copernicus Marine product identifier is `NWSHELF_ANALYSISFORECAST_PHY_LR_004_001`. The PUM gives the system name as **AMM7**.
 
-> **The product page description is out of date.** It still describes quarter-hourly, hourly, daily de-tided, and monthly frequencies. The current product has **one temporal resolution: daily mean**, across six single-variable datasets. Live-verified.
+> **The product page description is out of date.** It still describes quarter-hourly, hourly, daily de-tided, and monthly frequencies. The current product has **one temporal resolution: daily mean**, across six single-variable datasets. Live-verified August and November 2026. The new de-tided and monthly datasets added to [AMM15](./amm15-nws.md) in November 2026 were **not** added here, so the description is still wrong.
 
-*Verified 2026-08-25 from the PUM (Issue 1.0, November 2025), Marine Data Store STAC records, and live ARCO Zarr metadata.*
+*Live-verified 2026-11-30 with the Copernicus Marine Toolbox (catalogue and native file listings; PUM still Issue 1.0, no November 2026 changes to this product); first verified 2026-08-25.*
 
 ---
 
@@ -54,9 +54,9 @@ The domain deliberately extends beyond the continental shelf so the model's boun
 - **Forecast length:** **7 days (168 h) plus 2 analysis days**, i.e. T−48 h → T+168 h
 - **Update frequency:** Once daily
 - **Production cycles:** 00 UTC
-- **Target delivery time:** PUM target **12:00 UTC**; actual delivery usually **06:40–10:00 UTC**
+- **Target delivery time:** PUM target **12:00 UTC**; actual delivery usually **06:40–10:00 UTC** (bulletin 2026-11-30 landed ~07:47 UTC)
 - **Temporal output resolution:** **daily mean only** — computed as the mean of 25 hourly instantaneous values from midnight to the following midnight, which removes both diurnal and tidal cycles
-- **Archive availability:** 2-year rolling. Live extent begins **2023-09-29** — see *Notes*.
+- **Archive availability:** 2-year rolling. Live extent begins **2024-07-29** (ARCO, Nov 2026; it was 2023-09-29 in August 2026). See *Version history* for where the archived files came from.
 - **Bathymetry source:** **GEBCO 1 arc-minute**, combined with local data supplied by North West-European Shelf Operational Oceanographic System (**NOOS**) partners
 - **Initial conditions (system spinup):** the model run started **1 January 2017** from the previous version of the NEMO-ERSEM forecasting system
 
@@ -179,7 +179,7 @@ The PUM carries a single change-log line and a single record-table issue.
 ### November 2025 — PUM Issue 1.0
 **Re-introduction of the NWS physical analysis and forecasting product by the UK Met Office**, including a 7-day forecast. The record table describes this as the *"initial version after Met Office reintroduction of this product"* — implying the identifier existed previously and lapsed, but the PUM documents nothing before this date.
 
-> **The archive predates the documented history by two years.** Live datasets begin **2023-09-29** and carry the `_202511` tag throughout — the *same start date* as the [AMM15 product's](./amm15-nws.md) archive, which is the date its Copernicus identifier switched to an IBI extraction. What system produced the September 2023 → November 2025 portion of this product's archive is **not documented anywhere in the PUM**. Given the AMM15 precedent, an IBI-derived origin is the obvious hypothesis, but it is not stated. **Flagged, not resolved** — and anyone building a multi-year series from this product should treat the November 2025 boundary as a probable discontinuity until clarified.
+> **The archive predates the documented history, but it is Met Office output.** In August 2026 the live datasets began 2023-09-29, the same start date as the [AMM15 product's](./amm15-nws.md) archive, which suggested an IBI-derived origin. File-level checks in November 2026 point the other way. The archive now begins 2024-07-29, and every native file sampled back to November 2024 is a Met Office AMM7 file (`metoffice_foam1_amm7_NWS_…`) created around **31 October 2025**: a backfill made when the product was re-introduced. AMM15 shows the same pattern. Whether the older 2023–2024 portion seen in August was also Met Office output is unknown, and it has since rolled out of the window. **Largely resolved:** the currently retrievable archive is AMM7 throughout.
 
 ---
 
@@ -207,7 +207,7 @@ The PUM carries a single change-log line and a single record-table issue.
 
 ## Official documentation
 - Product page: https://data.marine.copernicus.eu/product/NWSHELF_ANALYSISFORECAST_PHY_LR_004_001/description
-- **Product User Manual (Issue 1.0, November 2025):** https://documentation.marine.copernicus.eu/PUM/CMEMS-NWS-PUM-004-001.pdf
+- **Product User Manual (Issue 1.0, November 2025; still current as of November 2026):** https://documentation.marine.copernicus.eu/PUM/CMEMS-NWS-PUM-004-001.pdf
 - **Quality Information Document (QUID):** https://documentation.marine.copernicus.eu/QUID/CMEMS-NWS-QUID-004-001.pdf
 - **DOI:** https://doi.org/10.48670/mds-00367
 - UK Met Office: https://www.metoffice.gov.uk/
