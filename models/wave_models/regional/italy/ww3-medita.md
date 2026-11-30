@@ -160,8 +160,14 @@ The root listing shows roughly 9 cycle directories, but **most of them are empty
 
 Older cycles retain their full 16-subdirectory skeleton with every subdirectory emptied; the directory mtimes record the deletion time rather than the production time. Effective retention is therefore **about 3 days**, not the ~9 days or ~1 month a directory listing implies. Users needing history must harvest cycles as they are produced, and should test for file presence rather than directory presence.
 
-### ARCO / Zarr layer is credential-gated
-The MeteoHub dataset card advertises "Analysis-Ready, Cloud Optimized (ARCO) data in Zarr format". This is served from `https://meteohub.agenziaitaliameteo.it/api/arco/ww3/` and returns **HTTP 401 `"Missing credentials"`** to anonymous requests, including for `.zmetadata`. Only the raw NetCDF tree under `/nwp/ww3/` is openly accessible. The catalog documents the open NetCDF distribution; the ARCO layer is noted here for completeness and is **out of scope** as an approval/credential-gated channel unless it is later opened.
+### ARCO / Zarr layer needs a free access key
+The MeteoHub dataset card advertises "Analysis-Ready, Cloud Optimized (ARCO) data in Zarr format". The store is `https://meteohub.agenziaitaliameteo.it/api/arco/ww3.zarr`; the path `/api/arco/ww3/` used earlier returns HTTP 404. Anonymous requests return **HTTP 401 `"Missing credentials"`**, including for `.zmetadata`. Access needs a free MeteoHub account and a self-generated ARCO Access Key (Profile > Integration), with **no approval step**. This is the same mechanism as the live Zarr copy of the [DPC SRI radar archive](../../../../observations/radar/italy/dpc-sri.md).
+
+Live-verified with a key on 2026-11-30:
+- MeteoHub labels the store an "experimental distribution in Zarr format", licensed CC BY 4.0.
+- Variables include `hs`, `fp`, `t01`, `dir`, `fbb`, `sxx`/`sxy`/`syy`, `uubr`/`vubr`, `uuss`/`vuss`, `MAPSTA`, the mesh triangles `tri`, `latitude`/`longitude`, `time` and `forecast_reference_time`.
+
+The catalog documents the open NetCDF tree under `/nwp/ww3/` as the primary route. The Zarr layer is noted here for completeness (TBD: whether to list it as a self-service access route, as the DPC SRI entry does for `radar.zarr`).
 
 ### Not in the open data catalog
 WW3-MEDITA is **absent from the ItaliaMeteo CKAN portal** (`dati.agenziaitaliameteo.it`) — a `package_search` for `ww3` returns only an incidental keyword match on the BOLAM/MOLOCH dataset. The CC BY 4.0 declaration therefore rests on the MeteoHub dataset card and platform licence page rather than on a formal open-data catalog record. This is the same pattern noted for MOLOCH_AIM.
