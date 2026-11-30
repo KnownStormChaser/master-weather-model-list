@@ -12,11 +12,11 @@ The system is distributed through **two channels**:
 
 **The AWS channel is the superset.** It carries in-situ temperature and water-column maximum-current diagnostics that appear in neither the Copernicus PUM nor the live Copernicus datasets — see *Data availability*.
 
-> **The Copernicus product identifier has not always carried this system.** Between September 2023 and November 2025 `NWSHELF_ANALYSISFORECAST_PHY_004_013` was operationally an **extraction of the IBI system**, not AMM15. The Met Office re-introduced its own product at the November 2025 upgrade. This mirrors the lineage of the [AMM15-WW3 wave product](../../../wave_models/regional/uk/amm15-ww3-uk.md) exactly, and it means the Copernicus rolling archive spans two different models. See *Version history*.
+> **The Copernicus product identifier has not always carried this system.** Between September 2023 and November 2025 `NWSHELF_ANALYSISFORECAST_PHY_004_013` was operationally an **extraction of the IBI system**, not AMM15. The Met Office re-introduced its own product at the November 2025 upgrade. This mirrors the lineage of the [AMM15-WW3 wave product](../../../wave_models/regional/uk/amm15-ww3-uk.md) exactly. **The current Copernicus archive is AMM15 throughout:** the `_202511` datasets were backfilled with Met Office AMM15 files in October 2025, and the IBI-extraction output is no longer served. See *Version history*.
 
 **Bucket caveat:** on AWS the physics fields are **co-located in the same S3 bucket** as the AMM15-WW3 wave product (the wave files share the `NWS`/`amm15` naming). This makes the ocean bucket easy to mistake for the Met Office's only AWS wave source. It is not. A separate bucket, `met-office-nws-wave-model-data`, carries a **different** wave configuration ([Met Office UK Wave](../../../wave_models/regional/uk/uk-wave-metoffice.md)) on the same domain — 4 cycles daily to T+60 h, forced rather than coupled. The wave files in *this* bucket are the coupled MaPP-SS product only.
 
-*AWS channel live-verified from files. Copernicus channel verified 2026-08-25 from the PUM (Issue 3.0, November 2025), Marine Data Store STAC records, and live ARCO Zarr metadata.*
+*AWS channel live-verified from files. Copernicus channel live-verified 2026-11-30 with the Copernicus Marine Toolbox (catalogue, native file listings, ARCO metadata) against PUM Issue 3.1 (November 2026); first verified 2026-08-25 against Issue 3.0.*
 
 ---
 
@@ -52,9 +52,9 @@ The domain deliberately extends beyond the continental shelf so that the model's
 - **Forecast length:** **7 days (168 h) forecast plus 2 analysis days**, giving 9 validity days per bulletin (T−48 h → T+168 h). Raised from 5 days at the November 2024 upgrade; the current 7-day horizon dates from the November 2025 Met Office re-introduction.
 - **Update frequency:** Once daily
 - **Production cycles:** 00Z (single `T0000Z` folder per day on AWS)
-- **Target delivery time:** PUM target **12:00 UTC**; actual delivery usually **06:40–10:00 UTC**, consistent with the ~08:30 UTC observed on AWS
-- **Temporal output resolution:** Daily mean (25-hour mean), hourly instantaneous, and quarter-hourly (15-min) instantaneous for surface currents and SSH
-- **Archive availability:** 2-year rolling on both channels — but see the lineage warning in *Version history*
+- **Target delivery time:** PUM target **12:00 UTC** for daily data and the 5th of each month for monthly means. Actual delivery is usually **06:40–10:00 UTC**, consistent with the ~08:30 UTC observed on AWS; the 30 November 2026 bulletin landed on the Marine Data Store at ~08:42–08:44 UTC.
+- **Temporal output resolution:** daily mean (25-hour mean); **Doodson-detided daily mean** (since November 2026); hourly instantaneous; **Doodson-detided hourly SSH** (since November 2026); quarter-hourly (15-min) instantaneous for surface currents and SSH; **monthly means** (since November 2026)
+- **Archive availability:** 2-year rolling on both channels. Live Copernicus extents (Nov 2026): `_202511` datasets from 2024-08-02 (daily) / 2024-08-04 (2D hourly) / 2024-11-15 (3D hourly); `_202611` de-tided datasets from 2024-11-01; monthly means from October 2024.
 - **Bathymetry source:** **EMODnet 2015**
 - **Initial conditions (system spinup):** the model run started **10 January 2016** from a long simulation
 
@@ -83,7 +83,7 @@ The wave counterpart is **[AMM15-WW3](../../../wave_models/regional/uk/amm15-ww3
 
 > **The physics PUM's wave model version is stale.** `CMEMS-NWS-PUM-004-013` (physics, Issue 3.0) states **WAVEWATCH III v4.18**; `CMEMS-NWS-PUM-004-014` (wave, Issue 3.0) states **v7.1**; and the wave PUM's own reference list cites Tolman (2014), the **v4.18** manual. Documentation alone cannot settle this.
 >
-> **The data does.** Live AWS wave files stamp **`WAVEWATCH-III v7.12`** in their global attributes, as recorded in the [AMM15-WW3 entry](../../../wave_models/regional/uk/amm15-ww3-uk.md). Treat v7.12 as authoritative and the physics PUM's v4.18 as text carried forward from an earlier configuration. Another instance of live verification correcting current documentation.
+> **The data does, mostly.** Live AWS wave files stamp **`WAVEWATCH-III v7.12`** in their global attributes, as recorded in the [AMM15-WW3 entry](../../../wave_models/regional/uk/amm15-ww3-uk.md). Treat v7.12 as authoritative. Note, though, that the **physics** files on Copernicus carry `source = "PS-OS 47, AMM-FOAM 1.5 km (tidal) NEMO v3.6_WAVEWATCH-III v4.18_NEMOVAR v6"` (verified 2026-11-30), and physics PUM Issue 3.1 (November 2026) still says v4.18. The v4.18 string most likely survives in physics-side metadata from an earlier configuration (TBD).
 
 ---
 
@@ -131,9 +131,9 @@ Variable names (NetCDF), verified from live files on both channels. **The AWS di
 | Registration | None (anonymous S3) | Required (free) |
 | Licence | **CC BY-SA 4.0** (share-alike) | Copernicus Marine Service licence |
 | Extra variables | **`TEMPIS`, `MAXCURU`, `MAXCURV`, `ZMAXCUR`** | Not distributed |
-| Structure | Per-variable files in one cycle folder | 16 single-purpose datasets + 3 static variants |
-| Formats | NetCDF-4, CF-1.8 / ACDD-1.3 | NetCDF-4 CF-1.7; Zarr (ARCO) |
-| Archive | 2-year rolling | 2-year rolling (live extent from 2023-09-29) |
+| Structure | Per-variable files in one cycle folder | 28 single-purpose datasets + 3 static variants |
+| Formats | NetCDF-4, CF-1.8 / ACDD-1.3 | NetCDF-4 (files declare CF-1.7; PUM 3.1 says CF-1.8); Zarr (ARCO) |
+| Archive | 2-year rolling | 2-year rolling (live extent from 2024-08-02) |
 
 **AWS is the superset.** The in-situ temperature and water-column maximum-current diagnostics are absent from the Copernicus PUM's dataset table *and* from live Copernicus Zarr metadata. This inverts the usual assumption that the Copernicus copy is canonical — anyone needing those diagnostics must use AWS, and the share-alike obligation comes with them.
 
@@ -159,7 +159,7 @@ Variable names (NetCDF), verified from live files on both channels. **The AWS di
 - **License:** Copernicus Marine Service licence
 - **Product identifier:** `NWSHELF_ANALYSISFORECAST_PHY_004_013`. *The PUM consistently uses the legacy form `NORTHWESTSHELF_ANALYSIS_FORECAST_PHY_004_013` in its own tables — the same legacy form the BAL MFC PUM uses when naming this product as its boundary source.*
 - **DOI:** https://doi.org/10.48670/moi-00054
-- **Data formats:** NetCDF-4, CF-1.7; ARCO Zarr under `https://s3.waw3-1.cloudferro.com/mdl-arco-time-041/arco/NWSHELF_ANALYSISFORECAST_PHY_004_013/…`
+- **Data formats:** NetCDF-4 (live files declare CF-1.7; PUM Issue 3.1 states CF-1.8); ARCO Zarr under `https://s3.waw3-1.cloudferro.com/mdl-arco-time-041/arco/NWSHELF_ANALYSISFORECAST_PHY_004_013/…`
 - **Delivery mechanism:** Copernicus Marine Toolbox
 - **Dissemination schedule (all from the 00 UTC run, delivered daily until 12 UTC):**
 
@@ -171,7 +171,7 @@ Variable names (NetCDF), verified from live files on both channels. **The AWS di
 
   Each day the previous day's NRT analysis and 7-day forecast are deleted at the start of the process. Catalogue data from two years before present to T−24 h is taken from the T−48 h to T−24 h block of each run (best estimate).
 
-- **Datasets (16 time-varying + 3 static variants), all tagged `_202511`:**
+- **Datasets: 16 time-varying + 3 static variants tagged `_202511`, plus 12 time-varying datasets tagged `_202611` (November 2026; second table below).** `_202511` datasets:
 
 | Dataset | Variables | File size |
 |---|---|---|
@@ -188,12 +188,25 @@ Variable names (NetCDF), verified from live files on both channels. **The AWS di
 | `cmems_mod_nws_phy-sss_anfc_1.5km-2D_PT1H-i` | `so` (surface) | 18 MB |
 | `cmems_mod_nws_phy_anfc_1.5km_static` | `mask`, `deptho`, `mdt`, `deptho_lev_interp`, `depth` (`--ext--coords`, `--ext--bathy`, `--ext--mdt`) | 161 MB |
 
-- **File naming:** identical to the AWS convention — `metoffice_foam1_amm15_NWS_{VAR}_b{yyyymmdd}_{dm|hi|qh}{yyyymmdd}.nc`
+- **New `_202611` datasets (November 2026), Doodson-detided and monthly means.** Live file sizes are from the 30 November 2026 bulletin, and from the September 2026 file for monthly means; monthly file sizes vary between months.
+
+| Dataset | Variables | File size |
+|---|---|---|
+| `cmems_mod_nws_phy-temp_anfc_1.5km-3D-detided_P1D-m` / `-temp_anfc_1.5km-3D_P1M-m` | `thetao` | 16 / 16 MB |
+| `cmems_mod_nws_phy-sal_anfc_1.5km-3D-detided_P1D-m` / `-sal_anfc_1.5km-3D_P1M-m` | `so` | 13 / 77 MB |
+| `cmems_mod_nws_phy-cur_anfc_1.5km-3D-detided_P1D-m` | `uo`, `vo` (3D) + barotropic | 30 MB |
+| `cmems_mod_nws_phy-ssh_anfc_1.5km-2D-detided_P1D-m` / `-ssh_anfc_1.5km-2D-detided_PT1H-i` / `-ssh_anfc_1.5km-2D_P1M-m` | `zos` | 2.3 / 9.1 / 2.3 MB |
+| `cmems_mod_nws_phy-bottomt_anfc_1.5km-2D-detided_P1D-m` / `-bottomt_anfc_1.5km-2D_P1M-m` | `bottomT` | 0.9 / 2.3 MB |
+| `cmems_mod_nws_phy-mld_anfc_1.5km-2D-detided_P1D-m` / `-mld_anfc_1.5km-2D_P1M-m` | `mlotst` | 0.8 / 2.3 MB |
+
+  The new datasets spell temperature `temp` where the `_202511` ones use `tem`. There is no monthly current dataset. The 3D de-tided current dataset was listed with native files only, with no ARCO service, in the 30 November catalogue. **De-tided files stop one validity day short of the standard files**: on bulletin 2026-11-30 they end 5 December against 6 December, the same pattern as the [Baltic](../sweden/bal-mfc-nemo.md) de-tided datasets. The de-tided and monthly archives were **backfilled**: files dated from November 2024 (monthly from October 2024) were created in October–November 2026.
+
+- **File naming:** identical to the AWS convention — `metoffice_foam1_amm15_NWS_{VAR}_b{yyyymmdd}_{dm|hi|qh|dd|hd}{yyyymmdd}.nc`, where `dd`/`hd` are the Doodson-detided daily and hourly files; monthly files omit the bulletin token (`metoffice_foam1_amm15_NWS_{VAR}_mm{yyyymm}.nc`)
 - **Official access:** https://data.marine.copernicus.eu/product/NWSHELF_ANALYSISFORECAST_PHY_004_013/description
 
 > **The PUM's dataset table is incomplete on one point.** It lists `ubar`/`vbar` only under the hourly 3D current dataset. Live Zarr metadata shows both barotropic components are present in the **daily-mean** 3D current dataset as well — verified shapes `[1067, 1240, 958]` alongside the 3D `[1067, 33, 1240, 958]` fields.
 
-> **Verified 2026-08-25** (Copernicus channel): grid dimensions and spacing, the 33-level list, per-dataset variable inventory and dimensionality, dataset version tags, and archive extents confirmed from Marine Data Store STAC records and live ARCO Zarr metadata.
+> **Verified 2026-11-30** (Copernicus channel, Copernicus Marine Toolbox): dataset inventory and version tags, archive extents, file naming and sizes, delivery time, the AMM15 provenance of the archived files, and the `mlotst` and `source` attributes. **Verified 2026-08-25** (Copernicus channel): grid dimensions and spacing, the 33-level list, per-dataset variable inventory and dimensionality, dataset version tags, and archive extents confirmed from Marine Data Store STAC records and live ARCO Zarr metadata.
 
 ---
 
@@ -201,7 +214,7 @@ Variable names (NetCDF), verified from live files on both channels. **The AWS di
 
 - **Coupled counterpart:** **[AMM15-WW3 (NWS wave)](../../../wave_models/regional/uk/amm15-ww3-uk.md)** — the wave half of the same coupled executable, on the same domain and delivery grid, distributed in the same AWS bucket and sharing the Copernicus static file set. The strongest companion link in the repository. Both products share the same operator history (see *Version history*), and the wave model version discrepancy between the two PUMs is resolved from AWS file metadata (see *Coupling*).
 
-- **Reciprocal boundary exchange with the Baltic.** This product takes its **Baltic** boundary (T, S, barotropic u and v) from **[BAL MFC-NEMO](../../regional/sweden/bal-mfc-nemo.md)** (`BALTICSEA_ANALYSISFORECAST_PHY_003_006`); that product in turn takes its **western** boundary from this one, at Orkney–Norway and the English Channel. **The two feed each other at their shared boundary.** Neither PUM mentions the other direction — it only surfaces from reading both. This is a mutual dependency, not a nesting hierarchy, so neither product is the other's parent.
+- **Reciprocal boundary exchange with the Baltic.** This product takes its **Baltic** boundary (T, S, barotropic u and v) from **[BAL MFC-NEMO](../../regional/sweden/bal-mfc-nemo.md)** (`BALTICSEA_ANALYSISFORECAST_PHY_003_006`); that product in turn takes its **western** boundary from this one, at Orkney–Norway and the English Channel. **The two feed each other at their shared boundary.** Neither PUM mentions the other direction — it only surfaces from reading both. This is a mutual dependency, not a nesting hierarchy, so neither product is the other's parent. The Baltic PUM (Issue 1.4, November 2026) adds that the BAL MFC switched from nologin.es-produced to Met Office-produced NWS boundary data in **January 2026**, applies a ~3 cm SSH correction to it, and expects an **NWS upgrade in March 2027** (not yet mentioned in this product's own PUM).
 
 - **Parent global model — not FOAM-GC.** The Atlantic boundary comes from the Met Office **Operational ORCA12** forecast implementation (1/12°). [FOAM-GC](../../global/uk/foam-gc.md) is **ORCA025** (1/4°). These are different configurations, so FOAM-GC is not this model's parent despite being the same operator's global system. **The actual ORCA12 parent is not currently in this repository** — a gap worth recording.
 
@@ -218,6 +231,9 @@ Variable names (NetCDF), verified from live files on both channels. **The AWS di
 ## Version history
 
 This product has an unusual lineage on the Copernicus side: the identifier persisted across a change of operator **and of model**, in both directions.
+
+### November 2026 — PUM Issue 3.1
+**New Doodson-detided and monthly mean products** (authored by R. King). Twelve new `_202611` datasets: Doodson X0-filtered daily means for T, S, currents, SSH, bottom temperature and MLD; a Doodson-detided hourly SSH dataset; and monthly means for T, S, SSH, bottom temperature and MLD. Their archives were backfilled to November 2024 (monthly to October 2024). The existing `_202511` datasets are unchanged.
 
 ### November 2025 — PUM Issue 3.0
 **Re-introduction of the NWS physical analysis and forecasting product by the UK Met Office**, with a 7-day forecast. Authored by J. Tinker and T. Brüning (Met Office), replacing the IBI-team authorship of Issue 2.x. The Copernicus product returns to AMM15.
@@ -243,7 +259,7 @@ Addition of SSC and SSH 15-minute datasets; time units changed to seconds since 
 ### August 2020 — PUM Issue 1.0
 Merged the separate 004_013 and 004_014 PUMs. Earlier in 2020: correction of a 30-minute shift in the hourly dataset time record; TMB dataset removed; SST, SSS, SSC, MLD, BED hourly datasets added.
 
-> **The Copernicus rolling archive spans two different models.** Live Copernicus datasets begin **2023-09-29** — essentially the IBI-extraction changeover — and carry the `_202511` version tag throughout. A user assembling a multi-year series from this product crosses a **complete system replacement in November 2025**, with no discontinuity flag in the data itself. The AWS distribution is not affected in the same way, since it has always carried the Met Office AMM15 output. This is the same trap documented on the wave side in the [AMM15-WW3 entry](../../../wave_models/regional/uk/amm15-ww3-uk.md).
+> **The Copernicus archive no longer spans two models.** In August 2026 the live datasets began 2023-09-29, essentially the IBI-extraction changeover. As of 30 November 2026, the `_202511` datasets begin 2024-08-02, and every archived file sampled back to November 2024 is a Met Office AMM15 file (`metoffice_foam1_amm15_NWS_…`). Those files were created around 28 October 2025, when the Met Office re-introduced the product and backfilled its own output. The IBI-extraction data are no longer served. Users who downloaded this product **before November 2025** will hold IBI-extraction output under the same product ID. The wave side has a similar lineage, documented in the [AMM15-WW3 entry](../../../wave_models/regional/uk/amm15-ww3-uk.md); whether its archive was backfilled the same way is TBD.
 
 *(AMM15 replaced the earlier 7 km AMM7 shelf configuration; document AMM7 lineage separately if needed. Figure lineage: Tonani et al., 2019.)*
 
@@ -252,9 +268,9 @@ Merged the separate 004_013 and 004_014 PUMs. Earlier in 2020: correction of a 3
 ## Notes
 - **Undocumented-on-sheet variables, and AWS-only.** The AWS distribution adds in-situ temperature (`TEMPIS`/`t0`, distinct from potential temperature `thetao`) and water-column maximum-current diagnostics (`MAXCURU`/`uomax`, `MAXCURV`/`vomax`, `ZMAXCUR`/`zomax` — the depth at which the max current occurs). These are absent from the 2023 product sheet, from the Copernicus PUM, and from live Copernicus datasets. Confirmed only by inspecting live files.
 
-- **Daily means are already quasi-de-tided.** Daily means are the mean of **25 hourly instantaneous values**, starting at midnight UTC and finishing at the following midnight — the PUM states this removes both diurnal and tidal cycles. This is why the physics product ships no separate de-tided daily dataset, unlike the [Baltic product](../../regional/sweden/bal-mfc-nemo.md), which does. Note the November 2024 IBI-era upgrade *did* add de-tided currents and mean sea level; those datasets are not in the current Met Office configuration.
+- **Two kinds of de-tided daily mean, since November 2026.** The standard daily means are the mean of **25 hourly instantaneous values**, from midnight UTC to the following midnight, which the PUM says removes most of the tidal signal. Since November 2026 the product also ships **Doodson-detided** daily means (Doodson X0 filter, Doodson and Warburg 1941), which remove more of it, plus a Doodson-detided hourly SSH dataset. Before that, the Met Office configuration had no separate de-tided datasets. The November 2024 IBI-era de-tided currents and mean sea level were a different system's output.
 
-- **`mlotst` has two conflicting definitions in the same PUM.** The dataset table gives *"reference depth of 3 m, dt_crit of −0.2"*; the parameter-notes section says the density increase is referenced to **10 m** depth with a 0.2 °C equivalent criterion. **Flagged, not resolved** — check the file attribute directly before relying on the definition.
+- **`mlotst` has two conflicting definitions in the same PUM, still present in Issue 3.1.** The dataset table gives *"reference depth of 3 m, dt_crit of −0.2"*; the parameter-notes section says the density increase is referenced to **10 m** depth with a 0.2 °C equivalent criterion. **The file attribute sides with the table:** live `long_name` reads "Ocean mixed layer thickness defined by sigma theta (reference depth of 3m, dt_crit of -0.2)" (verified 2026-11-30). Treat 3 m as the delivered definition.
 
 - **Minimum-depth floor of 10 m, and what it does.** NEMO v3.6 has no wetting-and-drying capability, so every bathymetric grid point shallower than 10 m is reassigned a depth of 10 m to keep the model stable under this domain's large tides. Points are interpolated back to their original depth before delivery, so the floor is invisible in the bathymetry field but present in the dynamics. Tide and surge propagation speed goes as √(gH), so where model depth exceeds reality the propagation is wrong; where the seabed is genuinely exposed the drying process is **absent by design** — there is water in the model where there is none in reality. The PUM explicitly advises against using model fields directly in regions with extensive sub-10 m bathymetry (the **Wadden Sea** is named), and recommends that any nested domain place its boundaries well away from such areas. Wetting and drying is implemented in NEMO 4 and is flagged as future development (O'Dea et al. 2020).
 
@@ -270,7 +286,7 @@ Merged the separate 004_013 and 004_014 PUMs. Earlier in 2020: correction of a 3
 - AMM15 data product sheet (NWS-Ocean / FOAM-NWSO / AMM15), Met Office, Crown Copyright 2023: https://www.metoffice.gov.uk/binaries/content/assets/metofficegovuk/pdf/data/amm15-data-product-sheet.pdf
 - AWS registry: https://registry.opendata.aws/met-office-nws-ocean/
 - **Copernicus product page:** https://data.marine.copernicus.eu/product/NWSHELF_ANALYSISFORECAST_PHY_004_013/description
-- **Product User Manual (Issue 3.0, November 2025):** https://documentation.marine.copernicus.eu/PUM/CMEMS-NWS-PUM-004-013.pdf
+- **Product User Manual (Issue 3.1, November 2026):** https://documentation.marine.copernicus.eu/PUM/CMEMS-NWS-PUM-004-013.pdf
 - **Quality Information Document (QUID):** https://documentation.marine.copernicus.eu/QUID/CMEMS-NWS-QUID-004-013.pdf
 - **DOI (Copernicus):** https://doi.org/10.48670/moi-00054
 - UK Met Office: https://www.metoffice.gov.uk/
@@ -280,6 +296,7 @@ Merged the separate 004_013 and 004_014 PUMs. Earlier in 2020: correction of a 3
 - Guihou, K., Polton, J., Harle, J., Wakelin, S., O'Dea, E. and Holt, J. (2017). Kilometric scale modelling of the North West European shelf seas. *J. Geophys. Res.-Oceans*, 122. https://doi.org/10.1002/2017JC012960
 - O'Dea, E., Bell, M.J., Coward, A. and Holt, J. (2020). Implementation and assessment of a flux limiter based wetting and drying scheme in NEMO. *Ocean Modelling*, 155. https://doi.org/10.1016/j.ocemod.2020.101708
 - Egbert, G.D. and Erofeeva, A. (2002). Efficient inverse modeling of barotropic ocean tides. *J. Atmos. Oceanic Tech.*, 19, 183–204.
+- Doodson, A.T. and Warburg, H.D. (1941). *Admiralty Manual of Tides*. HMSO, London. *(Doodson X0 filter used for the de-tided datasets)*
 - Flather, R.A. (1976). A tidal model of the north west European continental shelf. *Mémoires de la Société Royale des Sciences de Liège*, 6, 141–164.
 - Breivik, Ø., Bidlot, J.R. and Janssen, P.A. (2016). A Stokes drift approximation based on the Phillips spectrum. *Ocean Modelling*, 100, 49–56.
 - Chawla, A. and Tolman, H.L. (2008). Obstruction grids for spectral wave models. *Ocean Modelling*, 22, 12–25.
