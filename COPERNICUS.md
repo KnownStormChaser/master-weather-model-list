@@ -58,14 +58,14 @@ All six regional wave systems and the global wave system below are distributed t
 
 ### Regional
 
-#### [BALWAM — Baltic Sea](./models/wave_models/regional/finland/balwam.md)
+#### [BAL MFC Wave (formerly BALWAM) — Baltic Sea](./models/wave_models/regional/finland/balwam.md)
 - **Production Unit:** Finnish Meteorological Institute (FMI)
 - **Country:** Finland
-- **Model core:** WAM Cycle 4.7
+- **Model core:** WAVEWATCH III v7.14 (since November 2026; WAM Cycle 4.7 before)
 - **Resolution:** 1 nautical mile (~1.85 km)
 - **Forecast length:** 9 days, twice daily
 - **Data assimilation:** None
-- **Coupling:** One-way from Baltic physics (hourly currents, sea level, ice)
+- **Coupling:** Two-way between runs with Baltic physics (currents, sea level and ice in; Stokes drift back)
 - **Product ID:** `BALTICSEA_ANALYSISFORECAST_WAV_003_010`
 
 #### [MEDWAM — Mediterranean Sea](./models/wave_models/regional/greece/medwam.md)
@@ -79,12 +79,12 @@ All six regional wave systems and the global wave system below are distributed t
 - **Product ID:** `MEDSEA_ANALYSISFORECAST_WAV_006_017`
 
 #### [IBIWAM — Iberian-Biscay-Irish waters](./models/wave_models/regional/spain/ibiwam.md)
-- **Production Unit:** Nologin / CESGA
+- **Production Unit:** NOW Systems (formerly Nologin) / CESGA, with Météo-France
 - **Country:** Spain
-- **Model core:** MFWAM (ECWAM-IFS-47R1)
-- **Resolution:** 1/36° (~2.7 km)
+- **Model core:** MFWAM (ECWAM-IFS-47R1), IBI-V9 since November 2026
+- **Resolution:** 1/36° (~2.7 km); full 2-D wave spectra at 1/12° since November 2026
 - **Forecast length:** 5–10 days, twice daily
-- **Data assimilation:** Multi-satellite altimeter SWH + CFOSAT/Sentinel-1 spectra (OI)
+- **Data assimilation:** Multi-satellite altimeter SWH (5 Hz since November 2026) + CFOSAT spectra (OI)
 - **Coupling:** Two-way with IBI ocean physics
 - **Product ID:** `IBI_ANALYSISFORECAST_WAV_005_005`
 
@@ -123,9 +123,9 @@ All six regional wave systems and the global wave system below are distributed t
 
 Looking across this portfolio surfaces a few patterns worth knowing:
 
-- **Model core diversity:** Five of the seven products use the WAM family (WAM Cycle 4.7, WAM Cycle 6, or MFWAM); one uses WAVEWATCH III (AMM15-WW3); the IBI and global products use MFWAM specifically. The Copernicus wave portfolio is mostly but not exclusively WAM-based.
-- **Data assimilation coverage:** Five of the seven regional products have some form of altimetric DA. The exceptions are BALWAM (closed basin, limited altimeter tracks) and AMM15-WW3 (current Met Office system doesn't run DA).
-- **Coupling depth:** Only IBIWAM and AMM15-WW3 have genuine two-way ocean-wave coupling. The others use one-way forcing from companion physics products.
+- **Model core diversity:** Five of the seven products use the WAM family (WAM Cycle 4.7, WAM Cycle 6, or MFWAM); two use WAVEWATCH III (AMM15-WW3, and the Baltic product since November 2026); the IBI and global products use MFWAM specifically. The Copernicus wave portfolio is mostly but not exclusively WAM-based.
+- **Data assimilation coverage:** Most products have some form of altimetric DA. The exceptions include the Baltic product (closed basin, limited altimeter tracks; no DA under WAM or WW3) and AMM15-WW3 (current Met Office system doesn't run DA).
+- **Coupling depth:** IBIWAM and AMM15-WW3 have two-way ocean-wave coupling, AMM15-WW3 online via OASIS3-MCT. The Baltic product exchanges fields both ways with its physics product between runs: currents, sea level and ice in, Stokes drift out. The others use one-way forcing from companion physics products.
 - **Operator ≠ coverage:** BSeas7 (Black Sea) is German-operated; ARCWAM (Arctic) is Norwegian; MEDWAM (Mediterranean) is Greek; AMM15-WW3 (NW European Shelf) is British. The pattern is "whichever national institute invested in the relevant expertise," not geographical proximity.
 
 ---
