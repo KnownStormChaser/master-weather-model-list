@@ -194,15 +194,15 @@ The Copernicus Marine ocean physics products provide global and regional 3D ocea
 #### [Med-Physics — Mediterranean Sea](./models/ocean_models/regional/italy/med-phy-006-013.md)
 - **Production Unit:** CMCC
 - **Country:** Italy
-- **Model core:** NEMO v4.2
+- **Model core:** NEMO v5.0.1 + WW3 v6.07 (MFSeas11, since November 2026)
 - **Resolution:** 1/24° (~4 km)
-- **Forecast length:** 10 days, daily
+- **Forecast length:** 10 days, daily (5 days for 15-minute and hourly 3D datasets)
 - **Product ID:** `MEDSEA_ANALYSISFORECAST_PHY_006_013`
 
 #### [BLK-PHY — Black Sea and Marmara Sea](./models/ocean_models/regional/italy/blk-phy-007-001.md)
 - **Production Unit:** CMCC
 - **Country:** Italy
-- **Model cores:** two separate systems under one product ID — NEMO v4.2.2 for the Black Sea (1/40°, ~2.5 km, 10 days) and SHYFEM (U-TSS) for the Marmara Sea (1/160°, ~500 m, 8 days)
+- **Model cores:** two separate systems under one product ID — NEMO v5.0.1 for the Black Sea (BSeas9 since November 2026; 1/40°, ~2.5 km, 10 days, 5 for hourly and 15-minute datasets) and SHYFEM v7.5.0 (U-TSS, MSeas1) for the Marmara Sea (1/160°, ~500 m, 8 days)
 - **Product ID:** `BLKSEA_ANALYSISFORECAST_PHY_007_001`
 
 #### [NWATL — Northwestern Atlantic (CIOPS-East)](./models/ocean_models/regional/canada/ciops-east-copernicus.md)
