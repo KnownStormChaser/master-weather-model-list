@@ -5,7 +5,7 @@ The **Mercator Global Ocean Physical Analysis and Forecast** is the operational 
 
 GLO12 is the European counterpart to NOAA's [Global RTOFS](../../../ocean_models/global/us/rtofs-global.md) — both are eddy-resolving global ocean physics systems at 1/12° resolution providing similar forecast variables. The two systems are the principal global operational ocean physics forecasts available worldwide. They differ in model core (NEMO for GLO12, HYCOM for RTOFS), sea ice model (LIM3 vs CICE), data assimilation approach (SAM2/SEEK Kernel vs 3DVar), and operating institution.
 
-The system name "GLO12" refers to the operational system identifier; the current operational version is **GLO12v4**, distributed under the Copernicus Marine product identifier **GLOBAL_ANALYSISFORECAST_PHY_001_024**. The product is currently at issue 2.3 (March 2026) which introduced wave forcing from MFWAM — a recent addition that brings GLO12 closer to representing wave-mediated ocean processes.
+The system name "GLO12" refers to the operational system identifier; the current operational version is **GLO12v4**, distributed under the Copernicus Marine product identifier **GLOBAL_ANALYSISFORECAST_PHY_001_024**. The Product User Manual is currently at issue 2.4 (July 2026, variable-name corrections); the preceding issue 2.3 (March 2026) introduced wave forcing from MFWAM — a recent addition that brings GLO12 closer to representing wave-mediated ocean processes.
 
 GLO12 also produces a notable derived product, the **Surface and Merged Ocean Currents (SMOC)** dataset, which combines general circulation, tidal currents, and Stokes drift into a single hourly surface velocity field — the most complete representation of total surface ocean motion available from any operational global system.
 
@@ -21,10 +21,10 @@ GLO12 also produces a notable derived product, the **Surface and Merged Ocean Cu
 
 ## What area it covers
 - **Coverage:** Global ocean
-- **Domain bounds:** 180°W – 180°E, 89°S – 90°N
+- **Domain bounds:** 180°W – 180°E, **80°S – 90°N** (live grid). The PUM states 89°S – 90°N, but that is inconsistent with its own 2041-row grid; the distributed latitude axis runs −80° to 90° at 1/12°, which gives exactly 2041 rows.
 - **Native grid:** Arakawa C-grid at 1/12° with 50 vertical levels (the operational model grid)
-- **Distributed grid:** Regular collocated 1/12° grid (4320 × 2041), bicubically interpolated from the native grid for distribution
-- **Vertical levels:** 50 z-levels from surface to seafloor
+- **Distributed grid:** Regular collocated 1/12° grid (4320 × 2041; longitude −180° to 179.917°, latitude −80° to 90°), bicubically interpolated from the native grid for distribution (verified against the static `coords`/`bathy` parts, Nov 2026)
+- **Vertical levels:** 50 z-levels from 0.494 m to 5727.9 m (verified live, Nov 2026)
 - **Vertical coordinate:** z-level (fixed depth)
 
 ---
@@ -38,7 +38,7 @@ GLO12 also produces a notable derived product, the **Surface and Merged Ocean Cu
 - **Forecast length:** 10 days (240 hours) — longer than RTOFS's 8-day forecast
 - **Update frequency:** Daily (forecast); weekly (analysis updates)
 - **Cycle time:** 00 UTC base time
-- **Target delivery time:** 12:00 UTC daily
+- **Target delivery time:** by 12:00 UTC daily (PUM). Observed arrival on the Marine Data Store in late November 2026 was far earlier: daily-mean and hourly-mean files ~02:25 UTC, 6-hourly instantaneous 3D files ~03:05–03:35 UTC, and SMOC ~08:10 UTC, all on the day stamped in the file's `R` date. Monthly means are added on the 20th of the following month.
 - **Output frequencies:** Hourly (surface), 6-hourly instantaneous (3D), daily mean, monthly mean — see "What it provides" for the full breakdown
 - **Bathymetry:** ETOPO1 for deep ocean, GEBCO8 in regions shallower than 200 m, with linear interpolation in the 200–300 m transition layer
 - **Initial conditions:** GLO12v3 restart file from October 2016 (the model has been running operationally since then with continuous restart chains)
@@ -124,11 +124,13 @@ A distinctive feature of GLO12 is its **two-tier analysis structure**, which is 
 - **Best-Analysis:** Analysis run with data assimilation for a period further from present. Has the maximum number of observations and the most accurate observations available.
 
 Catalogue entries for any given date are **progressively upgraded** through this hierarchy:
-1. First appears as a 10-day forecast (~10 days before validity date)
-2. Forecast is replaced by hindcast simulation (no DA) when the validity date arrives
-3. Simulation is replaced by NRT-analysis approximately 1 week after validity
-4. NRT-analysis is replaced by best-analysis approximately 2-3 weeks after validity
-5. Best-analysis is the final state and is not overwritten further
+1. First appears as a 10-day forecast (~10 days before validity date), overwritten by each day's new forecast
+2. The day before each daily run's start is re-delivered as a hindcast simulation (no DA), covering −24 to 0 h
+3. Weekly, simulations from −192 to −24 h are replaced by NRT-analysis
+4. In the same weekly delivery, NRT-analyses from −360 to −192 h are replaced by best-analysis
+5. Best-analysis is the final state; data from ~15–21 days before present onward are not overwritten further
+
+**How this shows up in the files (live, Nov 2026):** the mode token in native file names is `fcst`, `nwct` or `hcst`. `fcst` covers the current forecast and the recent daily simulation days, `nwct` the seven NRT-analysis days, and `hcst` the best-analysis archive. Each file's `R{date}` stamp is its delivery bulletin. In the 30 November 2026 listing, the weekly bulletin was stamped `R20261125` (a Wednesday) and landed early on Thursday 26 November, which matches the PUM's Thursday dissemination. It held `nwct` for 18–24 November and `hcst` for 11–17 November.
 
 This means a given point in the catalogue archive may be either a forecast, simulation, NRT-analysis, or best-analysis depending on how recent it is — and a value that was retrieved 3 weeks ago may have been updated since to a more accurate best-analysis value. Users doing time-series analysis should be aware of this distinction; the QUID document provides validation statistics separately for NRT-analysis and best-analysis.
 
@@ -138,23 +140,27 @@ This contrasts with RTOFS, which produces a single analysis that is not subseque
 
 ## What it provides
 
-GLO12 distributes **sixteen separate datasets** organized by temporal frequency, dimensionality, and variable group. This is the most extensive variable distribution of any operational global ocean system.
+GLO12 distributes **nineteen time-varying datasets plus one static dataset** (split into three parts: `bathy`, `coords`, `mdt`), organized by temporal frequency, dimensionality, and variable group (live catalogue, Nov 2026). Dataset IDs are given under each group below.
 
 ### 3D fields (every 6 hours, instantaneous)
+*Datasets: `cmems_mod_glo_phy-{thetao,so,cur}_anfc_0.083deg_PT6H-i`. The full 10-day (240 h) forecast is available live. The PUM still says 6-hourly instantaneous products have only a 24 h lead time, which is stale; the 10-day extension was added in PUM issue 2.0 (2023).*
 - Potential temperature
 - Salinity
 - Horizontal currents (eastward + northward components)
 
 ### 3D fields (daily mean)
+*Datasets: `cmems_mod_glo_phy-{thetao,so,cur,wcur}_anfc_0.083deg_P1D-m`*
 - Potential temperature
 - Salinity
 - Horizontal currents
 - Vertical currents (upward velocity)
 
 ### 3D fields (monthly mean)
+*Datasets: `cmems_mod_glo_phy-{thetao,so,cur,wcur}_anfc_0.083deg_P1M-m`*
 - All of the above (potential temperature, salinity, horizontal currents, vertical currents)
 
 ### 2D surface and seafloor fields (daily and monthly mean)
+*Datasets: `cmems_mod_glo_phy_anfc_0.083deg_P1D-m`, `cmems_mod_glo_phy_anfc_0.083deg_P1M-m`*
 - Sea surface height (above geoid)
 - Mixed layer depth (defined by σ-θ density criterion)
 - Sea floor pressure
@@ -169,62 +175,76 @@ GLO12 distributes **sixteen separate datasets** organized by temporal frequency,
 - Sea ice speed and velocity components
 
 ### Hourly surface fields (mean)
+*Dataset: `cmems_mod_glo_phy_anfc_0.083deg_PT1H-m` (single depth level, 0.494 m)*
 - Potential temperature
 - Sea surface salinity
 - Eastward and northward current
 - Sea surface height
 
 ### SMOC — Surface and Merged Ocean Currents (hourly instantaneous)
+*Dataset: `cmems_mod_glo_phy_anfc_merged-uv_PT1H-i`*
+
 A distinctive Copernicus Marine derived product combining three physical components on the 1/12° global grid:
 - **General circulation** (uo, vo) from GLO12 itself
-- **Tidal currents** (utide, vtide) from a tidal model
-- **Stokes drift** (ustokes, vstokes) from MFWAM
+- **Tidal currents** (utide, vtide) from a tidal model. The PUM's example file header gives the source as `MERCATOR PSY4QV3R1, mfwamglo, FES2014`, i.e. FES2014 (TBD whether that header is still current)
+- **Stokes drift** (**`vsdx`, `vsdy`**) from MFWAM. The PUM prose still calls these `ustokes`/`vstokes`, but the live variables and the PUM's own variable table use `vsdx`/`vsdy`.
 - **Total** (utotal, vtotal) — the linear sum of all three components
 
 The SMOC product is uniquely useful for applications requiring total surface ocean motion: drift trajectory modelling (search and rescue, marine pollution, debris tracking), Lagrangian particle tracking, and surface biophysical applications.
 
 ### MOL — Merged Ocean Levels (hourly instantaneous)
+*Dataset: `cmems_mod_glo_phy_anfc_merged-sl_PT1H-i` (variables `total_sea_level`, `ocean_tide`, `invert_barometer`, `sea_surface_height`, `global_mean_steric_variation`, `global_mean_mass_volume_variation`, plus `tide_loading`)*
+
 High-frequency total water level decomposed into:
 - Total elevation = ocean tide + inverse barometer + sea surface height + global mean steric variation + global mean mass volume variation
 - Each component distributed separately for users needing physical decomposition
 
 ### SST anomaly fields (daily and monthly)
+*Datasets: `cmems_mod_glo_phy_anfc_0.083deg-sst-anomaly_P1D-m`, `…_P1M-m`*
 - Sea surface temperature anomaly relative to climatology
 
 ### Climatology uncertainty (monthly)
+*Dataset: `cmems_mod_glo_phy_anfc_0.083deg-climatology-uncertainty_P1M-m`. Static set of 12 monthly fields, time-stamped 2019.*
 - Monthly RMSD, mean difference, and observation count for SST relative to climatology
 
 ### Static fields
+*Dataset: `cmems_mod_glo_phy_anfc_0.083deg_static`, parts `bathy` (`deptho`, `deptho_lev`, `mask`), `coords` (`e1t`, `e2t`, `e3t`), `mdt` (`mdt`)*
 - Bathymetry, land-sea mask, mean dynamic topography, cell dimensions, model level number at sea floor
 
 ---
 
 ## Data availability
 
-- **Is the data free?** Yes (registration required for Copernicus Marine MDS access)
+- **Is the data free?** Yes (a free Copernicus Marine account is required)
 - **Is the data downloadable?** Yes
-- **Data formats:** NetCDF-4, CF-1.4 conventions
+- **Data formats:** NetCDF-4 (native files), ARCO Zarr (subset service). Live files declare `Conventions = CF-1.6`.
 - **Product identifier:** `GLOBAL_ANALYSISFORECAST_PHY_001_024`
-- **Number of distributed datasets:** 16 (plus static fields)
-- **File naming examples:**
-  - `glo12_rg_1d-m_{date1}-{date1}_2D_{mode}_R{date2}.nc` (daily mean)
-  - `glo12_rg_6h-i_{date1}-{HH}h_3D-uovo_{mode}_R{date2}.nc` (6-hourly instantaneous)
-  - `glo12_rg_1m-m_{YYYYMM}-{YYYYMM}_3D-thetao_{mode}.nc` (monthly mean)
-  - `MOL_{date1}_R{date2}.nc` (merged ocean levels)
-- **File size range:** ~34 MB (SST anomaly) to ~2.5 GB (hourly 2D fields)
-- **Archive:** Rolling 2-year archive on the Marine Data Store
-- **Pre-2024 data:** Available upon request from Mercator Ocean
+- **Number of distributed datasets:** 19 time-varying + 1 static (3 parts)
+- **Dataset versions (live, Nov 2026):** `202406` for the core T/S/currents/2D/hourly datasets; `202411` for MOL and SST anomaly; `202211` for SMOC and static; `202311` for climatology uncertainty
+- **File naming examples** (`{mode}` is `fcst`, `nwct` or `hcst`; `R{date}` is the delivery bulletin date):
+  - `glo12_rg_1d-m_20261209-20261209_2D_fcst_R20261130.nc` (daily mean 2D, ~133 MB)
+  - `glo12_rg_1h-m_20261209-20261209_2D_fcst_R20261130.nc` (hourly mean surface, ~2.4 GB)
+  - `glo12_rg_6h-i_20261210-00h_3D-thetao_fcst_R20261130.nc` (6-hourly instantaneous 3D, ~826 MB per time step)
+  - `glo12_rg_1d-m_20261209-20261209_2D-sst-anomaly_fcst_R20261130.nc` (~34 MB)
+  - `SMOC_20261208_R20261129.nc` (SMOC, ~870 MB/day)
+  - `MOL_20261209_R20261130.nc` (merged ocean levels, ~450 MB/day)
+  - Native files are organized in `YYYY/MM/` subdirectories by validity date
+- **Archive (live, Nov 2026):** the core datasets start **1 June 2022**, SMOC starts 1 November 2020, MOL 1 September 2022, and daily SST anomaly 1 November 2022. That is about 4.5 years for the core datasets, although the PUM and catalogue description still describe a 2-year rolling window. TBD whether the window will be enforced back to 2 years.
+- **Older data:** GLO12 output from 5 October 2016 onward is available on request (PUM)
 - **Official access:** https://data.marine.copernicus.eu/product/GLOBAL_ANALYSISFORECAST_PHY_001_024/description
-- **Delivery mechanism:** Copernicus Marine Toolbox
+- **Delivery mechanism:** Copernicus Marine Toolbox / API. Each dataset offers `original-files` (native NetCDF), `arco-geo-series` and `arco-time-series` (Zarr subsetting), and `wmts` (map tiles, out of scope).
 - **Licence:** Copernicus Marine Service licence (free with registration)
-- **Missing value:** 10.E36
+- **Missing value:** PUM states 10.E36; the actual `_FillValue` is `9.96921e+36` (NetCDF default float fill)
 - **Land masking:** Land grid points use `_FillValue` attribute
 
 ---
 
 ## Version history
 
-### March 2026 — Issue 2.3 (current)
+### July 2026 — Issue 2.4 (current)
+- Correction of variable name discrepancies in the PUM. Some remain: the SMOC prose still says `ustokes`/`vstokes`, and the 6-hourly lead-time note is stale.
+
+### March 2026 — Issue 2.3
 - **Wave forcing added:** MFWAM wave fields now provide forcing to GLO12 (3-hourly, 1/10°). This is a methodologically significant addition that brings wave-mediated processes into the ocean physics forecast for the first time.
 - Temporal extrapolation applied for the last 12 hours of each forecast cycle to handle the shorter MFWAM forecast horizon
 
@@ -232,12 +252,10 @@ High-frequency total water level decomposed into:
 - Information added on tidal constituents (representation in the SMOC derived product)
 
 ### May 2024 — Issue 2.1
-- Additional datasets added to the product portfolio
-- Continued refinement of forecast quality
+- Additional datasets added to the product portfolio (the current `202406` dataset versions date from this period)
 
 ### June 2023 — Issue 2.0
-- New 6-hourly instantaneous 3D dataset added
-- Extended forecast lead time for some products
+- New dataset added, and the 6-hourly instantaneous 3D datasets extended to a 10-day forecast
 
 ### September 2022 — Issue 1.9
 - Updated archive availability information
@@ -262,6 +280,9 @@ High-frequency total water level decomposed into:
 
 ### September 2017 — Issue 1.2
 - Static fields and monthly mean datasets added; new template
+
+### September 2016 — Issue 1.1
+- Initial PUM version
 
 ### October 2016 — Initial GLO12 implementation
 - The current GLO12 system has been running operationally since 5 October 2016 with continuous restart chains
@@ -305,6 +326,7 @@ Each regional system provides higher resolution within its domain while inheriti
 - LIM3's 11 sea ice categories provide considerably more detailed sea ice physics than CICE v4's typical configurations — particularly for representing ridging, melt ponds, and ice age distributions. Polar applications may benefit from this extra detail.
 - The vertical grid uses 50 fixed z-levels, which is standard for NEMO. This contrasts with HYCOM's hybrid coordinate (used in RTOFS) which adapts its vertical grid to flow conditions. Both approaches have advantages: z-levels are simpler to work with for users; hybrid coordinates better resolve density structure in stratified regions.
 - The 10-day forecast horizon is longer than RTOFS's 8 days. Whether this is meaningful depends on application — forecast skill at extended ranges degrades for both systems, and the Lagrangian decorrelation timescale of mesoscale ocean eddies is roughly 10–15 days.
+- The PUM (issue 2.4) is out of step with the live product in several places, all verified via the Copernicus Marine Toolbox in November 2026: the domain's southern limit (89°S stated, 80°S actual), the 6-hourly lead time (24 h stated, 240 h actual), the SMOC Stokes drift variable names, the archive length (2-year rolling stated, back to June 2022 actual), and the delivery time (by 12:00 UTC stated, early morning UTC actual).
 - Wave forcing in v2.3 (March 2026) is genuinely new and worth flagging for users with long time series. Pre-2026 GLO12 output had no wave influence in its surface ocean dynamics; post-March 2026 output does. This may show up as a small but systematic shift in surface mixed layer dynamics.
 
 ---
