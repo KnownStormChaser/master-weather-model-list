@@ -5,12 +5,14 @@
 
 The system is distributed through **two independent channels** covering different parts of its output:
 
-- **Copernicus Marine** as `ARCTIC_ANALYSISFORECAST_PHY_002_001` — four datasets (hourly surface, 6-hourly / daily / monthly 3D), registration required, ~2-year tiered archive
+- **Copernicus Marine** as `ARCTIC_ANALYSISFORECAST_PHY_002_001`, registration required, ~2-year tiered archive. It currently has five datasets: hourly surface, 6-hourly / daily / monthly 3D, and a new AI-corrected daily sea ice dataset. **The hourly surface and 6-hourly 3D datasets are scheduled for retirement on 12 January 2027**, after which three datasets remain: daily 3D, monthly 3D, and AI-corrected daily sea ice.
 - **MET Norway's own THREDDS server** as `fou-hi/topaz5-arc-1hr` — hourly output at **all 40 depth levels**, no registration, latest bulletin only
 
 **Neither channel is a superset of the other**, and MET Norway says so explicitly on its catalog page: *"this product is also available from marine.copernicus.eu as ARCTIC_ANALYSISFORECAST_PHY_002_001 but hourly resolution has only surface parameters."* Anyone needing hourly Arctic subsurface fields must use MET Norway; anyone needing anything retrospective, vertical velocity, ice age, or ice classification must use Copernicus. Both are documented below.
 
-*Copernicus channel live-verified 2026-08-25 (STAC records and ARCO Zarr metadata). MET Norway channel live-verified 2026-07-28 (bulletin 2026-07-27) and re-checked 2026-08-25.*
+> **Hourly TOPAZ5 is leaving Copernicus Marine.** PUM issue 1.1 (November 2026) retires the hourly surface dataset and names TOPAZ6's new 3 km hourly 3D dataset (`cmems_mod_arc_phy_anfc_3km-tide_PT1H-i`, released 24 November 2026) as its successor. That successor is a different model: deterministic, tidal, and nudged to TOPAZ5. After 12 January 2027, **MET Norway's THREDDS server will be the only source of hourly TOPAZ5 output**.
+
+*Copernicus channel live-verified 2026-11-30 with the Copernicus Marine Toolbox (catalogue, native file listings, ARCO metadata); first verified 2026-08-25. MET Norway channel live-verified 2026-07-28 (bulletin 2026-07-27), re-checked 2026-08-25 and 2026-11-30 (bulletin 2026-11-29).*
 
 ---
 
@@ -74,8 +76,8 @@ The Copernicus datasets are served **by default on a regular lat-lon grid**, not
 - **Forecast length:** **10 days** (240 hourly steps, verified); **13 days on Thursdays**, when the series starts three days before the bulletin date
 - **Update frequency:** daily forecast; **weekly analysis**
 - **Bulletin:** daily, identified by `bulletin_date`; `bulletin_type = "Forecast"`. The forecast run is performed in the evening of the bulletin date.
-- **Temporal output resolution:** hourly instantaneous, 6-hourly mean, daily mean, monthly mean — availability differs by channel, see *Data availability*
-- **Conventions:** CF-1.4
+- **Temporal output resolution:** hourly instantaneous, 6-hourly mean, daily mean, monthly mean — availability differs by channel, see *Data availability*. The Copernicus hourly and 6-hourly datasets retire on 12 January 2027.
+- **Conventions:** CF-1.4 (the new AI-corrected sea ice files declare CF-1.9)
 - **Time encoding:** `seconds since 1970-1-1T00:00:00Z`
 - **Bathymetry source:** GEBCO14
 - **Initial conditions (system spinup):** WOA18 followed by 20 years of spinup
@@ -132,7 +134,7 @@ The inverse barometer effect is **not** included in the assimilated sea level.
 
 ## What it provides
 
-**The variable set differs by channel and by dataset.** The table below is live-verified against all five delivered datasets.
+**The variable set differs by channel and by dataset.** The table below is live-verified against the MET Norway channel and the four model-output Copernicus datasets. The separate AI-corrected sea ice dataset is described after the table.
 
 | Variable | Standard name | Units | MET Norway hourly | CMEMS hourly | CMEMS 6h / daily / monthly |
 |---|---|---|---|---|---|
@@ -154,9 +156,19 @@ The inverse barometer effect is **not** included in the assimilated sea level.
 | `siconc_fy` | `sea_ice_classification` (first-year ice fraction) | 1 | — | — | ✓ |
 | `sialb` | `sea_ice_albedo` | 1 | — | — | ✓ |
 
+### AI-corrected sea ice (new, November 2026)
+*Dataset: `cmems_mod_arc_phy_anfc_6km-detided-corrected_P1D-m` (version `_202611`, Copernicus only), daily, archive from 1 September 2025*
+
+| Variable | Standard name | Units | Notes |
+|---|---|---|---|
+| `siconc_corr` | `sea_ice_area_fraction` | 1 | Calibrated sea ice concentration from deep-learning post-processing |
+| `siconc_prob` | `probability_of_sea_ice_area_fraction_above_threshold` | 1 | Probability of concentration above 10% and 20%, stored along an extra `sea_ice_area_fraction` coordinate (values 0.1, 0.2) |
+
+The post-processing uses deep-learning models (Palerme et al. 2024). Their predictors are the TOPAZ5 sea ice forecast, passive microwave observations from before the forecast start, and ECMWF weather forecasts, and they are trained against satellite sea ice concentration. The PUM directs users wanting more accurate concentration and probabilistic ice-edge forecasts in low-concentration areas to this dataset. It is a statistical correction of TOPAZ5 output, not a separate model run.
+
 **Static fields (both channels):** `model_depth` (bathymetry), `latitude`, `longitude`, `stereographic` (grid mapping), `x`, `y`.
 
-The **first-year ice fraction, ice age, and ice albedo** set is unusually rich for an ocean physics product and is the practical reason to prefer the Copernicus 3D datasets when ice classification matters. Conversely **vertical velocity is Copernicus-only** and available at no better than 6-hourly.
+The **first-year ice fraction, ice age, and ice albedo** set is unusually rich for an ocean physics product and is the practical reason to prefer the Copernicus 3D datasets when ice classification matters. Conversely **vertical velocity is Copernicus-only**, available at no better than 6-hourly until 12 January 2027 and only as daily means after that.
 
 > **Currents require two steps on the MET Norway channel that most ocean products don't.** There is **no total velocity variable** there. Total current = `ubaroclin` + `ubarotrop` (and likewise for v). The Copernicus datasets instead publish total `vxo`/`vyo` directly, so the two channels are **not drop-in substitutes for current work**.
 >
@@ -177,8 +189,8 @@ The **first-year ice fraction, ice age, and ice albedo** set is unusually rich f
 | | **MET Norway THREDDS** | **Copernicus Marine** |
 |---|---|---|
 | Registration | None | Required (free) |
-| Hourly vertical coverage | **All 40 depth levels** | **Surface only** |
-| 3D output frequency | Hourly | 6-hourly at best |
+| Hourly vertical coverage | **All 40 depth levels** | **Surface only** (retiring 12 Jan 2027) |
+| 3D output frequency | Hourly | 6-hourly at best (daily after 12 Jan 2027) |
 | Velocity representation | Baroclinic + barotropic, grid-relative | Total `vxo`/`vyo`; rotated by default |
 | Vertical velocity, ice age, ice class, albedo | — | ✓ |
 | Retention | **Latest bulletin only** | ~2 years, tiered |
@@ -191,17 +203,19 @@ Use MET Norway for near-real-time hourly subsurface fields; use Copernicus for a
 - **Is the data free?** Yes, with registration
 - **License:** Copernicus Marine Service licence (free after self-registration)
 - **Datasets:**
-  - `cmems_mod_arc_phy_anfc_6km_detided_PT1H-i` — hourly instantaneous, surface
-  - `cmems_mod_arc_phy_anfc_6km_detided_PT6H-m` — 6-hourly mean, 3D
-  - `cmems_mod_arc_phy_anfc_6km_detided_P1D-m` — daily mean, 3D
+  - `cmems_mod_arc_phy_anfc_6km_detided_PT1H-i` — hourly instantaneous, surface. **Retirement scheduled 2027-01-12** (catalogue retirement date); successor named in the PUM: TOPAZ6 `cmems_mod_arc_phy_anfc_3km-tide_PT1H-i`
+  - `cmems_mod_arc_phy_anfc_6km_detided_PT6H-m` — 6-hourly mean, 3D. **Retirement scheduled 2027-01-12**; no successor named
+  - `cmems_mod_arc_phy_anfc_6km_detided_P1D-m` — daily mean, 3D (archive from 2024-07-19 on the lat-lon grid)
   - `cmems_mod_arc_phy_anfc_6km_detided_P1M-m` — monthly mean, 3D
-  - Current dataset version tag: `_202311`
+  - `cmems_mod_arc_phy_anfc_6km-detided-corrected_P1D-m` — **new (November 2026):** AI-corrected daily sea ice concentration and ice-edge probabilities
+  - Dataset version tags: `_202311` for the four model-output datasets; `_202611` for the corrected sea ice dataset
 - **Native vs reprojected grid:** each dataset exists in **two variants**. The default serves the reprojected regular lat-lon grid; an **`--ext--originalGrid`** variant serves the native polar stereographic grid. The PUM's Data Access note warns about the reprojection but **does not mention that the original-grid variants exist**. Users needing the native grid must request them explicitly.
-- **File naming:** `{YYYYMMDD}[T{HH}]_{hr|6hm|dm|mm}-metno-MODEL-topaz5-ARC-b{bulletin}-fv02.0.nc`; monthly files omit the bulletin token (`202501_mm-metno-MODEL-topaz5-ARC-fv02.0.nc`)
-- **File size:** ~0.45 GB per daily hourly-surface file; ~0.26 GB per daily-mean, 6-hourly-mean, and monthly-mean file
+- **File naming:** `{YYYYMMDD}[T{HH}]_{hr|6hm|dm|mm}-metno-MODEL-topaz5-ARC-b{bulletin}-fv02.0.nc`; monthly files omit the bulletin token (`202501_mm-metno-MODEL-topaz5-ARC-fv02.0.nc`). AI-corrected sea ice files use `topaz5cosi`, e.g. `20261208_dm-metno-MODEL-topaz5cosi-ARC-b20261129-fv02.0.nc`.
+- **File size:** ~0.45 GB per daily hourly-surface file; ~0.24–0.26 GB per daily-mean, 6-hourly-mean, and monthly-mean file (daily mean 242 MB, Nov 2026); ~36 MB per AI-corrected sea ice file
+- **Title quirk:** the corrected files' `title` reads `cmems_mod_arc_phy_anfc_6km-detided-corrected_P1DM-m` ("P1DM"), and the PUM's file table repeats it. The dataset ID is `…_P1D-m`.
 - **ARCO endpoints:** `timeChunked.zarr`, `geoChunked.zarr`, and `downsampled4.zarr` under `https://s3.waw3-1.cloudferro.com/mdl-arco-time-008/arco/…` and `…/mdl-arco-geo-008/arco/…`; native NetCDF under `https://s3.waw3-1.cloudferro.com/mdl-native-10/native/…`. `downsampled4` is offered on the reprojected datasets only.
 - **Delivery mechanism:** Copernicus Marine Toolbox; WMTS for rendered layers
-- **Target delivery time:** forecast — following day at 00:30 UTC. Analysis — Wednesdays at 00:00 UTC per the product table, though the PUM text says assimilation runs Thursdays; see *Notes*.
+- **Target delivery time:** forecast — following day at 00:00 UTC (PUM issue 1.1; issue 1.0 said 00:30 UTC). Analysis — Wednesdays at 00:00 UTC per the product table, though the PUM text says assimilation runs Thursdays; see *Notes*. **Observed:** bulletin 2026-11-29 landed on the Marine Data Store at ~21:07 UTC on the bulletin date (daily means) and ~21:10 UTC (corrected sea ice), well ahead of target and minutes after the MET Norway THREDDS copy.
 - **Retention:** data older than two years is removed automatically; all daily 10-day forecasts kept three months, after which one forecast per week is retained; **all weekly 7-day hindcasts maintained**, giving a continuous best-estimate series.
 - **Official access:** https://data.marine.copernicus.eu/product/ARCTIC_ANALYSISFORECAST_PHY_002_001/description
 
@@ -221,7 +235,7 @@ Use MET Norway for near-real-time hourly subsurface fields; use Copernicus for a
 - **Naming:** `<YYYYMMDD>T<HH>_hr-metno-MODEL-topaz5-ARC-b<YYYYMMDD>-fv02.0.nc` — `hr` hourly product, `b<YYYYMMDD>` bulletin date, `fv02.0` file format version
 - **One time step per file**, `time = 1`
 - **File size:** ~201 MB each
-- **Live-measured: exactly 240 files per bulletin**, hours 0 to +239, ~48 GB total. Verified for bulletin 2026-07-27 (covering 2026-07-27T00:00Z → 2026-08-05T23:00Z) and re-confirmed for bulletin 2026-08-24.
+- **Live-measured: exactly 240 files per bulletin**, hours 0 to +239, ~48 GB total. Verified for bulletin 2026-07-27 (covering 2026-07-27T00:00Z → 2026-08-05T23:00Z) and re-confirmed for bulletins 2026-08-24 and 2026-11-29 (2026-11-29T00Z → 2026-12-08T23Z, published 21:00:47–21:03:20 UTC).
 - **Flat catalog, no subdirectories** — verified, zero `catalogRef` entries
 
 **Hourly Aggregation Best Estimate**
@@ -238,7 +252,7 @@ This is by far the longest latency of any MET Norway marine product in this repo
 
 **Terms of service.** MET Norway asks users **not to spawn parallel OPeNDAP sessions or file downloads**, reserving the right to block IPs causing traffic overload. With 240 files per bulletin this is a real constraint — sequential fetching or OPeNDAP subsetting is required. WMS is not recommended beyond simple demonstration. Status: https://status.met.no
 
-> **Verified 2026-08-25** (Copernicus channel): grid dimensions, level list, projection parameters, per-dataset variable inventory, and the `originalGrid` variant structure confirmed from Marine Data Store STAC records and live ARCO Zarr metadata. **Verified 2026-07-28 and re-checked 2026-08-25** (MET Norway channel): grid, variables, file inventory, sizes, latency, and retention confirmed from live NetCDF headers, OPeNDAP DDS, and catalog XML.
+> **Verified 2026-11-30** (Copernicus channel, Copernicus Marine Toolbox): dataset inventory, version tags, retirement dates, archive extents, file names, sizes and delivery times, and the new corrected sea ice dataset's variables. **Verified 2026-08-25** (Copernicus channel): grid dimensions, level list, projection parameters, per-dataset variable inventory, and the `originalGrid` variant structure confirmed from Marine Data Store STAC records and live ARCO Zarr metadata. **Verified 2026-07-28 and re-checked 2026-08-25** (MET Norway channel): grid, variables, file inventory, sizes, latency, and retention confirmed from live NetCDF headers, OPeNDAP DDS, and catalog XML.
 
 ---
 
@@ -251,7 +265,7 @@ This is by far the longest latency of any MET Norway marine product in this repo
 - **Downstream nesting:** [Barents-2.5km EPS](./barents-25km-eps.md) weakly nudges all 24 of its members toward this system, inheriting observational constraint indirectly rather than assimilating anything itself.
 
 - **Deliberate overlap with sibling ARC MFC products.** The PUM is unusually explicit that variables are duplicated across the Arctic portfolio, and states which product to prefer:
-    - **Surface currents and sea surface height** are duplicated in **[TOPAZ6](../../../storm_surge_models/regional/norway/topaz6.md)** (`ARCTIC_ANALYSISFORECAST_PHY_TIDE_002_015`), a 3 km HYCOM system with 36 FES2014 tidal constituents and atmospheric pressure, at 15-minute output. The operator expects TOPAZ6 to be better near coasts and TOPAZ5 better in the open ocean, where data assimilation helps; **MET Norway intends to nudge TOPAZ6 toward TOPAZ5 in November 2026**. Two differences make the duplicated fields non-interchangeable rather than merely differently-resolved:
+    - **Surface currents and sea surface height** are duplicated in **[TOPAZ6](../../../storm_surge_models/regional/norway/topaz6.md)** (`ARCTIC_ANALYSISFORECAST_PHY_TIDE_002_015`), a 3 km HYCOM system with 36 FES2014 tidal constituents and atmospheric pressure, at 15-minute output. The operator expects TOPAZ6 to be better near coasts and TOPAZ5 better in the open ocean, where data assimilation helps. MET Norway had planned to nudge TOPAZ6 toward TOPAZ5 in November 2026, and **PUM issue 1.1 now describes TOPAZ6 as "constrained to the TOPAZ5 system"**. Since 24 November 2026, TOPAZ6 also publishes a 3 km **hourly 3D** dataset (`cmems_mod_arc_phy_anfc_3km-tide_PT1H-i`), which the PUM names as the successor to this product's retiring hourly surface dataset. Two differences make the duplicated fields non-interchangeable rather than merely differently-resolved:
     - **TOPAZ6 includes the inverse barometer effect; this product excludes it** (see *Notes*). The sea level fields differ systematically for that reason alone.
     - **TOPAZ6's surface currents have included Stokes drift since June 2024**, making them total rather than Eulerian, while retaining the Eulerian CF standard name. This product's currents are Eulerian. Comparing the two is comparing different quantities.
   - **Sea ice variables** are duplicated in **neXtSIM-F** (`ARCTIC_ANALYSISFORECAST_PHY_ICE_002_011`). Users wanting ocean–ice consistency are directed here; users wanting more accurate ice drift are directed to neXtSIM-F. MET Norway intends to close the gap by coupling neXtSIM to HYCOM.
@@ -291,7 +305,7 @@ This is by far the longest latency of any MET Norway marine product in this repo
 
 - **Analysis schedule is stated inconsistently in the PUM.** The dataset table gives analysis target delivery as Wednesdays at 00:00 UTC; the processing and catalogue-updating sections both say assimilation runs Thursdays; the product-use section says the assimilation effect appears at midnight on Tuesday. These cannot all be right. **Flagged, not resolved** — the Thursday statement appears twice and is the more likely production day, but the delivery day is genuinely ambiguous.
 
-- **The 6-hourly dataset is described in the future tense.** The PUM summary says a 6-hourly 3D forecast with 3-day lead "will also be included." It exists and is live, carrying the full 17-variable 3D set. Stale text.
+- **The 6-hourly dataset is being retired.** PUM issue 1.0 described it in the future tense ("will also be included") even though it was live. Issue 1.1 drops it from the dataset table, and the catalogue gives it a retirement date of 2027-01-12, together with the hourly surface dataset. No successor is named for the 6-hourly 3D fields.
 
 - **The PUM annex is stale.** The sample header reproduced in the annex is from a 2023 file and carries `title = "Arctic Ocean Physics Reanalysis"` — wrong for an NRT analysis-and-forecast product. Live files correctly read "Arctic Ocean Physics Analysis and Forecast, 6.25 km …". Do not cite the annex for current metadata.
 
@@ -301,7 +315,13 @@ This is by far the longest latency of any MET Norway marine product in this repo
 
 ## Version history
 
-MET Norway publishes no version history for its distribution. The following is from Copernicus documentation and published literature. Documented change history is thin: the product-specific PUM is at Issue 1.0 (November 2025), recorded as an initial version transferred from the combined ARC manual, so it carries no change log of its own. The catalogue record gives a creation date of 2013-03-13 (the TOPAZ product line, not TOPAZ5) and last modification 2025-11-25. TOPAZ5 data coverage begins **2021-07-05**.
+MET Norway publishes no version history for its distribution. The following is from Copernicus documentation and published literature. Documented change history is thin: the product-specific PUM began at Issue 1.0 (record table dated 2025-05-28), an initial version transferred from the combined ARC manual, and is now at Issue 1.1 (November 2026). The catalogue record gives a creation date of 2013-03-13 (the TOPAZ product line, not TOPAZ5) and last modification 2025-11-25. TOPAZ5 data coverage begins **2021-07-05**.
+
+### November 2026 — PUM Issue 1.1
+- **New dataset:** `cmems_mod_arc_phy_anfc_6km-detided-corrected_P1D-m` (`_202611`), with deep-learning-corrected sea ice concentration and probabilities of concentration above 10% / 20%
+- **Two datasets retired:** hourly surface (`…_PT1H-i`) and 6-hourly 3D (`…_PT6H-m`), effective 2027-01-12 per the catalogue. TOPAZ6's new 3 km hourly 3D dataset is named as the hourly successor.
+- TOPAZ6 is now described as constrained to TOPAZ5
+- Forecast target delivery restated as following day 00:00 UTC (previously 00:30 UTC)
 
 ### Current — TOPAZ5
 HYCOM 2.2.98 coupled to CICE 5.1 and ECOSMO-II, 100-member DEnKF, 6.25 km, 10-day forecasts from a 10-member average. Distributed files carry format version `fv02.0`.
@@ -325,7 +345,7 @@ NERSC's TOPAZ was the first operational application of the Ensemble Kalman Filte
 
 ## Official documentation
 - **Copernicus product page:** https://data.marine.copernicus.eu/product/ARCTIC_ANALYSISFORECAST_PHY_002_001/description
-- **Product User Manual (product-specific, Issue 1.0, November 2025 — authoritative):** https://documentation.marine.copernicus.eu/PUM/CMEMS-ARC-PUM-002-001.pdf
+- **Product User Manual (product-specific, Issue 1.1, November 2026 — authoritative):** https://documentation.marine.copernicus.eu/PUM/CMEMS-ARC-PUM-002-001.pdf
 - **Product User Manual (combined ARC MFC, Issue 5.20, June 2025 — still served; covers all seven ARC products):** https://documentation.marine.copernicus.eu/PUM/CMEMS-ARC-PUM-002-ALL.pdf
 - **Quality Information Document (QUID):** https://documentation.marine.copernicus.eu/QUID/CMEMS-ARC-QUID-002-001.pdf
 - **Synthesis Quality Overview (SQO):** https://documentation.marine.copernicus.eu/SQO/CMEMS-ARC-SQO-002-001.pdf
@@ -341,6 +361,7 @@ NERSC's TOPAZ was the first operational application of the Ensemble Kalman Filte
 ### Key references
 - Sakov, P. and Oke, P. R. (2008). A deterministic formulation of the ensemble Kalman filter: an alternative to ensemble square root filters. *Tellus A*, 60(2), 361–371.
 - Sakov, P., Counillon, F., Bertino, L., Lisæter, K. A., Oke, P. R., and Korablev, A. (2012). TOPAZ4: an ocean-sea ice data assimilation system for the North Atlantic and Arctic. *Ocean Science*, 8, 633–656.
+- Palerme, C., Lavergne, T., Rusin, J., Melsom, A., Brajard, J., Kvanum, A. F., Macdonald Sørensen, A., Bertino, L., and Müller, M. (2024). Improving short-term sea ice concentration forecasts using deep learning. *The Cryosphere*, 18, 2161–2176. https://doi.org/10.5194/tc-18-2161-2024 *(basis for the AI-corrected sea ice dataset)*
 - Melsom, A., Counillon, F., LaCasce, J., and Bertino, L. (2012). Forecasting search areas using ensemble ocean circulation modeling. *Ocean Dynamics*, 62(8), 1245–1257.
 - Bleck, R. (2002). An oceanic general circulation model framed in hybrid isopycnic-Cartesian coordinates. *Ocean Modelling*, 4, 55–88.
 - Hunke, E. C., et al. (2017). CICE: the Los Alamos Sea Ice Model, version 5.1.
