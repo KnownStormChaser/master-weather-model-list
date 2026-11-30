@@ -142,7 +142,7 @@ Hourly instantaneous fields of integrated wave parameters, partitioned swell fie
 ### Copernicus Marine regional wave portfolio
 BSeas7 is part of the Copernicus Marine set of coupled regional wave forecasting systems, each run by a different national institute:
 
-- **[BALWAM](../finland/balwam.md)** — Baltic Sea (FMI, Finland; WAM Cycle 4.7)
+- **[BAL MFC Wave (formerly BALWAM)](../finland/balwam.md)** — Baltic Sea (FMI, Finland; WAVEWATCH III v7.14 since November 2026)
 - **[MEDWAM](../greece/medwam.md)** — Mediterranean Sea (HCMR, Greece; WAM Cycle 6)
 - **[IBIWAM](../spain/ibiwam.md)** — Iberian-Biscay-Irish waters (Nologin/CESGA, Spain; MFWAM)
 - **[ARCWAM](../norway/arcwam.md)** — Arctic Ocean (MET Norway; WAM Cycle 4.7)
