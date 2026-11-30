@@ -138,7 +138,7 @@ Users primarily interested in global wave forecasting with observational wave-da
 
 ## Notes
 - The Copernicus Marine product is part of the Global Monitoring and Forecasting Centre (GLO MFC) portfolio, alongside the physics product `GLOBAL_ANALYSISFORECAST_PHY_001_024` ([GLO12](../../../ocean_models/global/france/glo12.md)). The wave product does not take initial conditions or state from the physics product. Since GLO12 PUM issue 2.3 (March 2026), MFWAM fields (3-hourly, 1/10°) do provide one-way wave forcing to GLO12, and MFWAM Stokes drift feeds the SMOC merged-currents dataset.
-- The product is not coupled to an ocean physics model in the same way as BALWAM (which ingests time-varying currents, sea surface height, and ice concentration from a companion Baltic ocean system). The Copernicus Marine global MFWAM is forced only by ECMWF winds and ice fraction.
+- The product is not coupled to an ocean physics model in the same way as the [Baltic wave product](../../regional/finland/balwam.md), which ingests time-varying currents, sea surface height, and ice concentration from a companion Baltic ocean system and returns Stokes drift. The Copernicus Marine global MFWAM is forced only by ECMWF winds and ice fraction.
 - Copernicus Marine is the same distribution channel used for BALWAM, Mediterranean, Arctic, Black Sea, and several other regional wave products, all distributed through the Marine Data Store infrastructure.
 
 ---
