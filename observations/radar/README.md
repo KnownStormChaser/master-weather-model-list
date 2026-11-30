@@ -28,7 +28,7 @@ Two distinctions shape what belongs here. First, **observation, not forecast**: 
 Radar data access is described with the same three tier labels used across the observation sections:
 
 - **Open (no account)** — direct download from a cloud bucket, HTTP directory, or THREDDS server, no account or registration. This is the bulk of the section.
-- **Open with registration** — free account or access key required, no approval gate, no commercial restriction (e.g. the Italian DPC SRI *live* feed; its static archive is no-account).
+- **Open with registration** — free account or access key required, no approval gate, no commercial restriction (e.g. the live Zarr copies of the Italian DPC SRI archive on MeteoHub and ArcoDataHub; DPC SRI also has several no-account live and archive routes).
 - **Open with restrictions** — free but with conditions, geographic limits, or approval requirements (none currently documented; retained for completeness).
 
 Most operational radar data documented here is in the first tier.
@@ -42,7 +42,7 @@ Most operational radar data documented here is in the first tier.
 | [MRMS](./usa/mrms.md) | NOAA / NSSL | US (CONUS + OCONUS) | Multi-sensor mosaic | GRIB2 | Open (no account) | Public domain |
 | [NEXRAD](./usa/nexrad.md) | NOAA / NWS · Unidata | US | Single-site (L2 / L3) | NEXRAD L2/L3 binary | Open (no account) | Public domain |
 | [OPERA](./eu/opera-composite.md) | EUMETNET | Pan-European | Composite | ODIM HDF5 / GeoTIFF | Open (no account) | CC BY 4.0 |
-| [DPC SRI](./italy/dpc-sri.md) | DPC · FBK (Italy) | Italy | Composite | Zarr / GRIB / GeoTIFF | Open — anon archive; account for live | CC BY-SA 4.0 |
+| [DPC SRI](./italy/dpc-sri.md) | DPC · FBK (Italy) | Italy | Composite | Zarr / GRIB2 / GeoTIFF | Open (no account) for live and archive; account only for the live Zarr copies | CC BY-SA 4.0 |
 | [UK Met Office SRR](./uk/ukmo-rainrate-composite.md) | Met Office | UK (international) | Composite | ODIM HDF5 | Open (no account) | CC BY-SA 4.0 |
 | [MET Norway](./norway/metno-radar.md) | MET Norway | Nordic + Norway | Composite | NetCDF (CF) | Open (no account) | CC BY 4.0 |
 | [DWD](./germany/dwd-radar.md) | DWD | Germany | Composite + single-site | RADOLAN binary / ODIM HDF5 | Open (no account) | GeoNutzV (≈ CC BY 4.0) |
@@ -69,7 +69,7 @@ For the most frictionless access, these networks distribute gridded data with no
 | [MRMS](./usa/mrms.md) | `s3://noaa-mrms-pds`; https://mrms.ncep.noaa.gov/ | AWS `us-east-1` / NCEP |
 | [NEXRAD](./usa/nexrad.md) | `s3://unidata-nexrad-level2` (+ `-chunks`, `unidata-nexrad-level3`); `gs://gcp-public-data-nexrad-l2` / `-l3` | AWS `us-east-1` / Google Cloud |
 | [OPERA](./eu/opera-composite.md) | ECMWF EWC S3 (anonymous) + MeteoGate ORD API | European Weather Cloud |
-| [DPC SRI](./italy/dpc-sri.md) | ECMWF EWC S3 (anonymous); Zenodo `10.5281/zenodo.18637608` | EWC / Zenodo |
+| [DPC SRI](./italy/dpc-sri.md) | Live: https://radar-api.protezionecivile.it/ (GeoTIFF); MeteoHub daily GRIB2 files via `/api/datasets/radar_sri_dpc/opendata`. Archive: ECMWF EWC S3 (anonymous); Zenodo `10.5281/zenodo.18637608` | DPC (AWS `eu-south-1`) / MeteoHub / EWC / Zenodo |
 | [UK Met Office SRR](./uk/ukmo-rainrate-composite.md) | `s3://met-office-radar-obs-data` | AWS `eu-west-2` |
 | [MET Norway](./norway/metno-radar.md) | https://thredds.met.no/ (OPeNDAP / HTTP / WCS / WMS) | MET Norway THREDDS |
 | [DWD](./germany/dwd-radar.md) | https://opendata.dwd.de/weather/radar/ | DWD Open Data |
