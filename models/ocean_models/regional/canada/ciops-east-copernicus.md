@@ -12,11 +12,11 @@ institution = "NOW Systems (Spain) - The Canadian Centre for Meteorological and 
 
 This is the first Copernicus Marine regional physics product whose modelling system sits **outside Europe** and whose operator is a non-European national service. It is also the newest: the PUM is Issue 1.0, approved **July 2026**, with NRT delivery beginning 7 July 2026 and a back-catalogue of best estimates from **21 May 2025**.
 
-> **The Copernicus copy is a version behind the source.** Files stamp CIOPS-E **version 230**; ECCC's own distribution has been at **version 240** since 14 April 2026. See *Relationship to other entries*.
+> **The Copernicus copy is a version behind the source.** Files stamp CIOPS-E **version 230**; ECCC's own distribution has been at **version 240** since 14 April 2026. Re-checked 30 November 2026: still 230 on Copernicus, and still 2.4.0 on ECCC's changelog. See *Relationship to other entries*.
 
 The official Copernicus Marine product identifier is `NWATL_ANALYSISFORECAST_PHY_ICE_017_001`.
 
-*Verified 2026-08-25 from the PUM (Issue 1.0, July 2026), Marine Data Store STAC records, and live ARCO Zarr metadata and coordinate arrays.*
+*Live-verified 2026-11-30 with the Copernicus Marine Toolbox (catalogue, native file listings, ARCO metadata); PUM still Issue 1.0. First verified 2026-08-25 from the PUM, STAC records, and ARCO coordinate arrays.*
 
 ---
 
@@ -58,7 +58,7 @@ The official Copernicus Marine product identifier is `NWATL_ANALYSISFORECAST_PHY
 - **Vertical levels:** 99 z-levels
 - **Forecast length:** **48 hours**
 - **Update frequency:** **4× daily** (00Z, 06Z, 12Z, 18Z), mirroring the ECCC schedule
-- **Target delivery time:** 6-hourly; first delivery of the day at **10:00 UTC**
+- **Target delivery time:** 6-hourly; first delivery of the day at **10:00 UTC**. Observed: the 30 November 2026 12Z cycle (`B20261130T12Z`) landed at **17:42 UTC**, about 5¾ hours after base time, running to 2 December 12Z.
 - **Temporal output resolution:** **hourly instantaneous** — necessary rather than convenient, since the currents contain the full tidal signal
 - **Archive availability:** continuous best-estimate series from **2025-05-21**, built by archiving the **0–6 h segment** of each cycle while the full 48-hour forecast is overwritten every 6 hours
 - **Bathymetry source:** **SRTM30** (Becker et al. 2009) and **GoMSS** (Katavouta et al. 2016), plus additional observations from the Department of Fisheries and Oceans
@@ -155,11 +155,12 @@ The **ice mechanics set** — compressive strength, internal pressure, divergenc
   - `cmems_mod_nwatl_ice_anfc_0.027deg_PT1H-i`
   - `cmems_mod_nwatl_ice_cur_anfc_0.027deg_PT1H-i`
   - `cmems_mod_nwatl_ice_temp_anfc_0.027deg_PT1H-i`
-- **Live archive extent (verified 2026-08-25):** 2025-05-21T00:00Z → 2026-08-26T18:00Z, **11 107 hourly steps**. A continuous 15-month series would be ~11 100 hours, so coverage is close to complete with a small number of gaps.
+- **Live archive extent (verified 2026-11-30):** 2025-05-21T00:00Z → 2026-12-02T12:00Z, **13 453 hourly steps with no gaps**: every consecutive step is exactly one hour apart (checked on the SSH dataset). The archive is still growing from its 2025-05-21 start, so no rolling window applies yet. In August 2026 it held 11 107 steps to 2026-08-26T18Z.
+- **File naming (live, Nov 2026):** one native file per hourly step, `CMEMS_NWATL_NOW_01hi_{group}_{var}_{valid}T{HH}H_B{bulletin}T{HH}Z.nc`. Example: `CMEMS_NWATL_NOW_01hi_phy_ssh_20261202T12H_B20261130T12Z.nc` (~1.3 MB for SSH).
 - **Archive construction:** the full 48-hour forecast is overwritten every 6 hours; only the **0–6 h segment** of each cycle is retained to build the best-estimate series. Users pulling the recent edge get forecast; users pulling historically get a stitched analysis-equivalent.
 - **Official access:** https://data.marine.copernicus.eu/product/NWATL_ANALYSISFORECAST_PHY_ICE_017_001/description
 
-> **Verified 2026-08-25.** Grid dimensions and spacing (from coordinate arrays, not metadata), vertical level count and range, per-dataset variable inventory, units, global attributes including the CIOPS-E version stamp, and archive extent confirmed from Marine Data Store STAC records and live ARCO Zarr data.
+> **Verified 2026-11-30:** dataset inventory and version tags (unchanged, `_202607`), archive extent and continuity, file naming, delivery latency, and the `version 230` stamp. **Verified 2026-08-25:** grid dimensions and spacing (from coordinate arrays, not metadata), vertical level count and range, per-dataset variable inventory, units, global attributes including the CIOPS-E version stamp, and archive extent confirmed from Marine Data Store STAC records and live ARCO Zarr data.
 
 ---
 
@@ -180,7 +181,7 @@ The **ice mechanics set** — compressive strength, internal pressure, divergenc
   | Domains | East, West, Salish Sea | **East only** |
   | Static fields | None | None |
 
-  **The version gap is the significant finding.** ECCC moved CIOPS-E to v2.4.0 on 14 April 2026 as an HPC-infrastructure port that the [CIOPS entry](../canada/ciops.md) records as *computationally only*. If that characterisation holds, the scientific content of v230 and v240 is identical and the gap is cosmetic. But the Copernicus product went live in July 2026 stamped with the **older** version, three months after the ECCC changeover — so either the COLAB chain is running from a frozen v230 configuration, or the stamp was not updated. **Flagged, not resolved**; worth a question to the COLAB-MFC.
+  **The version gap is the significant finding.** ECCC moved CIOPS-E to v2.4.0 on 14 April 2026 as an HPC-infrastructure port that the [CIOPS entry](../canada/ciops.md) records as *computationally only*. If that characterisation holds, the scientific content of v230 and v240 is identical and the gap is cosmetic. But the Copernicus product went live in July 2026 stamped with the **older** version, three months after the ECCC changeover — so either the COLAB chain is running from a frozen v230 configuration, or the stamp was not updated. **Flagged, not resolved**; still the case on 30 November 2026, more than seven months after the ECCC changeover. Worth a question to the COLAB-MFC.
 
   **Neither channel is a superset.** Copernicus offers a 15-month archive against ECCC's 30-day window — the decisive advantage for any retrospective work. ECCC offers the current model version, no registration, a commercial-use licence, and the West and Salish Sea domains that Copernicus does not carry.
 
@@ -227,7 +228,7 @@ There is no prior version history — this is a new Copernicus product. The unde
 
 - **CF-1.11 is the newest convention version in the portfolio**, which is worth noting only because it sits alongside the Black Sea product's CF-1.6 within the same programme.
 
-- **The product is very new and still moving.** PUM Issue 1.0 approved July 2026, NRT from 7 July 2026, and the PUM itself notes QUID and SQO availability as "tbc". Expect specifics to change; re-verify before relying on anything here.
+- **The product is very new and still moving.** PUM Issue 1.0 approved July 2026, NRT from 7 July 2026, and the PUM itself notes QUID and SQO availability as "tbc". The November 2026 release changed nothing here: same PUM, same `_202607` datasets, same v230 stamp. Expect specifics to change; re-verify before relying on anything here.
 
 ---
 
