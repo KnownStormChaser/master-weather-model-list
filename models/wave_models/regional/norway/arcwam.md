@@ -33,9 +33,9 @@ The official Copernicus Marine product identifier is `ARCTIC_ANALYSIS_FORECAST_W
 - **Forecast length:** Alternating cycles — 5 days (120 hours) from 00 UTC, 10 days (240 hours) from 12 UTC
 - **Update frequency:** 2× daily
 - **Production cycles:** 00 UTC and 12 UTC (bulletin times 06 UTC and 18 UTC respectively)
-- **Target delivery time:** 05:15 UTC (from 12 UTC cycle) and 16:15 UTC (from 00 UTC cycle)
+- **Target delivery time:** 05:15 UTC (from 12 UTC cycle) and 16:15 UTC (from 00 UTC cycle). Observed: the bulletin of 30 November 2026 18 UTC (the 12 UTC cycle) landed ~02:13 UTC on 1 December, ahead of target.
 - **Temporal output resolution:** 1-hourly instantaneous
-- **Analysis archive:** Rolling archive from 2021-10-01 onward (Copernicus Marine product temporal extent)
+- **Analysis archive:** Rolling ~2-year archive. Live (Nov 2026): native files from **2024-11-01**; ARCO time axis from **2024-11-28**. The 2021-10-01 start previously given here has rolled out of the window.
 - **Bathymetry:** EMODnet Bathymetry and ETOPO1
 
 ---
@@ -102,10 +102,12 @@ Hourly instantaneous fields of integrated wave parameters, partitioned swell fie
 ## Data availability
 - **Is the data free?** Yes (registration required)
 - **Is the data downloadable?** Yes
-- **Data formats:** NetCDF-4 (CF-1.6 and ACDD-1.3 conventions)
+- **Data formats:** NetCDF-4 (PUM: CF-1.6 and ACDD-1.3 conventions; the ARCO copy exposes no global `Conventions` attribute)
 - **Product identifier:** `ARCTIC_ANALYSIS_FORECAST_WAV_002_014`
 - **Dataset identifier:** `dataset-wam-arctic-1hr3km-be`
-- **File size:** ~1.8 GB per file
+- **Dataset version tag:** `_202411`
+- **File naming:** `{valid YYYYMMDDHH}_MyWaveWam3_b{bulletin YYYYMMDD}T{06|18}.nc`, one file per 12-hour block. Example: `2026121000_MyWaveWam3_b20261130T18.nc`. The `MyWaveWam3` token is the same system name as MET Norway's THREDDS [MyWaveWAM3km](./mywavewam3km.md) product, which supports the same-run hypothesis below.
+- **File size:** ~1.7–1.8 GB per 12-hour file (the final partial block of a run is smaller)
 - **Official access:** https://data.marine.copernicus.eu/product/ARCTIC_ANALYSIS_FORECAST_WAV_002_014/description
 - **DOI:** https://doi.org/10.48670/moi-00002
 - **Licence:** Creative Commons Attribution 4.0 International (CC-BY-4.0)
@@ -113,6 +115,8 @@ Hourly instantaneous fields of integrated wave parameters, partitioned swell fie
 ---
 
 ## Version history
+
+*Live-verified 2026-11-30 with the Copernicus Marine Toolbox. The PUM is still Issue 1.8 (November 2024), and there were no changes in the November 2026 release.*
 
 ### November 2024 — Issue 1.8 (current)
 - **Data assimilation added:** Optimal Interpolation of SWH and U10 wind from Sentinel-3A/B, Sentinel-6A, CryoSat-2, Jason-3, and CFOSAT
@@ -177,7 +181,7 @@ ARCWAM receives its lateral boundary wave spectra from ECMWF (not from the Coper
 
 ## Notes
 - ARCWAM is one of the few operational wave systems with explicit representation of waves propagating under sea ice. This matters for Arctic applications where traditional suppression-based wave-ice treatments either overestimate wave damping in loose ice or fail to capture wave-ice feedback.
-- The product's temporal coverage ("Analysis from 2021-10-01") predates the November 2024 DA upgrade by about three years. Users running long retrospective studies should be aware that pre-November-2024 data in the rolling archive was produced without altimetric DA, while post-November-2024 data includes it.
+- **The archive no longer spans the November 2024 DA upgrade.** In earlier verification the archive reached back to 2021-10-01, so it mixed pre-DA and post-DA output. As of November 2026 it starts in November 2024, so the retrievable archive is essentially all post-DA.
 - The Copernicus Marine product documentation lists the product extent as "41.12°N to 89.99°N," while the PUM text refers to "north of 53°N" as the coverage area. The former is the actual grid extent; the latter reflects the practical forecast domain of interest. Users accessing data near the 41–53°N band should be aware that the southern edge of the grid includes some fill/boundary zone and should not be treated as equivalent-quality to core Arctic coverage.
 - The forecast-reference documentation notes a historical directional-convention issue (ARC-143) affecting pre-April-2021 data, where attribute definitions and actual directional values were inconsistent. The April 2021 v1.5 update corrected this. Users working with historical data from before that date should consult the Copernicus Marine User Notification Service.
 - For sea ice concentration and thickness, the values in ARCWAM files are re-distributed from the ARC MFC physics product and should match that product — users needing authoritative ice fields should cite the physics product rather than the wave product.
