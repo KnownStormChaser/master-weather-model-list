@@ -5,7 +5,7 @@ ARCWAM is an operational regional wave analysis and forecast system for the Arct
 
 It is a WAM-based spectral wave model covering the Arctic region north of approximately 53°N, with two distinguishing features among operational Arctic wave systems: explicit wave propagation under sea ice using a dimensional-analysis-based source function (Yu et al. 2022), and coupling to the ARC MFC physics and tidal systems for sea ice concentration, sea ice thickness, and surface currents. The system also includes multi-satellite altimetric data assimilation of significant wave height and wind, added in the November 2024 upgrade.
 
-The official Copernicus Marine product identifier is `ARCTIC_ANALYSIS_FORECAST_WAV_002_014`. "ARCWAM" is not an official short name but reflects the product's role as the Arctic counterpart to BALWAM, MEDWAM, and IBIWAM in the Copernicus Marine wave portfolio. MET Norway also distributes three wave products directly through its own THREDDS server under CC BY 4.0 with no registration — [WW3 4 km](./met-norway-ww3.md), [MyWaveWAM3km](./mywavewam3km.md), and [MyWaveWAM800m](./mywavewam800m.md). **MyWaveWAM3km may be the same operational run as this product, distributed on its native rotated grid;** see *Relationship to other wave products* below before treating the two as independent.
+The official Copernicus Marine product identifier is `ARCTIC_ANALYSIS_FORECAST_WAV_002_014`. "ARCWAM" is not an official short name but reflects the product's role as the Arctic counterpart to MEDWAM, IBIWAM and the Baltic product (BAL MFC-WW3, formerly BALWAM) in the Copernicus Marine wave portfolio. MET Norway also distributes three wave products directly through its own THREDDS server under CC BY 4.0 with no registration — [WW3 4 km](./met-norway-ww3.md), [MyWaveWAM3km](./mywavewam3km.md), and [MyWaveWAM800m](./mywavewam800m.md). **MyWaveWAM3km may be the same operational run as this product, distributed on its native rotated grid;** see *Relationship to other wave products* below before treating the two as independent.
 
 ---
 
@@ -164,7 +164,7 @@ This has not been confirmed with MET Norway. **If the two are the same run, the 
 
 ### Copernicus Marine regional wave portfolio
 ARCWAM sits alongside the other Copernicus Marine basin-scale regional wave products, each run by a different national institute:
-- **[BAL MFC Wave (formerly BALWAM)](../finland/balwam.md)** — Baltic Sea (FMI, Finland; WAVEWATCH III v7.14 since November 2026)
+- **[BAL MFC-WW3 (formerly BALWAM)](../finland/bal-mfc-ww3.md)** — Baltic Sea (FMI, Finland; WAVEWATCH III v7.14 since November 2026)
 - **[MEDWAM](../greece/medwam.md)** — Mediterranean Sea (HCMR, Greece; WAM Cycle 6)
 - **[IBIWAM](../spain/ibiwam.md)** — Iberian-Biscay-Irish waters (Nologin/CESGA, Spain; MFWAM)
 
