@@ -20,8 +20,8 @@ The official Copernicus Marine product name is "Global Ocean Wave Analysis and F
 
 ## What area it covers
 - **Coverage:** Global
-- **Domain bounds:** 180°W – 180°E, 89°S – 90°N
-- **Grid dimensions:** 4320 × 2041 (regular lat-lon)
+- **Domain bounds:** 180°W – 180°E, **80°S – 90°N** (live grid; latitude −80° to 90° at 1/12°, which gives the 2041 rows. The 89°S figure previously given here is inconsistent with that row count, the same error found in the [GLO12](../../../ocean_models/global/france/glo12.md) PUM.)
+- **Grid dimensions:** 4320 × 2041 (regular lat-lon; longitude −180° to 179.917°)
 
 ---
 
@@ -34,7 +34,7 @@ The official Copernicus Marine product name is "Global Ocean Wave Analysis and F
 - **Forecast length:** 10 days (240 hours)
 - **Update frequency:** 2× daily (00 and 12 UTC)
 - **Temporal output resolution:** 3-hourly instantaneous (at 00, 03, 06, 09, 12, 15, 18, 21 UTC)
-- **Archive:** 2-year rolling analysis archive on the Marine Data Store
+- **Archive:** documented as a 2-year rolling analysis archive. Live (Nov 2026), the `_202411` dataset starts **2022-11-01**, about four years. Files back to 2022 were re-delivered on 4 October 2024 with the `_202411` version, so the window has not been trimmed since (**TBD** whether it will be).
 - **Bathymetry:** ETOPO2 / NOAA
 
 ---
@@ -91,7 +91,12 @@ The Copernicus Marine product provides full integrated wave parameters and parti
 ## Data availability
 - **Is the data free?** Yes (registration required)
 - **Is the data downloadable?** Yes
-- **Data formats:** NetCDF-4 (CF-1.6 conventions)
+- **Data formats:** NetCDF-4 (CF-1.6 conventions, confirmed in live files)
+- **Dataset version tags:** `_202411` (hourly data), `_202211` (static)
+- **File naming:** `mfwamglocep_{valid YYYYMMDDHH}_R{bulletin}_{00|12}H.nc`, one file per 12-hour block (4 × 3-hourly steps). Example: `mfwamglocep_2026120912_R20261130_12H.nc`.
+- **File size:** ~270–300 MB per file
+- **Observed delivery:** the 30 November 2026 12 UTC run landed at ~20:32 UTC the same day
+- **DOI:** https://doi.org/10.48670/moi-00017
 - **Product identifier:** `GLOBAL_ANALYSISFORECAST_WAV_001_027`
 - **Dataset identifiers:**
   - `cmems_mod_glo_wav_anfc_0.083deg_PT3H-i` (forecast and analysis fields)
@@ -102,6 +107,8 @@ The Copernicus Marine product provides full integrated wave parameters and parti
 ---
 
 ## Version history
+
+*Live-verified 2026-11-30 with the Copernicus Marine Toolbox (catalogue, native file listings, ARCO metadata). The PUM is still Issue 1.5 (November 2024), and there were no changes in the November 2026 release.*
 
 ### November 2024
 - New variable added: height of the highest crest (VMXL)
