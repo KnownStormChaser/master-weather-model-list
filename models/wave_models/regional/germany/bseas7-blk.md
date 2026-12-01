@@ -7,6 +7,8 @@ It is a WAM Cycle 6 spectral wave model covering the full Black Sea basin plus (
 
 The official Copernicus Marine product identifier is `BLKSEA_ANALYSISFORECAST_WAV_007_003`. The operational system name is **BSeas7**. The product is also known as "BLK-WAV" or "BS-Waves" in Copernicus Marine documentation.
 
+*Live-verified 2026-11-30 with the Copernicus Marine Toolbox (catalogue, native file listings and headers, ARCO metadata) against PUM Issue 4.1 (November 2026). The November 2026 release changed only the static files and the PUM; the model and the `_202411` dataset are unchanged.*
+
 ---
 
 ## Who runs it
@@ -35,9 +37,9 @@ The official Copernicus Marine product identifier is `BLKSEA_ANALYSISFORECAST_WA
 - **Analysis window:** 12 hours per cycle
 - **Update frequency:** 2× daily (since November 2024; previously 1× daily)
 - **Production cycles:** 00 UTC and 12 UTC
-- **Target delivery time:** 00:00 UTC and 12:00 UTC
+- **Target delivery time:** 00:00 UTC and 12:00 UTC. Observed: the 30 November 2026 12Z run landed at ~00:33 UTC on 1 December.
 - **Temporal output resolution:** 1-hourly instantaneous
-- **Analysis archive:** Rolling 2-year analysis archive on the Marine Data Store
+- **Analysis archive:** Rolling 2-year analysis archive on the Marine Data Store (live from **2024-08-17**, Nov 2026)
 - **Bathymetry:** GEBCO 30 arc-second, interpolated onto the model grid
 - **Physical processes:** Depth refraction and wave breaking represented
 
@@ -94,22 +96,28 @@ Hourly instantaneous fields of integrated wave parameters, partitioned swell fie
 ## Data availability
 - **Is the data free?** Yes (registration required)
 - **Is the data downloadable?** Yes
-- **Data formats:** NetCDF-4 (CF-1.6 conventions)
+- **Data formats:** NetCDF-4 (HDF5-based). The PUM states CF-1.6, but **the native wave files carry no `Conventions` attribute at all** (checked 30 November 2026). Native wave files name their dimensions `lat`/`lon`, while the November 2026 static file uses `latitude`/`longitude`.
 - **Product identifier:** `BLKSEA_ANALYSISFORECAST_WAV_007_003`
 - **Dataset identifiers:**
   - `cmems_mod_blk_wav_anfc_2.5km_PT1H-i` (hourly forecast and analysis)
   - `cmems_mod_blk_wav_anfc_2.5km_static` (coordinates, mask, bathymetry)
-- **File naming:** `{YYYYMMDD}{00|12}_h-Hereon--WAVE-BSeas7-BLK-b{YYYYMMDD}_{an|fc}{00|12}-sv10.00.nc`
-- **File size:** ~47 MB per hourly file; ~2 MB for static file
+- **Dataset version tag:** `_202411` (both datasets)
+- **File naming:** `{YYYYMMDD}{00|12}_h-Hereon--WAVE-BSeas7-BLK-b{YYYYMMDD}_{an|fc}{00|12}-sv10.00.nc`, **12 hourly steps per file**; static file `BLK-MFC_007_003_mask_bathy.nc`
+- **File size:** ~45–47 MB per 12-hour file; ~0.8 MB for the static file (rewritten as NetCDF-4 on 24 November 2026)
 - **Official access:** https://data.marine.copernicus.eu/product/BLKSEA_ANALYSISFORECAST_WAV_007_003/description
-- **DOI:** https://doi.org/10.25423/CMCC/BLKSEA_ANALYSISFORECAST_WAV_007_003_EAS5
+- **DOI:** https://doi.org/10.48670/mds-00360 (product DOI in the live catalogue); earlier system DOI https://doi.org/10.25423/CMCC/BLKSEA_ANALYSISFORECAST_WAV_007_003_EAS5
 - **Licence:** Copernicus Marine Service licence (free with registration)
 
 ---
 
 ## Version history
 
-### November 2024 — Issue 4.0 (current)
+### November 2026 — Issue 4.1 (current)
+- Static files updated, including conversion to NetCDF-4 format (new static file published 24 November 2026)
+- PUM template update
+- No model or dataset-version change
+
+### November 2024 — Issue 4.0
 - Second forecast cycle added (system moved from 1× to 2× daily production)
 - Domain extended to include the **Sea of Azov**
 
