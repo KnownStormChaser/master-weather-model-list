@@ -60,7 +60,7 @@ AMM15-WW3 is **two-way online coupled** to the NEMO v3.6 physical ocean model th
 - **Ocean → wave:** The wave model is forced by the ocean surface currents from NEMO
 - **Coupling frequency:** Hourly
 
-This is a tighter coupling than most operational wave products. For comparison, [IBIWAM](../spain/ibiwam.md) is also two-way coupled but with a different coupling granularity; the [Baltic product](../finland/balwam.md) (WW3 since November 2026) exchanges fields with its companion physics product between runs, receiving currents, sea level and ice and returning Stokes drift, rather than coupling online.
+This is a tighter coupling than most operational wave products. For comparison, [IBIWAM](../spain/ibiwam.md) is also two-way coupled but with a different coupling granularity; the [Baltic product](../finland/bal-mfc-ww3.md) (WW3 since November 2026) exchanges fields with its companion physics product between runs, receiving currents, sea level and ice and returning Stokes drift, rather than coupling online.
 
 ---
 
@@ -201,7 +201,7 @@ This product has an unusual lineage. The Copernicus Marine identifier has persis
 ### Copernicus Marine regional wave portfolio
 AMM15-WW3 is part of the Copernicus Marine set of coupled regional wave forecasting systems, each run by a different national institute:
 
-- **[BAL MFC Wave (formerly BALWAM)](../finland/balwam.md)** — Baltic Sea (FMI, Finland; WAVEWATCH III v7.14 since November 2026)
+- **[BAL MFC-WW3 (formerly BALWAM)](../finland/bal-mfc-ww3.md)** — Baltic Sea (FMI, Finland; WAVEWATCH III v7.14 since November 2026)
 - **[MEDWAM](../greece/medwam.md)** — Mediterranean Sea (HCMR, Greece; WAM Cycle 6)
 - **[IBIWAM](../spain/ibiwam.md)** — Iberian-Biscay-Irish waters (Nologin/CESGA, Spain; MFWAM)
 - **[ARCWAM](../norway/arcwam.md)** — Arctic Ocean (MET Norway; WAM Cycle 4.7)
