@@ -75,7 +75,7 @@ This is a tighter coupling than most operational wave products. For comparison, 
 ## Data assimilation
 As of the November 2025 Met Office re-introduction, **no wave data assimilation is documented in the PUM** for the current AMM15-WW3 system. The initial conditions are constrained via the 48-hour hindcast run prior to each forecast, which uses analysed atmospheric and ocean fields. This is a significant difference from the prior IBI-extraction version of this product (2023–2025), which used Optimal Interpolation of multi-satellite altimeter SWH including SWOT-NADIR, HY2B, Jason-3, Sentinel-3A/B, Sentinel-6A, CryoSat-2, and CFOSAT.
 
-Users comparing pre-November-2025 and post-November-2025 catalog data should be aware of this methodology change alongside the operator change.
+Users comparing data downloaded before and after November 2025 should be aware of this methodology change alongside the operator change. **The current Copernicus archive is AMM15-WW3 throughout** (see *Version history*), so the change only affects copies downloaded before the re-introduction.
 
 ---
 
@@ -146,20 +146,25 @@ channel carries the formal product identifier and the PUM.
   - Product sheet (NWS-Wave / FOAM-NWSW / AMM15), Crown Copyright 2023
 
 ### Copernicus Marine
-- **Data formats:** NetCDF-4 (CF-1.7 conventions)
+- **Data formats:** NetCDF-4 (CF-1.7 conventions, confirmed live; `source = "PS-OS 47, AMM-FOAM 1.5 km (tidal) NEMO v3.6_WAVEWATCH-III v7.12"`)
+- **Dataset version tag:** `_202511`
 - **Product identifier:** `NWSHELF_ANALYSISFORECAST_WAV_004_014`
 - **Dataset identifiers:**
   - `cmems_mod_nws_wav_anfc_1.5km_PT1H-i` (hourly forecast and analysis)
   - `cmems_mod_nws_wav_anfc_1.5km_static` (bathymetry, mask)
 - **File naming:** `metoffice_wave_amm15_NWS_WAV_b{YYYYMMDD}_hi{YYYYMMDD}.nc`
-- **File size:** ~261 MB per file
+- **File size:** ~245–275 MB per file (live, Nov 2026)
+- **Files per bulletin:** 7 forecast-day files (e.g. bulletin 2026-11-30 → `hi20261130`…`hi20261206`), landing ~08:02 UTC (30 Nov 2026). Archive (analysis) files carry a bulletin date two days after their validity date, e.g. `b20251003_hi20251001`.
+- **Archive (live, Nov 2026):** ARCO from 2024-08-06; native files from 2024-11-29. **Every archived file is a Met Office `metoffice_wave_amm15_…` file**, created ~28–29 October 2025, when the Met Office backfilled its own output at the re-introduction. No IBI-extraction output is still served.
 - **Official access:** https://data.marine.copernicus.eu/product/NWSHELF_ANALYSISFORECAST_WAV_004_014/description
 - **Delivery mechanism:** Copernicus Marine Toolbox
 - **License:** Copernicus Marine Service licence (free with registration)
 
-**Product-sheet gap:** the 2023 product sheet lists `wave_maximum_height` and
+**Product-sheet gap (AWS only):** the 2023 product sheet lists `wave_maximum_height` and
 `wave_maximum_crest_height` (VMXL/VCMX). Neither appears in live AWS files as of
-July 2026. Live-verified variable set is 17 fields: `VHM0`, `VHM0_SW1`, `VHM0_SW2`,
+July 2026. **The Copernicus copy does carry them**: `VMXL`
+(`sea_surface_wave_maximum_crest_height`) and `VCMX` (`sea_surface_wave_maximum_height`)
+are populated throughout the archive (verified 2026-11-30), so the two channels differ in variable set. Live-verified variable set is 17 fields: `VHM0`, `VHM0_SW1`, `VHM0_SW2`,
 `VHM0_WW`, `VMDR`, `VMDR_SW1`, `VMDR_SW2`, `VMDR_WW`, `VPED`, `VSDX`, `VSDY`,
 `VTM01_SW1`, `VTM01_SW2`, `VTM01_WW`, `VTM02`, `VTM10`, `VTPK`.
 ---
@@ -192,7 +197,9 @@ This product has an unusual lineage. The Copernicus Marine identifier has persis
 - Earlier NWS wave product (pre-IBI-extraction era)
 - January 2022: Upgrade to GLO-HR boundary conditions and new MDT
 
-**Interpretation note:** Between September 2023 and November 2025, pulling data from `NWSHELF_ANALYSISFORECAST_WAV_004_014` returned output from the same operational system as `IBI_ANALYSISFORECAST_WAV_005_005`, just cropped to the NWS domain. From November 2025 onward, the product is a genuinely independent Met Office system. For long-term studies or climatologies, the pre- and post-November-2025 time series should be treated as separate model eras.
+**Interpretation note:** Between September 2023 and November 2025, pulling data from `NWSHELF_ANALYSISFORECAST_WAV_004_014` returned output from the same operational system as `IBI_ANALYSISFORECAST_WAV_005_005`, just cropped to the NWS domain. From November 2025 onward, the product is a genuinely independent Met Office system. **The archive now served is all Met Office output:** at the re-introduction the Met Office backfilled the `_202511` dataset with its own AMM15-WW3 files (created 28–29 October 2025), the same pattern as the [AMM15 physics product](../../../ocean_models/regional/uk/amm15-nws.md). Copies downloaded before November 2025 are IBI-extraction output and should be treated as a separate model era.
+
+*Live-verified 2026-11-30 with the Copernicus Marine Toolbox. The PUM is still Issue 3.0 (November 2025), and there were no changes in the November 2026 release.*
 
 ---
 
