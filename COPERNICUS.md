@@ -58,7 +58,7 @@ All six regional wave systems and the global wave system below are distributed t
 
 ### Regional
 
-#### [BAL MFC Wave (formerly BALWAM) — Baltic Sea](./models/wave_models/regional/finland/balwam.md)
+#### [BAL MFC-WW3 (formerly BALWAM) — Baltic Sea](./models/wave_models/regional/finland/bal-mfc-ww3.md)
 - **Production Unit:** Finnish Meteorological Institute (FMI)
 - **Country:** Finland
 - **Model core:** WAVEWATCH III v7.14 (since November 2026; WAM Cycle 4.7 before)
