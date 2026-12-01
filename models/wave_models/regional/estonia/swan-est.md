@@ -94,12 +94,12 @@ The distributed NetCDF files contain **three output fields** (verified against l
 ---
 
 ## Relationship to other wave models in the Baltic
-SWAN-EST and [BALWAM](../finland/balwam.md) (FMI, distributed via Copernicus Marine) are complementary rather than redundant:
+SWAN-EST and [BAL MFC-WW3](../finland/bal-mfc-ww3.md) (FMI, distributed via Copernicus Marine) are complementary rather than redundant:
 
 - **SWAN-EST** is SWAN-based (~1 km) and optimized for shallow-water nearshore processes along the Estonian coast — depth-induced breaking, bottom friction, triad interactions, and wave blocking by currents. It distributes only integrated parameters (Hs, peak period, peak direction).
-- **BALWAM** (the BAL MFC Baltic wave product; WAVEWATCH III since November 2026, WAM before) provides uniform ~1 nautical-mile coverage across the entire Baltic and is coupled to a full Baltic Sea ocean-physics system. It does **not** assimilate wave observations.
+- **BAL MFC-WW3** (formerly BALWAM; the BAL MFC Baltic wave product, WAVEWATCH III since November 2026, WAM before) provides uniform ~1 nautical-mile coverage across the entire Baltic and is coupled to a full Baltic Sea ocean-physics system. It does **not** assimilate wave observations.
 
-Users needing high-resolution nearshore wave detail in Estonian waters should look to SWAN-EST; users needing basin-wide, ocean-coupled wave conditions should look to BALWAM.
+Users needing high-resolution nearshore wave detail in Estonian waters should look to SWAN-EST; users needing basin-wide, ocean-coupled wave conditions should look to BAL MFC-WW3.
 
 ---
 
