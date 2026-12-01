@@ -71,7 +71,7 @@ All six regional wave systems and the global wave system below are distributed t
 #### [MEDWAM — Mediterranean Sea](./models/wave_models/regional/greece/medwam.md)
 - **Production Unit:** Hellenic Centre for Marine Research (HCMR)
 - **Country:** Greece
-- **Model core:** WAM Cycle 6
+- **Model core:** WAM Cycle 6 with ST6 physics (MEDWAM5, since November 2026)
 - **Resolution:** 1/24° (~4.6 km)
 - **Forecast length:** 10 days, twice daily
 - **Data assimilation:** Multi-satellite altimeter SWH + U10 wind (OI)
