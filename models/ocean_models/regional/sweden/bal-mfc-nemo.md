@@ -3,7 +3,7 @@
 ## What this model is
 The Baltic Sea Physics Analysis and Forecast is the operational ocean physics product of the Copernicus Marine **Baltic Monitoring and Forecasting Centre (BAL MFC)**, produced at the **Swedish Meteorological and Hydrological Institute (SMHI)**. It is a NEMO 4.2.1-SI3 configuration at 1 nautical mile, delivered on the model's **native vertical grid** of 56 levels, with data assimilation by **PDAF** — the only ensemble-filter assimilation in the Copernicus Marine regional physics portfolio apart from TOPAZ5.
 
-The system is not a standalone ocean model. NEMO, the ERGOM biogeochemistry (`BALTICSEA_ANALYSISFORECAST_BGC_003_007`), and the BAL MFC wave model ([BALWAM](../../../wave_models/regional/finland/balwam.md)) run as **one coupled production**. The physics and biogeochemistry are online-coupled through FABM, and fields are exchanged both ways with the wave model. Since the **November 2026 upgrade** that wave model is **WAVEWATCH III 7.14**; before then it was WAM 4.7. Up to issue 1.3 the PUM covered the physics and biogeochemistry products together. From issue 1.4 (November 2026) it covers the physics product only.
+The system is not a standalone ocean model. NEMO, the ERGOM biogeochemistry (`BALTICSEA_ANALYSISFORECAST_BGC_003_007`), and the BAL MFC wave model ([BAL MFC-WW3](../../../wave_models/regional/finland/bal-mfc-ww3.md)) run as **one coupled production**. The physics and biogeochemistry are online-coupled through FABM, and fields are exchanged both ways with the wave model. Since the **November 2026 upgrade** that wave model is **WAVEWATCH III 7.14**; before then it was WAM 4.7. Up to issue 1.3 the PUM covered the physics and biogeochemistry products together. From issue 1.4 (November 2026) it covers the physics product only.
 
 The official Copernicus Marine product identifier is `BALTICSEA_ANALYSISFORECAST_PHY_003_006`. The PUM calls the configuration **BAL MFC-NEMO**. The current model version is **`NEMO 4.2.1-SI3 – ERGOM_v202611`** (November 2026 upgrade), and every dataset carries the version tag `_202611`. There is no shorter operational name.
 
@@ -18,7 +18,7 @@ The official Copernicus Marine product identifier is `BALTICSEA_ANALYSISFORECAST
 - **Country:** Sweden; domain covers multi-national Baltic and transition waters
 - **Programme or coordinating body:** Copernicus Marine Service — Baltic Monitoring and Forecasting Centre (BAL MFC), a consortium whose model configuration is tuned collectively. PUM contributors span SMHI, BSH, and DMI.
 - **Model provenance:** ERGOM originates at IOW (Germany) and was extended at BSH; the NEMO configuration is tuned within the BAL MFC consortium
-- **Role in any larger system:** supplies lateral boundary conditions to [NEMO-EST](../../regional/estonia/nemo-est.md); supplies ice concentration, surface currents and sea level anomalies to the BAL MFC wave product ([BALWAM](../../../wave_models/regional/finland/balwam.md), WAVEWATCH III since November 2026), which returns Stokes drift
+- **Role in any larger system:** supplies lateral boundary conditions to [NEMO-EST](../../regional/estonia/nemo-est.md); supplies ice concentration, surface currents and sea level anomalies to the BAL MFC wave product ([BAL MFC-WW3](../../../wave_models/regional/finland/bal-mfc-ww3.md), WAVEWATCH III since November 2026), which returns Stokes drift
 
 ---
 
@@ -67,7 +67,7 @@ The official Copernicus Marine product identifier is `BALTICSEA_ANALYSISFORECAST
 
 ## Coupling
 - **Ocean–biogeochemistry:** ERGOM is **online-coupled** to NEMO through the **FABM** coupler in the TOP module. The two run as a single executable; the PUM documents both products together for this reason.
-- **Ocean–wave:** **two-way exchange with the BAL MFC wave model** (WAVEWATCH III 7.14 since November 2026, WAM 4.7 before), though not online. NEMO ingests **Stokes drift** from the wave simulation; the wave model ingests **ice concentration, surface currents and sea level anomalies** from the NEMO production. This is a genuine bidirectional dependency between this product and [BALWAM](../../../wave_models/regional/finland/balwam.md) — see *Relationship to other entries*, where it corrects existing repository text.
+- **Ocean–wave:** **two-way exchange with the BAL MFC wave model** (WAVEWATCH III 7.14 since November 2026, WAM 4.7 before), though not online. NEMO ingests **Stokes drift** from the wave simulation; the wave model ingests **ice concentration, surface currents and sea level anomalies** from the NEMO production. This is a genuine bidirectional dependency between this product and [BAL MFC-WW3](../../../wave_models/regional/finland/bal-mfc-ww3.md) — see *Relationship to other entries*, where it corrects existing repository text.
 - **Ocean–sea ice:** internal to NEMO
 - **Atmosphere:** one-way forcing; no coupled atmosphere
 
@@ -162,9 +162,9 @@ Distributed as three separate files under `cmems_mod_bal_phy_anfc_static`:
 
 ## Relationship to other entries
 
-- **Coupled counterpart:** [BALWAM](../../../wave_models/regional/finland/balwam.md) (`BALTICSEA_ANALYSISFORECAST_WAV_003_010`) is the wave half of the same BAL MFC production chain. **Since the November 2026 release that product runs WAVEWATCH III 7.14 instead of WAM 4.7** (wave PUM issue 3.0, November 2026; file names now `BAL-WW3_WAV…`). The BALWAM entry predates this change.
+- **Coupled counterpart:** [BAL MFC-WW3](../../../wave_models/regional/finland/bal-mfc-ww3.md) (`BALTICSEA_ANALYSISFORECAST_WAV_003_010`) is the wave half of the same BAL MFC production chain. **Since the November 2026 release that product runs WAVEWATCH III 7.14 instead of WAM 4.7** (wave PUM issue 3.0, November 2026; file names now `BAL-WW3_WAV…`). The wave entry was renamed from BALWAM to BAL MFC-WW3 to reflect this.
 
-  > **This corrects existing repository text.** The BALWAM entry and `COPERNICUS.md` both describe the coupling as **one-way from Baltic physics** (currents, sea level, ice into the wave model). The physics PUM states the exchange is **bidirectional**: WAM receives ice concentration and surface currents from NEMO, and **NEMO reads Stokes drift back in from WAM**. It is not online two-way coupling in the OASIS sense — the models exchange fields between runs rather than within a timestep — but it is not one-way either. Both the BALWAM entry and the `COPERNICUS.md` coupling column need updating, and the "Only IBIWAM and AMM15-WW3 have genuine two-way ocean-wave coupling" observation in `COPERNICUS.md` needs qualifying.
+  > **Coupling direction (resolved November 2026).** The wave entry and `COPERNICUS.md` used to describe the coupling as one-way from Baltic physics. The physics PUM states the exchange is **bidirectional**: the wave model receives ice concentration, surface currents and sea level from NEMO, and **NEMO reads Stokes drift back in**. It is not online two-way coupling in the OASIS sense, since the models exchange fields between runs rather than within a timestep, but it is not one-way either. Both the wave entry and `COPERNICUS.md` have been corrected.
 
 - **Biogeochemistry sibling:** `BALTICSEA_ANALYSISFORECAST_BGC_003_007` (ERGOM) is not a separate model run but the same executable — online-coupled through FABM and documented in the same PUM. Out of scope for this repository, but the physics cannot be described as standalone.
 
