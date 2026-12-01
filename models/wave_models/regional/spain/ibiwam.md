@@ -193,7 +193,7 @@ IBIWAM, [MFWAM Copernicus (global)](../../global/france/mfwam-copernicus.md), an
 - **[WW3-WARP](../france/ww3-warp-france.md)** — Météo-France's WAVEWATCH III Atlantic regional product, distributed via data.gouv.fr. Uses a different model family (WW3 vs WAM/MFWAM), different operator (Météo-France vs NOW Systems/CESGA), different distribution, no documented data assimilation, and no documented currents-wave coupling. The two products overlap geographically but differ fundamentally in physics and system design.
 
 ### Sister Copernicus Marine regional wave products
-- **[BAL MFC Wave (formerly BALWAM)](../finland/balwam.md)** — Baltic Sea (FMI, Finland)
+- **[BAL MFC-WW3 (formerly BALWAM)](../finland/bal-mfc-ww3.md)** — Baltic Sea (FMI, Finland)
 - **[MEDWAM](../greece/medwam.md)** — Mediterranean Sea (HCMR, Greece)
 
 IBIWAM (IBI), MEDWAM (Med), and the Baltic wave product are each run by a different national institute and each coupled to a companion physics product. Only IBIWAM and MEDWAM also assimilate wave observations; the Baltic product does not.
