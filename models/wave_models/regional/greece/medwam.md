@@ -155,7 +155,7 @@ Several Mediterranean wave products are documented in this repository:
 These are independent operational wave systems from different institutes using different model cores, different atmospheric forcing, different assimilation status, and different distribution channels. MEDWAM is the higher-resolution, longer-range, data-assimilating, ocean-coupled option; WW3-MARO is the shorter-range product with AROME-based forcing for targeted Mediterranean forecasting. Users comparing the two should note the fundamentally different model families (WAM vs WAVEWATCH III).
 
 MEDWAM is the regional Mediterranean companion to:
-- **[BAL MFC Wave (formerly BALWAM)](../finland/balwam.md)** — the analogous basin-wide Copernicus Marine wave product for the Baltic Sea (FMI-operated; WAM-based until November 2026, WAVEWATCH III since)
+- **[BAL MFC-WW3 (formerly BALWAM)](../finland/bal-mfc-ww3.md)** — the analogous basin-wide Copernicus Marine wave product for the Baltic Sea (FMI-operated; WAM-based until November 2026, WAVEWATCH III since)
 - **[MFWAM Copernicus](../../global/france/mfwam-copernicus.md)** — the global MFWAM wave product that supplies MEDWAM's lateral boundary conditions
 
 ---
