@@ -1,9 +1,9 @@
-# BAL MFC Wave (Baltic Sea Wave Analysis and Forecast — formerly BALWAM)
+# BAL MFC-WW3 (Baltic Sea Wave Analysis and Forecast — formerly BALWAM)
 
 ## What this model is
 The Baltic Sea Wave Analysis and Forecast is the operational regional wave product of the Copernicus Marine **Baltic Monitoring and Forecasting Centre (BAL MFC)**, produced at the **Finnish Meteorological Institute (FMI)**. It provides a 12-hour analysis and a 9-day forecast twice daily for the whole Baltic Sea and its transition waters.
 
-> **Since the November 2026 release this is a WAVEWATCH III system, not WAM.** The wave model changed from **WAM cycle 4.7** to **WAVEWATCH III v7.14** (ST4 physics) on 24 November 2026 (PUM Issue 3.0). File names changed from `BAL_WAM_WAV…` to `BAL-WW3_WAV…`. The name "BALWAM" that this entry has used comes from the old WAM-based file naming and no longer describes the system. The entry keeps the `balwam.md` path and the BALWAM alias so existing links resolve (**TBD**: rename).
+> **Since the November 2026 release this is a WAVEWATCH III system, not WAM.** The wave model changed from **WAM cycle 4.7** to **WAVEWATCH III v7.14** (ST4 physics) on 24 November 2026 (PUM Issue 3.0). File names changed from `BAL_WAM_WAV…` to `BAL-WW3_WAV…`. The name "BALWAM" came from the old WAM-based file naming and no longer describes the system. This entry was **renamed from `bal-mfc-ww3.md` to `bal-mfc-ww3.md`** in November 2026, matching its physics sibling [BAL MFC-NEMO](../../../ocean_models/regional/sweden/bal-mfc-nemo.md); "BALWAM" remains an alias for older references.
 
 The physics half of the same production chain, [BAL MFC-NEMO](../../../ocean_models/regional/sweden/bal-mfc-nemo.md), supplies surface currents, sea level and ice to this product and reads its Stokes drift back in, so the exchange runs both ways.
 
