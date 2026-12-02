@@ -8,27 +8,11 @@ The goal is to give users a single place to check "what is changing" without hav
 
 For UFS-related transitions specifically, see [UFS.md](./UFS.md), which provides the full programme context. UFS items are listed here briefly; UFS.md has the detailed narrative.
 
-Last updated: November 2026.
+Last updated: December 2026.
 
 ---
 
 ## Imminent or recent changes
-
-### NBM winter-guidance and Southwest Pacific package — planned, unnumbered, no formal schedule
-The next planned NBM methodology release. Its planned scope:
-- 12-hour winter products
-- fixes for "blocky" percentile and precipitation-type (ptype) fields
-- remaining post-v5.0 winter-weather guidance work
-- a new Southwest Pacific domain, a coverage expansion rather than a methodology change
-
-**The early-2026 decks called this package "v5.1", but that number has since gone to the RRFS/REFS input release of November 3, 2026** (see the NBM v5.1 item below), so the package currently has no version label. No NWS Service Change Notice or PNS has been issued and it does not appear on the NBM versions page. This is a planning signal only, and no implementation date is recorded here until a formal notice is issued.
-- **Entry:** [NBM](./models/nwp_models/regional/usa/nbm.md#planned-future-versions)
-- **Source:** NBM user webinar (April 15, 2026) and WPC/HMT "NBMv5 Winter Overview" (February 10, 2026) — presentation decks, not authoritative notices
-
-### STOFS-3D-Pacific SHEF bulletin units corrected — November 2, 2026 (12 UTC)
-SCN 26-98 corrected the units of the STOFS-3D-Pacific SHEF bulletins to feet above MLLW from the 12 UTC cycle of November 2, 2026. Pacific SHEF bulletins from before that date carry the same header but different values. STOFS-3D-Pacific itself went operational with STOFS v3.1 on August 17, 2026; see the entry for that upgrade.
-- **Entry:** [STOFS-3D-Pacific](./models/storm_surge_models/regional/usa/stofs-3d-pacific.md)
-- **Authority:** [NWS SCN 26-98](https://www.weather.gov/media/notification/pdf_2026/scn26-98_STOFS_SHEF__bug_fix.pdf) (November 2, 2026)
 
 ### ICON-EPS and ICON-ART resolution upgrade (DWD) — operational October 6, 2026 (06 UTC)
 DWD refined its global ensemble and its mineral-dust system on the same run. **ICON-EPS** went from 26 km to 20 km globally (grid #36 → **#39**, 737,280 → 1,310,720 cells) and from 13 km to 10 km in the European nest distributed as ICON-EU-EPS (grid #37 → **#63**, 164,984 → 342,428 cells). **ICON-ART** (deterministic and its 10-member ensemble) moved to the same global grid #39, and its Europe / North Africa / North Atlantic nest ("ICON-ART-EU-NA²") from 13 km to 10 km (grid #51 → **#61**, 571,088 → 1,013,404 cells). At the same time the **ICON-EU nest domain was enlarged**, mostly to the south, with a few rows added in the west and north to cover Iceland and Norway fully. That moves deterministic ICON-EU from grid #27 to **#62** (768,608 cells, 1.15×) at an unchanged ~6.5 km. The ICON-ART nest, already much larger, was not affected. Vertical resolution is unchanged everywhere, and so is the horizontal resolution of deterministic ICON and ICON-EU. DWD reports CRPS reductions for ICON-EPS of typically 1–3% at the surface and in the lower troposphere and about 1% higher up, mainly from better-resolved orography. The domain enlargement had no measurable effect on quality, and no dust-specific scores were given.
@@ -56,18 +40,10 @@ ECMWF delivered the free 9 km Open Data subset it announced on 1 October 2025. F
 - **Authority:** ECMWF Confluence, [ECMWF open data: what's new at 0.1°](https://confluence.ecmwf.int/spaces/DAC/pages/738041087/ECMWF+open+data+what+s+new+at+0.1%C2%B0) (dated "from 20 October 2026"); ECMWF news, [entire Real-time Catalogue open to all](https://www.ecmwf.int/node/29497) (1 October 2025), which first promised the 9 km subset "later in 2026" with a 2-hour latency. No ECMWF news release for the go-live has been found. Launch-day third-party coverage: [GribStream](https://gribstream.com/blog/ecmwf-ifs-0p1-forecasts).
 - **Verification note:** The start cycle was confirmed on the AWS mirror. No `0p1` directory exists on any cycle from 2026-10-15 to 2026-10-20 00z. From 06z every cycle is present, and the per-stream file counts match across the portal, AWS, Azure and GCS through 2026-10-21 06z. **"2-hour latency" is relative to the 0.25° data, not to the model run.** ECMWF's own page says so, but the 2025 announcement is easy to misread. **ECMWF's page says the 0.1° tier carries extra fields for Forecast in a Box and limited-area model initialisation. The live data does not.** Full index comparisons find identical inventories in both tiers, with no model-level fields.
 
-### RRFSv1 and REFS — operational November 3, 2026 (12 UTC)
-NOAA's next-generation convection-allowing system for North America went operational on schedule with the 12 UTC cycle. The legacy NAM, NAM Nest, HREF, SREF and HiresW (all domains except Guam) were retired on the same cycle; see *Recent retirements* below. November 3 was the fifth target date, and the first one held. The notices last changed on October 15, when SCN 26-48 was updated to AAF. That was a content-only update that left the date alone: it replaced the precipitation-type diagnosis, removed the `FRZR`/`FROZR` accumulations, changed three REFS products and added the fire-weather nest location file. SCN 26-47 stayed at AAC. No postponement notice was issued, and SCN 26-100 (issued 15:05 UTC on November 3, about the EMC verification graphics) describes the implementation as taking effect that day. **The model output is unchanged across the cutover, but the distribution paths are not**; see the November 3 item under *Format and distribution changes*. **See [UFS.md](./UFS.md) for the full UFS context.**
-- **Entries:** [RRFS](./models/nwp_models/regional/usa/rrfs.md) · [REFS](./models/ensemble_models/regional/usa/refs.md)
-- **Authority:** [NWS SCN 26-48 AAF](https://www.weather.gov/media/notification/pdf_2026/scn26-048_Updated_RRFS_and_REFS_Implementation.aaf.pdf) (RRFS/REFS implementation; October 15, 2026) + companion [SCN 26-47 AAC](https://www.weather.gov/media/notification/pdf_2026/scn26-47_Updated_Retirement_of_NAM_SREF_HREF_HiresW_NAM_MOS_aac.pdf) (terminations; October 2, 2026). SCN 26-48 was originally issued May 12, 2026 and updated July 6, August 24, September 9, October 2 and October 15, 2026.
-- **Verification note:** Implementation confirmed from the live data on 2026-11-03:
-  - Every RRFS hourly cycle on November 3 is present under `/rrfs/prod/`.
-  - The 12 UTC synoptic cycle carries the full set of 947 GRIB2 files, 947 sidecars and 2 BUFR files, the same file names as the 12 UTC cycle of November 2.
-  - The five members (488 GRIB2 files each) and the 1,740-file REFS `ensprod` set are complete.
-  - The `.idx` record inventories of every RRFS, member and REFS file family checked are identical before and after the cutover.
-  - So are the GRIB2 identification keys: `productionStatusOfProcessedData` 0, and `generatingProcessIdentifier` 134 for deterministic RRFS and 136 for members and REFS.
-
-  Date history: early 2026 (PNS 25-41), then August 31, October 6 (AAB, July 6), October 14 (AAD, September 9) and November 3 (AAE, October 2). The August 24 update (AAC) did not change the date. No update gave a reason for a move.
+### STOFS-3D-Pacific SHEF bulletin units corrected — November 2, 2026 (12 UTC)
+SCN 26-98 corrected the units of the STOFS-3D-Pacific SHEF bulletins to feet above MLLW from the 12 UTC cycle of November 2, 2026. Pacific SHEF bulletins from before that date carry the same header but different values. STOFS-3D-Pacific itself went operational with STOFS v3.1 on August 17, 2026; see the entry for that upgrade.
+- **Entry:** [STOFS-3D-Pacific](./models/storm_surge_models/regional/usa/stofs-3d-pacific.md)
+- **Authority:** [NWS SCN 26-98](https://www.weather.gov/media/notification/pdf_2026/scn26-98_STOFS_SHEF__bug_fix.pdf) (November 2, 2026)
 
 ### HYSPLIT 9.1 — RRFS coupling live (RRFS inputs present from November 2, 12 UTC)
 NOAA's operational HYSPLIT transport and dispersion system is now coupled to RRFS, and the **NAM and HREF couplings are retired**. HYSPLIT 9.0 → 9.1 adds RRFS-derived ARL-packed meteorological input files for the 00/06/12/18 UTC cycles:
@@ -94,19 +70,18 @@ It removes the full `hysplit.tCCz.nam*` set and the regional-ensemble inputs `hy
     So Alaska is carried only through `rrfsfHH` and the archive file, as the filename lines said.
   - The SCN's closing line, that Alaska and Hawaii "will continue using CMAQ v4", still reads as carried-over boilerplate. CMAQ belongs to the [AQM](./models/air_quality_models/regional/usa/aqm.md) component, and HYSPLIT-Dust is CONUS-only regardless.
 
-### NWPS v1.5 — operational November 9, 2026 (12 UTC)
-NOAA's Nearshore Wave Prediction System, the on-demand SWAN runs for 36 NWS coastal forecast offices, moved to v1.5.
-- **Hazard guidance:** probabilistic rip current and wave runup guidance (text files plus nine hazard fields in the CG1 GRIB2) extended to 11 more offices: LOX, MTR, EKA, MFR, PQR, SEW, SGX, BRO, LCH, LIX, CRP.
-- **Meshes:** 12 offices moved to unstructured meshes. For nine offices the separate nested-grid runs and nested spectra were dropped in favour of interpolation from the mesh.
-- **Nested grids:** Eureka gained a Humboldt Bay grid, and the Grays Harbor nest moved from Portland OR to Seattle.
-- **File names:** all files renamed to all-lowercase NCO-standard names (e.g. `nwps.tCCz.cg1.<wfo>.grib2`, formerly `<wfo>_nwps_CG1_YYYYMMDD_CC00.grib2`), and the forcing staging directory renamed from `estofs` to `stofs`.
-- **Entry:** [NWPS](./models/wave_models/regional/usa/nwps.md) (new)
-- **Authority:** [NWS SCN 26-91](https://www.weather.gov/media/notification/pdf_2026/scn26-91_nwps_1.5.0.pdf)
-- **Verification note:** Confirmed on NOMADS on 2026-11-19.
-  - **Rollout:** all 11 new offices publish rip and runup files and the new grids exist. 27 offices now have runup and 31 rip probability.
-  - **Feeds closed:** the parallel feed `nwps/para/` returns HTTP 403, and the polar.ncep.noaa.gov development feed is gone.
-  - **Naming discrepancy:** the tracking-file name differs from the SCN (`cg0_trkng`, not `cg0.trkng`).
-  - **No cloud archive:** NWPS has no cloud archive; NOMADS keeps about five days.
+### RRFSv1 and REFS — operational November 3, 2026 (12 UTC)
+NOAA's next-generation convection-allowing system for North America went operational on schedule with the 12 UTC cycle. The legacy NAM, NAM Nest, HREF, SREF and HiresW (all domains except Guam) were retired on the same cycle; see *Recent retirements* below. November 3 was the fifth target date, and the first one held. The notices last changed on October 15, when SCN 26-48 was updated to AAF. That was a content-only update that left the date alone: it replaced the precipitation-type diagnosis, removed the `FRZR`/`FROZR` accumulations, changed three REFS products and added the fire-weather nest location file. SCN 26-47 stayed at AAC. No postponement notice was issued, and SCN 26-100 (issued 15:05 UTC on November 3, about the EMC verification graphics) describes the implementation as taking effect that day. **The model output is unchanged across the cutover, but the distribution paths are not**; see the November 3 item under *Format and distribution changes*. **See [UFS.md](./UFS.md) for the full UFS context.**
+- **Entries:** [RRFS](./models/nwp_models/regional/usa/rrfs.md) · [REFS](./models/ensemble_models/regional/usa/refs.md)
+- **Authority:** [NWS SCN 26-48 AAF](https://www.weather.gov/media/notification/pdf_2026/scn26-048_Updated_RRFS_and_REFS_Implementation.aaf.pdf) (RRFS/REFS implementation; October 15, 2026) + companion [SCN 26-47 AAC](https://www.weather.gov/media/notification/pdf_2026/scn26-47_Updated_Retirement_of_NAM_SREF_HREF_HiresW_NAM_MOS_aac.pdf) (terminations; October 2, 2026). SCN 26-48 was originally issued May 12, 2026 and updated July 6, August 24, September 9, October 2 and October 15, 2026.
+- **Verification note:** Implementation confirmed from the live data on 2026-11-03:
+  - Every RRFS hourly cycle on November 3 is present under `/rrfs/prod/`.
+  - The 12 UTC synoptic cycle carries the full set of 947 GRIB2 files, 947 sidecars and 2 BUFR files, the same file names as the 12 UTC cycle of November 2.
+  - The five members (488 GRIB2 files each) and the 1,740-file REFS `ensprod` set are complete.
+  - The `.idx` record inventories of every RRFS, member and REFS file family checked are identical before and after the cutover.
+  - So are the GRIB2 identification keys: `productionStatusOfProcessedData` 0, and `generatingProcessIdentifier` 134 for deterministic RRFS and 136 for members and REFS.
+
+  Date history: early 2026 (PNS 25-41), then August 31, October 6 (AAB, July 6), October 14 (AAD, September 9) and November 3 (AAE, October 2). The August 24 update (AAC) did not change the date. No update gave a reason for a move.
 
 ### NBM v5.1 — operational November 3, 2026 (12 UTC)
 The National Blend of Models moved to v5.1 on the RRFS/REFS cutover cycle. The release brings [RRFS](./models/nwp_models/regional/usa/rrfs.md) and the five RRFS ensemble members (labelled REFS) in as inputs, and drops the retired NAM (parent and nest) and the three HiResW members on the CONUS, Alaska, Hawaii and Puerto Rico domains. The formal notice, SCN 26-89, gives the change no version number; **the v5.1 label comes from MDL's NBM Versions page.** The planning decks had expected it as an interim "v5.0.1". Per MDL's v5.1 briefing:
@@ -143,16 +118,19 @@ What users gain on the 1 km feeds: a grid 2.5× finer (1300 × 945 points, again
 - **Authority:** GeoSphere Austria news, [A more powerful forecasting system for the Alps-Adriatic region](https://www.geosphere.at/en/news-and-events/news/geosphere-austria-a-more-powerful-forecasting-system-for-the-alps-adriatic-region) (September 22, 2026); shutdown notices on the Data Hub landing pages for [nwp-v2-1h-1km](https://data.hub.geosphere.at/dataset/nwp-v2-1h-1km) and [ensemble-v2-1h-1km](https://data.hub.geosphere.at/dataset/ensemble-v2-1h-1km) ("older versions of this dataset will be shut down on 4 November 2026")
 - **Verification note:** Shutdown confirmed on 2026-11-04 from the live data. Legacy files exist up to the runs above and none after them, and the 1 km feeds carried every run from 06 UTC onward. At the time of checking, the final legacy runs were still downloadable and the Dataset API still listed both v1 datasets, but frozen. The two interpolated 2.5 km datasets already return 404 from the API. **The June swap was never announced on the legacy pages**, which kept describing the old AROME and C-LAEF models until they were deprecated. It was found from the successor-DOI chain between datasets and confirmed by comparing v1 and v2 forecasts for the same run, which agreed to within 1 °C out to +53 h. The 1 km grid, variable sets and ensemble member files were re-verified from the 2026-11-04 runs.
 
-### CAMS European air quality forecasts — upgrade U11, live from November 25, 2026
-The CAMS regional multi-model ensemble (11 models plus the ENSEMBLE median) moved to upgrade U11. Changes:
-- **New anthropogenic emissions:** CAMS_REG v9.1 for reference year 2025, with CAMS-REG-TEMPO v6.1 temporal profiles.
-- **Two new output levels:** 20 m and 8000 m, making 12 in total.
-- **Hazel pollen added**, the seventh pollen type.
-- **Deposition fluxes added:** wet and dry deposition of oxidised sulphur, oxidised nitrogen and reduced nitrogen, surface only.
-- **Surface definition changed:** gas conversion now uses standard temperature and pressure (293 K, 1013 hPa), while aerosols use local conditions. Surface gas concentrations are therefore not strictly homogeneous across the date.
-- **Entry:** [CAMS Regional](./models/air_quality_models/regional/eu/cams-regional.md)
-- **Authority:** ECMWF Confluence, [CAMS Regional: European air quality analysis and forecast data documentation](https://confluence.ecmwf.int/display/CKB/CAMS+Regional%3A+European+air+quality+analysis+and+forecast+data+documentation) (upgrade table, "U11 — November 2026"; no day given)
-- **Verification note:** The start date comes from the live ADS request constraints, checked 2026-11-29. The 20 m and 8000 m levels, hazel pollen and the deposition variables are all offered from the **2026-11-25** forecast onward and for no earlier date. The previous upgrade, U10b (May 2026, adaptation to IFS/CAMS Cycle 50r1), is older than this page's three-month window and is recorded in the entry.
+### NWPS v1.5 — operational November 9, 2026 (12 UTC)
+NOAA's Nearshore Wave Prediction System, the on-demand SWAN runs for 36 NWS coastal forecast offices, moved to v1.5.
+- **Hazard guidance:** probabilistic rip current and wave runup guidance (text files plus nine hazard fields in the CG1 GRIB2) extended to 11 more offices: LOX, MTR, EKA, MFR, PQR, SEW, SGX, BRO, LCH, LIX, CRP.
+- **Meshes:** 12 offices moved to unstructured meshes. For nine offices the separate nested-grid runs and nested spectra were dropped in favour of interpolation from the mesh.
+- **Nested grids:** Eureka gained a Humboldt Bay grid, and the Grays Harbor nest moved from Portland OR to Seattle.
+- **File names:** all files renamed to all-lowercase NCO-standard names (e.g. `nwps.tCCz.cg1.<wfo>.grib2`, formerly `<wfo>_nwps_CG1_YYYYMMDD_CC00.grib2`), and the forcing staging directory renamed from `estofs` to `stofs`.
+- **Entry:** [NWPS](./models/wave_models/regional/usa/nwps.md) (new)
+- **Authority:** [NWS SCN 26-91](https://www.weather.gov/media/notification/pdf_2026/scn26-91_nwps_1.5.0.pdf)
+- **Verification note:** Confirmed on NOMADS on 2026-11-19.
+  - **Rollout:** all 11 new offices publish rip and runup files and the new grids exist. 27 offices now have runup and 31 rip probability.
+  - **Feeds closed:** the parallel feed `nwps/para/` returns HTTP 403, and the polar.ncep.noaa.gov development feed is gone.
+  - **Naming discrepancy:** the tracking-file name differs from the SCN (`cg0_trkng`, not `cg0.trkng`).
+  - **No cloud archive:** NWPS has no cloud archive; NOMADS keeps about five days.
 
 ### CEMS Fire Seasonal — updates suspended from November 16, 2026
 Updates to the GEFF seasonal fire danger dataset on the CEMS Early Warning Data Store stopped on November 16, 2026, "until further notice", while ECMWF restructures the MARS archive behind its Global Wildfire datasets. The latest initialisation available is **2026-10-01**. The 2026-11-01 start, normally published on December 5, will not appear until the work finishes. The companion ERA5-driven `cems-fire-historical-v1` dataset, normally updated daily, also stopped, at 2026-11-14.
@@ -167,15 +145,54 @@ Data values are stated to be identical, but **GRIB keys change**. In ECMWF's sam
 - **Authority:** EWDS dataset notice of November 12, 2026, shown on the dataset page and returned with every API request; ECMWF Confluence, [Upgrade of the Global Wildfire Mars structure](https://confluence.ecmwf.int/spaces/CEMS/pages/738062330/Upgrade+of+the+Global+Wildfire+Mars+structure)
 - **Verification note:** Checked 2026-11-29. The seasonal catalogue was last updated on 2026-11-05 and runs to the 2026-10-01 start, and the historical catalogue was last updated on 2026-11-16 and runs to 2026-11-14. Files retrieved on 2026-11-29 still carry the old keys (`expver` `0001`, `origin` `ecmf_od`).
 
-### GFSv17 — moved to late 2027
-NOAA's coupled GFS/GDAS v17 upgrade is no longer planned for October 2026. The updated PNS 26-29 (AAA, October 28, 2026) ties the implementation to the move of NWS high-performance computing operations to the commercial cloud, **now anticipated in late 2027**. The science package is unchanged in outline:
-- C1152 (~9 km) FV3 atmosphere, up from C768
-- MOM6 ocean, CICE6 sea ice and WAVEWATCH III waves, coupled through CMEPS
-- JEDI-based assimilation for ocean, sea ice and snow
+### CAMS European air quality forecasts — upgrade U11, live from November 25, 2026
+The CAMS regional multi-model ensemble (11 models plus the ENSEMBLE median) moved to upgrade U11. Changes:
+- **New anthropogenic emissions:** CAMS_REG v9.1 for reference year 2025, with CAMS-REG-TEMPO v6.1 temporal profiles.
+- **Two new output levels:** 20 m and 8000 m, making 12 in total.
+- **Hazel pollen added**, the seventh pollen type.
+- **Deposition fluxes added:** wet and dry deposition of oxidised sulphur, oxidised nitrogen and reduced nitrogen, surface only.
+- **Surface definition changed:** gas conversion now uses standard temperature and pressure (293 K, 1013 hPa), while aerosols use local conditions. Surface gas concentrations are therefore not strictly homogeneous across the date.
+- **Entry:** [CAMS Regional](./models/air_quality_models/regional/eu/cams-regional.md)
+- **Authority:** ECMWF Confluence, [CAMS Regional: European air quality analysis and forecast data documentation](https://confluence.ecmwf.int/display/CKB/CAMS+Regional%3A+European+air+quality+analysis+and+forecast+data+documentation) (upgrade table, "U11 — November 2026"; no day given)
+- **Verification note:** The start date comes from the live ADS request constraints, checked 2026-11-29. The 20 m and 8000 m levels, hazel pollen and the deposition variables are all offered from the **2026-11-25** forecast onward and for no earlier date. The previous upgrade, U10b (May 2026, adaptation to IFS/CAMS Cycle 50r1), is older than this page's three-month window and is recorded in the entry.
 
-There is no SCN yet. **See [UFS.md](./UFS.md).**
-- **Entries:** [GFS](./models/nwp_models/global/usa/gfs.md) · [GEFS](./models/ensemble_models/global/usa/gefs.md)
-- **Authority:** [NWS PNS 26-29 AAA](https://www.weather.gov/media/notification/pdf_2026/pns26-29_Updated_Science_for_GFSv17_aaa.pdf) (October 28, 2026); original [PNS 26-29](https://www.weather.gov/media/notification/pdf_2026/pns26-29_Science_for_GFSv17.pdf) (April 15, 2026)
+### DWD ICON Open Data — legacy download trees end after November 30, 2026
+DWD's old flat download trees for ICON, ICON-EU, ICON-D2, ICON-EPS, ICON-EU-EPS and ICON-D2-EPS stop after **November 30, 2026**. From then on these models are available only under the new `/weather/nwp/v1/m/` URL scheme, on the native triangular grid. The **regular lat–lon products for ICON-EU (0.0625°) and ICON-D2 (0.02°) end with the old trees**, and DWD has announced no replacement. Visibility (`VIS`) is withdrawn from all ICON open data, and `/weather/lib/cdo/` (grid files and prebuilt CDO weights) is deleted on the same date. See *Format and distribution changes* for the full breakdown.
+- **Entries:** [ICON Global](./models/nwp_models/global/germany/icon-global.md) · [ICON-EU](./models/nwp_models/regional/germany/icon-eu.md) · [ICON-D2](./models/nwp_models/regional/germany/icon-d2.md) · [ICON-EPS](./models/ensemble_models/global/de/icon-eps.md) · [ICON-EU-EPS](./models/ensemble_models/regional/de/icon-eu-eps.md) · [ICON-D2-EPS](./models/ensemble_models/regional/de/icon-d2-eps.md); also [ICON-D2-RUC](./models/nwp_models/regional/germany/icon-d2-ruc.md) · [ICON-D2-RUC-EPS](./models/ensemble_models/regional/de/icon-d2-ruc-eps.md) · [ICON-ART-EU](./models/air_quality_models/regional/germany/icon-art-eu.md) (VIS removal only)
+- **Authority:** DWD Open Data newsletter, [2 September 2026](https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html)
+
+### ICON-CH1-EPS, ICON-CH2-EPS and KENDA-CH1 (MeteoSwiss) — operational December 2, 2026 (12 UTC)
+MeteoSwiss upgrades its ICON model system as a single package: KENDA-CH1 from the 10 UTC analysis cycle, and both forecast ensembles from the 12 UTC run. The headline change is **direct assimilation of 3-D reflectivity volume scans** from the five Swiss C-band radars, with latent heat nudging kept alongside. Other changes:
+- a dedicated bulk **urban parameterisation**;
+- recalibrated subgrid-scale orography to reduce 10 m wind underestimation in the Alps;
+- turbulence, trace-gas, Rayleigh-damping and snow changes.
+
+Two **diagnostics change definition**, so their series are not homogeneous across the date:
+- **`VMAX_10M` gusts:** now computed from a 10-minute mean 10 m wind, with a limiter when the wind is strong.
+- **`VIS` night visibility:** the conversion factor is recalibrated, lowering diagnosed night visibility below 500 m.
+
+No parameters are added or removed, and the encoding is unchanged. The one output change is the `localNumberOfExperiment` GRIB key (641 for ICON-CH1-EPS, 743 for ICON-CH2-EPS, 821 for KENDA-CH1), which can be used to tell the configurations apart. The notice calls it new, but the key was already in the files with the value 1. No user action is required. The precipitation-type diagnostic (PTYPE) that the COSMO GM 2026 report had listed for this release is not in the notice.
+- **Entry:** [ICON-CH-EPS](./models/nwp_models/regional/switzerland/icon-ch-eps.md)
+- **Authority:** MeteoSwiss [ICON Info, 2 December 2026](https://opendatadocs.meteoswiss.ch/assets/files/2026-12-02%20ICON-Info-d599b4df5be92abc440457a463ef4192.pdf), listed under "Upcoming changes" on the [ICON-CH1/2-EPS changelog page](https://opendatadocs.meteoswiss.ch/e-forecast-data/e2-e3-numerical-weather-forecasting-model-changelog). ICON commit `5248980f`.
+- **Verification note:** Confirmed on time from the live data on 2026-12-02, by decoding the control `T_2M` files from the STAC API:
+  - **ICON-CH1-EPS:** `localNumberOfExperiment` is 1 in the 06 and 09 UTC runs and 641 from 12 UTC.
+  - **ICON-CH2-EPS:** 1 at 06 UTC and 743 at 12 UTC.
+  - **KENDA-CH1:** 1 at 09 UTC and 821 from 10 UTC.
+  - **Reading the key:** it sits in GRIB2 section 2, local definition 253 for the forecasts and 254 for KENDA. Because the centre is `lssw`, stock ecCodes does not decode it and needs the COSMO definitions. Without them, read bytes 18–19 of section 2 as a big-endian integer.
+  - **Not checked:** whether the parameter set is unchanged.
+
+### GloFAS v5.0 — scheduled for December 10, 2026
+The Global Flood Awareness System moves from v4.5 to v5.0. Model changes:
+- **Hydrological model:** open-source LISFLOOD v5.0.0.
+- **Inputs:** revised 0.05° input maps, including soil hydraulic properties, and updated lake and reservoir inputs.
+- **Calibration:** recalibrated at **5,378** in-situ gauging stations, up from 1,995 at v4.0.
+- **Thresholds:** new return-period thresholds based on a 1979–2025 climatology. ECMWF's technical table gives 1980–2025, without explaining the difference.
+- **Unchanged:** the grid stays at 0.05°.
+
+v5.0 has run pre-operationally on the GloFAS Stage Platform (registration required) since the 00 UTC run of November 12, 2026, and the v5 reanalysis is already available as `version_5_0` in `cems-glofas-historical`. **The EWDS datasets change on release day, and existing API requests may break** — see *Format and distribution changes*. EFAS, which has its own version series (v5.6 since February 2026), is not affected.
+- **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
+- **Authority:** EWDS dataset notices of November 26, 2026 (give the December 10 date); ECMWF Confluence, [Pre-operational GloFAS release v5](https://confluence.ecmwf.int/spaces/CEMS/pages/554157279/Pre-operational+GloFAS+release+v5) (stage release; operational "Q4 2026")
+- **Verification note:** Not yet verified in live data. As of 2026-11-29 the forecast and seasonal datasets still serve v4.5 and offer only `operational`, `version_2_x` and `version_3_1`. After the cutover, check the new system-version value, the renamed variables and the GRIB encoding, and re-verify both entries.
 
 ### HARMONIE-AROME Cy43 → Cy46 (KNMI / UWC-West) — postponed to mid-January 2027
 UWC-West's shared HARMONIE-AROME configuration moves from Cycle 43 to Cycle 46. **KNMI
@@ -210,38 +227,26 @@ the test streams; the existing entries will be revised at cutover.
   updated SPP settings and a new, larger IG domain as outstanding tasks, so the EPS entries
   may need geometry changes beyond the encoding switch.
 
-### DWD ICON Open Data — legacy download trees end after November 30, 2026
-DWD's old flat download trees for ICON, ICON-EU, ICON-D2, ICON-EPS, ICON-EU-EPS and ICON-D2-EPS stop after **November 30, 2026**. From then on these models are available only under the new `/weather/nwp/v1/m/` URL scheme, on the native triangular grid. The **regular lat–lon products for ICON-EU (0.0625°) and ICON-D2 (0.02°) end with the old trees**, and DWD has announced no replacement. Visibility (`VIS`) is withdrawn from all ICON open data, and `/weather/lib/cdo/` (grid files and prebuilt CDO weights) is deleted on the same date. See *Format and distribution changes* for the full breakdown.
-- **Entries:** [ICON Global](./models/nwp_models/global/germany/icon-global.md) · [ICON-EU](./models/nwp_models/regional/germany/icon-eu.md) · [ICON-D2](./models/nwp_models/regional/germany/icon-d2.md) · [ICON-EPS](./models/ensemble_models/global/de/icon-eps.md) · [ICON-EU-EPS](./models/ensemble_models/regional/de/icon-eu-eps.md) · [ICON-D2-EPS](./models/ensemble_models/regional/de/icon-d2-eps.md); also [ICON-D2-RUC](./models/nwp_models/regional/germany/icon-d2-ruc.md) · [ICON-D2-RUC-EPS](./models/ensemble_models/regional/de/icon-d2-ruc-eps.md) · [ICON-ART-EU](./models/air_quality_models/regional/germany/icon-art-eu.md) (VIS removal only)
-- **Authority:** DWD Open Data newsletter, [2 September 2026](https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html)
+### GFSv17 — moved to late 2027
+NOAA's coupled GFS/GDAS v17 upgrade is no longer planned for October 2026. The updated PNS 26-29 (AAA, October 28, 2026) ties the implementation to the move of NWS high-performance computing operations to the commercial cloud, **now anticipated in late 2027**. The science package is unchanged in outline:
+- C1152 (~9 km) FV3 atmosphere, up from C768
+- MOM6 ocean, CICE6 sea ice and WAVEWATCH III waves, coupled through CMEPS
+- JEDI-based assimilation for ocean, sea ice and snow
 
-### ICON-CH1-EPS, ICON-CH2-EPS and KENDA-CH1 (MeteoSwiss) — upgrade scheduled for December 2, 2026 (12 UTC)
-MeteoSwiss upgrades its ICON model system as a single package: KENDA-CH1 from the 10 UTC analysis cycle, and both forecast ensembles from the 12 UTC run. The headline change is **direct assimilation of 3-D reflectivity volume scans** from the five Swiss C-band radars, with latent heat nudging kept alongside. Other changes:
-- a dedicated bulk **urban parameterisation**;
-- recalibrated subgrid-scale orography to reduce 10 m wind underestimation in the Alps;
-- turbulence, trace-gas, Rayleigh-damping and snow changes.
+There is no SCN yet. **See [UFS.md](./UFS.md).**
+- **Entries:** [GFS](./models/nwp_models/global/usa/gfs.md) · [GEFS](./models/ensemble_models/global/usa/gefs.md)
+- **Authority:** [NWS PNS 26-29 AAA](https://www.weather.gov/media/notification/pdf_2026/pns26-29_Updated_Science_for_GFSv17_aaa.pdf) (October 28, 2026); original [PNS 26-29](https://www.weather.gov/media/notification/pdf_2026/pns26-29_Science_for_GFSv17.pdf) (April 15, 2026)
 
-Two **diagnostics change definition**, so their series are not homogeneous across the date:
-- **`VMAX_10M` gusts:** now computed from a 10-minute mean 10 m wind, with a limiter when the wind is strong.
-- **`VIS` night visibility:** the conversion factor is recalibrated, lowering diagnosed night visibility below 500 m.
+### NBM winter-guidance and Southwest Pacific package — planned, unnumbered, no formal schedule
+The next planned NBM methodology release. Its planned scope:
+- 12-hour winter products
+- fixes for "blocky" percentile and precipitation-type (ptype) fields
+- remaining post-v5.0 winter-weather guidance work
+- a new Southwest Pacific domain, a coverage expansion rather than a methodology change
 
-No parameters are added or removed, and the encoding is unchanged. The one output change is a new `localNumberOfExperiment` GRIB key (641 for ICON-CH1-EPS, 743 for ICON-CH2-EPS, 821 for KENDA-CH1), which can be used to tell the configurations apart. No user action is required. The precipitation-type diagnostic (PTYPE) that the COSMO GM 2026 report had listed for this release is not in the notice.
-- **Entry:** [ICON-CH-EPS](./models/nwp_models/regional/switzerland/icon-ch-eps.md)
-- **Authority:** MeteoSwiss [ICON Info, 2 December 2026](https://opendatadocs.meteoswiss.ch/assets/files/2026-12-02%20ICON-Info-d599b4df5be92abc440457a463ef4192.pdf), listed under "Upcoming changes" on the [ICON-CH1/2-EPS changelog page](https://opendatadocs.meteoswiss.ch/e-forecast-data/e2-e3-numerical-weather-forecasting-model-changelog). ICON commit `5248980f`.
-- **Verification note:** Not yet verified in live data. After the cutover, check that `localNumberOfExperiment` appears in the 12 UTC files. Note that 24-hour retention means the last pre-upgrade files will be gone by December 3.
-
-### GloFAS v5.0 — scheduled for December 10, 2026
-The Global Flood Awareness System moves from v4.5 to v5.0. Model changes:
-- **Hydrological model:** open-source LISFLOOD v5.0.0.
-- **Inputs:** revised 0.05° input maps, including soil hydraulic properties, and updated lake and reservoir inputs.
-- **Calibration:** recalibrated at **5,378** in-situ gauging stations, up from 1,995 at v4.0.
-- **Thresholds:** new return-period thresholds based on a 1979–2025 climatology. ECMWF's technical table gives 1980–2025, without explaining the difference.
-- **Unchanged:** the grid stays at 0.05°.
-
-v5.0 has run pre-operationally on the GloFAS Stage Platform (registration required) since the 00 UTC run of November 12, 2026, and the v5 reanalysis is already available as `version_5_0` in `cems-glofas-historical`. **The EWDS datasets change on release day, and existing API requests may break** — see *Format and distribution changes*. EFAS, which has its own version series (v5.6 since February 2026), is not affected.
-- **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
-- **Authority:** EWDS dataset notices of November 26, 2026 (give the December 10 date); ECMWF Confluence, [Pre-operational GloFAS release v5](https://confluence.ecmwf.int/spaces/CEMS/pages/554157279/Pre-operational+GloFAS+release+v5) (stage release; operational "Q4 2026")
-- **Verification note:** Not yet verified in live data. As of 2026-11-29 the forecast and seasonal datasets still serve v4.5 and offer only `operational`, `version_2_x` and `version_3_1`. After the cutover, check the new system-version value, the renamed variables and the GRIB encoding, and re-verify both entries.
+**The early-2026 decks called this package "v5.1", but that number has since gone to the RRFS/REFS input release of November 3, 2026** (see the NBM v5.1 item above), so the package currently has no version label. No NWS Service Change Notice or PNS has been issued and it does not appear on the NBM versions page. This is a planning signal only, and no implementation date is recorded here until a formal notice is issued.
+- **Entry:** [NBM](./models/nwp_models/regional/usa/nbm.md#planned-future-versions)
+- **Source:** NBM user webinar (April 15, 2026) and WPC/HMT "NBMv5 Winter Overview" (February 10, 2026) — presentation decks, not authoritative notices
 
 ---
 
@@ -311,56 +316,6 @@ Experimental kilometric-scale (~1 km) deterministic NWP system covering Southern
 
 ## Format and distribution changes
 
-### GeoSphere Austria — v1 (2.5 km) to v2 (1 km) endpoint migration, November 4, 2026
-Anyone still pulling `nwp-v1-1h-2500m` or `ensemble-v1-1h-2500m` must move to `nwp-v2-1h-1km` and `ensemble-v2-1h-1km`. This is not a drop-in path change. Per GeoSphere's migration help document and the files themselves:
-- **Short names changed** to GRIB/ECMWF style, for example `2t`, `10u`, `tp`, `msl` (deterministic) and `2t_p50` (ensemble), instead of `t2m`, `u10m`, `rr_acc` and `t2m_p50`. Some **units** changed too, so read them from the metadata.
-- **Precipitation, sunshine and radiation are de-accumulated only.** The accumulated fields are gone.
-- **Raw files are ordered north-to-south** instead of south-to-north.
-- **Fields are float32 with gzip compression** instead of scaled 16-bit integers. A deterministic or member file is now about 9.2 GB per run, and a statistics file about 7.2 GB.
-- **New grid and pressure levels:** the grid is 1300 × 945 at 0.0135° × 0.009° (it was 594 × 492 at 0.028° × 0.018°). Pressure-level output covers **11 levels, 1000–300 hPa**, against 23 levels to 100 hPa before.
-- **Ensemble files:** each run now has `ensemble_stats_<run>.nc` (P10/P50/P90) plus `ensemble_mem00`–`ensemble_mem16`. `mem00` is byte-identical to the deterministic file for the same run. The Dataset API serves only the statistics.
-- **Code lists** for `pt` (precipitation type) and `sy` (weather symbol) are documented only in the help PDF and the NetCDF attributes.
-- **Quirk:** the `spatial_resolution` global attribute still reads `0.028` in the 1 km files. Use the coordinate arrays instead.
-- **Entries:** [C-LAEF AlpeAdria deterministic](./models/nwp_models/regional/austria/c-laef-alpeadria-deterministic.md) · [C-LAEF AlpeAdria](./models/ensemble_models/regional/austria/c-laef-alpeadria.md)
-- **Authority:** GeoSphere Austria, [migration help document (German)](https://public.hub.geosphere.at/public/resources/misc/Hilfestellung_DE.pdf); file contents verified on 2026-10-03 and re-checked on 2026-11-04
-
-### RRFS and REFS — parallel feed becomes production, November 3, 2026
-The model output did not change at implementation. File names, the per-cycle file sets, record inventories and GRIB2 encoding are identical before and after. **The distribution changed in four ways**, all verified on 2026-11-03:
-
-- **NOMADS `para/` is gone, about ten hours before the cutover.**
-  - `/pub/data/nccf/com/rrfs/para/` and `/refs/para/` no longer exist.
-  - `/rrfs/prod/` was created at 01:49 UTC and `/refs/prod/` at 02:05 UTC on November 3. Both already held the November 2 dates, so the parallel tree was moved rather than restarted.
-  - Code still polling `para/` lost the 00 and 06 UTC cycles of November 3, not just the post-implementation ones.
-  - Retention is unchanged at two days.
-- **The versioned paths are public.** `/rrfs/v1.0/` and `/refs/v1.0/` mirror `prod/` exactly, with identical listings and timestamps. Either works; `prod/` is the stable name across future version changes.
-- **The NODD bucket paused during the switch and has backfilled.** `s3://noaa-rrfs-ops-pds` stopped ingesting RRFS deterministic, member and fire-weather output partway through the 19 UTC cycle of November 2 (about 20:20 UTC). It resumed at 15:28 UTC on November 3, when it backfilled every missing cycle. The object counts are now complete.
-  - REFS kept flowing through the 00 and 06 UTC cycles.
-  - The REFS 12 UTC cycle arrived about three hours later than the day before (first object 17:07 UTC, against 14:04 UTC). On NOMADS the same cycle was only about 16 minutes later.
-  - For anything time-critical on cutover day, NOMADS was the reliable channel.
-- **The NOAAPORT parallel directories have stopped.** `/pub/data/nccf/com/para/noaaport/{rrfs,refs}/` carry nothing after the 06 UTC cycle of November 3, and no public production equivalent has been found: `/rrfs/prod/noaaport/` returns 403. Separately, PNS 26-63 is soliciting comments on retiring SBN/NOAAPort itself as early as August 31, 2027.
-
-One channel difference **predates the cutover but was not recorded until now**. Every NOMADS synoptic cycle carries a `bufrsnd.tCCz/` directory with **1,875 per-station BUFR files**. That is the exploded sounding layout the AWS prototype had and that the RRFS entry described as on neither channel. It is present on November 2, so it is not a cutover change; with two-day retention its start date cannot be recovered. The NODD bucket still carries only the tarball and `class1.bufr`.
-
-- **Entries:** [RRFS](./models/nwp_models/regional/usa/rrfs.md#data-availability) · [REFS](./models/ensemble_models/regional/usa/refs.md#data-availability)
-- **Authority:** Direct verification of NOMADS and `s3://noaa-rrfs-ops-pds` on 2026-11-03; [NWS PNS 26-63 AAA](https://www.weather.gov/media/notification/pdf_2026/pns26-63_Updated_NOAAPort_retire_feedback_aaa.pdf) (September 18, 2026)
-- **Verification note:** Unchanged across the cutover, comparing the 12 UTC cycles of November 2 and November 3:
-  - the deterministic file list (identical);
-  - the `.idx` inventories of `prslev`, `2dfld`, `2dfld … subh`, `2dfld_awipsubset`, fire-weather `2dfld`, both member families and eight REFS `ensprod` products;
-  - the GRIB2 identification keys of deterministic, member and REFS files.
-
-  The S3 pause was established from object `LastModified` times. The rewritten cycles carry the backfill timestamps, so `LastModified` on that bucket cannot be used to date when those cycles actually ran.
-
-### NBM COG stream stopped at the v5.1 cutover, November 3, 2026
-The Cloud-Optimized GeoTIFF NBM feed on AWS, `s3://noaa-nbm-pds/`, has written nothing since the implementation of NBM v5.1:
-- **Where it stops:** every domain under `blendv5.0/` (CONUS, Alaska, Hawaii, Puerto Rico, Guam, Oceanic) ends with the **11 UTC cycle of November 3**, the last v5.0 cycle. The global domain ends with its 00 UTC cycle that day.
-- **No v5.1 data:** a `blendv5.1/` prefix has no content.
-- **Not affected:** the GRIB2 bucket `s3://noaa-nbm-grib2-pds/` and NOMADS are current and unaffected.
-
-Earlier version changes each opened a new `blendvX.Y/` tree in this bucket (`blendv3.2/` through `blendv5.0/`), so a `blendv5.1/` tree is the likely successor. No notice mentions the COG stream. Whether it resumes, and whether the gap is backfilled, is unknown (TBD). Users of the COG products should switch to GRIB2 for now.
-- **Entry:** [NBM](./models/nwp_models/regional/usa/nbm.md#data-availability)
-- **Authority:** Direct listing of `s3://noaa-nbm-pds/`
-- **Verification note:** Checked twice on 2026-11-03, at about 22:00 and 22:18 UTC, with the same result. Re-check before treating the gap as permanent.
-
 ### RRFS ensemble members — dissemination began September 9, 2026
 The five RRFS ensemble members, previously produced but not distributed, are now public.
 SCN 26-48 AAD (September 9, 2026) documents them for the first time, and output appeared
@@ -416,6 +371,89 @@ f03–f48 and then 6-hourly to f60.
   question may not stay relevant for long: PNS 26-63 proposes retiring SBN/NOAAPort as early
   as August 31, 2027.
 
+### ECMWF Open Data — 0.1° tier and re-packing, October 20, 2026 (06 UTC)
+The summary is under *Imminent or recent changes*. These are the details that affect ingest code. All were verified against live files on 2026-10-20 and 2026-10-21.
+
+**New 0.1° IFS tier**
+- **Paths and names:** `[date]/[HH]z/ifs/0p1/[stream]/[date][HH]0000-[step]h-[stream]-[type]-[sfc|pl].grib2`. Each split file has its own `.index`. Soil fields are in `-sfc`. The wave streams have `-sfc` files only. Code that builds names from the 0.25° pattern (`...-[type].grib2`) finds no 0.1° files.
+- **Timing:** exactly 2 hours behind the 0.25° data at every cycle. `oper`/`wave` land at T+9h34m (00/12 UTC) and T+8h27m (06/18 UTC). `enfo` runs from T+9h40m to T+10h02m. `waef` is last, finishing at about T+10h05m.
+- **Volume:** about **5.8 TB/day** for the 0.1° tier, against about 2.1 TB/day for the whole 0.25° tree. The 0.1° `enfo` stream alone is about 5.3 TB/day, and `oper` about 124 GB/day.
+- **Mirror lag:** the 0.1° ensembles can take hours to finish copying to GCS and Azure. On 2026-10-21, GCS twice had none of a run's 49 `waef` files after the portal and AWS were complete. For the latest run, check the expected file count before reading from a mirror.
+- **Not included:** no tropical cyclone BUFR, and no AIFS.
+
+**Precision reduced across the 0.25° IFS tier and all AIFS streams**
+- Bits per value dropped on most fields, and the 0.1° tier uses the same values. On the `oper` +24 h file, 2026-10-20 00z vs 2026-10-21 00z:
+  - `2t`: 12 → 9 bits (quantisation step 0.03 → 0.25 K)
+  - `tp`: 16 → 12 bits (IFS 0.008 → 0.12 mm)
+  - `t` 500 hPa: 12 → 9 bits
+  - Wave `swh` and `mwp`: 16 → 10 bits (`swh` step about 0.02 mm → 1.6 cm)
+  - Unchanged: `msl` and `z` 500 hPa
+- The same reductions apply to AIFS. Step files shrank by about a third in the atmospheric streams and about a half in the wave streams. **Every 0.25° and AIFS archive splits at this run**, so anything differencing small quantities across the date mixes two quantisation regimes. ECMWF's 0.1° page mentions the 0.25° "bits-per-value reduction" as if it were already in place, but gives no date for it.
+
+**IFS parameters added**
+- `cp`, `lcc`, `mcc`, `hcc`, `tclw`, `tciw` and `tcrw` were added to `oper` and `enfo` in both tiers. `oper` now has 194 messages at step 0 (was 187) and 191 at other steps (was 184). `enfo` has 177 records per member (was 170). The wave and AIFS inventories are unchanged.
+
+**AIFS released per step**
+- Until the 2026-10-20 00z run, the whole AIFS run reached AWS within minutes. AIFS Single arrived at about T+5h23m–5h40m and AIFS ENS at about T+5h48m–6h05m.
+- From 06z, steps arrive about 1.8 minutes apart for Single and one minute apart for ENS:
+  - AIFS Single: T+5h45m to **T+7h34m**
+  - AIFS ENS: T+6h40m to **T+8h01m**, including the `-ep` files
+- The last files now arrive alongside the IFS 0.25° files. At 06/18 UTC, AIFS Single now finishes about an hour *after* IFS `oper`. Pollers that treat the first file as a complete run will find it incomplete for up to two hours.
+- **TBD:** on the 20 Oct 00z run the portal's `Last-Modified` stamps were already staggered per step while AWS held every file within minutes. The portal may always have released on this schedule, and only mirror arrival changed.
+
+- **Entries:** as in the summary item above
+- **Authority:** ECMWF Confluence, [what's new at 0.1°](https://confluence.ecmwf.int/spaces/DAC/pages/738041087/ECMWF+open+data+what+s+new+at+0.1%C2%B0). The re-packing, the added parameters and the AIFS release change are documented only by direct inspection of the files.
+
+### RRFS and REFS — parallel feed becomes production, November 3, 2026
+The model output did not change at implementation. File names, the per-cycle file sets, record inventories and GRIB2 encoding are identical before and after. **The distribution changed in four ways**, all verified on 2026-11-03:
+
+- **NOMADS `para/` is gone, about ten hours before the cutover.**
+  - `/pub/data/nccf/com/rrfs/para/` and `/refs/para/` no longer exist.
+  - `/rrfs/prod/` was created at 01:49 UTC and `/refs/prod/` at 02:05 UTC on November 3. Both already held the November 2 dates, so the parallel tree was moved rather than restarted.
+  - Code still polling `para/` lost the 00 and 06 UTC cycles of November 3, not just the post-implementation ones.
+  - Retention is unchanged at two days.
+- **The versioned paths are public.** `/rrfs/v1.0/` and `/refs/v1.0/` mirror `prod/` exactly, with identical listings and timestamps. Either works; `prod/` is the stable name across future version changes.
+- **The NODD bucket paused during the switch and has backfilled.** `s3://noaa-rrfs-ops-pds` stopped ingesting RRFS deterministic, member and fire-weather output partway through the 19 UTC cycle of November 2 (about 20:20 UTC). It resumed at 15:28 UTC on November 3, when it backfilled every missing cycle. The object counts are now complete.
+  - REFS kept flowing through the 00 and 06 UTC cycles.
+  - The REFS 12 UTC cycle arrived about three hours later than the day before (first object 17:07 UTC, against 14:04 UTC). On NOMADS the same cycle was only about 16 minutes later.
+  - For anything time-critical on cutover day, NOMADS was the reliable channel.
+- **The NOAAPORT parallel directories have stopped.** `/pub/data/nccf/com/para/noaaport/{rrfs,refs}/` carry nothing after the 06 UTC cycle of November 3, and no public production equivalent has been found: `/rrfs/prod/noaaport/` returns 403. Separately, PNS 26-63 is soliciting comments on retiring SBN/NOAAPort itself as early as August 31, 2027.
+
+One channel difference **predates the cutover but was not recorded until now**. Every NOMADS synoptic cycle carries a `bufrsnd.tCCz/` directory with **1,875 per-station BUFR files**. That is the exploded sounding layout the AWS prototype had and that the RRFS entry described as on neither channel. It is present on November 2, so it is not a cutover change; with two-day retention its start date cannot be recovered. The NODD bucket still carries only the tarball and `class1.bufr`.
+
+- **Entries:** [RRFS](./models/nwp_models/regional/usa/rrfs.md#data-availability) · [REFS](./models/ensemble_models/regional/usa/refs.md#data-availability)
+- **Authority:** Direct verification of NOMADS and `s3://noaa-rrfs-ops-pds` on 2026-11-03; [NWS PNS 26-63 AAA](https://www.weather.gov/media/notification/pdf_2026/pns26-63_Updated_NOAAPort_retire_feedback_aaa.pdf) (September 18, 2026)
+- **Verification note:** Unchanged across the cutover, comparing the 12 UTC cycles of November 2 and November 3:
+  - the deterministic file list (identical);
+  - the `.idx` inventories of `prslev`, `2dfld`, `2dfld … subh`, `2dfld_awipsubset`, fire-weather `2dfld`, both member families and eight REFS `ensprod` products;
+  - the GRIB2 identification keys of deterministic, member and REFS files.
+
+  The S3 pause was established from object `LastModified` times. The rewritten cycles carry the backfill timestamps, so `LastModified` on that bucket cannot be used to date when those cycles actually ran.
+
+### NBM COG stream stopped at the v5.1 cutover, November 3, 2026
+The Cloud-Optimized GeoTIFF NBM feed on AWS, `s3://noaa-nbm-pds/`, has written nothing since the implementation of NBM v5.1:
+- **Where it stops:** every domain under `blendv5.0/` (CONUS, Alaska, Hawaii, Puerto Rico, Guam, Oceanic) ends with the **11 UTC cycle of November 3**, the last v5.0 cycle. The global domain ends with its 00 UTC cycle that day.
+- **No v5.1 data:** a `blendv5.1/` prefix has no content.
+- **Not affected:** the GRIB2 bucket `s3://noaa-nbm-grib2-pds/` and NOMADS are current and unaffected.
+
+Earlier version changes each opened a new `blendvX.Y/` tree in this bucket (`blendv3.2/` through `blendv5.0/`), so a `blendv5.1/` tree is the likely successor. No notice mentions the COG stream. Whether it resumes, and whether the gap is backfilled, is unknown (TBD). Users of the COG products should switch to GRIB2 for now.
+- **Entry:** [NBM](./models/nwp_models/regional/usa/nbm.md#data-availability)
+- **Authority:** Direct listing of `s3://noaa-nbm-pds/`
+- **Verification note:** Checked twice on 2026-11-03, at about 22:00 and 22:18 UTC, with the same result. Re-check before treating the gap as permanent.
+
+### GeoSphere Austria — v1 (2.5 km) to v2 (1 km) endpoint migration, November 4, 2026
+Anyone still pulling `nwp-v1-1h-2500m` or `ensemble-v1-1h-2500m` must move to `nwp-v2-1h-1km` and `ensemble-v2-1h-1km`. This is not a drop-in path change. Per GeoSphere's migration help document and the files themselves:
+- **Short names changed** to GRIB/ECMWF style, for example `2t`, `10u`, `tp`, `msl` (deterministic) and `2t_p50` (ensemble), instead of `t2m`, `u10m`, `rr_acc` and `t2m_p50`. Some **units** changed too, so read them from the metadata.
+- **Precipitation, sunshine and radiation are de-accumulated only.** The accumulated fields are gone.
+- **Raw files are ordered north-to-south** instead of south-to-north.
+- **Fields are float32 with gzip compression** instead of scaled 16-bit integers. A deterministic or member file is now about 9.2 GB per run, and a statistics file about 7.2 GB.
+- **New grid and pressure levels:** the grid is 1300 × 945 at 0.0135° × 0.009° (it was 594 × 492 at 0.028° × 0.018°). Pressure-level output covers **11 levels, 1000–300 hPa**, against 23 levels to 100 hPa before.
+- **Ensemble files:** each run now has `ensemble_stats_<run>.nc` (P10/P50/P90) plus `ensemble_mem00`–`ensemble_mem16`. `mem00` is byte-identical to the deterministic file for the same run. The Dataset API serves only the statistics.
+- **Code lists** for `pt` (precipitation type) and `sy` (weather symbol) are documented only in the help PDF and the NetCDF attributes.
+- **Quirk:** the `spatial_resolution` global attribute still reads `0.028` in the 1 km files. Use the coordinate arrays instead.
+- **Entries:** [C-LAEF AlpeAdria deterministic](./models/nwp_models/regional/austria/c-laef-alpeadria-deterministic.md) · [C-LAEF AlpeAdria](./models/ensemble_models/regional/austria/c-laef-alpeadria.md)
+- **Authority:** GeoSphere Austria, [migration help document (German)](https://public.hub.geosphere.at/public/resources/misc/Hilfestellung_DE.pdf); file contents verified on 2026-10-03 and re-checked on 2026-11-04
+
 ### DWD ICON family — move to the `/weather/nwp/v1/` URL scheme (legacy trees end after November 30, 2026)
 DWD is moving its ICON Open Data onto the URL scheme it introduced in April 2025 for ICON-ART, ICON-D2-RUC and AICON. The v1 trees for ICON, ICON-EU, ICON-D2 and the three ensembles were running in parallel with the old ones by late August 2026 (ICON-EU's v1 directory was created August 21, ICON-D2-EPS's August 24). They are now the trees to build against, because the old ones stop after November 30, 2026.
 
@@ -456,39 +494,6 @@ On the same date DWD deletes **`https://opendata.dwd.de/weather/lib/cdo/`**, whi
 - **Entries:** [ICON-EU](./models/nwp_models/regional/germany/icon-eu.md) · [ICON-D2](./models/nwp_models/regional/germany/icon-d2.md) · [ICON-D2-EPS](./models/ensemble_models/regional/de/icon-d2-eps.md) · [ICON-D2-RUC](./models/nwp_models/regional/germany/icon-d2-ruc.md) · [ICON-D2-RUC-EPS](./models/ensemble_models/regional/de/icon-d2-ruc-eps.md) · [ICON-ART-EU](./models/air_quality_models/regional/germany/icon-art-eu.md) (VIS); [ICON Global](./models/nwp_models/global/germany/icon-global.md) · [ICON-EPS](./models/ensemble_models/global/de/icon-eps.md) · [ICON-ART](./models/air_quality_models/global/germany/icon-art.md) (lib/cdo)
 - **Authority:** DWD Open Data newsletter, [2 September 2026](https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html), which lists the six affected `VIS` paths explicitly
 
-### ECMWF Open Data — 0.1° tier and re-packing, October 20, 2026 (06 UTC)
-The summary is under *Imminent or recent changes*. These are the details that affect ingest code. All were verified against live files on 2026-10-20 and 2026-10-21.
-
-**New 0.1° IFS tier**
-- **Paths and names:** `[date]/[HH]z/ifs/0p1/[stream]/[date][HH]0000-[step]h-[stream]-[type]-[sfc|pl].grib2`. Each split file has its own `.index`. Soil fields are in `-sfc`. The wave streams have `-sfc` files only. Code that builds names from the 0.25° pattern (`...-[type].grib2`) finds no 0.1° files.
-- **Timing:** exactly 2 hours behind the 0.25° data at every cycle. `oper`/`wave` land at T+9h34m (00/12 UTC) and T+8h27m (06/18 UTC). `enfo` runs from T+9h40m to T+10h02m. `waef` is last, finishing at about T+10h05m.
-- **Volume:** about **5.8 TB/day** for the 0.1° tier, against about 2.1 TB/day for the whole 0.25° tree. The 0.1° `enfo` stream alone is about 5.3 TB/day, and `oper` about 124 GB/day.
-- **Mirror lag:** the 0.1° ensembles can take hours to finish copying to GCS and Azure. On 2026-10-21, GCS twice had none of a run's 49 `waef` files after the portal and AWS were complete. For the latest run, check the expected file count before reading from a mirror.
-- **Not included:** no tropical cyclone BUFR, and no AIFS.
-
-**Precision reduced across the 0.25° IFS tier and all AIFS streams**
-- Bits per value dropped on most fields, and the 0.1° tier uses the same values. On the `oper` +24 h file, 2026-10-20 00z vs 2026-10-21 00z:
-  - `2t`: 12 → 9 bits (quantisation step 0.03 → 0.25 K)
-  - `tp`: 16 → 12 bits (IFS 0.008 → 0.12 mm)
-  - `t` 500 hPa: 12 → 9 bits
-  - Wave `swh` and `mwp`: 16 → 10 bits (`swh` step about 0.02 mm → 1.6 cm)
-  - Unchanged: `msl` and `z` 500 hPa
-- The same reductions apply to AIFS. Step files shrank by about a third in the atmospheric streams and about a half in the wave streams. **Every 0.25° and AIFS archive splits at this run**, so anything differencing small quantities across the date mixes two quantisation regimes. ECMWF's 0.1° page mentions the 0.25° "bits-per-value reduction" as if it were already in place, but gives no date for it.
-
-**IFS parameters added**
-- `cp`, `lcc`, `mcc`, `hcc`, `tclw`, `tciw` and `tcrw` were added to `oper` and `enfo` in both tiers. `oper` now has 194 messages at step 0 (was 187) and 191 at other steps (was 184). `enfo` has 177 records per member (was 170). The wave and AIFS inventories are unchanged.
-
-**AIFS released per step**
-- Until the 2026-10-20 00z run, the whole AIFS run reached AWS within minutes. AIFS Single arrived at about T+5h23m–5h40m and AIFS ENS at about T+5h48m–6h05m.
-- From 06z, steps arrive about 1.8 minutes apart for Single and one minute apart for ENS:
-  - AIFS Single: T+5h45m to **T+7h34m**
-  - AIFS ENS: T+6h40m to **T+8h01m**, including the `-ep` files
-- The last files now arrive alongside the IFS 0.25° files. At 06/18 UTC, AIFS Single now finishes about an hour *after* IFS `oper`. Pollers that treat the first file as a complete run will find it incomplete for up to two hours.
-- **TBD:** on the 20 Oct 00z run the portal's `Last-Modified` stamps were already staggered per step while AWS held every file within minutes. The portal may always have released on this schedule, and only mirror arrival changed.
-
-- **Entries:** as in the summary item above
-- **Authority:** ECMWF Confluence, [what's new at 0.1°](https://confluence.ecmwf.int/spaces/DAC/pages/738041087/ECMWF+open+data+what+s+new+at+0.1%C2%B0). The re-packing, the added parameters and the AIFS release change are documented only by direct inspection of the files.
-
 ### GloFAS on the CEMS Early Warning Data Store — request forms change, December 10, 2026
 Four GloFAS datasets carry EWDS notices dated November 26, 2026 for the v5.0 release. **API requests written for the current forms may stop working after this date.**
 - **All three remaining datasets** (`cems-glofas-forecast`, `cems-glofas-seasonal`, `cems-glofas-reforecast`):
@@ -503,11 +508,6 @@ Four GloFAS datasets carry EWDS notices dated November 26, 2026 for the v5.0 rel
 `efas-seasonal` carries no notice and is unaffected.
 - **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
 - **Authority:** EWDS dataset notices of November 26, 2026 (`cads:message` in each dataset's catalogue record, also returned with API requests); ECMWF Confluence, [Pre-operational GloFAS release v5](https://confluence.ecmwf.int/spaces/CEMS/pages/554157279/Pre-operational+GloFAS+release+v5)
-
-### IFS Cycle 50r2 — postponed to Q2 2027
-ECMWF's migration page now gives **Q2 2027** for Cycle 50r2, which it describes as the move to "full GRIB2 data only". It previously said Q4 2026. The cycle completes ECMWF's migration to GRIB2-native **parameter encoding**. All Open Data files are already GRIB edition 2 with CCSDS packing. The change concerns the six IFS `oper` parameters still described with ECMWF local tables: `tp`, `sf`, `sd`, `tcc`, `ro` and `asn`. **`tp` is among them**, so filters keyed on local-table numbers will break, while `shortName` matching should survive. It affects the 0.25° and 0.1° tiers equally. The IFS wave streams and all AIFS streams already use WMO-standard encoding and are unaffected.
-- **Entries:** [IFS](./models/nwp_models/global/eu/ifs.md#upcoming-changes) · [IFS ENS](./models/ensemble_models/global/eu/ifs-ens.md)
-- **Authority:** ECMWF [Migration to GRIB edition 2](https://confluence.ecmwf.int/spaces/MTG2US/pages/327661652/Migration+to+GRIB+edition+2+Information+page) page (Q2 2027 date read 2026-11-28). The page does not list the six parameters by name; that list comes from inspection of the files.
 
 ### KNMI HARMONIE-AROME — GRIB1 to GRIB2 at the Cy46 cutover (postponed to mid-January 2027)
 Every KNMI HARMONIE dataset currently ships GRIB **edition 1** with KNMI local
@@ -572,6 +572,11 @@ on 2026-11-04 for P1, P3 and P5**, comparing the 16 UTC run of 4 November from b
 - **Access is unchanged** — Open Data API plus MQTT notification, CC BY 4.0, API key
   required. Note the anonymous key rotates annually (the previous one expired 1 July 2026);
   entries should link the Developer Portal rather than embed a key value.
+
+### IFS Cycle 50r2 — postponed to Q2 2027
+ECMWF's migration page now gives **Q2 2027** for Cycle 50r2, which it describes as the move to "full GRIB2 data only". It previously said Q4 2026. The cycle completes ECMWF's migration to GRIB2-native **parameter encoding**. All Open Data files are already GRIB edition 2 with CCSDS packing. The change concerns the six IFS `oper` parameters still described with ECMWF local tables: `tp`, `sf`, `sd`, `tcc`, `ro` and `asn`. **`tp` is among them**, so filters keyed on local-table numbers will break, while `shortName` matching should survive. It affects the 0.25° and 0.1° tiers equally. The IFS wave streams and all AIFS streams already use WMO-standard encoding and are unaffected.
+- **Entries:** [IFS](./models/nwp_models/global/eu/ifs.md#upcoming-changes) · [IFS ENS](./models/ensemble_models/global/eu/ifs-ens.md)
+- **Authority:** ECMWF [Migration to GRIB edition 2](https://confluence.ecmwf.int/spaces/MTG2US/pages/327661652/Migration+to+GRIB+edition+2+Information+page) page (Q2 2027 date read 2026-11-28). The page does not list the six parameters by name; that list comes from inspection of the files.
 
 ---
 
