@@ -175,10 +175,17 @@ MeteoSwiss announces changes through two channels, both indexed on the [ICON-CH1
 
 Note that the changelog lists five rows but records **four** upgrades: the "2026 Q1" row and the "2026-03-24" row link to two revisions of the same notice — the November 2025 advance announcement and the March 2026 confirmation — not to separate changes. Announced changes that have not yet taken effect are listed separately under **"Upcoming changes"** on the same page.
 
-### 2 December 2026 — radar volume assimilation, urban scheme, gusts (scheduled; effective 12 UTC run)
-*Upcoming as of 28 November 2026. Listed under "Upcoming changes" on the changelog page, not yet in the changelog itself. Not yet verified in live data.*
+### 2 December 2026 — radar volume assimilation, urban scheme, gusts (effective 12 UTC run)
+*Confirmed on schedule from the live data on 2026-12-02; see the verification bullet below.*
 - **Timing:** takes effect in KENDA-CH1 from the 10 UTC analysis cycle and in ICON-CH1-EPS and ICON-CH2-EPS from the 12 UTC forecast cycle.
-- **Versions:** ICON commit `5248980f`. A new **`localNumberOfExperiment`** GRIB key identifies the configuration: **641** (ICON-CH1-EPS), **743** (ICON-CH2-EPS), **821** (KENDA-CH1). This is the only output change the notice describes. It lists no new, changed or removed parameters and no encoding change.
+- **Versions:** ICON commit `5248980f`. The **`localNumberOfExperiment`** GRIB key identifies the configuration: **641** (ICON-CH1-EPS), **743** (ICON-CH2-EPS), **821** (KENDA-CH1). This is the only output change the notice describes. It lists no new, changed or removed parameters and no encoding change.
+- **Verification (2026-12-02, control `T_2M` files):**
+  - The notice calls the key new, but it was already present with the value **1** in every earlier run.
+  - It changes to 641 at the ICON-CH1-EPS 12 UTC run (still 1 at 09 UTC).
+  - It changes to 743 at the ICON-CH2-EPS 12 UTC run (still 1 at 06 UTC).
+  - It changes to 821 at the KENDA-CH1 10 UTC analysis (still 1 at 09 UTC).
+  - **Reading the key:** it is in GRIB2 section 2 (local definition 253 for the forecasts, 254 for KENDA-CH1). Stock ecCodes does not decode it for centre `lssw`, so use `eccodes-cosmo-resources` or read bytes 18–19 of section 2 as a big-endian integer. **This is the first published way to tell model configurations apart in the files.**
+  - **Not checked:** whether the parameter inventory is unchanged.
 - **Radar volume assimilation:** 3-D reflectivity volume scans from the five Swiss C-band radars are assimilated into KENDA-CH1. ICON computes synthetic volume scans from the simulated fields to compare with the observations. Latent heat nudging stays active alongside.
 - **Urban scheme:** a dedicated bulk urban parameterisation replaces the treatment of urban areas as a land-cover class. It covers impervious surface fraction, urban albedo and emissivity, heat storage and anthropogenic heat flux. *(The COSMO GM 2026 report called this TERRA-URB. The notice does not name it.)*
 - **Subgrid-scale orography** recalibrated to reduce 10 m wind underestimation in the Alps: higher critical Froude number in KENDA-CH1 and ICON-CH1-EPS, reduced low-level blocking drag in ICON-CH2-EPS. No values given.
