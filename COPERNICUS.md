@@ -294,7 +294,7 @@ C3S is the climate branch of Copernicus, coordinated by ECMWF, with products dis
 
 ### Global
 
-#### [C3S Seasonal Multi-System](./models/climate_models/global/multi-national/c3s-seasonal.md)
+#### [C3S Seasonal Multi-System](./models/long_range_models/global/multi-national/c3s-seasonal.md)
 - **Coordinating Unit:** ECMWF on behalf of the EU
 - **Production:** 9 independently operated fully coupled seasonal systems from 8 centres
 - **Contributing centres:** ECMWF, UK Met Office, Météo-France, DWD, CMCC, NCEP, JMA, ECCC (two systems), BoM
@@ -305,7 +305,7 @@ C3S is the climate branch of Copernicus, coordinated by ECMWF, with products dis
 - **Per-contributor terms:** contributions from NCEP, JMA, ECCC and BoM are in-kind from non-European centres and carry an additional licence condition
 - **Note:** succeeded EUROSIP, retired October 2019. The `system` keyword is load-bearing — a real-time forecast must be matched to the correct hindcast `system` value for anomalies to be computed correctly.
 
-#### [SEAS5](./models/climate_models/global/eu/seas5.md)
+#### [SEAS5](./models/long_range_models/global/eu/seas5.md)
 - **Production Unit:** ECMWF
 - **Resolution:** TCO319/L91 (~36 km) atmosphere; 0.25° ORCA ocean, 75 levels
 - **Forecast length:** 7 months, extended to 13 months once a season (the 13-month runs are not served on the CDS)
@@ -314,7 +314,7 @@ C3S is the climate branch of Copernicus, coordinated by ECMWF, with products dis
 
 ### Regional
 
-#### [ItaliaMeteo Seasonal Downscaling](./models/climate_models/regional/italy/italiameteo-seas5-downscaling.md)
+#### [ItaliaMeteo Seasonal Downscaling](./models/long_range_models/regional/italy/italiameteo-seas5-downscaling.md)
 - **Production Unit:** Agenzia ItaliaMeteo
 - **Country:** Italy
 - **Resolution:** 0.1° (~10 km), 131 × 131 over 35–48°N, 6–19°E

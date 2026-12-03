@@ -3,8 +3,6 @@
 ## What this model is
 CanSIPS is Environment and Climate Change Canada's operational global long-range forecasting system, producing probabilistic seasonal-to-interannual predictions out to 12 months. It is a multi-model ensemble (MME) built from two fully coupled atmosphere–ocean–sea-ice–land models developed in-house — CanESM5 and GEM5.2-NEMO — whose members are pooled into a single 40-member ensemble. Output is both deterministic (ensemble mean) and probabilistic (tercile and threshold-exceedance categories). The current operational version is **CanSIPS v3.1.0** (14 April 2026), a port of **v3.0.0** (in operations since 11 June 2024) to ECCC's new high-performance computing infrastructure.
 
-Note that CanSIPS is an *operational seasonal prediction* system, not a climate-projection model: it issues initialized, calendar-dated forecasts on a monthly cycle.
-
 ---
 
 ## Who runs it

@@ -3,7 +3,7 @@
 ## What this model is
 NMME is a multi-model seasonal forecasting system that combines several independently run, fully coupled global models from North American modeling centres into a single, equally weighted ensemble. It has two faces: a real-time experimental-operational seasonal prediction component, run on the NCEP/CPC monthly schedule, and a research hindcast database. Forecasts extend to 12 months. The openly distributed products are gridded full-field and anomaly ensemble-mean forecasts, tercile probabilities, and a hindcast climatology — all NetCDF, global, at 1°.
 
-Note that NMME is an *operational seasonal prediction* system rather than a climate-projection model, and that its membership evolves over time as models are added and retired.
+Note that NMME's membership evolves over time as models are added and retired.
 
 ---
 

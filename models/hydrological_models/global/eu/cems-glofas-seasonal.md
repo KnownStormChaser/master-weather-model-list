@@ -5,7 +5,7 @@ GloFAS Seasonal is the long-range configuration of the Copernicus Emergency Mana
 
 It forecasts **discharge**, not water level.
 
-> **This entry is filed under `hydrological_models/` rather than `climate_models/`**, following the repository's convention that seasonal forecasts of a phenomenon use the phenomenon's template and sit beside their medium-range siblings. It uses `hydrological-model.template.md` with the optional **Long-range configuration** section retained, and points upstream to [SEAS5](../../../climate_models/global/eu/seas5.md) rather than duplicating that system's coupled configuration. Cross-linked in both directions with [GloFAS Forecast](./cems-glofas-forecast.md).
+> **This entry is filed under `hydrological_models/` rather than `long_range_models/`**, following the repository's convention that seasonal forecasts of a phenomenon use the phenomenon's template and sit beside their medium-range siblings. It uses `hydrological-model.template.md` with the optional **Long-range configuration** section retained, and points upstream to [SEAS5](../../../long_range_models/global/eu/seas5.md) rather than duplicating that system's coupled configuration. Cross-linked in both directions with [GloFAS Forecast](./cems-glofas-forecast.md).
 
 ---
 
@@ -43,7 +43,7 @@ It forecasts **discharge**, not water level.
 ---
 
 ## Meteorological forcing
-- **Driving atmospheric model:** [SEAS5](../../../climate_models/global/eu/seas5.md) — ECMWF's seasonal forecasting system, 51 members at ~36 km, initialised monthly from the 1st with 7-month lead time (extended to 13 months once a season)
+- **Driving atmospheric model:** [SEAS5](../../../long_range_models/global/eu/seas5.md) — ECMWF's seasonal forecasting system, 51 members at ~36 km, initialised monthly from the 1st with 7-month lead time (extended to 13 months once a season)
 - **Forcing quantity:** **downscaled runoff forecasts** from SEAS5, rather than downscaled precipitation and temperature. This is a meaningful difference from the medium-range chain and from EFAS Seasonal, and it means part of the land surface response is inherited from the SEAS5 land model rather than computed by LISFLOOD. (TBD — the downscaling method is not described on the public pages.)
 - **Bias correction:** TBD
 
@@ -65,7 +65,7 @@ It forecasts **discharge**, not water level.
 ---
 
 ## Long-range configuration
-- **Driving long-range system:** [SEAS5](../../../climate_models/global/eu/seas5.md)
+- **Driving long-range system:** [SEAS5](../../../long_range_models/global/eu/seas5.md)
 - **Initialization cadence:** 1st of each month
 - **Hindcast (reforecast) period:** 1981–2016 with 25 members, 2017 onward with 51 members, following SEAS5's own reforecast configuration
 - **Reference climatology period:** 1979-01-01 to 2022-12-31 for thresholds and anomalies (GloFAS v4 reference climatology)

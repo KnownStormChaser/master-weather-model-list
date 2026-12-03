@@ -73,7 +73,7 @@
 
 ## Long-range configuration (sub-seasonal and seasonal systems only)
 
-<**Delete this entire section for medium-range entries.** Retain it for seasonal or sub-seasonal hydrological systems, which are filed here beside their medium-range siblings under the phenomenon-over-forecast-range convention rather than under `climate_models/`. Cross-link the driving seasonal system's entry in `climate_models/` rather than duplicating its configuration here.>
+<**Delete this entire section for medium-range entries.** Retain it for seasonal or sub-seasonal hydrological systems, which are filed here beside their medium-range siblings under the phenomenon-over-forecast-range convention rather than under `long_range_models/`. Cross-link the driving seasonal system's entry in `long_range_models/` rather than duplicating its configuration here.>
 
 - **Driving long-range system:** <cross-link the entry, e.g., SEAS5> (TBD)
 - **Initialization cadence:** <e.g., 1st of each month> (TBD)
@@ -118,7 +118,7 @@ Hydrological forecasts including (as available):
 - <Operational status (active / pre-operational / legacy), and how to interpret availability.>
 - <Units and sign conventions that are not obvious from file metadata — discharge in m³ s⁻¹ vs mm, accumulation vs instantaneous, and the interval a timestamp refers to.>
 - <Whether the published product is a subset of the full operational output.>
-- <Relationship to other models: deterministic/ensemble sibling pair, medium-range/seasonal sibling pair, the meteorological driver (cross-link the NWP, ensemble or climate entry), and any coastal or surge system this model feeds.>
+- <Relationship to other models: deterministic/ensemble sibling pair, medium-range/seasonal sibling pair, the meteorological driver (cross-link the NWP, ensemble or long-range entry), and any coastal or surge system this model feeds.>
 - <Configuration sprawl: several hydrological systems publish many named configurations from one cycle (short/medium/long range, regional domains, blended forcing, assimilation-disabled variants). If the entry covers only some of them, say which and why.>
 - <For AI-based or hybrid hydrological systems, note the approach here and update [`AI_MODELS.md`](../AI_MODELS.md).>
 

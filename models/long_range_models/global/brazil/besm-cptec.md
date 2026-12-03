@@ -3,8 +3,6 @@
 ## What this model is
 BESM is CPTEC/INPE's coupled atmosphere–ocean–sea-ice Earth System Model, run as an operational long-range prediction system. Each daily run produces a coupled forecast extending roughly 13 months ahead, placing it in the seasonal-to-interannual class. The atmospheric component derives from CPTEC's AGCM (the same lineage as [BAM](../../../nwp_models/global/brazil/bam-cptec.md)) and the ocean component from the GFDL MOM family. Output is split into an atmospheric stream (GrADS binary) and an ocean stream (NetCDF).
 
-Note that BESM here is an *initialized, calendar-dated seasonal-to-interannual forecast* issued on a continuous daily cycle — not a climate-projection (scenario) model.
-
 ---
 
 ## Who runs it

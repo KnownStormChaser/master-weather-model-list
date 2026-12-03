@@ -47,7 +47,7 @@ No meteorology background is required to use this repository.
 - Data that requires approval gates, vetted-user programs, or commercial-use restrictions beyond simple registration
 - Models or observation systems that only provide maps or viewers without downloadable data — including nowcasting products distributed only as web radar loops, and rendered radar imagery or tile services (e.g. RIDGE-style viewers) where no gridded feed is offered
 - Research-only or one-off model runs that are not distributed by an operating agency
-- Climate **reanalysis** and other historical-only datasets (e.g., ERA5, CFSR) — note that forward-looking long-range *forecast* systems (sub-seasonal, seasonal, and interannual prediction) **are** in scope and are documented under `models/climate_models/`; only reanalyses and historical-only products are excluded
+- Climate **reanalysis** and other historical-only datasets (e.g., ERA5, CFSR) — note that forward-looking long-range *forecast* systems (sub-seasonal, seasonal, and interannual prediction) **are** in scope and are documented under `models/long_range_models/`; only reanalyses and historical-only products are excluded
 - Commercial weather satellites and Earth observation missions outside the operational weather/atmospheric scope
 - **Sun-referenced space weather models** — heliospheric systems such as WSA-Enlil grid a spherical volume in heliocentric coordinates from roughly 0.1 to 2 AU, in which Earth is a single moving point. Only Earth-referenced terrestrial-effect models are documented, under `models/space_weather_models/`
 
@@ -75,7 +75,7 @@ Forecast models are organized by:
 > atmospheric system, standing in the same relation to that system as a wave model does to
 > its driving NWP model. These live under `models/hydrological_models/` and
 > `models/fire_danger_models/` beside their medium-range siblings, cross-linked upstream to
-> the driving system's entry. `models/climate_models/` is reserved for long-range forecasts
+> the driving system's entry. `models/long_range_models/` is reserved for long-range forecasts
 > of the atmospheric or coupled *state* itself, including downscalings of it.
 
 Each model has its own file describing:

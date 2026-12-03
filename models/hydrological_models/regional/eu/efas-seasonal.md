@@ -7,7 +7,7 @@ It forecasts **discharge**, not water level.
 
 This is the finest-resolution operational hydrological forecast in the catalogue, three times finer than the global GloFAS chain (1 arcminute against 0.05°). It is also, notably, **the only openly available EFAS forecast product**: the EFAS medium-range forecast is embargoed by 30 days with real-time access restricted to EFAS partner institutions, while this seasonal product carries no such restriction — see *Notes*.
 
-> **This entry is filed under `hydrological_models/` rather than `climate_models/`**, following the repository's convention that seasonal forecasts of a phenomenon use the phenomenon's template. It uses `hydrological-model.template.md` with the optional **Long-range configuration** section retained, and points upstream to [SEAS5](../../../climate_models/global/eu/seas5.md) rather than duplicating that system's coupled configuration.
+> **This entry is filed under `hydrological_models/` rather than `long_range_models/`**, following the repository's convention that seasonal forecasts of a phenomenon use the phenomenon's template. It uses `hydrological-model.template.md` with the optional **Long-range configuration** section retained, and points upstream to [SEAS5](../../../long_range_models/global/eu/seas5.md) rather than duplicating that system's coupled configuration.
 
 ---
 
@@ -46,7 +46,7 @@ This is the finest-resolution operational hydrological forecast in the catalogue
 ---
 
 ## Meteorological forcing
-- **Driving atmospheric model:** [SEAS5](../../../climate_models/global/eu/seas5.md) — ECMWF's seasonal forecasting system, 51 members at ~36 km
+- **Driving atmospheric model:** [SEAS5](../../../long_range_models/global/eu/seas5.md) — ECMWF's seasonal forecasting system, 51 members at ~36 km
 - **Forcing quantity:** seasonal meteorological ensemble forecasts. Note this differs from [GloFAS Seasonal](../../global/eu/cems-glofas-seasonal.md), which is forced with *downscaled runoff* from SEAS5 rather than with meteorology — the two seasonal chains are not the same design at different resolutions.
 - **Downscaling:** TBD — SEAS5 at ~36 km driving LISFLOOD at ~1.4 km is a ratio of roughly 26:1, so the downscaling method matters considerably here. Not documented on the public pages.
 - **Bias correction:** TBD
@@ -70,7 +70,7 @@ This is the finest-resolution operational hydrological forecast in the catalogue
 ---
 
 ## Long-range configuration
-- **Driving long-range system:** [SEAS5](../../../climate_models/global/eu/seas5.md)
+- **Driving long-range system:** [SEAS5](../../../long_range_models/global/eu/seas5.md)
 - **Initialization cadence:** 1st of each month
 - **Hindcast (reforecast) period:** TBD — the EFAS v5.0 technical table records Reforecasts as "tbc", and no period is published. The companion `efas-seasonal-reforecast` dataset on EWDS is the place to establish this.
 - **Reference climatology period:** 1992-01-01 to 2022-12-31 for thresholds and anomalies (EFAS v5.0 reference climatology). Note this is a **shorter and later** baseline than GloFAS v4's 1979–2022 — the two systems' anomalies are not computed against comparable climatologies.

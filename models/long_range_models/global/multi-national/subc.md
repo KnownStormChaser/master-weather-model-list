@@ -3,7 +3,7 @@
 ## What this model is
 SubC is a multi-model subseasonal prediction system that pools several independently run global models into a single multi-model ensemble (MME) at the weeks-1-to-4 range. It began in 2015 as The Subseasonal Experiment (SubX), a NOAA Climate Testbed project providing guidance to NOAA's week-3-4 temperature and precipitation outlooks, and was reorganized in 2023 into the Subseasonal Consortium. It maintains a research hindcast archive (1999–2015) and weekly real-time forecasts (since July 2017). The openly posted products are gridded temperature and precipitation anomalies by lead week, plus the full multi-model ensemble anomaly database and a fuller multivariable per-model archive — all NetCDF.
 
-Note that SubC is an *operational-facing subseasonal prediction* experiment, not a climate-projection model. It sits at the sub-seasonal end of this category's range.
+Note that SubC is an *operational-facing subseasonal prediction* experiment. It sits at the sub-seasonal end of this category's range.
 
 ---
 

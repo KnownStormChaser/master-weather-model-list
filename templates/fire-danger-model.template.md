@@ -77,7 +77,7 @@
 
 ## Long-range configuration (sub-seasonal and seasonal systems only)
 
-<**Delete this entire section for medium-range entries.** Retain it for seasonal or sub-seasonal fire danger systems, which are filed here beside their medium-range siblings under the phenomenon-over-forecast-range convention rather than under `climate_models/`. Cross-link the driving seasonal system's entry in `climate_models/` rather than duplicating its configuration here.>
+<**Delete this entire section for medium-range entries.** Retain it for seasonal or sub-seasonal fire danger systems, which are filed here beside their medium-range siblings under the phenomenon-over-forecast-range convention rather than under `long_range_models/`. Cross-link the driving seasonal system's entry in `long_range_models/` rather than duplicating its configuration here.>
 
 - **Driving long-range system:** <cross-link the entry, e.g., SEAS5> (TBD)
 - **Initialization cadence:** <e.g., 1st of each month> (TBD)
@@ -136,7 +136,7 @@ Fire danger forecasts including (as available):
 - <Operational status (active / pre-operational / legacy), and how to interpret availability.>
 - <Which quantities have dated forecast layers versus current-conditions layers only — this frequently differs from what the documentation implies, and the split determines how much of the system is genuinely forecast data.>
 - <Index scaling and units: several codes are unbounded and open-ended, and danger class breakpoints are agency-specific rather than intrinsic to the index. Note the breakpoints if published.>
-- <Relationship to other models: the meteorological driver (cross-link the NWP, ensemble or climate entry), the current-conditions analysis sibling, and any smoke or air quality system that consumes fire activity — note that smoke dispersion models are filed under `air_quality_models/`, not here.>
+- <Relationship to other models: the meteorological driver (cross-link the NWP, ensemble or long-range entry), the current-conditions analysis sibling, and any smoke or air quality system that consumes fire activity — note that smoke dispersion models are filed under `air_quality_models/`, not here.>
 - <If the public data is a subset of the full operational output, state that here.>
 - <For AI-based or hybrid fire danger systems, note the approach here and update [`AI_MODELS.md`](../AI_MODELS.md).>
 

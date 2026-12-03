@@ -3,8 +3,6 @@
 ## What this model is
 SEAS5 is ECMWF's operational seasonal forecasting system — a coupled atmosphere–ocean–land–sea-ice configuration of the Integrated Forecasting System (IFS) producing 51-member seasonal predictions to seven months, plus an annual configuration extending to 13 months. Operational since 5 November 2017, it is ECMWF's own long-range system and simultaneously the core ECMWF contribution to the C3S seasonal multi-system. Its most prominent products are ENSO predictions (the Niño-3.4 plumes).
 
-Note that SEAS5 is an *operational seasonal prediction* system, not a climate-projection model.
-
 ---
 
 ## Who runs it

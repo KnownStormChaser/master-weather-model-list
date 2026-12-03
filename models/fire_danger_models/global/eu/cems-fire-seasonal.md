@@ -7,7 +7,7 @@ GEFF implements **three national fire danger rating systems in parallel** — th
 
 ECMWF produces the dataset as the computational centre for fire danger forecasting within CEMS, on behalf of the Joint Research Centre as managing entity. The same GEFF machinery underlies the operational products shown on EFFIS and GWIS.
 
-> **This entry is filed under `fire_danger_models/` rather than `climate_models/`**, following the repository's convention that seasonal forecasts of a phenomenon use the phenomenon's template. It uses `fire-danger-model.template.md` with the optional **Long-range configuration** section retained, and points upstream to [SEAS5](../../../climate_models/global/eu/seas5.md) rather than duplicating that system's coupled configuration.
+> **This entry is filed under `fire_danger_models/` rather than `long_range_models/`**, following the repository's convention that seasonal forecasts of a phenomenon use the phenomenon's template. It uses `fire-danger-model.template.md` with the optional **Long-range configuration** section retained, and points upstream to [SEAS5](../../../long_range_models/global/eu/seas5.md) rather than duplicating that system's coupled configuration.
 
 ---
 
@@ -45,7 +45,7 @@ ECMWF produces the dataset as the computational centre for fire danger forecasti
 ---
 
 ## Meteorological forcing
-- **Driving atmospheric model:** [SEAS5](../../../climate_models/global/eu/seas5.md) — ECMWF's seasonal forecasting system
+- **Driving atmospheric model:** [SEAS5](../../../long_range_models/global/eu/seas5.md) — ECMWF's seasonal forecasting system
 - **Required inputs:** the fire danger codes need temperature, relative humidity, wind speed and 24-hour accumulated precipitation at the valid time; GEFF derives all four from the SEAS5 fields
 - **Bias correction / downscaling:** TBD
 
@@ -68,7 +68,7 @@ ECMWF produces the dataset as the computational centre for fire danger forecasti
 ---
 
 ## Long-range configuration
-- **Driving long-range system:** [SEAS5](../../../climate_models/global/eu/seas5.md)
+- **Driving long-range system:** [SEAS5](../../../long_range_models/global/eu/seas5.md)
 - **Initialization cadence:** 1st of each month (the request form's `day` selector offers only `01`)
 - **Hindcast (reforecast) period:** 1981–2016, 25 members, ERA-Interim-initialised — distributed **within this same dataset** rather than as a separate collection, which is unusual and easy to miss
 - **Reference climatology period:** ECMWF suggests 1981–2016 as the reference period; no separately published climatology baseline

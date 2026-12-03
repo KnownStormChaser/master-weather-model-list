@@ -3,8 +3,6 @@
 ## What this model is
 CFSv2 is NCEP's operational global long-range forecasting system — a fully coupled atmosphere–ocean–land–sea-ice model that runs four coupled forecasts per day out to 9 months. Operational since March 2011, it underpins NWS seasonal guidance and contributes to multi-model seasonal ensembles. The distributed data is raw coupled model output (6-hourly fields, per-variable time series, and monthly means); anomaly and probability products are computed downstream rather than distributed here.
 
-Note that CFSv2 is an *operational seasonal prediction* system, not a climate-projection model: it issues initialized, calendar-dated forecasts on a continuous operational cycle.
-
 ---
 
 ## Who runs it

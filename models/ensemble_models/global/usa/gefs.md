@@ -179,7 +179,7 @@ Archive: **2,137 directories from 2020-09-25** — i.e. starting two days after 
 - **Documentation:** https://microsoft.github.io/AIforEarthDataSets/data/noaa-gefs.html
 - **Planetary Computer dataset page:** https://planetarycomputer.microsoft.com/dataset/storage/noaa-gefs
 
-Live window on 2026-08-01: **92 days** (`gefs.20260502/` → `gefs.20260801/`) — the same ~90-day pattern as the Azure [GFS](../../../nwp_models/global/usa/gfs.md#data-availability), [RAP](../../../nwp_models/regional/usa/rap.md#distribution-channels), and [CFSv2](../../../climate_models/global/usa/cfsv2.md#data-availability) containers.
+Live window on 2026-08-01: **92 days** (`gefs.20260502/` → `gefs.20260801/`) — the same ~90-day pattern as the Azure [GFS](../../../nwp_models/global/usa/gfs.md#data-availability), [RAP](../../../nwp_models/regional/usa/rap.md#distribution-channels), and [CFSv2](../../../long_range_models/global/usa/cfsv2.md#data-availability) containers.
 
 > **Within its window, Azure is the most complete of the three mirrors** — object counts match AWS exactly (36,223 for the 00 UTC cycle), including all the `.idx` sidecars GCS lacks.
 
