@@ -145,6 +145,14 @@ Data values are stated to be identical, but **GRIB keys change**. In ECMWF's sam
 - **Authority:** EWDS dataset notice of November 12, 2026, shown on the dataset page and returned with every API request; ECMWF Confluence, [Upgrade of the Global Wildfire Mars structure](https://confluence.ecmwf.int/spaces/CEMS/pages/738062330/Upgrade+of+the+Global+Wildfire+Mars+structure)
 - **Verification note:** Checked 2026-11-29. The seasonal catalogue was last updated on 2026-11-05 and runs to the 2026-10-01 start, and the historical catalogue was last updated on 2026-11-16 and runs to 2026-11-14. Files retrieved on 2026-11-29 still carry the old keys (`expver` `0001`, `origin` `ecmf_od`).
 
+### GEOS-FP upgraded to GEOS-5.44.6 (NASA GMAO) — operational November 18, 2026 (06 UTC)
+NASA's near-real-time global forecast moved from GEOS-5.43.0 to **GEOS-5.44.6**. GMAO's GEOS System News index lists an item titled "GEOS Forward Processing (GEOS-FP) Upgrade on October 29, 2026", but its text could not be retrieved, and the live cutover came about three weeks after that date. Science changes are TBD.
+- **Entry:** [GEOS-FP](./models/nwp_models/global/usa/geos-fp.md)
+- **Authority:** none retrievable. The date and version come from the files themselves.
+- **Product change:** eight new variables in `inst3_3d_ext_Np` (`duextcoef002/003`, `niextcoef002/003`, `ssextcoef002/003`, `suextcoef002/003`, all labelled only "extinction coefficient"; wavelengths TBD). Variable sets of the other 21 OPeNDAP collections, file counts per run, grids and paths are unchanged.
+- **Telling the versions apart:** the global attribute `Source` in every NetCDF-4 file reads `GEOSadas-5_44_6` from the 2026-11-18 06 UTC run onward and `GEOSadas-5_43_0` before it.
+- **Verification note:** Checked 2026-12-03 on the HTTPS tree, reading `Source` for every cycle from 2026-11-18 to 2026-11-23 (00 UTC on the 18th is the last 5.43.0 run). The variable comparison was done on OPeNDAP DDS for the 2026-11-17 00 UTC and 2026-12-02 00 UTC runs. GEOS-FP keeps only about 16 days of forecasts, so the last pre-upgrade runs will roll off the server by about 2026-12-05.
+
 ### CAMS European air quality forecasts — upgrade U11, live from November 25, 2026
 The CAMS regional multi-model ensemble (11 models plus the ENSEMBLE median) moved to upgrade U11. Changes:
 - **New anthropogenic emissions:** CAMS_REG v9.1 for reference year 2025, with CAMS-REG-TEMPO v6.1 temporal profiles.
