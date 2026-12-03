@@ -51,7 +51,10 @@ the classic RADOLAN binary (`.bin.bz2`) and ODIM HDF5 (`.hdf5`):
 - **Derived composites** — hail (`hg`), vertically integrated ice/liquid (`vii`), hydrometeor classification (`hymecng`), and others (`hx`, `dmax`, `rs`); see DWD documentation for the full product catalog.
 
 **Single-site** (`sites/`):
-- **`sweep_vol_*` and `sweep_pcp_*`** — per-radar polarimetric moment sweeps (Z, ZDR, RhoHV, PhiDP, V) in ODIM HDF5, one subfolder per site (`asb`, `boo`, `drs`, …).
+- **`sweep_vol_*` and `sweep_pcp_*`** — per-radar polarimetric moment sweeps (Z, ZDR, RhoHV, PhiDP, V) in ODIM HDF5, one subfolder per site (`asb`, `boo`, `drs`, …). `sweep_vol_*` holds the elevations of the 5-minute volume scan. `sweep_pcp_*` holds the single low-elevation **precipitation scan**, also every 5 minutes (0.8° at Boostedt).
+  - **Precipitation-scan geometry (since 24 November 2026):** 360 rays × **720 bins** at 250 m, so **180 km** range. It was 600 bins (150 km) before; see *Recent version history*.
+  - **Filter variants:** each site folder splits by processing level: `hdf5/filter_polarimetric/`, `hdf5/filter_simple/` and `unfiltered/` for `sweep_pcp_z`. The other moments carry fewer variants: `rhohv` and `phidp` are in `unfiltered/` only. Unfiltered files carry the uncorrected quantities (`TH`, `URHOHV`, `UPHIDP`).
+  - **File naming:** e.g. `ras07-pcpng01_sweeph5onem_dbzh_00-<YYYYMMDDHHMMSS>00-boo-10132-hd5`. Each folder also holds a `…-LATEST-…` copy of the newest file.
 - **Legacy single-site products** — older DWD formats (`dx`, `px`, `px250`, `pz`, `pe`, `pf`, `pr`, `lmax`).
 
 ---
@@ -68,7 +71,7 @@ the classic RADOLAN binary (`.bin.bz2`) and ODIM HDF5 (`.hdf5`):
   - Sites: `/weather/radar/sites/sweep_vol_z/<site>/`, etc.
   - A `content.log.bz2` at each level lists recent file additions (useful for polling).
 - **New-data notifications:** none (no S3/SNS/API); poll the directory tree or watch `content.log.bz2`.
-- **Archive depth:** DWD Open Data is a short near-real-time rolling window (hours). For long-term records and climatology, use the DWD Climate Data Center (CDC) RADOLAN / RADKLIM archives (`opendata.dwd.de/climate_environment/CDC/grids_germany/`).
+- **Archive depth:** DWD Open Data is a short near-real-time rolling window. The `sweep_pcp_*` folders keep about two days (577 files per folder on 2026-12-03, back to 1 December). For long-term records and climatology, use the DWD Climate Data Center (CDC) RADOLAN / RADKLIM archives (`opendata.dwd.de/climate_environment/CDC/grids_germany/`).
 - **Licence:** Free and open under DWD's terms (GeoNutzV; effectively CC BY 4.0), with mandatory attribution to DWD ("Source: Deutscher Wetterdienst").
 
 ---
@@ -90,6 +93,18 @@ the classic RADOLAN binary (`.bin.bz2`) and ODIM HDF5 (`.hdf5`):
 - **Two grids.** RADOLAN polar-stereographic national grid (1 km) for RW/RY/SF/YW; DE1200 (1200 × 1100, 1 km) for WN/RV. Reproject before combining.
 - **Data feed vs viewer.** DWD's WarnWetter app and web radar viewer are rendered; the opendata tree here is the data.
 - **Archive split.** Near-real-time here; multi-year RADOLAN and the RADKLIM reanalysis live on the DWD Climate Data Center.
+
+---
+
+## Recent version history
+
+### 24 November 2026 — precipitation scan extended from 150 km to 180 km
+- **Single-site sweeps:** the precipitation scan's range goes from 150 km to 180 km, taking each ray from **600 to 720 range bins**. Affected: `sweep_pcp_phidp`, `sweep_pcp_rhohv`, `sweep_pcp_v`, `sweep_pcp_z` and `sweep_pcp_zdr`.
+  - **Ingest impact:** fixed-size arrays or hard-coded 600-bin loops will break. If a downstream process can only handle 150 km, DWD suggests checking `dataset.where.nbins` and skipping bins past index 600.
+  - Static test files in the new geometry are on the test branch: `https://opendata.dwd.de/test/weather/radar/sites/sweep_pcp_<moment>/`.
+- **Composites:** the outer areas of **HX, hymecng, RS, RV and WN** are now filled with precipitation values, as in DMAX. **RW, RY, SF and YW** will follow later, with no date given.
+- **Verification (2026-12-03 UTC):** the newest file in all 153 `sweep_pcp_*` folders (17 sites, every moment and filter variant) has `nbins` 720 and `rscale` 250 m. So does the oldest retained file (1 December). With about two days of retention, no 600-bin file remains to confirm the exact switch time. **The composite edge filling was not checked.**
+- **Source:** DWD Open Data newsletter, [3 November 2026](https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_november2026_1.html)
 
 ---
 
