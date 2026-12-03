@@ -105,7 +105,7 @@ Skill derives chiefly from the coupled ocean–atmosphere state (ENSO is the dom
 ---
 
 ## Notes
-- **Single-provider MME.** CanSIPS combines two ECCC models internally; it is *not* a multi-centre product like NMME or C3S, though it contributes to both.
+- **Single-provider MME.** CanSIPS combines two ECCC models internally; it is *not* a multi-centre product like [NMME](../multi-national/nmme.md), [C3S](../multi-national/c3s-seasonal.md) or the [APCC MME](../multi-national/apcc-mme.md), though it contributes to all three. APCC has received CanSIPS since 2016 (labelled MSC until 2021); the CanSIPSv3 contribution there is 40 members to 11 months.
 - **Forecast vs hindcast initialization asymmetry.** Real-time runs initialize from operational analyses (GDPS / GIOPS / GEPS), while hindcasts initialize from reanalyses (ERA5 / ORAS5). Worth bearing in mind when comparing real-time anomalies against the hindcast climatology.
 - **Use anomalies, not raw fields.** ECCC explicitly recommends subtracting the hindcast climatology to form anomaly forecasts rather than using raw model output.
 - **Lagged-start offset — open item.** The datamart documentation describes the lagged ensemble members as initialized **4 days** prior to month-end (forecast mode), whereas the technical note describes the hindcast lagged members as **5 days** beforehand. Confirm whether this is a genuine forecast/hindcast difference or a documentation inconsistency.
