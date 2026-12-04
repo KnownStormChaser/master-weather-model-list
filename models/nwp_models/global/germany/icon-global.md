@@ -38,7 +38,7 @@ ICON replaced DWD's previous global model (GME) on 20 January 2015. The model co
 - **Forecast length:**
   - 180 hours (7.5 days) for 00 and 12 UTC cycles
   - 120 hours (5 days) for 06 and 18 UTC cycles
-- **Update frequency:** 4× daily (00, 06, 12, 18 UTC). Unlike [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md), the deterministic global run has no intermediate 3-hourly cycles on Open Data.
+- **Update frequency:** 4× daily (00, 06, 12, 18 UTC). Unlike [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md), the deterministic global run has no intermediate 3-hourly cycles on Open Data.
 - **Temporal output resolution:** Hourly to +78 h, then 3-hourly to +180 h
   - 113 output steps for 00/12 UTC (79 hourly + 34 three-hourly); 93 steps for 06/18 UTC (79 + 14). Identical in the old and new download trees — verified 2026-10-18 for `U_10M`, `ASWDIR_S`, `T_2M` (v1) against `u_10m` (legacy tree).
   - **One exception in the v1 feed: `VMAX_10M` is hourly to +180 h** (180 files, steps 001–180). See *Time-integration conventions*. Every other forecast field — single-level, pressure-level, model-level and soil — follows the 113/93 pattern, except `TKE` (to +48 h only) and `SMI` (analysis only). Verified 2026-10-18 for all 69 single-level forecast fields and one level of each multi-level field.
@@ -48,7 +48,7 @@ ICON replaced DWD's previous global model (GME) on 20 January 2015. The model co
 ## Data assimilation
 ICON uses a **hybrid LETKF + EnVar** data assimilation system, distinctive among national centres in combining ensemble Kalman filtering with a variational analysis driven by ensemble-derived covariances:
 
-- **Ensemble component:** A 40-member Local Ensemble Transform Kalman Filter (LETKF) ensemble runs at 40 km horizontal resolution globally, with a 20 km nest over Europe. This is the same ensemble used to produce [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md).
+- **Ensemble component:** A 40-member Local Ensemble Transform Kalman Filter (LETKF) ensemble runs at 40 km horizontal resolution globally, with a 20 km nest over Europe. This is the same ensemble used to produce [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md).
 - **Deterministic analysis:** An Ensemble Variational (EnVar) scheme in which the background error covariance is a weighted blend of a climatological estimate and a flow-dependent estimate derived from the 40-member ensemble — `B = (1−a)·B_clim + a·B_ens`, with `a` the mixing weight. DWD's 18 March 2026 change notice states this formulation explicitly. The EnVar produces the analysis that initializes the deterministic 13 km global / 6.5 km European nest forecasts.
 - **Assimilation code:** DACE (Data Assimilation Coding Environment), version 2.28 since 22 July 2026
 - **Cycle structure:** A 3-hour assimilation window centred on the analysis time is used, with the previous 3-hour forecast as the first guess.
@@ -166,7 +166,7 @@ The ICON modelling system became open source in **January 2024** under a permiss
 ## Notes
 - ICON Global and [ICON-EU](../../regional/germany/icon-eu.md) are not separate models — they are the global parent and European nest of a single tightly-coupled two-way nested integration. This is structurally different from regional models elsewhere (e.g., ARPEGE/AROME at Météo-France) where the limited-area model is run as a separate process driven by the global model's lateral boundary conditions.
 - The November 2022 vertical resolution upgrade from 90 to 120 levels (with the model top remaining at 75 km) targeted improvements in the stratosphere; the upgrade also brought ICON-EPS from 40 km to 26 km horizontal resolution and increased ICON-EU vertical levels from 60 to 74.
-- The ensemble counterpart is [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md). The European nest portion of ICON-EPS is distributed separately as [ICON-EU-EPS](../../../ensemble_models/regional/de/icon-eu-eps.md).
+- The ensemble counterpart is [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md). The European nest portion of ICON-EPS is distributed separately as [ICON-EU-EPS](../../../ensemble_models/regional/germany/icon-eu-eps.md).
 - DWD's regional convection-permitting model [ICON-D2](../../regional/germany/icon-d2.md) and its rapid-update variant [ICON-D2-RUC](../../regional/germany/icon-d2-ruc.md) are separate limited-area systems driven by ICON-EU boundaries.
 - DWD's machine-learning global model **[AICON-Global](./aicon-global.md)** is trained on the ICON reanalysis (ICON-DREAM), runs on this same R3B07 grid, and is initialized from ICON analyses. It is distributed under `/weather/nwp/v1/m/aicon/` and is *not* part of the operational ICON suite.
 - **With the 2 September 2026 migration, every DWD NWP system is distributed in the same v1 scheme** — ICON, ICON-EU, ICON-D2 and their ensembles join ICON-D2-RUC, AICON and the ICON-ART family under `/weather/nwp/v1/m/`.
@@ -188,7 +188,7 @@ The ICON modelling system became open source in **January 2024** under a permiss
 Per DWD's 2 September 2026 newsletter: delivery under `/weather/nwp/icon/` and `/weather/nwp/icon-eps/` stops after 30 November; `/weather/lib/cdo/` (grid files and CDO weights) is deleted on the same date. Grid files move to MPI-M exclusively.
 
 ### 6 October 2026 — enlarged EU nest; finer ensemble (effective 06 UTC run)
-Global ICON's own 13 km grid (#26) is unchanged. Within the same integration the ICON-EU nest domain was slightly enlarged (mostly southward; Iceland and Norway now fully covered), and ICON-EPS was refined from 26/13 km to 20/10 km. See [ICON-EU](../../regional/germany/icon-eu.md) and [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md).
+Global ICON's own 13 km grid (#26) is unchanged. Within the same integration the ICON-EU nest domain was slightly enlarged (mostly southward; Iceland and Norway now fully covered), and ICON-EPS was refined from 26/13 km to 20/10 km. See [ICON-EU](../../regional/germany/icon-eu.md) and [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md).
 
 ### 2 September 2026 — v1 URL scheme for ICON, ICON-EU, ICON-D2 and their ensembles
 All six systems published additionally under `/weather/nwp/v1/m/`: native grid only, plain CCSDS-packed GRIB2 without bzip2, one file per ensemble member and per sub-hourly step, ISO 8601 run and step tokens. Two new global ICON parameters, `DEN` (density of moist air) and `SMI` (soil moisture index). DWD states that parameter set, range and time resolution are otherwise unchanged; live checks on 2026-10-18 found one undocumented difference for global ICON — `VMAX_10M` is hourly to +180 h in v1.

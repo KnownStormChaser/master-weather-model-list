@@ -20,7 +20,7 @@ It was published on the DWD Open Data Server in **April 2025** together with the
 
 ## What area it covers
 - **Coverage:** Global
-- **Native grid (since 6 October 2026, verified):** DWD grid **#39**, unstructured triangular mesh — **1,310,720 cells**, `numberOfGridUsed = 39`, `uuidOfHGrid = 49c340e2248d11e58105c12d5e3b00a4`, `gridDefinitionTemplateNumber = 101`, `gridType = unstructured_grid`. ~20 km nominal spacing. Identical to the deterministic [ICON-ART](./icon-art.md) and to global [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md), which moved to the same grid on the same day.
+- **Native grid (since 6 October 2026, verified):** DWD grid **#39**, unstructured triangular mesh — **1,310,720 cells**, `numberOfGridUsed = 39`, `uuidOfHGrid = 49c340e2248d11e58105c12d5e3b00a4`, `gridDefinitionTemplateNumber = 101`, `gridType = unstructured_grid`. ~20 km nominal spacing. Identical to the deterministic [ICON-ART](./icon-art.md) and to global [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md), which moved to the same grid on the same day.
   - **Until 5 October 2026:** R3B06 grid #36, 737,280 cells, ~26 km. Data on the two grids cannot be combined cell by cell.
 - **Georeferencing:** GRIB2 messages carry **no lat/lon**. Use the `CLAT`/`CLON` (cell centres) and `ELAT`/`ELON` (vertices) folders, which DWD publishes as GRIB fields at step 0 — they changed with the grid on 6 October, so re-download them — or fetch the grid definition for grid number **39** from MPI-M (https://icon-downloads.mpimet.mpg.de/dwd_grids.xml). DWD's regridding guide is at https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid. The old `/weather/lib/cdo/` directory never held a grid #39 file and is deleted after 30 November 2026.
 
@@ -44,7 +44,7 @@ It was published on the DWD Open Data Server in **April 2025** together with the
 ## Meteorological driver
 - **Driving NWP model:** Self — ICON-ART-EPS *is* ICON with ART, run as an ensemble. There is no external meteorological driver.
 - **Coupling:** Online (two-way)
-- **Initial and boundary conditions:** TBD. DWD does not document how the ICON-ART-EPS members are initialized or whether they inherit initial conditions from the 40-member global [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md) LETKF analysis. The shared grid (#36 until October, #39 since) is suggestive but not evidence — see *Ensemble configuration*.
+- **Initial and boundary conditions:** TBD. DWD does not document how the ICON-ART-EPS members are initialized or whether they inherit initial conditions from the 40-member global [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md) LETKF analysis. The shared grid (#36 until October, #39 since) is suggestive but not evidence — see *Ensemble configuration*.
 
 ---
 
@@ -79,7 +79,7 @@ The ART configuration matches the deterministic [ICON-ART](./icon-art.md); see t
 
 - **Ensemble size:** **10 members, no control.** Verified from the feed (`e/01` … `e/10`) and confirmed by DWD's April 2025 announcement, which states that both ART ensembles consist of 10 ensemble runs. GRIB `perturbationNumber` runs 1–10 and matches the directory number exactly; `numberOfForecastsInEnsemble = 10`, consistent with the member count actually published. No `e/00` directory and no member with `perturbationNumber = 0` exists — consumers expecting a control/perturbed split (common when ingesting ECMWF ENS or GEFS) must adapt. This matches the wider DWD pattern: none of ICON-EPS, ICON-EU-EPS, or ICON-D2-EPS publishes a control either.
 
-- **Source(s) of perturbations:** **TBD — not documented by DWD.** Members are demonstrably distinct (RMS difference of 0.026 in `TAOD_DUST` between members 01 and 02 at +12 h, against a field mean of ~0.05), so meaningful spread exists, but neither the perturbation method nor the relationship to the 40-member global [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md) is stated anywhere in the announcement, the ICON documentation, or the GRIB headers. Specifically unresolved: whether the 10 members are a subset of, or independently generated from, the ICON-EPS ensemble; whether member *n* corresponds to ICON-EPS member *n*; and whether the ART side (dust emission, deposition, or optical parameters) is perturbed at all, or whether all spread propagates from meteorological perturbations through the emission scheme. Worth raising with DWD.
+- **Source(s) of perturbations:** **TBD — not documented by DWD.** Members are demonstrably distinct (RMS difference of 0.026 in `TAOD_DUST` between members 01 and 02 at +12 h, against a field mean of ~0.05), so meaningful spread exists, but neither the perturbation method nor the relationship to the 40-member global [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md) is stated anywhere in the announcement, the ICON documentation, or the GRIB headers. Specifically unresolved: whether the 10 members are a subset of, or independently generated from, the ICON-EPS ensemble; whether member *n* corresponds to ICON-EPS member *n*; and whether the ART side (dust emission, deposition, or optical parameters) is perturbed at all, or whether all spread propagates from meteorological perturbations through the emission scheme. Worth raising with DWD.
 
 - **Chemistry / emissions differences vs deterministic sibling:** None identified. The ART module, mode structure, and emission scheme appear identical; the differences are in what is published, not how the model is configured.
 
@@ -220,14 +220,14 @@ Absent: every dust parameter (27), `USTAR`, `USTAR_THRES`, and `CAPE_ML`, `OMEGA
 - **[ICON-ART-EU-EPS](../../regional/germany/icon-art-eu-eps.md):** The regional ensemble counterpart, also 10 members, on the ~10 km ICON-ART-EU-NA² nest (grid #61) — the nested domain of this same system per DWD's change notice.
 - **[ICON-ART-EU](../../regional/germany/icon-art-eu.md):** The regional deterministic dust forecast.
 - **[ICON-ART Pollen](../../regional/germany/icon-art-pollen.md):** DWD's limited-area ICON-ART pollen forecast — a separate configuration on a separate channel (daily-mean NetCDF under `/climate_environment/health/forecasts/pollen/`). It has **no ensemble counterpart** on the `v1/m/` tier, which carries only the four dust configurations.
-- **[ICON-EPS](../../../ensemble_models/global/de/icon-eps.md):** DWD's 40-member global meteorological ensemble, on the same grid #39 since 6 October 2026 (grid #36 before). The relationship to ICON-ART-EPS's 10 members is **not documented** — see *Ensemble configuration*.
+- **[ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md):** DWD's 40-member global meteorological ensemble, on the same grid #39 since 6 October 2026 (grid #36 before). The relationship to ICON-ART-EPS's 10 members is **not documented** — see *Ensemble configuration*.
 - **[CAMS Global](../eu/cams-global.md):** ECMWF's IFS-based global composition ensemble-free forecast, covering a far wider species set. For probabilistic composition guidance beyond dust, CAMS rather than ICON-ART-EPS is the relevant system.
 
 ---
 
 ## Recent version history
 
-ICON-ART-EPS has no independent change-notice series. It is upgraded as part of the wider ICON system; see the [ICON Global](../../../nwp_models/global/germany/icon-global.md#recent-version-history) and [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md#recent-version-history) entries for the full sequence.
+ICON-ART-EPS has no independent change-notice series. It is upgraded as part of the wider ICON system; see the [ICON Global](../../../nwp_models/global/germany/icon-global.md#recent-version-history) and [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md#recent-version-history) entries for the full sequence.
 
 ### After 30 November 2026 — `/weather/lib/cdo/` removed
 Announced in DWD's Open Data newsletter of 2 September 2026. This feed is already on the v1 URL scheme and never carried `VIS`, so the shutdown of the legacy ICON trees and the withdrawal of visibility on that date do not otherwise affect it.

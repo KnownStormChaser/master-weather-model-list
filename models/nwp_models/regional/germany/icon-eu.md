@@ -32,7 +32,7 @@ It is not a separately initialized limited-area model but the **two-way coupled 
   - The same newsletter states that the legacy 0.0625° lat–lon product kept its grid through the change.
 - **Public output grid:** **native triangular grid** in the v1 feed. The regular 0.0625° lat–lon product (1377 × 657 = 904,689 points) **ends after 30 November 2026** — see *Data availability*.
 - **Vertical levels:** **74 full levels** (75 `HHL` half-levels), all published
-- **Model top:** **22,770.33 m** — `HHL` half-level 1, spatially constant (`bitsPerValue = 0`). Unchanged by the grid switch. Identical to [ICON-EU-EPS](../../../ensemble_models/regional/de/icon-eu-eps.md), as expected for the same vertical grid.
+- **Model top:** **22,770.33 m** — `HHL` half-level 1, spatially constant (`bitsPerValue = 0`). Unchanged by the grid switch. Identical to [ICON-EU-EPS](../../../ensemble_models/regional/germany/icon-eu-eps.md), as expected for the same vertical grid.
 - **Forecast length:**
   - **120 hours** for the main synoptic cycles (00, 06, 12, 18 UTC)
   - **51 hours** for the intermediate cycles (03, 09, 15, 21 UTC) in the v1 feed — see correction below
@@ -151,7 +151,7 @@ The old layout at https://opendata.dwd.de/weather/nwp/icon-eu/grib/ stops after 
 ## Notes
 - ICON-EU and the global [ICON](../../global/germany/icon-global.md) are not separate models — ICON-EU is the higher-resolution European nest of a single tightly coupled two-way integration. This is structurally different from regional models elsewhere (e.g., ARPEGE/AROME at Météo-France) where the limited-area model runs as a separate process driven by one-way lateral boundary conditions.
 - The EU nest caps at **120 h even for the 00 and 12 cycles**, whereas the global ICON integration runs those to 180 h. Guidance beyond +120 h over Europe has to come from the coarser global product.
-- The ensemble counterpart is [ICON-EU-EPS](../../../ensemble_models/regional/de/icon-eu-eps.md), distributed as the European-nest portion of [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md). It also changed resolution and domain on 6 October 2026; see its entry. Both carry 74 levels and the same 22,770.33 m model top.
+- The ensemble counterpart is [ICON-EU-EPS](../../../ensemble_models/regional/germany/icon-eu-eps.md), distributed as the European-nest portion of [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md). It also changed resolution and domain on 6 October 2026; see its entry. Both carry 74 levels and the same 22,770.33 m model top.
 - **ICON-ART-EU** (`/weather/nwp/v1/m/icon-art-eu/`) is **not** ICON-EU with ART added. It is the ICON-ART system's own, much larger Europe / North Africa / North Atlantic nest (DWD's "ICON-ART-EU-NA²", grid #61, ~10 km since 6 October 2026), and the ICON-EU domain enlargement did not affect it. It loses its `VIS` field after 30 November 2026 as well. See [ICON-ART-EU](../../../air_quality_models/regional/germany/icon-art-eu.md).
 - The ICON model code has been open source under a permissive licence since January 2024 (repository: https://gitlab.dkrz.de/icon/icon-model).
 - **DWD's English model-description page** describes the global analysis as "a 3D variational assimilation method"; the operational system has been hybrid LETKF + EnVar since 2015. See the [ICON Global entry](../../global/germany/icon-global.md#data-assimilation) for the discrepancy note.

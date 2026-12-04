@@ -27,7 +27,7 @@ At 2.2 km horizontal resolution it resolves deep convection explicitly, making i
 - **Dynamical formulation:** Non-hydrostatic, on a triangular (icosahedral) horizontal grid
 - **Convection-allowing:** Yes (2.2 km; deep convection resolved explicitly)
 - **Horizontal resolution:** 2.2 km — R19B07 limited-area triangular grid, **542,040 cells**
-  - Verified from live GRIB2 headers (v1 feed, 2026-10-18 18 UTC run): `gridType = unstructured_grid`, `numberOfDataPoints = 542040`, `numberOfGridUsed = 47`, `uuidOfHGrid = c6b12daa91ad64045b26c1b6452a2a20`. Matching grid file: `icon_grid_0047_R19B07_L.nc`. Identical grid identity to [ICON-D2-EPS](../../../ensemble_models/regional/de/icon-d2-eps.md), [ICON-D2-RUC](./icon-d2-ruc.md), and [ICON-D2-RUC-EPS](../../../ensemble_models/regional/de/icon-d2-ruc-eps.md).
+  - Verified from live GRIB2 headers (v1 feed, 2026-10-18 18 UTC run): `gridType = unstructured_grid`, `numberOfDataPoints = 542040`, `numberOfGridUsed = 47`, `uuidOfHGrid = c6b12daa91ad64045b26c1b6452a2a20`. Matching grid file: `icon_grid_0047_R19B07_L.nc`. Identical grid identity to [ICON-D2-EPS](../../../ensemble_models/regional/germany/icon-d2-eps.md), [ICON-D2-RUC](./icon-d2-ruc.md), and [ICON-D2-RUC-EPS](../../../ensemble_models/regional/germany/icon-d2-ruc-eps.md).
 - **Public output grid:** **native triangular grid.** The additional regular 0.02° lat–lon product **ends after 30 November 2026** — see *Data availability*.
 - **Vertical levels:** **65 full levels** (66 `HHL` half-levels), all published
 - **Model top:** **22,000 m** exactly — `HHL` half-level 1, spatially constant (`bitsPerValue = 0`)
@@ -138,7 +138,7 @@ The old layout at https://opendata.dwd.de/weather/nwp/icon-d2/grib/ (and `icon-d
 
 ## Notes
 - ICON-D2 is the convection-permitting limited-area member of DWD's ICON suite, driven by [ICON-EU](./icon-eu.md) boundaries. Its rapid-update sibling is [ICON-D2-RUC](./icon-d2-ruc.md) — same core, same domain, same grid, same 65 levels and 22 km model top, but **hourly cycling, a +27 h range, 5-minute precipitation output, and two-moment microphysics**.
-- Ensemble counterparts: [ICON-D2-EPS](../../../ensemble_models/regional/de/icon-d2-eps.md) (3-hourly, +48 h, 20 members) and [ICON-D2-RUC-EPS](../../../ensemble_models/regional/de/icon-d2-ruc-eps.md) (hourly, +27 h, 20 members).
+- Ensemble counterparts: [ICON-D2-EPS](../../../ensemble_models/regional/germany/icon-d2-eps.md) (3-hourly, +48 h, 20 members) and [ICON-D2-RUC-EPS](../../../ensemble_models/regional/germany/icon-d2-ruc-eps.md) (hourly, +27 h, 20 members).
 - **After 30 November 2026 the whole D2 family is native-grid only**, and all four systems share the same v1 path scheme. Workflows built on the ICON-D2 lat–lon rendering need regridding from that date.
 - **The 48-hour range applies to all eight cycles.** The predecessor COSMO-D2 ran 27 h with 45 h at 03 UTC only; that asymmetry no longer exists.
 - The ICON model code has been open source under a permissive licence since January 2024 (repository: https://gitlab.dkrz.de/icon/icon-model).

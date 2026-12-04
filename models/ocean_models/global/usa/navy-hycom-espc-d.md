@@ -5,7 +5,7 @@ This entry covers the **U.S. Navy's global operational ocean/sea-ice forecast** 
 
 ESPC-D is the operational successor to, and is built on the ocean/ice components of, **GOFS 3.1** (Global Ocean Forecast System v3.1) — the 1/12° HYCOM+CICE system declared operational on 7 November 2018. ESPC-D V02 adds two-way atmosphere–ocean–ice coupling and **astronomical tidal forcing in HYCOM**, which generates internal tides visible in the sea surface height / steric SSH fields.
 
-The same HYCOM ocean core is run independently by NOAA — with GFS rather than NAVGEM forcing — as [Global RTOFS](./rtofs-global.md). This Navy system also provides lateral boundary conditions to the Navy's regional nests, including [regional NCOM](../../regional/us/ncom.md) (AMSEAS, USEAST, and others).
+The same HYCOM ocean core is run independently by NOAA — with GFS rather than NAVGEM forcing — as [Global RTOFS](./rtofs-global.md). This Navy system also provides lateral boundary conditions to the Navy's regional nests, including [regional NCOM](../../regional/usa/ncom.md) (AMSEAS, USEAST, and others).
 
 > **Naming / scope note:** "HYCOM" is a model *core* used by several systems (Navy global, NOAA RTOFS, HYCOM Consortium reanalyses). This entry is specifically the **Navy global operational HYCOM as ESPC-D V02, as published on NOMADS `navo/prod`**. It is not the HYCOM Consortium's research/reanalysis data server products, nor GOFS 3.1 as a standalone dataset (both distributed elsewhere).
 
@@ -116,7 +116,7 @@ Variables verified from the live NetCDF.
 - **[Global RTOFS](./rtofs-global.md)** — NOAA's run of HYCOM, forced by GFS instead of NAVGEM, with its own NCODA-derived initialization. RTOFS and Navy ESPC-D are the two operational runs of the Navy HYCOM lineage; ESPC-D is the coupled, NAVGEM-forced, tidally-forced Navy version.
 
 ### Regional systems nested inside this system
-- **[Regional NCOM (AMSEAS / USEAST / etc.)](../../regional/us/ncom.md)** — takes lateral boundary conditions from the Navy global HYCOM system.
+- **[Regional NCOM (AMSEAS / USEAST / etc.)](../../regional/usa/ncom.md)** — takes lateral boundary conditions from the Navy global HYCOM system.
 
 ### Peer global ocean physics systems
 - **[GLO12 (Copernicus Marine)](../france/glo12.md)** — NEMO-based 1/12° global peer.
@@ -132,7 +132,7 @@ Variables verified from the live NetCDF.
 - **In scope:** raw gridded NetCDF (3-D T/S/currents + sea ice on patches; global surface), open HTTP on NOMADS, DoD Distribution A. The `.nc.gz` is per-file gzip only.
 - **Public subset:** the NOMADS product is not the full global 3-D ESPC-D field — global 3-D and additional regions are distributed through the HYCOM Consortium data server (`hycom.org`, `ESPC-D-V02` dataset), which is a separate access route.
 - **Two grid labels:** files carry `grid_name = glby0.08` (the 1/12° delivered grid) but `source = HYCOM archive file, GLBz0.04`; the delivered fields measure 0.08° lon × 0.04° lat. Treat `glby0.08` as the authoritative delivered-product grid.
-- **Cross-entry reconciliation:** the [NCOM entry](../../regional/us/ncom.md) currently cites its boundary-condition source as "Global HYCOM (GOFS 3.1)" per NCEI. Given ESPC-D V02 is the current operational Navy global system, that reference may warrant updating to ESPC-D — though whether the regional NCOM BC pipeline has switched from GOFS 3.1 output to ESPC-D is not confirmed in public docs (flagged, not asserted).
+- **Cross-entry reconciliation:** the [NCOM entry](../../regional/usa/ncom.md) currently cites its boundary-condition source as "Global HYCOM (GOFS 3.1)" per NCEI. Given ESPC-D V02 is the current operational Navy global system, that reference may warrant updating to ESPC-D — though whether the regional NCOM BC pipeline has switched from GOFS 3.1 output to ESPC-D is not confirmed in public docs (flagged, not asserted).
 
 ---
 

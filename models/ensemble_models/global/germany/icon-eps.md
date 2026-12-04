@@ -3,9 +3,9 @@
 ## What this model is
 ICON-EPS is DWD's operational global ensemble prediction system, designed to quantify forecast uncertainty in short- to medium-range weather prediction.
 
-It is the ensemble counterpart of the deterministic [ICON](../../../nwp_models/global/germany/icon-global.md) global model, sharing the same dynamical core, the same triangular icosahedral grid family, and the same tightly-coupled European nest architecture. ICON-EPS produces 40 ensemble members on a global ~20 km grid with a higher-resolution (~10 km) European nest embedded within the same forecast integration. The European-nest portion is distributed separately as [ICON-EU-EPS](../../regional/de/icon-eu-eps.md).
+It is the ensemble counterpart of the deterministic [ICON](../../../nwp_models/global/germany/icon-global.md) global model, sharing the same dynamical core, the same triangular icosahedral grid family, and the same tightly-coupled European nest architecture. ICON-EPS produces 40 ensemble members on a global ~20 km grid with a higher-resolution (~10 km) European nest embedded within the same forecast integration. The European-nest portion is distributed separately as [ICON-EU-EPS](../../regional/germany/icon-eu-eps.md).
 
-ICON-EPS has been operational since January 2018, and serves a dual purpose: producing probabilistic forecasts directly, and providing initial conditions and boundary forcing to several downstream DWD systems including the [ICON-D2-EPS](../../regional/de/icon-d2-eps.md) convection-permitting ensemble. The same 40-member LETKF ensemble also supplies the flow-dependent background-error covariances for the deterministic ICON's hybrid EnVar analysis, so the two systems are coupled through the analysis as well as through the forecast.
+ICON-EPS has been operational since January 2018, and serves a dual purpose: producing probabilistic forecasts directly, and providing initial conditions and boundary forcing to several downstream DWD systems including the [ICON-D2-EPS](../../regional/germany/icon-d2-eps.md) convection-permitting ensemble. The same 40-member LETKF ensemble also supplies the flow-dependent background-error covariances for the deterministic ICON's hybrid EnVar analysis, so the two systems are coupled through the analysis as well as through the forecast.
 
 The current configuration dates from **6 October 2026**, when DWD increased the ensemble's horizontal resolution again — from ~26 km to ~20 km globally and from ~13 km to ~10 km over the European nest — and enlarged the nest domain. The previous step was the **23 November 2022 upgrade** (40 km → 26 km global, 20 km → 13 km nest, 90 → 120 levels).
 
@@ -19,7 +19,7 @@ The current configuration dates from **6 October 2026**, when DWD increased the 
 
 ## What area it covers
 - **Coverage:** Global
-- **Nested subdomain:** European nest at higher resolution, distributed separately as [ICON-EU-EPS](../../regional/de/icon-eu-eps.md) (cell centres 25.53°W – 64.09°E, 24.80°N – 71.71°N since 6 October 2026)
+- **Nested subdomain:** European nest at higher resolution, distributed separately as [ICON-EU-EPS](../../regional/germany/icon-eu-eps.md) (cell centres 25.53°W – 64.09°E, 24.80°N – 71.71°N since 6 October 2026)
 
 ---
 
@@ -84,8 +84,8 @@ The same LETKF ensemble supplies the flow-dependent component of the background-
 - **Stochastic schemes:** none. Unlike ECMWF (SPP) or NCEP (SPPT + SKEB), ICON-EPS does not use stochastic perturbation of tendencies or stochastic kinetic energy backscatter. Model uncertainty is represented purely through static parameter perturbations applied at the start of each run, plus the SST perturbations above.
 
 ### Use as boundary conditions for regional ensembles
-- The European-nest portion is the [ICON-EU-EPS](../../regional/de/icon-eu-eps.md) regional ensemble.
-- Forecasts from **members 1–20** provide lateral boundary conditions for [ICON-D2-EPS](../../regional/de/icon-d2-eps.md), DWD's 2.2 km convection-permitting ensemble. The 3-hourly internal cycling exists largely to keep these boundaries fresh.
+- The European-nest portion is the [ICON-EU-EPS](../../regional/germany/icon-eu-eps.md) regional ensemble.
+- Forecasts from **members 1–20** provide lateral boundary conditions for [ICON-D2-EPS](../../regional/germany/icon-d2-eps.md), DWD's 2.2 km convection-permitting ensemble. The 3-hourly internal cycling exists largely to keep these boundaries fresh.
 
 ---
 
@@ -164,9 +164,9 @@ The old layout at https://opendata.dwd.de/weather/nwp/icon-eps/grib/ stops after
 
 ## Relationship to other models
 - **[ICON Global](../../../nwp_models/global/germany/icon-global.md):** deterministic counterpart, sharing the dynamical core, vertical structure, and coupled European nest architecture. ICON-EPS now runs on an R2B07 mesh (1,310,720 cells) against ICON Global's R3B07 (2,949,120 cells). The two systems share the LETKF ensemble at the heart of DWD's data assimilation.
-- **[ICON-EU-EPS](../../regional/de/icon-eu-eps.md):** the European-nest portion of ICON-EPS, distributed as a separate regional product. Not an independent regional ensemble — it is the regional subset of this same forecast integration.
-- **[ICON-D2-EPS](../../regional/de/icon-d2-eps.md):** convection-permitting regional ensemble at 2.2 km, driven at the boundaries by ICON-EPS members 1–20.
-- **[ICON-D2-RUC-EPS](../../regional/de/icon-d2-ruc-eps.md):** hourly-updating convection-permitting ensemble; like ICON-D2-EPS, it depends on ICON-EPS for boundary forcing.
+- **[ICON-EU-EPS](../../regional/germany/icon-eu-eps.md):** the European-nest portion of ICON-EPS, distributed as a separate regional product. Not an independent regional ensemble — it is the regional subset of this same forecast integration.
+- **[ICON-D2-EPS](../../regional/germany/icon-d2-eps.md):** convection-permitting regional ensemble at 2.2 km, driven at the boundaries by ICON-EPS members 1–20.
+- **[ICON-D2-RUC-EPS](../../regional/germany/icon-d2-ruc-eps.md):** hourly-updating convection-permitting ensemble; like ICON-D2-EPS, it depends on ICON-EPS for boundary forcing.
 - **[AICON-Global](../../../nwp_models/global/germany/aicon-global.md):** DWD's deterministic ML global model, trained on the ICON-DREAM reanalysis. No AI ensemble counterpart exists at DWD as of 2026-10-18.
 
 ICON-EPS is part of the ICON framework, jointly developed with the Max Planck Institute for Meteorology, and has been open source under a permissive licence since January 2024 (see the [ICON entry](../../../nwp_models/global/germany/icon-global.md#open-source)).

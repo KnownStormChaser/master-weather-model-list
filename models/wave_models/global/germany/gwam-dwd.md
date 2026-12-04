@@ -105,7 +105,7 @@ Thirteen integral parameters, one GRIB2 file per parameter per time step. Field 
 - **GWAM is the only 3-hourly member of the chain.** EWAM and CWAM both output hourly. Users blending the three domains need to account for the mismatched time axes.
 - **Grid excludes the poles.** Coverage stops at 89.25°N and 85.25°S; there is no wave output for the innermost polar caps.
 - **Related DWD systems:** [EWAM](../../regional/germany/ewam-dwd.md) (European seas, 0.05° × 0.10°, ICON-EU forced, T+78 h hourly) and [CWAM](../../regional/germany/cwam-dwd.md) (German coasts, ~900 m, ICON-EU forced, T+48 h hourly). Atmospheric forcing comes from [ICON Global](../../../nwp_models/global/germany/icon-global.md).
-- **No ensemble sibling.** DWD does not distribute a wave ensemble on the open-data server, despite operating the [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md) atmospheric ensemble.
+- **No ensemble sibling.** DWD does not distribute a wave ensemble on the open-data server, despite operating the [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md) atmospheric ensemble.
 
 ---
 

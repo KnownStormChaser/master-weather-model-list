@@ -7,7 +7,7 @@ The **Global Ice-Ocean Prediction System (GIOPS)** is the operational global oce
 
 This matters beyond bookkeeping. Because the GIOPS forecast runs inside GDPS, and **GDPS v10.0.0 (26 May 2026) made the operational atmosphere a hybrid physics-AI system spectrally nudged toward [GEML](../../../nwp_models/global/canada/gdps-geml.md)**, the GIOPS ocean forecast has since been integrated against an AI-influenced atmosphere. The GIOPS changelog page does not mention this — its most recent entry is 14 April 2026 (v3.6.0, HPC migration). See *Notes*.
 
-Among the three major operational global ocean physics forecasts — GIOPS, Mercator's [GLO12](../france/glo12.md), and NOAA's [Global RTOFS](../us/rtofs-global.md) — GIOPS is the coarsest at 1/4°, but is the only one whose ocean is two-way coupled to its operator's operational atmospheric NWP model, and the only one shipping a dedicated Northern Hemisphere polar stereographic product alongside a global grid.
+Among the three major operational global ocean physics forecasts — GIOPS, Mercator's [GLO12](../france/glo12.md), and NOAA's [Global RTOFS](../usa/rtofs-global.md) — GIOPS is the coarsest at 1/4°, but is the only one whose ocean is two-way coupled to its operator's operational atmospheric NWP model, and the only one shipping a dedicated Northern Hemisphere polar stereographic product alongside a global grid.
 
 ---
 

@@ -87,7 +87,7 @@ NWPS forecasts the nearshore wave field — wave height, period and direction, s
 - **Wind forcing:** **Forecaster-edited wind grids** from each WFO's AWIPS Graphical Forecast Editor. These are human-adjusted forecasts, not raw NWP output: NWPS is driven by the official NWS wind forecast itself. If an office's winds are incomplete or erroneous, the system falls back to **GFS** 10 m winds (`gfs_ver = v16.3` in the v1.5.10 `run.ver`).
 - **Ice forcing:** NCEP sea ice analysis (`seaice_analysis_ver = v4.5`), relevant to the Alaska domains. The rules applied (thresholds, masking) are not documented (TBD).
 - **Current forcing:** One-way, from one of two sources:
-  - **RTOFS-Global** surface currents ([RTOFS](../../../ocean_models/global/us/rtofs-global.md), `rtofs_ver = v2.5`), staged from the 00Z run at 3-hourly steps for all 36 offices.
+  - **RTOFS-Global** surface currents ([RTOFS](../../../ocean_models/global/usa/rtofs-global.md), `rtofs_ver = v2.5`), staged from the 00Z run at 3-hourly steps for all 36 offices.
   - **STOFS currents** for **Anchorage, Eureka, Portland OR and Seattle** (live-verified: only these four have `stofs_current_domain.txt`).
 - **Water level:** **STOFS** for extratropical conditions and **[P-Surge](../../../storm_surge_models/regional/usa/psurge.md)** for tropical conditions, entering as a time-varying depth.
   - The STOFS water levels and currents are staged **four times daily from −6 to +180 h**, which matches [STOFS-2D-Global](../../../storm_surge_models/global/usa/stofs-2d-global.md) rather than the once-daily 3-D components (`stofs_ver = v3.1`).
@@ -143,7 +143,7 @@ Point output (text):
 
 ## Relationship to other entries
 - **Parent:** [GFS-Wave](../../global/usa/ww3-noaa.md) supplies the WAVEWATCH III wave boundary conditions for every domain.
-- **Water level and current inputs:** [STOFS-2D-Global](../../../storm_surge_models/global/usa/stofs-2d-global.md) (water level everywhere; currents at four Pacific/Alaska offices), [P-Surge](../../../storm_surge_models/regional/usa/psurge.md) (tropical water level) and [RTOFS](../../../ocean_models/global/us/rtofs-global.md) (surface currents).
+- **Water level and current inputs:** [STOFS-2D-Global](../../../storm_surge_models/global/usa/stofs-2d-global.md) (water level everywhere; currents at four Pacific/Alaska offices), [P-Surge](../../../storm_surge_models/regional/usa/psurge.md) (tropical water level) and [RTOFS](../../../ocean_models/global/usa/rtofs-global.md) (surface currents).
 - **Which to use when:** NWPS is the high-resolution choice inside individual office waters; GFS-Wave covers the open ocean and the gaps between domains. The Great Lakes are covered by [GLWU](./glwu.md), not NWPS.
 
 ---

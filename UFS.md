@@ -124,7 +124,7 @@ These are the most operationally significant UFS transitions that are either imm
 - **Authority:** [NWS PNS 26-29 AAA](https://www.weather.gov/media/notification/pdf_2026/pns26-29_Updated_Science_for_GFSv17_aaa.pdf) (October 28, 2026; new timeline). The original [PNS 26-29](https://www.weather.gov/media/notification/pdf_2026/pns26-29_Science_for_GFSv17.pdf) is dated April 15, 2026, with companion product-removal notice PNS 26-30 (April 16, 2026).
 - **Notes:** Largest single UFS transition planned. Pre- and post-v17 forecast comparisons should be treated as separate model eras for validation, backtesting, and climatology.
 
-### [RTOFS Global](./models/ocean_models/global/us/rtofs-global.md) — v3.0
+### [RTOFS Global](./models/ocean_models/global/usa/rtofs-global.md) — v3.0
 - **Status:** Proposed (PNS 26-17, March 2026); not yet operationally scheduled
 - **UFS components used:** MOM6 ocean (replacing HYCOM), CICE6 sea ice (replacing CICE4)
 - **Replaces:** Current RTOFS v2.5 HYCOM/CICE4 system
@@ -222,7 +222,7 @@ The SCN's domain enumerations do not match its own prose. The intro lists `na, h
 - `rrfsfHH.{ak,conus}` The notice also closes with a statement that Alaska and Hawaii "will continue using CMAQ v4" — CMAQ belongs to the [AQM](./models/air_quality_models/regional/usa/aqm.md) component rather than HYSPLIT, and no CMAQ v4 is documented in the current NAQFC chain, so this reads as carried-over boilerplate rather than a HYSPLIT statement. HYSPLIT-Dust is CONUS-only regardless. The AAA update changed only the date and left both wording problems in place.
 
 ### Downstream coupled systems
-[HAFS](./models/tropical_cyclone_models/hafs.md) is initialized from [RTOFS](./models/ocean_models/global/us/rtofs-global.md), so RTOFS upgrades flow into HAFS in subsequent cycles. Both HAFS configurations already run MOM6 (HFSA since v2.0, HFSB since v2.1), and v2.2 (October 13, 2026) kept that. For now they are initialized from the HYCOM-based RTOFS v2.5. When RTOFS migrates to MOM6/CICE6 in v3.0, the ocean model on both sides of that handoff will be MOM6.
+[HAFS](./models/tropical_cyclone_models/hafs.md) is initialized from [RTOFS](./models/ocean_models/global/usa/rtofs-global.md), so RTOFS upgrades flow into HAFS in subsequent cycles. Both HAFS configurations already run MOM6 (HFSA since v2.0, HFSB since v2.1), and v2.2 (October 13, 2026) kept that. For now they are initialized from the HYCOM-based RTOFS v2.5. When RTOFS migrates to MOM6/CICE6 in v3.0, the ocean model on both sides of that handoff will be MOM6.
 
 ### REFS member contributions from non-UFS systems
 [HRRR](./models/nwp_models/regional/usa/hrrr.md) contributes two members (current and 6 h old cycles) to the CONUS and Alaska REFS domains. HRRR is not itself a UFS system and was not retired in the first wave. That makes HRRR an explicit operational input to a UFS-era ensemble from the RRFSv1 implementation on November 3, 2026 until the eventual RRFSv2 transition that retires HRRR.

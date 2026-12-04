@@ -75,7 +75,7 @@ Because ICON-D2 is convection-allowing, it resolves deep convective features tha
 
 ## What it provides
 
-**92 parameter directories** in the v1 tree — the legacy tree's 93 minus `VIS`, which DWD did not carry over (see below). By far the richest of DWD's 3-hourly ensembles (against 22 for [ICON-EPS](../../global/de/icon-eps.md) and 28 for [ICON-EU-EPS](./icon-eu-eps.md)). Verified live 2026-10-18:
+**92 parameter directories** in the v1 tree — the legacy tree's 93 minus `VIS`, which DWD did not carry over (see below). By far the richest of DWD's 3-hourly ensembles (against 22 for [ICON-EPS](../../global/germany/icon-eps.md) and 28 for [ICON-EU-EPS](./icon-eu-eps.md)). Verified live 2026-10-18:
 
 | Level type (v1 `lvt1`) | Levels | Parameters |
 |---|---|---|
@@ -167,7 +167,7 @@ Neither download tree has ever carried a lat–lon rendering of ICON-D2-EPS; DWD
 
 ## Relationship to other models
 - **[ICON-D2](../../../nwp_models/regional/germany/icon-d2.md):** deterministic counterpart, sharing model core, domain, resolution, vertical structure, and cycle schedule. Its 0.02° lat–lon product ends after 30 November 2026.
-- **[ICON-EPS](../../global/de/icon-eps.md) / [ICON-EU-EPS](./icon-eu-eps.md):** the global and European ensembles supplying lateral boundary conditions. ICON-D2-EPS has 20 members against their 40 — member *n* of ICON-D2-EPS is not the downscaled member *n* of the global ensemble, because KENDA supplies independent initial conditions.
+- **[ICON-EPS](../../global/germany/icon-eps.md) / [ICON-EU-EPS](./icon-eu-eps.md):** the global and European ensembles supplying lateral boundary conditions. ICON-D2-EPS has 20 members against their 40 — member *n* of ICON-D2-EPS is not the downscaled member *n* of the global ensemble, because KENDA supplies independent initial conditions.
 - **[ICON-D2-RUC-EPS](./icon-d2-ruc-eps.md):** the hourly-updating sibling, running to +27 h with 5-minute precipitation output and two-moment microphysics. The two run in parallel and serve complementary forecast windows.
 - **[ICON-CH1-EPS / ICON-CH2-EPS](../../../nwp_models/regional/switzerland/icon-ch-eps.md)** (MeteoSwiss): the closest international peers, also ICON-based limited-area ensembles with KENDA-family assimilation, at 1 km / 11 members and 2.1 km / 21 members respectively. MeteoSwiss distributes via a STAC API rather than a directory tree and does publish a control member.
 

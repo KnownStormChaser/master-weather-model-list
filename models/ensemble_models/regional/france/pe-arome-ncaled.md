@@ -56,7 +56,7 @@ The extension is hourly throughout (steps 49–78 are all present, no thinning),
 
 ## Initial and boundary conditions
 - **Initial conditions:** PEAROME-OM has no independent data assimilation cycle of its own; like the deterministic AROME-OM it is driven by larger-scale models, with the ensemble adding perturbations to the initial, surface, boundary and model state.
-- **Boundary conditions:** Supplied by **PEARP** (the ARPEGE ensemble, i.e. [PE-ARPEGE](../../global/fr/pe-arpege.md)), **refreshed every 3 hours**. Fifteen selected PEARP members couple the fifteen perturbed members; the control couples to deterministic ARPEGE.
+- **Boundary conditions:** Supplied by **PEARP** (the ARPEGE ensemble, i.e. [PE-ARPEGE](../../global/france/pe-arpege.md)), **refreshed every 3 hours**. Fifteen selected PEARP members couple the fifteen perturbed members; the control couples to deterministic ARPEGE.
 
 ---
 
@@ -138,7 +138,7 @@ The step-0 file is thinner — 2,704 messages, 169 per member, 31 parameters —
   curl -s "https://meteofrance-pe.s3.rbx.io.cloud.ovh.net/?list-type=2&prefix=prod/data/arome/ncaled0025/202608091800/&max-keys=1000"
   ```
 
-- **Retention (live-verified): approximately 3.5 days — seven cycles.** On 2026-08-10 the bucket held runs from `202608061800` to `202608091800`. This is substantially longer than the ~36 hours the [PE-ARPEGE](../../global/fr/pe-arpege.md) products get in the same bucket — retention appears to be counted in cycles rather than in time, and at two cycles a day that buys considerably more wall-clock coverage.
+- **Retention (live-verified): approximately 3.5 days — seven cycles.** On 2026-08-10 the bucket held runs from `202608061800` to `202608091800`. This is substantially longer than the ~36 hours the [PE-ARPEGE](../../global/france/pe-arpege.md) products get in the same bucket — retention appears to be counted in cycles rather than in time, and at two cycles a day that buys considerably more wall-clock coverage.
 
 - **Publication latency (live-verified)**, measured across all seven cycles present:
 
@@ -222,7 +222,7 @@ Note the inversion in file organisation: the deterministic feed splits each step
 
 ### Model family and relationships
 - **Deterministic counterpart:** [AROME Outre-Mer](../../../nwp_models/regional/france/arome-outre-mer.md), which covers New Caledonia and four other overseas domains. This ensemble shares its grid exactly.
-- **Driving ensemble:** [PE-ARPEGE](../../global/fr/pe-arpege.md) supplies lateral boundary conditions via PEARP, refreshed 3-hourly. See also [PE-ARPEGE Europe (EURAT01)](./pe-arpege-europe.md).
+- **Driving ensemble:** [PE-ARPEGE](../../global/france/pe-arpege.md) supplies lateral boundary conditions via PEARP, refreshed 3-hourly. See also [PE-ARPEGE Europe (EURAT01)](./pe-arpege-europe.md).
 - **Sibling ensembles not on open data:** the metropolitan PEAROME (EURW1S40, 26 members since cy48t1_op1, 4× daily at 03/09/15/21 UTC, 51 h range) and the four other PEAROME-OM domains — Antilles and Guiana at 00/12 UTC, Réunion at 00/18 UTC, Polynesia at 06/18 UTC. All API-only. **TBD** — whether any of these will follow New Caledonia onto data.gouv.fr.
 - **Metropolitan deterministic relatives:** [AROME France](../../../nwp_models/regional/france/arome-france.md) and [AROME France HD](../../../nwp_models/regional/france/arome-france-hd.md).
 

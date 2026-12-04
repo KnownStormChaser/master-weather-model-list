@@ -1,7 +1,7 @@
 # ICON-EU-EPS (ICON European Regional Ensemble Prediction System)
 
 ## What this model is
-ICON-EU-EPS is DWD's operational regional ensemble prediction system for Europe. It is the European-nest portion of [ICON-EPS](../../global/de/icon-eps.md) (DWD's global ensemble) — the 40 ensemble members are produced by the two-way-nested European subdomain embedded in the global ICON ensemble, and then distributed separately as a regional ensemble product.
+ICON-EU-EPS is DWD's operational regional ensemble prediction system for Europe. It is the European-nest portion of [ICON-EPS](../../global/germany/icon-eps.md) (DWD's global ensemble) — the 40 ensemble members are produced by the two-way-nested European subdomain embedded in the global ICON ensemble, and then distributed separately as a regional ensemble product.
 
 ICON-EU-EPS is the probabilistic counterpart of DWD's deterministic [ICON-EU](../../../nwp_models/regional/germany/icon-eu.md) model. It provides 5-day probabilistic forecasts over the European domain at approximately 10 km horizontal resolution (13 km until 6 October 2026).
 
@@ -57,7 +57,7 @@ The model-level fields still carry steps the single-level fields do not (in v1: 
 
 ## Data assimilation
 - **Data assimilation:** Yes — but not its own.
-- **Method / cadence:** ICON-EU-EPS inherits initial conditions from the global 40-member **LETKF** ensemble data assimilation that initializes [ICON-EPS](../../global/de/icon-eps.md#data-assimilation), cycled every 3 hours.
+- **Method / cadence:** ICON-EU-EPS inherits initial conditions from the global 40-member **LETKF** ensemble data assimilation that initializes [ICON-EPS](../../global/germany/icon-eps.md#data-assimilation), cycled every 3 hours.
 
 There is no separate regional analysis. This is the structural distinction from regional ensembles such as MOGREPS-UK, AROME-EPS, or [ICON-D2-EPS](./icon-d2-eps.md), all of which run their own limited-area data assimilation.
 
@@ -96,7 +96,7 @@ All perturbation machinery is inherited from ICON-EPS; nothing is added at the r
 
 **`HHL` is reduced in the v1 feed:** only half-levels **72–75** are published, per member. The legacy tree carried all 75 half-levels in a single file; that full-column file ends with the legacy tree after 30 November 2026.
 
-Compared with the global [ICON-EPS](../../global/de/icon-eps.md), this feed adds genuine upper-air content — geopotential, temperature, and wind on pressure levels — plus CAPE, convective and grid-scale snow, total column water vapour, and diffuse shortwave radiation. It drops `TD_2M`, `RELHUM_2M`, and `TKE`. The upper-air coverage is still thin: three pressure levels at most, and three near-surface model levels.
+Compared with the global [ICON-EPS](../../global/germany/icon-eps.md), this feed adds genuine upper-air content — geopotential, temperature, and wind on pressure levels — plus CAPE, convective and grid-scale snow, total column water vapour, and diffuse shortwave radiation. It drops `TD_2M`, `RELHUM_2M`, and `TKE`. The upper-air coverage is still thin: three pressure levels at most, and three near-surface model levels.
 
 Time-integration conventions, verified by decoding `stepType`/`stepRange`:
 
@@ -158,7 +158,7 @@ The old layout at https://opendata.dwd.de/weather/nwp/icon-eu-eps/grib/ stops af
 ---
 
 ## Relationship to other models
-- **[ICON-EPS](../../global/de/icon-eps.md):** the parent global ensemble. ICON-EU-EPS is not an independent system — it is the nest portion of the same 40-member integration, sharing initial conditions, physics perturbations, member numbering, and cycle schedule. Since 6 October 2026 the global product runs on grid #39 (1,310,720 cells, ~20 km) and this nest on grid #63 (342,428 cells, ~10 km).
+- **[ICON-EPS](../../global/germany/icon-eps.md):** the parent global ensemble. ICON-EU-EPS is not an independent system — it is the nest portion of the same 40-member integration, sharing initial conditions, physics perturbations, member numbering, and cycle schedule. Since 6 October 2026 the global product runs on grid #39 (1,310,720 cells, ~20 km) and this nest on grid #63 (342,428 cells, ~10 km).
 - **[ICON-EU](../../../nwp_models/regional/germany/icon-eu.md):** deterministic counterpart, sharing the model core, physics, and nest architecture. The deterministic nest runs at ~6.5 km (grid #62) against this ensemble's ~10 km — the ensemble is still *coarser* than its deterministic sibling.
 - **[ICON Global](../../../nwp_models/global/germany/icon-global.md):** the deterministic global model whose European nest is ICON-EU.
 - **[ICON-D2-EPS](./icon-d2-eps.md):** DWD's convection-permitting regional ensemble at 2.2 km, historically driven by ICON-EPS members 1–20. For convection-allowing probabilistic guidance over central Europe, that is the relevant product.
@@ -179,7 +179,7 @@ The old layout at https://opendata.dwd.de/weather/nwp/icon-eu-eps/grib/ stops af
 
 ## Recent version history
 
-ICON-EU-EPS has no independent change-notice series. It is upgraded as part of the global ICON/ICON-EPS system, and DWD's notices state that changes apply to all global ICON configurations including the EU nests and ensemble systems. The nest-relevant items are listed here; see the [ICON-EPS](../../global/de/icon-eps.md#recent-version-history) and [ICON Global](../../../nwp_models/global/germany/icon-global.md#recent-version-history) entries for the full sequence.
+ICON-EU-EPS has no independent change-notice series. It is upgraded as part of the global ICON/ICON-EPS system, and DWD's notices state that changes apply to all global ICON configurations including the EU nests and ensemble systems. The nest-relevant items are listed here; see the [ICON-EPS](../../global/germany/icon-eps.md#recent-version-history) and [ICON Global](../../../nwp_models/global/germany/icon-global.md#recent-version-history) entries for the full sequence.
 
 > Model-change notices are covered through 6 October 2026. The September and November entries come from DWD's Open Data newsletters and live data.
 

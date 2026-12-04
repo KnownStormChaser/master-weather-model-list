@@ -5,7 +5,7 @@ PE-ARPEGE Europe is the **0.1° regional distribution** of Météo-France's oper
 
 It is not a separate ensemble. The members come from the same PE-ARPEGE integration as the global 0.25° distribution — same 35 members, same stretched-grid spectral core, same perturbation design, same 102-hour range, same four daily cycles. What differs is the published grid, which is finer (0.1°) and closer to the model's native resolution over Western Europe, and the published content, which is differently balanced rather than simply reduced.
 
-For the parent system's full technical description — perturbation design, data assimilation, version history — see [PE-ARPEGE](../../global/fr/pe-arpege.md).
+For the parent system's full technical description — perturbation design, data assimilation, version history — see [PE-ARPEGE](../../global/france/pe-arpege.md).
 
 > **This distribution is richer than the global one below 48 h, and thinner in the near-surface profile.** EURAT01 publishes its full parameter set at **every hourly step through 48 h**, where GLOB025 alternates between a full and a reduced set. But EURAT01 omits the low-level temperature, humidity and condensate profiles that GLOB025 carries on height levels. See *Content tiers* and *What EURAT01 has that GLOB025 does not*.
 
@@ -208,7 +208,7 @@ Still unresolved (**TBD**): **0/6/2** (surface, instantaneous — convective clo
 - **The community AWS mirror is gone** (`mf-models-on-aws.s3.amazonaws.com` returns `NoSuchBucket`). It never carried PE-ARPEGE.
 
 ### Model family and relationships
-- **Global distribution of this ensemble:** [PE-ARPEGE](../../global/fr/pe-arpege.md) — same 35 members at 0.25° globally, ~213 GB per cycle. Choose GLOB025 for global coverage, the near-surface thermodynamic profile, or absolute vorticity; choose EURAT01 for finer horizontal detail over Europe, full hourly content below 48 h, vertical velocity and divergence, and less than half the volume.
+- **Global distribution of this ensemble:** [PE-ARPEGE](../../global/france/pe-arpege.md) — same 35 members at 0.25° globally, ~213 GB per cycle. Choose GLOB025 for global coverage, the near-surface thermodynamic profile, or absolute vorticity; choose EURAT01 for finer horizontal detail over Europe, full hourly content below 48 h, vertical velocity and divergence, and less than half the volume.
 - **Deterministic counterpart:** [ARPEGE Europe](../../../nwp_models/regional/france/arpege-europe.md), which publishes the deterministic forecast on the identical EURAT01 grid. Note the contrast in retention — 15 days there against ~36 hours here.
 - **Parent deterministic model:** [ARPEGE](../../../nwp_models/global/france/arpege-global.md); ARPEGE (interpolated, unperturbed) is PE-ARPEGE's control member.
 - **Regional sibling ensembles:** the convection-permitting AROME ensembles, coupled to PE-ARPEGE for their lateral boundary conditions via PEARP. Only the overseas New Caledonia domain is on open data — see [PE-AROME New Caledonia](./pe-arome-ncaled.md); the metropolitan PEAROME and the four other overseas domains are API-only.

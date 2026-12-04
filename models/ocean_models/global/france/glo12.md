@@ -3,7 +3,7 @@
 ## What this model is
 The **Mercator Global Ocean Physical Analysis and Forecast** is the operational global ocean physics forecast system run by **Mercator Ocean International** for the **Copernicus Marine Service**. It provides 10-day forecasts of 3D ocean temperature, salinity, currents, sea level, mixed layer depth, and sea ice fields at 1/12° (~8 km) horizontal resolution with 50 vertical levels.
 
-GLO12 is the European counterpart to NOAA's [Global RTOFS](../../../ocean_models/global/us/rtofs-global.md) — both are eddy-resolving global ocean physics systems at 1/12° resolution providing similar forecast variables. The two systems are the principal global operational ocean physics forecasts available worldwide. They differ in model core (NEMO for GLO12, HYCOM for RTOFS), sea ice model (LIM3 vs CICE), data assimilation approach (SAM2/SEEK Kernel vs 3DVar), and operating institution.
+GLO12 is the European counterpart to NOAA's [Global RTOFS](../../../ocean_models/global/usa/rtofs-global.md) — both are eddy-resolving global ocean physics systems at 1/12° resolution providing similar forecast variables. The two systems are the principal global operational ocean physics forecasts available worldwide. They differ in model core (NEMO for GLO12, HYCOM for RTOFS), sea ice model (LIM3 vs CICE), data assimilation approach (SAM2/SEEK Kernel vs 3DVar), and operating institution.
 
 The system name "GLO12" refers to the operational system identifier; the current operational version is **GLO12v4**, distributed under the Copernicus Marine product identifier **GLOBAL_ANALYSISFORECAST_PHY_001_024**. The Product User Manual is currently at issue 2.4 (July 2026, variable-name corrections); the preceding issue 2.3 (March 2026) introduced wave forcing from MFWAM — a recent addition that brings GLO12 closer to representing wave-mediated ocean processes.
 
@@ -293,7 +293,7 @@ High-frequency total water level decomposed into:
 ## Relationship to other ocean products
 
 ### Peer global ocean physics systems
-- **[Global RTOFS](../../../ocean_models/global/us/rtofs-global.md)** — NOAA's operational global ocean physics forecast. The two systems are direct peers: same 1/12° resolution, similar forecast variables, similar 8–10 day forecast range. Different model core (NEMO vs HYCOM), different sea ice model (LIM3 vs CICE v4), different DA approach (SAM2/SEEK vs 3DVar). Together GLO12 and RTOFS represent the two dominant operational global ocean forecasts.
+- **[Global RTOFS](../../../ocean_models/global/usa/rtofs-global.md)** — NOAA's operational global ocean physics forecast. The two systems are direct peers: same 1/12° resolution, similar forecast variables, similar 8–10 day forecast range. Different model core (NEMO vs HYCOM), different sea ice model (LIM3 vs CICE v4), different DA approach (SAM2/SEEK vs 3DVar). Together GLO12 and RTOFS represent the two dominant operational global ocean forecasts.
 - **Navy Global HYCOM (FNMOC)** — U.S. Navy operational HYCOM run; shares the HYCOM model core with RTOFS, operated independently by FNMOC.
 - **BLUElink OceanMAPS** — Australian Bureau of Meteorology operational global ocean forecast (~1/10° global).
 

@@ -228,7 +228,7 @@ The Copernicus Marine ocean physics products provide global and regional 3D ocea
 - **One product ID can hide more than one system.** BLK-PHY delivers two unrelated models (NEMO for the Black Sea, SHYFEM for the Marmara Sea) with different resolutions, forecast lengths and delivery times under a single identifier.
 - **Operators run several products.** CMCC runs both the Mediterranean and Black Sea physics, and the UK Met Office runs both North-West Shelf configurations. NOW Systems delivers both IBI and the Canadian-modelled NWATL product.
 - **Not every Copernicus Marine product is European-modelled.** NWATL is ECCC's CIOPS-East, redistributed through Copernicus Marine by a Spanish Production Unit.
-- **Peer system outside Copernicus:** GLO12's direct operational peer is NOAA's [Global RTOFS](./models/ocean_models/global/us/rtofs-global.md), which uses HYCOM and CICE v4 instead of NEMO and LIM3. Both run at 1/12° resolution.
+- **Peer system outside Copernicus:** GLO12's direct operational peer is NOAA's [Global RTOFS](./models/ocean_models/global/usa/rtofs-global.md), which uses HYCOM and CICE v4 instead of NEMO and LIM3. Both run at 1/12° resolution.
 - **Reanalysis counterpart:** GLORYS12 is GLO12's matching reanalysis covering 1993–present. Not in this repository (operational forecasts only) but worth knowing about for users needing homogeneous long-term datasets.
 - **AI counterpart:** GLONET is Mercator's neural ocean forecast trained on GLORYS12 data; currently a research/development product, not yet a fully operational system.
 

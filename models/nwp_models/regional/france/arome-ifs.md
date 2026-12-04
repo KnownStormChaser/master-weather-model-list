@@ -212,7 +212,7 @@ In practice the [AROME package description](./arome-france.md) (v. 01/04/2025) d
 - **No HD counterpart:** there is no 0.01° AROME-IFS distribution; [AROME France HD](./arome-france-hd.md) exists only for the ARPEGE-initialized run.
 - **Global drivers:** ECMWF [IFS](../../../nwp_models/global/eu/ifs.md) here, against [ARPEGE](../../global/france/arpege-global.md) for AROME France.
 - **Overseas relative:** [AROME Outre-Mer](./arome-outre-mer.md) is also initialized from IFS (upper air) and ARPEGE (surface) without its own assimilation — the same design choice as AROME-IFS, applied to the overseas domains.
-- **Ensemble relatives:** the metropolitan PEAROME is API-only; the only AROME ensemble on open data is [PE-AROME New Caledonia](../../../ensemble_models/regional/fr/pe-arome-ncaled.md).
+- **Ensemble relatives:** the metropolitan PEAROME is API-only; the only AROME ensemble on open data is [PE-AROME New Caledonia](../../../ensemble_models/regional/france/pe-arome-ncaled.md).
 
 ---
 

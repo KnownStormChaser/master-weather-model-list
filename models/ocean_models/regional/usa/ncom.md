@@ -5,7 +5,7 @@ The **Navy Coastal Ocean Model (NCOM)** is the U.S. Navy's regional coastal ocea
 
 Each nest is run within a **COAMPS** coupled framework: the ocean core is **NCOM version 4.6.8**, embedded in **COAMPS version v2021.5** (verified from the NetCDF `source` and `model_type` global attributes), with atmospheric forcing from a ~15 km application of the Navy's COAMPS atmospheric model. Data assimilation is provided by **NCODA** (Navy Coupled Ocean Data Assimilation), and lateral **boundary conditions come from the Navy's operational Global HYCOM (GOFS 3.1)**.
 
-This is a *regional* system. The Navy's global ocean forecast is no longer NCOM — global NCOM was retired around 2013 and succeeded by Global HYCOM (GOFS), which NOAA also runs, with different atmospheric forcing, as [Global RTOFS](../../global/us/rtofs-global.md). The regional NCOM nests documented here are the surviving operational NCOM products, nested inside that global HYCOM parent.
+This is a *regional* system. The Navy's global ocean forecast is no longer NCOM — global NCOM was retired around 2013 and succeeded by Global HYCOM (GOFS), which NOAA also runs, with different atmospheric forcing, as [Global RTOFS](../../global/usa/rtofs-global.md). The regional NCOM nests documented here are the surviving operational NCOM products, nested inside that global HYCOM parent.
 
 > **Note on the NOMADS product description:** the text served alongside this dataset is badly out of date — it cites NOGAPS atmospheric forcing, "GOFS 2.6" boundary conditions, and 1/36° resolution. Live inspection and NCEI documentation show the current system uses COAMPS forcing, Global HYCOM (GOFS 3.1) boundary conditions, and 1/30° resolution.
 
@@ -125,7 +125,7 @@ Variables verified from the live NetCDF (`socal` nest, tau 0). All 3-D fields ar
 - **Navy Global HYCOM (GOFS 3.1)** — provides lateral boundary conditions to these nests; the successor to the retired Global NCOM. *(Repository entry pending — the planned HYCOM entry.)*
 
 ### Peer / sibling systems
-- **[Global RTOFS](../../global/us/rtofs-global.md)** — NOAA's run of the same Navy Global HYCOM core, with different (GFS) atmospheric forcing. RTOFS is the global-scale counterpart; NCOM here is the Navy's high-resolution regional coastal complement.
+- **[Global RTOFS](../../global/usa/rtofs-global.md)** — NOAA's run of the same Navy Global HYCOM core, with different (GFS) atmospheric forcing. RTOFS is the global-scale counterpart; NCOM here is the Navy's high-resolution regional coastal complement.
 - **Other regional coastal ocean systems** over overlapping U.S. domains (e.g. NOAA's regional operational forecast systems) differ in model core and operator.
 
 ### Regional models nested inside / downstream of this system

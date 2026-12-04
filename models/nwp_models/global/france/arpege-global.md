@@ -228,7 +228,7 @@ The PDF is correct on the range groups, the cadence (hourly to 48 h, 3-hourly fr
 ### Model family and relationships
 - **Stretched grid:** ARPEGE's native resolution varies smoothly across the globe. The published 0.25° grid interpolates that output onto a regular latitude–longitude mesh, so the distributed resolution does not reflect where the model is actually running finest — the high-resolution detail over France is present in the global file, just regridded.
 - **Regional distribution:** [ARPEGE Europe](../../regional/france/arpege-europe.md) publishes the same forecast at 0.1° over Europe and North Africa. It uses **eight** packages (no SP3) in **nine** range files, and is the better choice for users whose domain of interest lies inside it.
-- **Ensemble counterpart:** [PE-ARPEGE](../../../ensemble_models/global/fr/pe-arpege.md) provides probabilistic guidance from 35 members on the same stretched-grid core, with matching GLOB025 and EURAT01 distributions.
+- **Ensemble counterpart:** [PE-ARPEGE](../../../ensemble_models/global/france/pe-arpege.md) provides probabilistic guidance from 35 members on the same stretched-grid core, with matching GLOB025 and EURAT01 distributions.
 - **Nested regional models:** [AROME France](../../regional/france/arome-france.md) and [AROME Outre-Mer](../../regional/france/arome-outre-mer.md) take initial and/or boundary conditions from ARPEGE.
 
 ---

@@ -7,7 +7,7 @@ The "ART" component (Aerosols and Reactive Trace gases) is a submodule developed
 
 Per DWD's change notice of 6 October 2026, the operational ICON-ART system consists of a **global domain plus a large nested domain over Europe, North Africa and the North Atlantic** (ICON-ART-EU-NA², distributed as [ICON-ART-EU](../../regional/germany/icon-art-eu.md)), with a deterministic forecast and **10 additional ensemble members at the same resolution** ([ICON-ART-EPS](./icon-art-eps.md)).
 
-> **ICON-ART does not run on the deterministic ICON Global grid.** It shares the **ensemble** mesh: grid #39 (~20 km) since 6 October 2026, and grid #36 (~26 km) before that — the same grids as [ICON-EPS](../../../ensemble_models/global/de/icon-eps.md). Operational ICON Global runs on grid #26 (R3B07, ~13 km, 2,949,120 cells). Earlier versions of this entry said ICON-ART used "the same grid and resolution as the standard ICON deterministic forecast"; that was never correct.
+> **ICON-ART does not run on the deterministic ICON Global grid.** It shares the **ensemble** mesh: grid #39 (~20 km) since 6 October 2026, and grid #36 (~26 km) before that — the same grids as [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md). Operational ICON Global runs on grid #26 (R3B07, ~13 km, 2,949,120 cells). Earlier versions of this entry said ICON-ART used "the same grid and resolution as the standard ICON deterministic forecast"; that was never correct.
 
 The "online-coupled" design means meteorology and aerosol fields evolve together within a single model run — dust–radiation feedbacks affect the meteorological forecast and vice versa, in contrast to offline chemical transport models that ingest meteorology from a separate NWP run.
 
@@ -137,7 +137,7 @@ ART-specific processes — dust emission, sedimentation, wet and dry deposition 
 
 ### Companion DWD systems
 - **[ICON Global](../../../nwp_models/global/germany/icon-global.md):** the deterministic NWP model. ICON-ART uses the same core and physics but **not** the same grid — ICON Global is ~13 km (grid #26), ICON-ART ~20 km (grid #39).
-- **[ICON-EPS](../../../ensemble_models/global/de/icon-eps.md):** the 40-member global meteorological ensemble, on the same grid #39 since 6 October 2026 (and the same grid #36 before).
+- **[ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md):** the 40-member global meteorological ensemble, on the same grid #39 since 6 October 2026 (and the same grid #36 before).
 - **[ICON-ART-EPS](./icon-art-eps.md):** the 10-member ensemble companion, same grid and resolution as this deterministic run.
 - **[ICON-ART-EU](../../regional/germany/icon-art-eu.md):** the regional nest of this system — DWD's ICON-ART-EU-NA² domain over Europe, North Africa and the North Atlantic, ~10 km (grid #61) since 6 October 2026. It is **not** the ~6.5 km ICON-EU nest.
 - **[ICON-ART Pollen](../../regional/germany/icon-art-pollen.md):** DWD's limited-area ICON-ART **pollen** forecast, distributed as daily-mean NetCDF for Germany under `/climate_environment/health/forecasts/pollen/` — a separate configuration and distribution channel.

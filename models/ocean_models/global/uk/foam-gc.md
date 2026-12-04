@@ -118,7 +118,7 @@ Daily-mean 3D fields, daily-mean 2D surface/ice fields, and hourly instantaneous
 
 ### Peer global ocean physics systems
 - **[GLO12 (Mercator Océan / Copernicus Marine)](../france/glo12.md)** — NEMO-based ¹⁄₁₂° global ocean. Peer capability; GLO12 is a standalone forced ocean at higher resolution (¹⁄₁₂° vs ¼° here), whereas FOAM-GC is coupled to the atmosphere.
-- **[Global RTOFS (NOAA)](../us/rtofs-global.md)** — HYCOM-based ¹⁄₁₂° global ocean; peer operational forecast.
+- **[Global RTOFS (NOAA)](../usa/rtofs-global.md)** — HYCOM-based ¹⁄₁₂° global ocean; peer operational forecast.
 - **Navy Global HYCOM (FNMOC)**, **BLUElink OceanMAPS (BoM)** — other peer operational global ocean systems.
 
 FOAM-GC's distinguishing feature within this peer set is that it is delivered as the ocean component of an hourly-coupled atmosphere-land-ocean-ice forecast rather than as a standalone forced ocean.

@@ -138,7 +138,7 @@ The run token is an ISO-8601 timestamp with the colon percent-encoded as `%3A` a
 Example: `https://opendata.dwd.de/weather/nwp/v1/m/icon-d2-ruc-eps/p/T/lvt1/150/lv1/65/r/2026-08-06T00%3A00/e/01/s/PT012H00M.grib2`
 
 ### Member packaging (verified)
-- **Packaging:** **one member per file, one GRIB message per file.** Members are split across separate path segments rather than concatenated. This used to set ICON-D2-RUC-EPS apart; since September 2026 [ICON-EPS](../../global/de/icon-eps.md), [ICON-EU-EPS](./icon-eu-eps.md) and [ICON-D2-EPS](./icon-d2-eps.md) use the same layout in their v1 feeds. Only their legacy trees, which close after 30 November 2026, still bundle all members into one file.
+- **Packaging:** **one member per file, one GRIB message per file.** Members are split across separate path segments rather than concatenated. This used to set ICON-D2-RUC-EPS apart; since September 2026 [ICON-EPS](../../global/germany/icon-eps.md), [ICON-EU-EPS](./icon-eu-eps.md) and [ICON-D2-EPS](./icon-d2-eps.md) use the same layout in their v1 feeds. Only their legacy trees, which close after 30 November 2026, still bundle all members into one file.
 - **Member indexing:** the `e/` path segment matches `perturbationNumber` — `e/01/` → `perturbationNumber = 1`, `e/20/` → 20. There is no member 0.
 - **GRIB2 encoding:** `productDefinitionTemplateNumber = 1` for instantaneous fields and `11` for time-processed fields; `numberOfForecastsInEnsemble = 20`; `typeOfProcessedData = cp`.
 
@@ -164,7 +164,7 @@ The `/weather/nwp/v1/m/icon-d2-ruc-eps/` tree contains a single `p/` branch, and
 ## Relationship to other models
 - **[ICON-D2-RUC](../../../nwp_models/regional/germany/icon-d2-ruc.md):** deterministic counterpart, sharing model core, two-moment microphysics, domain, hourly cadence, and 27 h forecast length.
 - **[ICON-D2-EPS](./icon-d2-eps.md):** the 3-hourly, 48 h sibling on the identical grid. The two ensembles run in parallel and serve complementary forecast windows — RUC-EPS for the 0–27 h nowcasting-to-short-range transition with sub-hourly output, D2-EPS for the full 48 h range. Same 20-member size, same grid UUID, and — since ICON-D2-EPS moved to the v1 scheme in September 2026 — the same path layout and one-member-per-file packaging. They still differ in microphysics (two-moment vs one-moment), output cadences, and published levels.
-- **[ICON-EU-EPS](./icon-eu-eps.md) / [ICON-EPS](../../global/de/icon-eps.md):** boundary-condition suppliers.
+- **[ICON-EU-EPS](./icon-eu-eps.md) / [ICON-EPS](../../global/germany/icon-eps.md):** boundary-condition suppliers.
 - **[ICON-CH1-EPS](../../../nwp_models/regional/switzerland/icon-ch-eps.md)** (MeteoSwiss): the closest international peer for rapid-update convection-permitting ensembles, at 1 km with 11 members and 3-hourly cycling — but not hourly, and without the sub-hourly precipitation output.
 
 ---

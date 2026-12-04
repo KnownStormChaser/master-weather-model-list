@@ -199,7 +199,7 @@ The PDF is correct on the points that matter most for planning: the EURAT01 boun
 ### Model family and relationships
 - **Not a separate model run.** ARPEGE Europe is a regional output grid from the same global ARPEGE forecast as the 0.25° packages. The 0.1° resolution is meaningful because the stretched grid runs at native resolutions finer than 0.1° over Europe, so this distribution preserves detail the global grid discards.
 - **Choosing between the two distributions:** prefer 0.1° for horizontal detail, faster availability, hourly surface fields to 102 h, and smaller files. Use [ARPEGE Global](../../global/france/arpege-global.md) when you need stratospheric levels, ceiling, lightning, synthetic satellite imagery, deep-soil fields, the 0.7 PVU surface, or coverage outside 72°N–20°N / 32°W–42°E.
-- **Ensemble counterpart:** [PE-ARPEGE](../../../ensemble_models/global/fr/pe-arpege.md) provides 35-member probabilistic guidance and includes a matching EURAT01 0.1° distribution.
+- **Ensemble counterpart:** [PE-ARPEGE](../../../ensemble_models/global/france/pe-arpege.md) provides 35-member probabilistic guidance and includes a matching EURAT01 0.1° distribution.
 - **Higher-resolution sibling:** [AROME France](./arome-france.md) (1.3 km native, 0.025° public) is nested inside ARPEGE for its lateral boundary conditions; ARPEGE Europe sits between ARPEGE Global and AROME in both resolution and domain extent. See also [AROME Outre-Mer](./arome-outre-mer.md).
 
 ---
