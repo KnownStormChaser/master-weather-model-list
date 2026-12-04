@@ -1,7 +1,7 @@
 # MFWAM FRANGP0025 (Météo-France High-Resolution Wave Model, 0.025°)
 
 ## What this model is
-FRANGP0025 is the high-resolution European configuration of **MFWAM**, Météo-France's third-generation spectral wave model derived from the WAM code (WAMDI Group, 1988). It runs at 0.025° (~2.5 km) over the waters around France and the western Mediterranean, forced by [AROME](../../../nwp_models/regional/france/arome.md) 10 m winds and nested inside the global MFWAM configuration.
+FRANGP0025 is the high-resolution European configuration of **MFWAM**, Météo-France's third-generation spectral wave model derived from the WAM code (WAMDI Group, 1988). It runs at 0.025° (~2.5 km) over the waters around France and the western Mediterranean, forced by [AROME](../../../nwp_models/regional/france/arome-france.md) 10 m winds and nested inside the global MFWAM configuration.
 
 It is the finest-resolution wave product Météo-France distributes openly, and the only one of the three MFWAM packages driven by a convection-permitting atmosphere rather than by ARPEGE.
 
@@ -73,7 +73,7 @@ vague-surcote-MFWAM__0025__SP1__<STEP>H__<YYYY-MM-DD>T<HH>:00:00Z.grib2
 ---
 
 ## Forcing and nesting
-- **Wind forcing:** [AROME](../../../nwp_models/regional/france/arome.md) 10 m winds. Speed and direction are republished in the wave files (messages 17–18) on the wave grid and sea mask.
+- **Wind forcing:** [AROME](../../../nwp_models/regional/france/arome-france.md) 10 m winds. Speed and direction are republished in the wave files (messages 17–18) on the wave grid and sea mask.
 - **Nested inside:** the global MFWAM configuration — [GLOB01](../../global/france/mfwam-global-france.md) since the March 2025 consolidation, and the EURAT01 0.1° European grid before it.
 - **Ice forcing:** not applicable to this domain.
 - **Current forcing:** not documented. **TBD.**

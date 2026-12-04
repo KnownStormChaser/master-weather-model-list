@@ -82,7 +82,7 @@ All fields are `float32`, chunked one horizontal slice at a time (`(1, 1, 721, 1
 - **GFS-stream files are ~1.5× larger than IFS-stream files for identical content.** Both streams carry the same variables, shapes, chunking, and gzip level, so the uncompressed sizes are identical (~5.7 GB vs ~3.9 GB compressed). The two are produced in different environments — the GFS files report `netcdf=4.9.4-development, hdf5=1.14.2`, the IFS files `netcdf=4.9.3, hdf5=1.14.6` — and creation timestamps cluster several hours apart. The most likely explanation is a difference in low-order float entropy (e.g. bit-rounding applied on one path but not the other) rather than a content difference, but this has not been confirmed (**TBD**). It does mean storage estimates should be taken per stream.
 - Historical files are substantially larger still: the earliest GFS cycles (2021-12-31) are ~9.3 GB each, against ~5.7 GB today. Whether this reflects a compression or precision change is unconfirmed (**TBD**).
 - **Part of the AIWP archive** alongside [Pangu-Weather](./pangu-aiwp.md), [Aurora](./aurora-aiwp.md), and [FourCastNet](./fourcastnet-aiwp.md), all sharing this bucket, format, cadence, and license. The archive is described in Radford et al. (2025, BAMS).
-- This is an **AI/ML model** — recorded in [`AI_MODELS.md`](../AI_MODELS.md).
+- This is an **AI/ML model** — recorded in [`AI_MODELS.md`](../../../../AI_MODELS.md).
 - Real-time visualizations: https://aiweather.cira.colostate.edu
 - Contact / data manager: Dr. Jacob Radford (jacob.radford@noaa.gov); NODD: nodd@noaa.gov
 

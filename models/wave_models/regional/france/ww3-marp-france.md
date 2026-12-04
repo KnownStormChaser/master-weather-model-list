@@ -98,7 +98,7 @@ vague-surcote-WW3-MARP__001__SP1__000H999H__<YYYY-MM-DD>T<HH>:00:00Z.nc
 ---
 
 ## Forcing and nesting
-- **Wind forcing:** [ARPEGE](../../../nwp_models/global/france/arpege.md) (~10 km over France). This is the sole documented difference from [WW3-MARO](./ww3-maro-france.md).
+- **Wind forcing:** [ARPEGE](../../../nwp_models/global/france/arpege-global.md) (~10 km over France). This is the sole documented difference from [WW3-MARO](./ww3-maro-france.md).
 - **Current and water-level forcing:** **none.** The documentation records HYCOM2D barotropic current and water-height forcing for the *Atlantic* configuration only, from July 2017. The fully static mask here (see *Node masking*) independently confirms that no water-level forcing is active in this configuration.
 - **Boundary conditions:** supplied by **MFWAM**, which also shares the wave physics. See [MFWAM GLOB01](../../global/france/mfwam-global-france.md).
 - **Bathymetry:** SHOM, developed under HOMONIM.

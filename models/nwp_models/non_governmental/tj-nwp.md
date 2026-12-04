@@ -5,7 +5,7 @@ TJ-NWP is a next-generation numerical weather prediction system developed by Tia
 
 The publicly distributed data on AWS is a subset of the full system: two **regional 0.1° (~11 km) deterministic domains** (Southeast Asia and Africa) and a **Western North Pacific tropical-cyclone track** product. The ~12 km global and ~5 km Asia products are **not** on the public bucket.
 
-> **Not an AI model.** Despite "next-generation" framing, SD3 is a physics-based dynamical core; AI/ML is listed only as a downstream application. This entry should **not** be added to [`AI_MODELS.md`](../../AI_MODELS.md).
+> **Not an AI model.** Despite "next-generation" framing, SD3 is a physics-based dynamical core; AI/ML is listed only as a downstream application. This entry should **not** be added to [`AI_MODELS.md`](../../../AI_MODELS.md).
 
 ---
 

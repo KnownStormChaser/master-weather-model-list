@@ -92,7 +92,7 @@ This dual role distinguishes GEML from other operational AI models like AIGFS or
 GEML is part of a broader family of operational productionizations of the GraphCast architecture:
 - **GraphCast** (Google DeepMind, 2023) — the original research architecture, pre-trained on ERA5
 - **GraphCastGFS** (NOAA, experimental) — NCEP's productionization, fine-tuned on GDAS+ERA5
-- **[AIGFS](./aigfs.md)** (NOAA, operational) — operational descendant of GraphCastGFS, replaced EAGLE SOLO in December 2025
+- **[AIGFS](../usa/aigfs.md)** (NOAA, operational) — operational descendant of GraphCastGFS, replaced EAGLE SOLO in December 2025
 - **GEML** (ECCC, this entry) — Canadian productionization, fine-tuned on ERA5 + ECMWF HRES analyses
 
 The four systems share the same underlying GNN architecture and 13-pressure-level vertical structure but differ in training data, fine-tuning procedures, and operational status.

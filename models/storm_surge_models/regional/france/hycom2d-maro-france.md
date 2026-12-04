@@ -81,7 +81,7 @@ MARO runs on a grid **identical to [HYCOM2D-MARP](./hycom2d-marp-france.md)'s** 
 ---
 
 ## Forcing and coupling
-- **Meteorological forcing — wind:** [AROME](../../../nwp_models/regional/france/arome.md) (~1.3 km over France). This is the sole documented difference from [MARP](./hycom2d-marp-france.md), and the reason for the shorter range.
+- **Meteorological forcing — wind:** [AROME](../../../nwp_models/regional/france/arome-france.md) (~1.3 km over France). This is the sole documented difference from [MARP](./hycom2d-marp-france.md), and the reason for the shorter range.
 - **Meteorological forcing — pressure:** AROME MSLP. Not separately documented, but a barotropic surge model necessarily consumes it; the inverse-barometer contribution is co-equal with wind stress.
 - **Wave contribution:** **None.** No wave setup or radiation-stress coupling is documented, and unlike the Atlantic configurations this one does not force a wave model either — [WW3-WARP](../../../wave_models/regional/france/ww3-warp-france.md) takes HYCOM2D water level on the Atlantic side only.
 - **River discharge / freshwater forcing:** not documented. **TBD.**

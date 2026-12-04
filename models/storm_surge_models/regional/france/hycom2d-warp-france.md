@@ -81,7 +81,7 @@ The northern edge at 62°N reaches Shetland and the Norwegian Sea approaches; th
 ---
 
 ## Forcing and coupling
-- **Meteorological forcing — wind:** [ARPEGE](../../../nwp_models/global/france/arpege.md) (~10 km over France). Wind stress was calibrated against one full year plus 22 storm events, separately per domain.
+- **Meteorological forcing — wind:** [ARPEGE](../../../nwp_models/global/france/arpege-global.md) (~10 km over France). Wind stress was calibrated against one full year plus 22 storm events, separately per domain.
 - **Meteorological forcing — pressure:** ARPEGE MSLP. Not separately documented, but a barotropic surge model necessarily consumes it; the inverse-barometer contribution is co-equal with wind stress.
 - **Wave contribution:** **None** into this model. The coupling runs outward: this configuration's water level and barotropic current force [WW3-WARP](../../../wave_models/regional/france/ww3-warp-france.md). There is no documented feedback from waves into the surge.
 - **River discharge / freshwater forcing:** not documented. **TBD.**

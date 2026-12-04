@@ -77,7 +77,7 @@ The model was developed by **SHOM** with Météo-France under the **HOMONIM** pr
 ---
 
 ## Forcing and coupling
-- **Meteorological forcing — wind:** [ARPEGE](../../../nwp_models/global/france/arpege.md) (~10 km over France). Wind stress was calibrated against one full year plus 22 storm events, separately for each domain.
+- **Meteorological forcing — wind:** [ARPEGE](../../../nwp_models/global/france/arpege-global.md) (~10 km over France). Wind stress was calibrated against one full year plus 22 storm events, separately for each domain.
 - **Meteorological forcing — pressure:** ARPEGE MSLP. Not separately documented, but a barotropic surge model necessarily consumes it; the inverse-barometer contribution is co-equal with wind stress.
 - **Wave contribution:** **None.** No wave setup or radiation-stress coupling is documented. Note the coupling runs the *other* way in this family: [WW3-WARP](../../../wave_models/regional/france/ww3-warp-france.md) ingests HYCOM2D water level and current on the Atlantic side. There is no such feedback into the surge model, and none at all on the Mediterranean side.
 - **River discharge / freshwater forcing:** not documented. **TBD.**

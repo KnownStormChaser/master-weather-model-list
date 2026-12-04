@@ -3,7 +3,7 @@
 ## What this model is
 MFWAM is Météo-France's third-generation spectral ocean wave forecast model, derived from the WAM code (WAMDI Group, 1988). It forecasts sea state — wind sea and swell — from the wave action balance equation, forced by 10 m winds from Météo-France's atmospheric NWP chain.
 
-This entry documents the **GLOB01** configuration: the global 0.1° grid, forced by [ARPEGE](../../../nwp_models/global/france/arpege.md) and assimilating satellite wave observations, distributed as GRIB2 through France's national open data portal and the underlying OVH object store.
+This entry documents the **GLOB01** configuration: the global 0.1° grid, forced by [ARPEGE](../../../nwp_models/global/france/arpege-global.md) and assimilating satellite wave observations, distributed as GRIB2 through France's national open data portal and the underlying OVH object store.
 
 Météo-France runs MFWAM in several configurations distributed through different channels. The regional 0.025° European grid (FRANGP0025) is a separate product with its own package and cadence — see [MFWAM FRANGP0025](../../regional/france/mfwam-hr-france.md). A distinct global MFWAM at 1/12° with multi-satellite assimilation is distributed through Copernicus Marine — see [MFWAM Global (Copernicus)](./mfwam-copernicus.md). These are different operational systems, not different renderings of one run.
 
@@ -170,7 +170,7 @@ Runs complete in 3–13 minutes once publication starts. Sampling the 00Z cycle 
 
 - **Choosing among the three MFWAM distributions.** GLOB01 is the only one with hourly output and no registration, and the right choice for short-range global wave work. [MFWAM Copernicus](./mfwam-copernicus.md) offers 10-day range, a published assimilation mission list, Stokes drift and maximum-crest parameters, at 1/12° and 3-hourly, in exchange for registration. [FRANGP0025](../../regional/france/mfwam-hr-france.md) is the European high-resolution nest.
 
-- **Wind fields are wave-model output, not raw ARPEGE.** Messages 17–18 carry the 10 m wind interpolated to the wave grid and subject to the wave model's land–sea mask. Users wanting ARPEGE winds should take them from the [ARPEGE](../../../nwp_models/global/france/arpege.md) packages directly.
+- **Wind fields are wave-model output, not raw ARPEGE.** Messages 17–18 carry the 10 m wind interpolated to the wave grid and subject to the wave model's land–sea mask. Users wanting ARPEGE winds should take them from the [ARPEGE](../../../nwp_models/global/france/arpege-global.md) packages directly.
 
 ---
 

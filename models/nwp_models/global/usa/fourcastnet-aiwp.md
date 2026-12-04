@@ -96,7 +96,7 @@ The registry page documents FourCastNetv2-small as "available from 10/2020 to pr
 
 - **GFS-stream files are ~2× larger than IFS-stream files for identical content.** Both streams carry the same variables, shapes, chunking, and gzip level, so the uncompressed sizes are identical (~4.5 GB vs ~2.3 GB compressed). The two are produced in different environments — the GFS files report `netcdf=4.9.4-development, hdf5=1.14.2`, the IFS files `netcdf=4.9.3, hdf5=1.14.6` — and creation timestamps cluster several hours apart. The most likely explanation is a difference in low-order float entropy (e.g. bit-rounding applied on one path but not the other) rather than a content difference, but this has not been confirmed (**TBD**). It does mean storage estimates should be taken per stream.
 - **Part of the AIWP archive** alongside [Pangu-Weather](./pangu-aiwp.md), [Aurora](./aurora-aiwp.md), and [GraphCast](./graphcast-aiwp.md), all sharing this bucket, format, cadence, and license. The archive is described in Radford et al. (2025, BAMS).
-- This is an **AI/ML model** — recorded in [`AI_MODELS.md`](../AI_MODELS.md).
+- This is an **AI/ML model** — recorded in [`AI_MODELS.md`](../../../../AI_MODELS.md).
 - Real-time visualizations: https://aiweather.cira.colostate.edu
 - Contact / data manager: Dr. Jacob Radford (jacob.radford@noaa.gov); NODD: nodd@noaa.gov
 

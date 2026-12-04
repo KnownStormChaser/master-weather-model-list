@@ -109,7 +109,7 @@ vague-surcote-WW3-WARP__001__SP1__000H999H__<YYYY-MM-DD>T<HH>:00:00Z.nc
 ---
 
 ## Forcing and nesting
-- **Wind forcing:** [ARPEGE](../../../nwp_models/global/france/arpege.md) (~10 km over France)
+- **Wind forcing:** [ARPEGE](../../../nwp_models/global/france/arpege-global.md) (~10 km over France)
 - **Current and water-level forcing:** **HYCOM2D forced by ARPEGE**, supplying barotropic ocean current and water height, since **July 2017**. The documentation states this improves sea-state simulation over intertidal zones and in strong-current areas — and unlike the Mediterranean case, it is independently confirmed here by the tidal wet/dry cycling described under *Node masking*. The corresponding surge packages (`HYCOM2D-WARO`, `HYCOM2D-WARP`) are not yet catalogued.
 - **Boundary conditions:** supplied by **MFWAM**, which also shares the wave physics. See [MFWAM GLOB01](../../global/france/mfwam-global-france.md).
 - **Bathymetry:** SHOM, developed under HOMONIM.

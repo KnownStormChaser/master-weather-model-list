@@ -123,13 +123,13 @@ Eight datasets, all hourly instantaneous, all on the 1333 × 980 grid. Variable 
 | `iitzocrtx` / `iitmecrty` | `sea_ice_x_velocity` / `sea_ice_y_velocity` | m s⁻¹ | `…ice_cur…` |
 | `icesurftemp` | `surface_temperature` | **K** | `…ice_temp…` |
 
-The **ice mechanics set** — compressive strength, internal pressure, divergence, shear — is unusually rich and is inherited directly from ECCC's CICE output. Only [GIOPS](../canada/giops.md) and CIOPS-East carry the equivalent among products in this repository.
+The **ice mechanics set** — compressive strength, internal pressure, divergence, shear — is unusually rich and is inherited directly from ECCC's CICE output. Only [GIOPS](../../global/canada/giops.md) and CIOPS-East carry the equivalent among products in this repository.
 
 > **Temperature is in Kelvin.** `thetao` and `icesurftemp` are delivered in **K**, not degrees Celsius. Every European Copernicus Marine regional physics product delivers `degrees_C`. This is ECCC's native convention surviving the reformatting, and it is a silent interoperability trap for anyone applying a common Copernicus processing chain across basins.
 
 > **`inowvol` is a misspelling of `isnowvol`.** The snow-volume variable name has lost its `s`. The standard name is correct (`surface_snow_thickness_where_sea_ice`), so the field is identifiable, but any code selecting by variable name against ECCC's `isnowvol` will miss it. A data-level defect, live-verified across the archive.
 
-> **`icevol` is named as a volume but labelled as a thickness.** ECCC documents its `iicevol` explicitly as *sea ice volume per unit grid cell area — not ice thickness*, a distinction flagged in the [GIOPS entry](../canada/giops.md). The Copernicus copy retains the volume-derived name while assigning `standard_name = sea_ice_thickness`. For CICE output the two are numerically the same quantity (grid-cell-mean thickness), so this is defensible, but the name and the standard name disagree about which it is, and users moving between the ECCC and Copernicus copies should not assume identical semantics (**flagged, not resolved**).
+> **`icevol` is named as a volume but labelled as a thickness.** ECCC documents its `iicevol` explicitly as *sea ice volume per unit grid cell area — not ice thickness*, a distinction flagged in the [GIOPS entry](../../global/canada/giops.md). The Copernicus copy retains the volume-derived name while assigning `standard_name = sea_ice_thickness`. For CICE output the two are numerically the same quantity (grid-cell-mean thickness), so this is defensible, but the name and the standard name disagree about which it is, and users moving between the ECCC and Copernicus copies should not assume identical semantics (**flagged, not resolved**).
 
 **Ice velocity variable names carry a doubled prefix.** ECCC's NEMO short names are `itzocrtx` / `itmecrty`; the delivered Copernicus names are `iitzocrtx` / `iitmecrty`. Another apparent transcription artifact.
 
@@ -185,7 +185,7 @@ The **ice mechanics set** — compressive strength, internal pressure, divergenc
 
   **Neither channel is a superset.** Copernicus offers a 15-month archive against ECCC's 30-day window — the decisive advantage for any retrospective work. ECCC offers the current model version, no registration, a commercial-use licence, and the West and Salish Sea domains that Copernicus does not carry.
 
-- **Grandparent systems:** [RIOPS](../canada/riops.md) supplies the boundary conditions and the deep-ocean nudging target, and is where this product's observational constraint actually comes from; [GIOPS](../canada/giops.md) sits above RIOPS. Neither is redistributed through Copernicus.
+- **Grandparent systems:** [RIOPS](../canada/riops.md) supplies the boundary conditions and the deep-ocean nudging target, and is where this product's observational constraint actually comes from; [GIOPS](../../global/canada/giops.md) sits above RIOPS. Neither is redistributed through Copernicus.
 
 - **No Copernicus wave counterpart.** Unlike every European basin in the portfolio, the NWATL domain has no companion Copernicus wave product, and this system has no internal wave model.
 

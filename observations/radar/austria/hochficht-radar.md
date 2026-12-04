@@ -243,8 +243,8 @@ distributed from it.
   which ingests the **Austro Control** composite (max-CAPPI) rather than this
   radar.
 - **Relationship to NWP.** No published statement that Hochficht volumes are
-  assimilated by [AROME Austria](../../../models/nwp_models/regional/austria/arome-austria.md)
-  or [C-LAEF](../../../models/ensemble_models/regional/austria/c-laef.md). **TBD** —
+  assimilated by [AROME Austria](../../../models/nwp_models/regional/austria/c-laef-alpeadria-deterministic.md#predecessor--arome-austria-arome-aut-25-km)
+  or [C-LAEF](../../../models/ensemble_models/regional/austria/c-laef-alpeadria.md#predecessor--c-laef-25-km). **TBD** —
   do not assume it from the cooperation.
 - **Coverage in practice.** GeoSphere gives the coverage bounding box as
   **46.94–50.534 °N, 11.196–16.646 °E**, which is exactly a 200 km radius about

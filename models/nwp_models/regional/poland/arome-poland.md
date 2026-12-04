@@ -145,7 +145,7 @@ This is a limited subset of the full operational field set. Internally, AROME al
 - **Individual cycles can be missing.** The ALARO 2026-08-06 06 UTC cycle was absent while both its neighbours (06 UTC ± 6 h) *and* the corresponding AROME cycle were present — so the run itself happened and only ALARO's public files failed to appear. Gaps are per-product and should be expected.
 - **Parent model:** AROME (Poland) is nested in [ALARO (Poland)](./alaro-poland.md), which provides its lateral boundary conditions — the analogue of the AROME ← ALARO chains elsewhere in the ACCORD consortium.
 - **Public-data transition:** IMGW-PIB stated (June 2026) that it is changing its public model data **from COSMO to ICON-LAM**. No date has been announced, and [COSMO (Poland)](./cosmo-poland.md) remains published and complete as of 2026-08-16 — see that entry. ICON-LAM is not yet on the portal and remains a candidate future entry, out of scope until a free feed is confirmed.
-- **Consortium / sibling systems:** developed within the **ACCORD** consortium. Closely related AROME / HARMONIE-AROME deployments include [AROME France](../france/arome-france.md), [AROME Austria](../austria/arome-austria.md), and [AROME Hungary](../hungary/arome-hungary.md).
+- **Consortium / sibling systems:** developed within the **ACCORD** consortium. Closely related AROME / HARMONIE-AROME deployments include [AROME France](../france/arome-france.md), [C-LAEF AlpeAdria](../austria/c-laef-alpeadria-deterministic.md), and [AROME Hungary](../hungary/arome-hungary.md).
 - **Nowcasting link:** AROME feeds IMGW's INCA nowcasting system (10-minute output); if INCA is later documented as a nowcasting entry, cross-link from there.
 
 ---

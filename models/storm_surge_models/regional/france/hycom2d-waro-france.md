@@ -85,7 +85,7 @@ The northern edge at 62°N reaches Shetland and the Norwegian Sea approaches; th
 ---
 
 ## Forcing and coupling
-- **Meteorological forcing — wind:** [AROME](../../../nwp_models/regional/france/arome.md) (~1.3 km over France). This is the sole documented difference from [WARP](./hycom2d-warp-france.md), and the reason for the shorter range.
+- **Meteorological forcing — wind:** [AROME](../../../nwp_models/regional/france/arome-france.md) (~1.3 km over France). This is the sole documented difference from [WARP](./hycom2d-warp-france.md), and the reason for the shorter range.
 - **Meteorological forcing — pressure:** AROME MSLP. Not separately documented, but a barotropic surge model necessarily consumes it; the inverse-barometer contribution is co-equal with wind stress.
 - **Wave contribution:** **None** into this model.
 - **River discharge / freshwater forcing:** not documented. **TBD.**
