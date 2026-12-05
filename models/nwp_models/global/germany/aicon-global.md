@@ -27,7 +27,7 @@ AICON-Global was introduced on 3 September 2025 and its forecasts were made avai
 - **Model type:** Global deterministic NWP (machine-learning / data-driven)
 - **Model version:** AICON v1.0
 - **Model system / core:** AICON, built on the Anemoi framework (`anemoi-models`); GraphCast-like encoder–processor–decoder with a Graph-Transformer GNN (multi-head attention message passing) constructed directly on ICON's triangular mesh. Uses a hierarchical multi-mesh built from successive refinement levels of the ICON grid, with skip connections so the network primarily learns forecast *increments* relative to the input state.
-- **Dynamical formulation:** Not applicable — data-driven; no explicit dynamical core. Learns atmospheric evolution from the ICON-DREAM reanalysis.
+- **Dynamical formulation:** Not applicable — data-driven; no explicit dynamical core. Learns atmospheric evolution from the [ICON-DREAM](../../../../reanalyses/atmosphere/global/germany/icon-dream.md) reanalysis.
 - **Convection-allowing:** No (~13 km grid)
 - **Horizontal resolution:** ~13 km (native ICON R3B07 icosahedral grid)
 - **Vertical levels:** 13 reduced ICON model levels — see the mapping table below

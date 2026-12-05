@@ -99,6 +99,7 @@ ERA5 is the most widely used reanalysis for general weather and climate work. It
 - **Operational forecast sibling:** [IFS](../../../../models/nwp_models/global/eu/ifs.md) — ERA5 uses a frozen 2016 IFS cycle (41r2), so the current operational IFS is a much newer and higher-resolution system
 - **Downstream:**
   - [CERRA](../../regional/sweden/cerra.md), the 5.5 km European regional reanalysis, takes its lateral boundary conditions from ERA5, and its ensemble from the ERA5 ensemble
+  - [COSMO-R6G2](../../regional/germany/cosmo-r6g2.md), DWD's 6 km European regional reanalysis, takes its lateral boundary conditions from ERA5
   - [CERRA-Land](../../../land/regional/france/cerra-land.md) is driven by CERRA, so it depends on ERA5 indirectly. Over Europe it is the catalogued alternative to ERA5-Land, with a gauge-based precipitation analysis
   - [AIFS Single](../../../../models/nwp_models/global/eu/aifs-single.md) is pre-trained on ERA5 (1979–2022) before fine-tuning on operational analyses
 

@@ -103,6 +103,7 @@ It is a **full-input** reanalysis: it assimilates conventional and satellite obs
 - **Predecessor (not catalogued):** UERRA-HARMONIE, from the EU FP7 UERRA project: 11 km, 65 levels, 1961 to July 2019, and not being extended. It is still on the CDS under CC BY 4.0 (`reanalysis-uerra-europe-*` datasets). Because it starts in 1961 and CERRA currently starts in 1984, it would qualify under the repository's start-date rule for retired reanalyses. It is not catalogued for now because CERRA's back extension to 1961 is expected shortly. Once that is published, both start in 1961 and UERRA drops out.
 - **Driving reanalysis:** [ERA5](../../global/eu/era5.md) provides the lateral boundary conditions (and its ensemble those of CERRA-EDA)
 - **Land component:** [CERRA-Land](../../../land/regional/france/cerra-land.md) — an offline land-surface reanalysis on the same 5.5 km grid, driven by CERRA with its own daily precipitation analysis
+- **Other European regional reanalyses:** [COSMO-R6G2](../germany/cosmo-r6g2.md) (DWD, about 6 km, nudging, ERA5-driven) and the ICON-based [ICON-DREAM](../../global/germany/icon-dream.md) European nest (6.5 km, from 2010)
 - **Model family:** HARMONIE-AROME and HARMONIE-ALADIN configurations are run operationally by several European services (e.g., MetCoOp's MEPS); CERRA uses the ALADIN-physics configuration at reanalysis settings
 
 ---
