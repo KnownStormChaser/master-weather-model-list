@@ -2,7 +2,7 @@
 
 This repository is a **simple, human-readable catalog of publicly available forecast models and the observational data that feeds them**.
 
-Its primary focus is **numerical weather prediction (NWP) and related atmospheric forecast systems** whose data can be **freely downloaded** by anyone. It also includes a smaller catalog of **operational observation systems with openly distributed raw data — weather satellites and radar networks** — since these are foundational inputs to the models documented here.
+Its primary focus is **numerical weather prediction (NWP) and related atmospheric forecast systems** whose data can be **freely downloaded** by anyone. It also includes a smaller catalog of **operational observation systems with openly distributed raw data — weather satellites and radar networks** — since these are foundational inputs to the models documented here, and a catalog of **actively maintained reanalyses** for users who need consistent historical gridded data.
 
 The goal is to make it easy to discover:
 - which forecast models exist
@@ -10,6 +10,7 @@ The goal is to make it easy to discover:
 - what regions they cover
 - where their data can be downloaded
 - and which weather satellites and radar networks provide raw data that can be freely accessed
+- which reanalyses provide a freely downloadable gridded record of past weather
 
 No meteorology background is required to use this repository.
 
@@ -31,6 +32,7 @@ No meteorology background is required to use this repository.
 - **AI-based and hybrid physics–AI forecast systems**
 - **Operational weather satellites** with openly distributed raw data (Level 1 calibrated radiances, Level 2 retrievals)
 - **Operational weather radar networks and composites** with openly distributed gridded data (e.g., reflectivity mosaics and radar-derived precipitation estimation); rendered radar imagery and viewer-only web loops remain out of scope
+- **Reanalyses** that are still actively maintained by their operator (see *A note on reanalyses* below)
 - **Free and publicly downloadable data**, including:
   - Data with no account required (e.g., NOAA NOMADS, AWS Open Data buckets)
   - Data requiring free registration or a free API key (e.g., EUMETSAT Data Store, KNMI Data Platform, Météo-France public API)
@@ -47,11 +49,14 @@ No meteorology background is required to use this repository.
 - Data that requires approval gates, vetted-user programs, or commercial-use restrictions beyond simple registration
 - Models or observation systems that only provide maps or viewers without downloadable data — including nowcasting products distributed only as web radar loops, and rendered radar imagery or tile services (e.g. RIDGE-style viewers) where no gridded feed is offered
 - Research-only or one-off model runs that are not distributed by an operating agency
-- Climate **reanalysis** and other historical-only datasets (e.g., ERA5, CFSR) — note that forward-looking long-range *forecast* systems (sub-seasonal, seasonal, and interannual prediction) **are** in scope and are documented under `models/long_range_models/`; only reanalyses and historical-only products are excluded
+- **Superseded or discontinued reanalyses** (e.g., JRA-55, COSMO-REA6, CFSR) — only the current, actively maintained generation is listed
+- **Other historical-only datasets** that are not reanalyses: model-only retrospective simulations (e.g., the National Water Model retrospective, GloFAS historical runs), reforecasts/hindcasts distributed as standalone datasets, and real-time operational analyses (e.g., CDAS)
 - Commercial weather satellites and Earth observation missions outside the operational weather/atmospheric scope
 - **Sun-referenced space weather models** — heliospheric systems such as WSA-Enlil grid a spherical volume in heliocentric coordinates from roughly 0.1 to 2 AU, in which Earth is a single moving point. Only Earth-referenced terrestrial-effect models are documented, under `models/space_weather_models/`
 
 A note on free registration: some operators (notably EUMETSAT and KNMI) require a free account to download data. These are not paywalls — there is no fee, no approval gate, and no commercial-use restriction. Entries clearly note when registration is required so users know what to expect.
+
+A note on reanalyses: a reanalysis reruns a fixed, modern forecast model and data assimilation system over past decades, assimilating the historical observations, to produce a consistent gridded record of past weather. Only **true reanalyses** — products that assimilate observations — are included, and only while they are **still supported**: the current generation is being extended toward the present or is the operator's current release. When an operator replaces a reanalysis with a new generation (e.g., JRA-55 → JRA-3Q), only the new one is listed. The same access and licence rules apply as for the rest of the repository. Reanalyses live in their own top-level `reanalyses/` folder, separate from the forecast models under `models/`.
 
 A note on experimental systems: some entries document systems their operators explicitly label as experimental. These are included when the operating agency distributes the data through an operational or near-operational channel (e.g., ECCC's MSC datamart, NOAA NOMADS). Pure research code, one-off runs, and systems without ongoing public distribution are not included.
 
@@ -88,7 +93,9 @@ Each model has its own file describing:
 - **Satellites** (`observations/satellites/`) — organized by **orbit type** (geostationary vs polar-orbiting) and **country or organization of origin**. Each entry covers a constellation or series (e.g., GOES-R Series rather than separate GOES-16 and GOES-19 entries).
 - **Radar** (`observations/radar/`) — operational weather-radar networks and composites, organized by **country or organization of origin**. Each entry covers a network or composite product (e.g., MRMS, OPERA) rather than individual radars.
 
-These observation entries follow the same general format as the model entries. See [`observations/satellites/README.md`](./observations/satellites/README.md) for the index of documented satellite systems.
+- **Reanalyses** (`reanalyses/`) — organized by **component** (atmosphere first; land, ocean, and atmospheric composition folders are added as entries arrive), then **geographic scope** (global vs regional), then **country or organization of origin**, mirroring the `models/` layout.
+
+These observation and reanalysis entries follow the same general format as the model entries. See [`observations/satellites/README.md`](./observations/satellites/README.md) for the index of documented satellite systems.
 
 ---
 
