@@ -29,7 +29,7 @@ AIFS Single runs operationally alongside the physics-based IFS and is designed t
 - **Dynamical formulation:** Not applicable — AIFS Single does not solve dynamical equations. It is a trained neural network that predicts atmospheric evolution directly from learned patterns in historical weather data.
 - **Convection-allowing:** No (AIFS does not represent or parameterize convection explicitly; convective behaviour is implicit in what the network has learned at ~31 km resolution)
 - **Training framework:** Anemoi (open-source AI-NWP framework co-developed with ECMWF Member States)
-- **Training data:** ERA5 reanalysis (1979–2022) plus ECMWF operational analyses (fine-tuning)
+- **Training data:** [ERA5](../../../../reanalyses/atmosphere/global/eu/era5.md) reanalysis (1979–2022) plus ECMWF operational analyses (fine-tuning)
 - **Native grid:** N320 reduced Gaussian grid (~31 km, ~0.25°)
 - **Initialization grid:** IFS analyses are interpolated from their native O1280 grid (~0.1°) down to N320 (~0.25°) for input to the AIFS model
 - **Open Data resolution:** 0.25° regular latitude–longitude only. When ECMWF added a 0.1° tier for IFS on 2026-10-20, AIFS was not included — `aifs-single/` still contains `0p25` only (verified through the 2026-10-21 06z run). Since the network runs natively on N320 (~31 km), a 0.1° AIFS product would be an upsampling rather than finer model output.

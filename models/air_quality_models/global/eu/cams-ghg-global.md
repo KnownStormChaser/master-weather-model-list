@@ -135,7 +135,7 @@ Each IFS cycle upgrade is documented in the ECMWF model change log: https://www.
 
 ### Companion CAMS global products
 - **[CAMS Global](../eu/cams-global.md)** — sibling real-time product handling reactive gases and aerosols (O₃, CO, NO₂, SO₂, AOD, dust, sea salt, black carbon, organic matter, sulfate). Same IFS model base, different DA configuration and assimilated observations. Delivered on the ADS alongside the GHG forecast.
-- **CAMS Greenhouse Gas Reanalysis (EGG4)** — reanalysis counterpart covering 2003–2020 (and extending). Uses the same IFS-with-GHG architecture as the forecast but with a longer and more homogeneous assimilation window. **Not listed in this repository** as this repository focuses on operational near-real-time forecasts rather than reanalyses.
+- **CAMS Greenhouse Gas Reanalysis (EGG4)** — reanalysis counterpart covering 2003–2020 (and extending). Uses the same IFS-with-GHG architecture as the forecast but with a longer and more homogeneous assimilation window. **Not currently catalogued** in this repository's [`reanalyses/`](../../../../reanalyses/) section.
 - **CAMS Global Inversion-Optimised Greenhouse Gas Fluxes** — inverse modelling product producing net surface fluxes of CO₂, CH₄, and N₂O from observed concentrations. Architecturally different (flux inversion rather than forward forecast) and not an NWP-family product.
 
 ### Satellite observations used

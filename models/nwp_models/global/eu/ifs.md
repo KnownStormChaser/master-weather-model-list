@@ -105,6 +105,7 @@ Naive per-step parameter matching that assumes a fixed name list will silently d
 - **[ECWAM](../../../wave_models/global/eu/ecwam.md):** The coupled wave model. Its deterministic output is the `wave` stream and its ensemble is the `waef` stream, both distributed through the same Open Data channels described below.
 - **[AIFS Single](./aifs-single.md):** ECMWF's machine-learning deterministic model. Shares IFS analyses for initialization.
 - **[AIFS ENS](../../../ensemble_models/global/eu/aifs-ens.md):** ECMWF's machine-learning ensemble. Also initialized from IFS analyses.
+- **[ERA5](../../../../reanalyses/atmosphere/global/eu/era5.md):** ECMWF's global reanalysis, produced with a frozen 2016 IFS cycle (41r2) rather than the current operational one.
 
 The deterministic IFS forecast (historically known as "HRES") and the ENS Control member became scientifically and computationally bit-identical with IFS Cycle 49r1 (12 November 2024). With Cycle 50r1 (12 May 2026), the separate HRES stopped being produced. See [Recent version history](#recent-version-history) below for migration details.
 

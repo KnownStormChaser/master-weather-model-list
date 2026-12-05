@@ -1,6 +1,6 @@
 # Copernicus Products
 
-This page indexes all models in this repository that are distributed through the **Copernicus programme**, across four of its services: the Copernicus Marine Service (marine products), the Copernicus Atmosphere Monitoring Service (atmospheric composition), the Copernicus Climate Change Service (long-range prediction), and the Copernicus Emergency Management Service (flood and fire danger forecasting).
+This page indexes all models in this repository that are distributed through the **Copernicus programme**, across four of its services: the Copernicus Marine Service (marine products), the Copernicus Atmosphere Monitoring Service (atmospheric composition), the Copernicus Climate Change Service (long-range prediction and reanalysis), and the Copernicus Emergency Management Service (flood and fire danger forecasting).
 
 Copernicus is the European Union's Earth observation programme, coordinated by the European Commission with implementation by Mercator Ocean International (marine) and ECMWF (atmosphere, climate, and the computational side of emergency management). All products are free after self-registration. The licences differ by store (see below).
 
@@ -12,12 +12,12 @@ The single most practical thing to know about the Copernicus portfolio is that i
 |---|---|---|
 | Marine (CMEMS) | Marine Data Store (MDS) | 7 wave systems, 9 ocean physics systems, 1 tide and storm surge system |
 | Atmosphere (CAMS) | Atmosphere Data Store (ADS) | 2 global, 1 regional ensemble |
-| Climate Change (C3S) | Climate Data Store (CDS) | 3 seasonal systems |
+| Climate Change (C3S) | Climate Data Store (CDS) | 3 seasonal systems, 1 reanalysis |
 | Emergency Management (CEMS) | Early Warning Data Store (EWDS) | 3 flood systems, 1 fire danger system |
 
 The licences differ too:
 - **Marine:** the Copernicus Marine licence.
-- **Atmosphere (CAMS) and climate (C3S seasonal):** **CC-BY-4.0**. C3S seasonal also needs an *additional licence to use non-European contributions*, covering the NCEP, JMA, ECCC and BoM systems.
+- **Atmosphere (CAMS) and climate (C3S seasonal and ERA5):** **CC-BY-4.0**. C3S seasonal also needs an *additional licence to use non-European contributions*, covering the NCEP, JMA, ECCC and BoM systems.
 - **Fire danger:** CC-BY-4.0.
 - **Flood products:** the **CEMS-FLOODS datasets licence**, which is not SPDX-identified.
 
@@ -229,7 +229,7 @@ The Copernicus Marine ocean physics products provide global and regional 3D ocea
 - **Operators run several products.** CMCC runs both the Mediterranean and Black Sea physics, and the UK Met Office runs both North-West Shelf configurations. NOW Systems delivers both IBI and the Canadian-modelled NWATL product.
 - **Not every Copernicus Marine product is European-modelled.** NWATL is ECCC's CIOPS-East, redistributed through Copernicus Marine by a Spanish Production Unit.
 - **Peer system outside Copernicus:** GLO12's direct operational peer is NOAA's [Global RTOFS](./models/ocean_models/global/usa/rtofs-global.md), which uses HYCOM and CICE v4 instead of NEMO and LIM3. Both run at 1/12° resolution.
-- **Reanalysis counterpart:** GLORYS12 is GLO12's matching reanalysis covering 1993–present. Not in this repository (operational forecasts only) but worth knowing about for users needing homogeneous long-term datasets.
+- **Reanalysis counterpart:** GLORYS12 is GLO12's matching reanalysis covering 1993–present. Not currently catalogued, but worth knowing about for users needing homogeneous long-term datasets.
 - **AI counterpart:** GLONET is Mercator's neural ocean forecast trained on GLORYS12 data; currently a research/development product, not yet a fully operational system.
 
 ---
@@ -283,14 +283,14 @@ The CAMS product portfolio in this index surfaces a few patterns worth knowing:
 
 - **Shared IFS base, separate production systems.** CAMS Global and CAMS Global GHG Forecasts both run on ECMWF's IFS but are operationally separate — different observations assimilated, different grids, different delivery cadences. They are not different variables of a single forecast.
 - **Regional is structurally different.** CAMS Regional is a median ensemble of 11 independent national models rather than a single forecast system. Its architecture doesn't parallel the global products.
-- **Reanalysis and inversion products are separate families.** The operational forecasts documented here have reanalysis and flux inversion counterparts (CAMS EGG4, CAMS inversion-optimised fluxes) that are outside this repository's operational-forecast scope but are part of the same broader CAMS product family.
+- **Reanalysis and inversion products are separate families.** The operational forecasts documented here have reanalysis and flux inversion counterparts (CAMS EGG4, CAMS inversion-optimised fluxes) that are not currently catalogued (the inversion fluxes are not reanalyses and fall outside the repository's scope) but are part of the same broader CAMS product family.
 - **N₂O is not in the operational forecast.** The CAMS Global GHG Forecast covers CO₂ and CH₄ (and its ADS dataset also serves CO), but not nitrous oxide (N₂O), which is produced as part of the CAMS global inversion product instead.
 
 ---
 
 ## Copernicus Climate Change Service (C3S) products
 
-C3S is the climate branch of Copernicus, coordinated by ECMWF, with products distributed through the Climate Data Store (CDS). Despite the "Climate Change" branding, the products indexed here are **operational seasonal prediction systems**, not climate projections — forward-looking forecasts on monthly initialisation cycles, which is what places them in scope.
+C3S is the climate branch of Copernicus, coordinated by ECMWF, with products distributed through the Climate Data Store (CDS). Despite the "Climate Change" branding, the products indexed here are **operational seasonal prediction systems** and an **actively maintained reanalysis**, not climate projections. The seasonal systems are forward-looking forecasts on monthly initialisation cycles; the reanalysis is filed separately under [`reanalyses/`](./reanalyses/).
 
 ### Global
 
@@ -320,6 +320,15 @@ C3S is the climate branch of Copernicus, coordinated by ECMWF, with products dis
 - **Resolution:** 0.1° (~10 km), 131 × 131 over 35–48°N, 6–19°E
 - **Forecast length:** 4 calendar months
 - **Note:** downstream of C3S rather than a C3S contribution. It is a quantile-mapped statistical downscaling of SEAS5 against ERA5-Land, obtained through the CDS but distributed by ItaliaMeteo under CC BY 4.0 via MeteoHub — so it appears in this index by provenance, not by distribution channel. Italy's actual contribution to the C3S multi-system is CMCC SPS4, an unrelated system.
+
+### Reanalysis
+
+#### [ERA5](./reanalyses/atmosphere/global/eu/era5.md)
+- **Production Unit:** ECMWF
+- **Coverage:** Global, 1940–present, updated daily about 5 days behind real time (preliminary ERA5T, replaced by final ERA5 after 2–3 months)
+- **Resolution:** TL639 (~31 km) native, 137 levels to 0.01 hPa; delivered at 0.25° on 37 pressure levels on the CDS
+- **Ensemble:** 10-member EDA at ~63 km, 3-hourly
+- **Note:** the land-only ERA5-Land replay is not catalogued — it does not assimilate observations itself. See the ERA5 entry. ERA6 is in production as the successor.
 
 ---
 
@@ -392,9 +401,10 @@ Copernicus products also appear in topic-based indexes where relevant:
 
 ## What this index does not cover
 
-- **Copernicus reanalysis products** (CAMS EAC4, ERA5, ERA5-Land, GLORYS12, CMEMS regional reanalyses, GloFAS and EFAS historical simulations, CEMS fire danger historical data) — this repository focuses on operational near-real-time forecasts, not historical reanalyses
+- **Model-only historical simulations** (ERA5-Land, GloFAS and EFAS historical simulations, CEMS fire danger historical data) — these are driven by a reanalysis but do not assimilate observations themselves, so they fall outside the repository's reanalysis scope
+- **Copernicus reanalyses not yet catalogued** — other Copernicus reanalyses (for example CAMS EAC4, GLORYS12 and the CMEMS regional reanalyses) may be added under [`reanalyses/`](./reanalyses/) over time
 - **Reforecast and hindcast archives** (GloFAS and EFAS medium-range and seasonal reforecasts) — historical-only, and covered within the parent forecast entries rather than given their own
-- **Copernicus Land and Security services** — these remain outside the repository's scope. Note that Climate Change (C3S) and Emergency Management (CEMS) products **are** now included where they are forward-looking operational forecasts: seasonal prediction under C3S, and flood and fire danger forecasting under CEMS. Only their reanalysis and historical components are excluded.
+- **Copernicus Land and Security services** — these remain outside the repository's scope. Note that Climate Change (C3S) and Emergency Management (CEMS) products **are** now included where they are forward-looking operational forecasts: seasonal prediction under C3S, and flood and fire danger forecasting under CEMS. Their reanalyses fall under the repository's reanalysis rules; model-only historical simulations remain excluded.
 - **Embargoed Copernicus forecasts** — the EFAS medium-range forecast (`efas-forecast`) is published with a 30-day delay and real-time access restricted to EFAS partners, which puts it outside the repository's open-access rule despite being a Copernicus forecast product
 - **Copernicus products distributed only as rendered imagery** — the operational EFFIS and GWIS fire danger layers are served over WMS with no coverage retrieval available
 - **Products available only through the legacy CMEMS Web API** — all products listed here are available through a current Copernicus data store
