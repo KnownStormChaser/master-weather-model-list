@@ -98,6 +98,7 @@ RDPS provides the primary deterministic NWP guidance for forecast days 1 and 2 i
 - The shift from a limited-area continuous-cycle configuration to a global 10 km configuration simplifies system maintenance and improves consistency with global guidance, while the rotated LAM output grid preserves the regional product distribution users rely on.
 - Although the model is run on the global Yin–Yang grid, RDPS remains the *regional* deterministic guidance product because forecasts are distributed on the rotated North America LAM grid and tuned for short-range (1–2 day) regional skill.
 - RDPS plays a role similar to the U.S. **NAM**, but with tighter integration into a global modeling framework.
+- **Reanalysis counterpart:** ECCC's [CaSR](../../../../reanalyses/atmosphere/regional/canada/casr.md) is a 10 km North American surface and precipitation reanalysis (1968–2024) built with a GEM regional reforecast system on a similar rotated grid. ECCC suggests combining RDPS with the operational CaPA analysis to build CaSR-like files after 2024.
 - **Version-history gaps and discrepancies (ECCC sources):**
   - (1) The current version, **RDPS 10.0.0**, has no changelog entry of its own, and there is no 9.1.0 entry either. 10.0.0 is confirmed only by the July 22, 2026 PROGNOS entry. ECCC's "current" technical specifications link still serves the 9.0.0 document.
   - (2) RDPS 4.2.0 (March 2016) and 5.1.0 (2018) appear only in ECCC's multi-system changelog. 5.1.0 has no documented implementation date.
