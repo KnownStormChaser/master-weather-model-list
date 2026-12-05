@@ -12,7 +12,7 @@ The single most practical thing to know about the Copernicus portfolio is that i
 |---|---|---|
 | Marine (CMEMS) | Marine Data Store (MDS) | 7 wave systems, 9 ocean physics systems, 1 tide and storm surge system |
 | Atmosphere (CAMS) | Atmosphere Data Store (ADS) | 2 global, 1 regional ensemble |
-| Climate Change (C3S) | Climate Data Store (CDS) | 3 seasonal systems, 1 reanalysis |
+| Climate Change (C3S) | Climate Data Store (CDS) | 3 seasonal systems, 3 reanalyses |
 | Emergency Management (CEMS) | Early Warning Data Store (EWDS) | 3 flood systems, 1 fire danger system |
 
 The licences differ too:
@@ -329,6 +329,19 @@ C3S is the climate branch of Copernicus, coordinated by ECMWF, with products dis
 - **Resolution:** TL639 (~31 km) native, 137 levels to 0.01 hPa; delivered at 0.25° on 37 pressure levels on the CDS
 - **Ensemble:** 10-member EDA at ~63 km, 3-hourly
 - **Note:** the land-only ERA5-Land replay is not catalogued — it does not assimilate observations itself. See the ERA5 entry. ERA6 is in production as the successor.
+
+#### [CERRA — Europe](./reanalyses/atmosphere/regional/sweden/cerra.md)
+- **Production Unit:** SMHI (Sweden)
+- **Coverage:** Europe, September 1984 to present, monthly updates about 3 months behind real time; back extension to 1961 in production
+- **Resolution:** 5.5 km Lambert conformal (1069 × 1069), 106 levels to 1 hPa; 3D-Var every 3 hours
+- **Ensemble:** 10-member CERRA-EDA at 11 km
+- **Note:** driven by ERA5 at its boundaries. Its predecessor UERRA-HARMONIE (1961–2019) is still on the CDS but not catalogued, pending CERRA's back extension.
+
+#### [CERRA-Land — Europe](./reanalyses/land/regional/france/cerra-land.md)
+- **Production Unit:** Météo-France
+- **Coverage:** Europe, September 1984 to December 2025, updated twice a year
+- **Resolution:** 5.5 km on CERRA's grid; 14 soil layers, 12 snow layers
+- **Note:** offline SURFEX land model driven by CERRA, with a daily MESCAN precipitation analysis that assimilates rain gauges. Since 4 December 2026 the CDS serves a corrected Version 2 for May 2021 – July 2025; Version 1 stays the default.
 
 ---
 
