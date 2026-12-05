@@ -50,7 +50,7 @@ No meteorology background is required to use this repository.
 - Models or observation systems that only provide maps or viewers without downloadable data — including nowcasting products distributed only as web radar loops, and rendered radar imagery or tile services (e.g. RIDGE-style viewers) where no gridded feed is offered
 - Research-only or one-off model runs that are not distributed by an operating agency
 - **Superseded or discontinued reanalyses whose record starts no earlier than the current reanalysis** (e.g., JRA-55, which starts in 1958 while its successor JRA-3Q starts in 1947) — see *A note on reanalyses* for the one exception
-- **Other historical-only datasets** that are not reanalyses: model-only retrospective simulations (e.g., the National Water Model retrospective, GloFAS historical runs), reforecasts/hindcasts distributed as standalone datasets, and real-time operational analyses (e.g., CDAS)
+- **Other historical-only datasets** that are not reanalyses: model-only retrospective simulations (e.g., the National Water Model retrospective, GloFAS historical runs), reforecasts/hindcasts distributed as standalone datasets, and real-time operational analyses (e.g., the CFSv2 `cdas.*` analysis)
 - Commercial weather satellites and Earth observation missions outside the operational weather/atmospheric scope
 - **Sun-referenced space weather models** — heliospheric systems such as WSA-Enlil grid a spherical volume in heliocentric coordinates from roughly 0.1 to 2 AU, in which Earth is a single moving point. Only Earth-referenced terrestrial-effect models are documented, under `models/space_weather_models/`
 
