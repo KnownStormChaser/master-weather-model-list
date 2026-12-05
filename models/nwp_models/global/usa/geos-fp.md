@@ -111,6 +111,7 @@ File counts and sizes are for the 00 UTC run, with sizes from HTTPS `Content-Len
 ---
 
 ## Notes
+- **Reanalysis counterpart:** GMAO's [MERRA-2](../../../../reanalyses/atmosphere/global/usa/merra-2.md) (1980–present) uses a frozen 2015 GEOS version (5.12.4), much older than the GEOS system behind GEOS-FP.
 - **Out-of-scope siblings:** the **FLUID** portal (https://fluid.nccs.nasa.gov/weather/) is a set of map viewers (WxMaps, Datagrams, chemistry maps) built on GEOS-FP and is not a data channel. The portal's `geos-fp/das/` tree holds GEOS-FP **assimilation** products back to 2014, not forecasts. FP-IT is assimilation-only.
 - **Aerosols:** because GOCART-2G runs inline and is assimilated, GEOS-FP is also a global aerosol forecast, comparable in role to dedicated composition systems. It is filed here because it is primarily a weather system. NASA's separate composition forecast, [GEOS-CF](../../../air_quality_models/global/usa/geos-cf.md), runs GEOS-Chem chemistry at C360 and replays to GEOS IT rather than GEOS-FP, so it is a different system.
 - **Downstream fire danger:** [GFWED](../../../fire_danger_models/global/usa/gfwed.md) computes daily 8-day Canadian FWI System forecasts from the 00 UTC GEOS-FP run, using the hourly `tavg1_2d_slv_Nx`, `tavg1_2d_flx_Nx` and `tavg1_2d_lnd_Nx` collections.

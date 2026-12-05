@@ -126,6 +126,7 @@ Variable counts come from OPeNDAP DDS. File counts are per run, and sizes are HT
 ---
 
 ## Notes
+- **Reanalysis counterpart:** GMAO's [MERRA-2](../../../../reanalyses/atmosphere/global/usa/merra-2.md) assimilates satellite aerosol observations from 1980 onward and is the usual long-term aerosol record to compare against.
 - **Out-of-scope routes:**
   - **CFAPI** (point extraction) is access-by-request (geos-cf@lists.nasa.gov).
   - **Google Earth Engine** mirrors (`NASA/GEOS-CF/v2/fcst/htf`, `.../tavg1hr`) need a Google account.

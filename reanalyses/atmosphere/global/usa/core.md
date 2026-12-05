@@ -106,6 +106,7 @@ Since **18 March 2026** it is NCEP's operational climate reanalysis. It replaced
 ## Relationship to other entries
 - **Replaces (not catalogued):** the NCEP/NCAR Reanalysis (R1) and its real-time extension CDAS, whose updates ended in March 2026. R1's historical data stays available from NOAA PSL and NCAR.
 - **Other NCEP reanalysis (not catalogued):** CFSR (1979–2011), the coupled reanalysis behind [CFSv2](../../../../models/long_range_models/global/usa/cfsv2.md). It is a completed reanalysis that is no longer extended, and it is not CORe's predecessor.
+- **Other U.S. global reanalysis:** [MERRA-2](./merra-2.md) (NASA, full-input with aerosols, from 1980)
 - **Contrast:** [ERA5](../eu/era5.md) assimilates satellite radiances for the best possible atmospheric state at higher resolution. CORe gives that up for temporal homogeneity, which suits climate monitoring.
 
 ---
