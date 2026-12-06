@@ -1,0 +1,287 @@
+# Tropical Cyclone Models
+
+This folder has two jobs. It holds the **tropical-cyclone-specific model entries**: storm-following systems built only to forecast hurricanes and typhoons, such as [HAFS](./hafs.md). It is also the catalog's reference for **forecast track and cone products**, meaning the files that give a storm's forecast path, intensity and wind radii instead of a gridded field.
+
+Track products don't fit the one-entry-per-system template. One a-deck file can carry 140+ models, and a single global model can publish its tracks through three channels. So this README covers them in one place, split by kind:
+
+1. **Multi-model track files**: many models' tracks for one storm in one file
+2. **Single-centre model tracks**: one centre's model or ensemble, published by that centre
+3. **Official forecasts and cones**: forecaster-issued tracks, cones and warnings
+
+Section 3 is the one deliberate exception to the catalog's "model data" scope. Official cones are made by forecasters, not models. They are listed because they are the reference that every model track gets compared against, and the standard thing to draw on a forecast map.
+
+Everything here is **forecast** data. Best tracks, b-decks, IBTrACS and other historical/observed track archives are out of scope, except where a forecast product happens to include the observed track for comparison.
+
+---
+
+## Entries in this folder
+
+| Model | Operator | Status | Coverage |
+|---|---|---|---|
+| [HAFS](./hafs.md) | NOAA / NCEP | Primary operational hurricane model (v2.2, October 2026); HFSA + HFSB | Global (HFSA) / NHC basins (HFSB) |
+| [HWRF](./hwrf.md) | NOAA / NCEP | Legacy, frozen at its last pre-HAFS configuration, still run for active storms | Global |
+| [HMON](./hmon.md) | NOAA / NCEP | Legacy, frozen at its last pre-HAFS configuration, still run for active storms | NHC basins |
+
+All three appear in the 2026 public a-decks under their ATCF IDs (`HFSA`/`HFSB`, `HWRF`, `HMON`, plus interpolated variants). Forecasts run from mid-June to late October 2026 in the Atlantic files checked, which matches the HWRF and HMON entries' "legacy but still running" status.
+
+---
+
+## What the track section includes
+
+- **ATCF a-deck files** that bundle many models' forecasts for each storm
+- **Model-native tracker output** published by the centre that runs the model (BUFR, CSV, NetCDF, text bulletins)
+- **AI model tracks**, alongside physics-based ones, in line with the rest of the catalog
+- **Official forecast tracks and cones** from warning centres (section 3)
+- Both deterministic and ensemble tracks, including genesis tracks (storms the model forecasts before they exist)
+
+## What it does NOT include
+
+- **Historical / best-track archives**: b-decks, IBTrACS, HURDAT2
+- **Rendered images**: cone PNGs, spaghetti-plot websites and viewer-only products with no downloadable data (Tropical Tidbits, Windy and similar are front ends to sources listed here, not sources themselves)
+- **Commercial APIs** that repackage official NHC/JTWC forecasts for business use (OpenWeather Storm Tracker, Xweather and similar)
+- **Gridded model output with no tracker run on it**: storms are present in the fields, but extracting tracks is left to the user (see *What's intentionally missing*)
+
+---
+
+## Quick reference: all sources
+
+| Source | Section | Operator | Models / content | Format | Access | Licence |
+|---|---|---|---|---|---|---|
+| NHC `aid_public` a-decks | 1 | NOAA / NHC | ~90 IDs: official forecast, GFS/GEFS, GEM/GEPS mean, NAVGEM, HAFS, HWRF, HMON, COAMPS-TC, Google DeepMind, consensus, statistical | ATCF a-deck text (gzip) | Open (no account) | Public domain |
+| UCAR/RAL `adecks_open` | 1 | NSF NCAR / RAL | Everything in NHC's files plus GEPS members, Navy ensemble, CHIP, UKM; all basins | ATCF a-deck text | Open (no account) | TBD |
+| ECMWF open data, `tf` files | 2 | ECMWF | IFS HRES, IFS ENS, AIFS Single, AIFS ENS | BUFR | Open (no account) | CC BY 4.0 + ECMWF Terms of Use |
+| ECMWF TC Track Archive | 2 | ECMWF | IFS ENS (control + members + HRES), 2010 onward | BUFR | Open (no account) | CC BY 4.0 + ECMWF Terms of Use |
+| Google Weather Lab | 2 | Google DeepMind | WeatherNext Cyclones: operational, WN3, WN2 r1/r2, 1000-member r2 | CSV / ATCF / NetCDF | Open (no account) | CC BY 4.0 once ≥ 1 h old; real-time data under GDM terms |
+| [TJ-NWP](../nwp_models/non_governmental/tj-nwp.md) typhoon track | 2 | Tianji Weather | TJ-NWP ensemble-derived track, Western North Pacific | NetCDF4 | Open (no account) | CC BY 4.0 |
+| Met Office TC guidance | 2 | UK Met Office | Met Office global model (deterministic) | Plain-text bulletin | Open (no account) | TBD |
+| NHC GIS forecast files | 3 | NOAA / NHC | Official track, cone, watches/warnings, wind radii | Shapefile (zip) / KMZ | Open (no account) | Public domain |
+| ECCC Canadian Hurricane Centre | 3 | ECCC / CHC | Official CHC tracks (Atlantic tracks for storms threatening Canada) | GeoJSON | Open (no account) | ECCC Data Servers End-use Licence |
+| JTWC warnings | 3 | US Navy / JTWC | Official JTWC forecasts (W. Pacific, Indian Ocean, S. Hemisphere) | Text / KMZ | TBD | TBD |
+
+---
+
+## 1. Multi-model track files
+
+ATCF a-decks are the standard multi-model format: one comma-separated text file per storm, one line per model × forecast hour × wind-radius threshold. Most spaghetti-plot sites (Tropical Tidbits included) draw from a-decks.
+
+### NHC `aid_public`
+
+- **Endpoint:** https://ftp.nhc.noaa.gov/atcf/aid_public/ (current season); `…/atcf/archive/YYYY/` (past seasons, verified for 2025)
+- **Files:** `a{basin}{NN}{YYYY}.dat.gz`, where basin is `al` (Atlantic), `ep` (East Pacific) or `cp` (Central Pacific), and `NN` 90–99 are invests
+- **Content (2026 Atlantic storms 01–10, checked 2026-12-05):** 93 distinct model IDs, including:
+  - NHC official forecast (`OFCL`, `OFCI`)
+  - GFS (`AVNO`/`AVNI`) and the full 30-member GEFS (`AC00`, `AP01`–`AP30`, `AEMN`)
+  - GEM deterministic (`CMC`) and GEPS mean (`CEMN`); no GEPS members
+  - NAVGEM (`NVGM`), COAMPS-TC (`CTCX`)
+  - HAFS (`HFSA`, `HFSB`), HWRF, HMON
+  - Google DeepMind ensemble mean (`GDMN`, `GDMI`, `GDM2`), the only AI model in the public files
+  - UKMET through NOAA's tracker (`UKX`), not the Met Office's own track
+  - Consensus aids (`TVCN`, `IVCN`, `HCCA`) and statistical models (`SHIP`, `DSHP`, `LGEM`, `CLP5`)
+- **Restricted models:** NHC states that public access to some models is limited by agreements with the data provider. In practice **no ECMWF tracks** (`EMX`, `EEMN`, `EN`/`EP` members) and **no Met Office tracks** (`EGRR`, MOGREPS-G `UE*` members) appear in the public files.
+
+### UCAR / RAL `adecks_open`
+
+- **Endpoint:** https://hurricanes.ral.ucar.edu/repository/data/adecks_open/ (current year at root; `2003/`–`2025/` year folders)
+- **Files:** plain `.dat`, not gzipped, same naming as NHC plus `awp` (W. Pacific), `aio` (N. Indian) and `ash` (S. Hemisphere)
+- **Content:**
+  - **Atlantic:** 144 IDs, a superset of NHC's 93. The extras are the 20 GEPS members (`CC00`, `CP01`–`CP20`), a second 20-member ensemble (`NC00`, `NP01`–`NP20`, apparently the Navy's), `CHIP`, and `UKM`.
+  - **W. Pacific** (`awp012026`): 88 IDs. Mostly global models and ensembles (GEFS, GEPS, Navy ensemble, CHIP, UKM). No HAFS, HWRF, official-forecast or consensus lines.
+- **Same restriction as NHC:** no ECMWF or Met Office tracks.
+- **Licence:** not stated on the server. **TBD** (the data is redistributed NOAA/ATCF guidance).
+- **Timestamp quirk:** every file on the server carried the same modification date on 2026-12-06, so the server's timestamps can't be used to judge freshness.
+
+A browsable KML/shapefile rendering of the same a-deck data is published by UW–Milwaukee (https://web.uwm.edu/hurricane-models/). It is a convenience layer on top of the a-decks, not an independent source.
+
+---
+
+## 2. Single-centre model tracks
+
+### ECMWF: open data `tf` files (real time)
+
+ECMWF's open data server carries a BUFR trajectory file (`type=tf`) per cycle for four systems. The per-model details (message and subset counts, step lengths) are already in those models' entries:
+
+| System | Path (0.25° tier) | Cycles | Entry |
+|---|---|---|---|
+| IFS HRES | `ifs/0p25/oper/…-360h-oper-tf.bufr` (`144h` at 06/18Z) | 00, 06, 12, 18 | [IFS](../nwp_models/global/eu/ifs.md) |
+| IFS ENS | `ifs/0p25/enfo/…-360h-enfo-tf.bufr` (`144h` at 06/18Z) | 00, 06, 12, 18 | [IFS ENS](../ensemble_models/global/eu/ifs-ens.md) |
+| AIFS Single | `aifs-single/0p25/oper/…-360h-oper-tf.bufr` (`360h` at all four cycles) | 00, 06, 12, 18 | [AIFS Single](../nwp_models/global/eu/aifs-single.md) |
+| AIFS ENS | `aifs-ens/0p25/enfo/…-360h-enfo-tf.bufr` (`360h` at all four cycles) | 00, 06, 12, 18 | [AIFS ENS](../ensemble_models/global/eu/aifs-ens.md) |
+
+- **Base URL:** `https://data.ecmwf.int/forecasts/YYYYMMDD/HHz/…`, with the same mirrors as the gridded open data (AWS, Azure, Google Cloud)
+- **Rolling window:** about four days (00Z `enfo` files present back to 2026-12-03 and gone for 2026-12-02 when checked on 2026-12-06). Use the archive below for anything older.
+- **Genesis tracks are included.** Files are produced whenever a storm exists or is forecast to form.
+- **0.25° tier only.** The 0.1° directories carry no BUFR (see the IFS entry).
+- **Documentation conflict:** ECMWF's Set IX page still says AIFS ensemble output is not openly available, yet the AIFS ENS track file (about 1 MB) is on the open data server alongside the IFS one. The live server is treated as authoritative.
+
+### ECMWF: Tropical Cyclone Track Archive (2010 onward)
+
+- **Bucket:** `s3://ecmwf-static-datasets/tropical-cyclone-tracks/YYYY/MM/` (no account, `--no-sign-request`, or plain HTTPS via `https://ecmwf-static-datasets.s3.amazonaws.com/…`)
+- **Content:** IFS ENS track forecasts four times daily from 1 January 2010, with up to 52 subsets per storm message (control, perturbed members and HRES). 00/12Z files run to 360 h, 06/18Z to 144 h.
+- **Latency:** close to real time. The 2026-12-06 06Z file was already present when checked.
+- **Licence:** CC BY 4.0 plus the ECMWF Terms of Use. Citation: Lerner-Vilu et al. (2026), *ECMWF Tropical Cyclone Track Archive: IFS ensemble forecast tracks, 2010 onwards*.
+- **Naming discrepancy:** ECMWF's documentation gives the pattern `ecm_wf_<base>_<valid>_ifs-ens_od_enfo_tf_<len>h.bufr`, but every file checked (2024-09, 2026-06, 2026-12) is actually named:
+
+      ecm_wf_ifs-ens_od_enfo_tf_<base>_<valid>_<len>h.bufr
+      e.g. ecm_wf_ifs-ens_od_enfo_tf_20261206T000000Z_20261221T000000Z_360h.bufr
+
+  Scripts built from the documented pattern will not match.
+- **IFS ENS only.** AIFS tracks are not in the archive (checked by filename), so AIFS track history is limited to the open data rolling window.
+
+### Google DeepMind: Weather Lab (WeatherNext Cyclones)
+
+Experimental AI cyclone forecasts with scriptable download URLs. Files download with plain `curl`/`wget` and no account, cookies or API key (verified from a cloud server on 2026-12-06). The Weather Lab viewer is at https://deepmind.google.com/science/weatherlab. This catalog has no separate WeatherNext entry.
+
+**URL pattern:**
+
+    https://deepmind.google.com/science/weatherlab/download/cyclones/
+        {MODEL}/{ensemble_mean|ensemble}/{paired|cyclogenesis}/{csv|atcf|netcdf}/{MODEL}_{YYYY}_{MM}_{DD}T{HH}_00_{suffix}
+
+    suffixes:  _paired.csv  |  _atcf_a_deck.txt  |  _cyclogenesis.csv
+               _cumulative_probability_fields.nc.gz.base64
+               _instantaneous_probability_fields.nc.gz.base64
+
+**Models** (00Z 2026-12-06 ensemble files unless noted; archive depth from spot checks of 1 September each year):
+
+| Selector name | `{MODEL}` | ATCF IDs (mean / members) | Members | Max lead | Earliest found |
+|---|---|---|---|---|---|
+| WeatherNext Cyclones Operational | `OPER` (alias) | `FNV3` / `F000`–`F049` | 50 | 354 h | Sep 2025 |
+| WeatherNext 3 Cyclones (r0) | `WNV3` | `WNV3` / `W000`–`W063` | 64 | 360 h | Sep 2024 |
+| WeatherNext 2 Cyclones (r2) | `FNV3P2` | `FNV3` / `F000`–`F049` | 50 | 354 h | TBD |
+| WeatherNext 2 Cyclones (r2, 1000 members) | `FNV3_LARGE_ENSEMBLE` | `F000`–`F999` | 1000 | 360 h | after Sep 2025, by Jun 2026 |
+| WeatherNext 2 Cyclones (r1) | `FNV3P1` | `FNV3` / `F000`–`F049` | 50 | 360 h | Sep 2023 |
+| WeatherNext 2 Cyclones (r0) | `FNV3P0` | `FNV3` | — | — | **No longer produced**: last found Sep 2025, nothing for Jun or Dec 2026 |
+
+- **Cycles:** 00, 06, 12, 18 UTC. The 1000-member run comes out a few hours after the others. Its 2026-12-06 00Z files were missing at about 07:00 UTC and present by 07:30 UTC.
+- **`OPER` is a moving alias.** It currently serves FNV3P2 (the download is named `FNV3P2_…`). Its 2025-09-01 file is byte-identical in size to `FNV3P0`'s, so archived `OPER` files come from whichever model was operational on that date. Scripts that use `OPER` keep working across upgrades, but the model behind them changes.
+- **Same ATCF ID across versions.** r1, r2 and the operational model all write `FNV3`, so when files are merged the filename is the only way to tell them apart.
+- **Paired vs. cyclogenesis:**
+  - `paired`: only tracks matched to existing storms and invests, with JTWC-style IDs (e.g. `IO052026`). Available as CSV and ATCF, ensemble mean and members.
+  - `cyclogenesis`: every track every member produces, including storms that don't exist yet (numeric IDs). **CSV only, members only.** There's no ATCF or ensemble-mean version.
+- **Probability NetCDFs:** 1000-member run only. Global 0.25° grid (721 × 1440), 61 lead times to 360 h, with `track_probability` and `34`/`50`/`64_knot_strike_probability`. Delivered as **base64-encoded gzip**: decode the base64, then gunzip. About 9 MB to download, but **about 2 GB unpacked**.
+- **Sizes per cycle (ensemble):** about 0.7 MB (50-member paired ATCF), about 1 MB (WNV3), about 14–15 MB (1000-member paired CSV/ATCF), about 22 MB (1000-member cyclogenesis CSV).
+- **Basin labels:** storms carry JTWC numbering, so a storm at about 5°S, 85°E appears as `IO 05`, not as a Southern Hemisphere ID.
+- **Licence (from the file headers):** data relating to a time **less than 1 hour ago or in the future** falls under the Google DeepMind real-time experimental terms of use (https://storage.googleapis.com/weathernext-public/terms-of-use.pdf). Data **1 hour or more in the past** is CC BY 4.0, and real-time data switches over automatically. The older README PDF in the `weathernext-public` bucket gives a 48-hour cutoff; the file headers and current developer guide say 1 hour.
+- **Raw bucket is restricted.** The `gs://weather-trusted-testers/` bucket named in Google's README returns 401 without credentials. The website URLs above are the open route.
+- **In the a-decks too:** the ensemble mean appears in NHC's and UCAR's Atlantic a-decks as `GDMN`/`GDMI`/`GDM2`, and the IDs there don't say which WeatherNext version produced them.
+
+### TJ-NWP typhoon track (Tianji Weather)
+
+Documented in the [TJ-NWP entry](../nwp_models/non_governmental/tj-nwp.md#data-availability). In short:
+
+- **Path:** `s3://tj-nwp/typhoon-track/YYYY/MM/YYYYMMDD/{00z,12z}/tc_WNP_{STORMNAME}_track.nc`
+- **Content:** ensemble-derived track, Western North Pacific only, out to 240 h at 6-hourly steps
+- **Archive:** June 2026 onward on the live bucket. The latest file found on 2026-12-06 was `CEMPAKA` on 2026-11-11, and there's nothing yet for invest 92W, so files apparently appear only for named storms (**TBD**).
+- **Placement:** this README answers the TJ-NWP entry's open question about filing the track product here. It is listed and linked here, and the product stays documented in the TJ-NWP entry, since it shares that entry's bucket and provider.
+
+### Met Office: tropical cyclone guidance bulletins
+
+Plain-text track forecasts from the Met Office global model, one bulletin per basin, linked from https://www.metoffice.gov.uk/research/weather/tropical-cyclones/warnings.
+
+| Bulletin | Basin |
+|---|---|
+| `WTNT82_EGRR` | North-east Pacific and Atlantic |
+| `FXXT13_EGRR` | North-west Pacific |
+| `FXIO41_EGRR` | North Indian Ocean |
+| `FXXT12_EGRR` | South-west Indian Ocean |
+| `FXXT11_EGRR` | South Pacific and south-east Indian Ocean |
+
+- **URL:** `https://data.consumer-digital.api.metoffice.gov.uk/v1/tropcyclone/{BULLETIN}.txt` (no account)
+- **Content:** analysed position, then 12-hourly forecast positions with central pressure and maximum wind out to 144–168 h, plus genesis forecasts. The 2026-12-06 bulletins carried the 1200 UTC run.
+- **Latest only:** each bulletin is a fixed URL overwritten in place. There's no archive, so to keep history you have to collect the files yourself.
+- **Deterministic only.** This partly fills the UKMET gap in the public a-decks, but there's no MOGREPS-G ensemble.
+- **Not a cone:** viewers that show a "UKM" cone (e.g. Windy) presumably draw it themselves around this track.
+- **Licence:** **TBD**. The bulletins carry no licence statement, and the Met Office notes they are guidance for regional centres, not a final product.
+
+---
+
+## 3. Official forecasts and cones
+
+### NHC GIS forecast files
+
+- **Per-advisory archive:** https://www.nhc.noaa.gov/gis/forecast/archive/
+  - `{storm}_5day_{adv}.zip`: shapefiles for the forecast cone (`_5day_pgn`), track line (`_5day_lin`), forecast points (`_5day_pts`) and watches/warnings (`_ww_wwlin`)
+  - `{STORM}_{adv}adv_CONE.kmz`, `_TRACK.kmz`, `_WW.kmz`: the same as KMZ
+- **Per-storm API tree:** `https://www.nhc.noaa.gov/api/archive/storms/{YYYY}/{storm}/`, with one folder per product: `CONE/` and `TRACK/` (KMZ), `5day/` and `fcst/` (zipped shapefiles, `fcst/` holding forecast and initial wind radii), plus wind-speed probabilities, arrival-time products and text advisories (`tcm/`, `tcd/`, `tcp/`). Note that `5day_cone/` holds **PNG images**, not data.
+- **Active storms:** https://www.nhc.noaa.gov/CurrentStorms.json lists the current product links for each active storm.
+- **Basins:** Atlantic, East Pacific; Central Pacific via CPHC
+- **Licence:** public domain
+
+### ECCC: Canadian Hurricane Centre
+
+- **Endpoint:** https://dd.weather.gc.ca/today/hurricanes/ (MSC Datamart), also via AMQP
+- **Files:** `{YYYYMMDD}T{HHmm}Z_MSC_Hurricane_{NAME}.json` (GeoJSON)
+- **Content:** CHC track forecasts for tropical and post-tropical cyclones that threaten Canada, June–November, with Atlantic tracks from NHC republished by CHC. The documentation does not list which geometries (points, lines, cone, radii) the files contain. **TBD** until a file can be inspected during the season.
+- **Retention:** the Datamart's dated folders went back about 30 days when checked (to 2026-11-07). The folder was empty out of season, with no storms in that window.
+- **Also on MSC GeoMet** as WMS layers (e.g. `HURRICANE_RESPONSE_ZONE`). Those are rendered maps, not data.
+- **Licence:** ECCC Data Servers End-use Licence (https://eccc-msc.github.io/open-data/licence/readme_en/)
+- **Not model output.** GEM and GEPS tracks are in the a-decks (`CMC`, `CEMN`, `CC00`/`CP01`–`CP20`).
+
+### JTWC warnings
+
+- **Feed:** https://www.metoc.navy.mil/jtwc/rss/jtwc.rss (reachable). It lists, per active storm, a warning text (`{storm}web.txt`), a `.tcw` track file, a forecast-reasoning text (`prog.txt`), a fix list and a `.kmz`, e.g. `https://www.metoc.navy.mil/jtwc/products/sh0527.kmz`.
+- **Access:** **TBD**. The product files and the JTWC home page returned **HTTP 403** from a cloud server on 2026-12-06 while the RSS feed loaded, which suggests blocking by IP or client rather than a closed product. Re-check from a home connection.
+- **Basins:** Western North Pacific, North Indian Ocean, Southern Hemisphere (the regions NHC doesn't cover)
+- **Licence:** **TBD** (a US government product, likely public domain)
+- **Not in the public a-decks:** the `JTWC` official-forecast ID doesn't appear in UCAR's W. Pacific file either.
+
+---
+
+## Format notes
+
+### ATCF a-deck
+
+- Comma-separated, one line per **model × forecast hour × wind-radius threshold** (34/50/64 kt). A single forecast time can therefore have up to three lines with the same position and intensity.
+- Key columns: basin, storm number, initial time (`YYYYMMDDHH`), technique number, **model ID** (column 5), forecast hour, latitude/longitude in tenths of a degree with hemisphere (`53S`, `848E`), maximum wind (kt), MSLP (hPa), wind-radius threshold and quadrant radii (nmi).
+- **Interpolated IDs** (ending `I` or `2`, e.g. `AVNI`, `HFAI`, `AVN2`) are *early* versions: the previous run, shifted 6 or 12 hours so it lines up with the current advisory time. For map-making, the raw IDs (`AVNO`, `HFSA`) are usually the right choice.
+- **ATCF ID lists are full of retired models.** NHC's technique list still carries GFDL, NOGAPS, NAM, FIM, UW-NMS and HWRF-era variants, many not flagged as retired. Check against the IDs actually present in a recent file rather than the master list. Newer IDs can also be missing from older lists (e.g. `HFSA`/`HFSB` and Google DeepMind's `GDM*`).
+- Weather Lab's ATCF files follow the same layout, with a licence header in `#` comment lines that must be skipped.
+
+### ECMWF BUFR (`tf`)
+
+- One BUFR message per storm and one subset per track (ensemble member). Decode with ecCodes (`bufr_dump`, or `eccodes`/`pdbufr` in Python).
+- Message and subset counts differ by system. See the IFS ENS and AIFS ENS entries for the 51- vs 52-subset question.
+
+### Weather Lab CSV
+
+- One row per track × sample × lead time. `sample = -1` is the ensemble mean; members are 0-based.
+- Radii are in **km** (`radius_34_knot_winds_ne_km`, …), not the nautical miles used in ATCF, and rows have full-precision floats.
+- Same `#` licence header as the ATCF files.
+
+---
+
+## What's intentionally missing (for now)
+
+- **Met Office's own tracks and MOGREPS-G**: `EGRR` and `UE00`–`UE35` are restricted in the public a-decks. The deterministic track is partly covered by the text bulletins above, but there's no open MOGREPS-G track source.
+- **ECMWF in the a-decks**: restricted. The ECMWF BUFR sources in section 2 cover the same systems directly.
+- **JMA** (GSM / GEPS tracks): no open source found. `JGSM` is not in the public a-decks.
+- **BoM (Australia)**: BoM says its CXML track products (including TC ensemble tracks) are on its public FTP alongside its warnings, and lists TC Statistical Ensemble Tracks and Real-Time Event Data products. Not verified: the FTP wasn't reachable from the test environment, and BoM's licence terms need checking. Candidate for section 3.
+- **NOAA AIGFS / AIGEFS / HGEFS tracks**: none of NOAA's operational AI models appear in the 2026 public a-decks, and neither does GraphCast (`GRPH`). NOAA promotes their track skill, but no open track file was found. **TBD**: check NOMADS (it returned empty listings to the test environment).
+- **NCEP GFS/GEFS tracker files on NOMADS** (`ens_tracker`): the same tracks are in the a-decks (`AVNO`, `AP01`–`AP30`). Standalone files not verified, because NOMADS was unreachable from the test environment.
+- **WindBorne WeatherMesh-6**: runs a tracker across all 128 ensemble members, but data is restricted to partners and clients.
+- **NOAA/CIRA AIWP archive** (`noaa-oar-mlwp-data`): gridded Aurora, FourCastNet, GraphCast and Pangu runs ([see AI_MODELS.md](../../AI_MODELS.md)). It has no track files. Its `Derived/` folder holds derived gridded fields, so tracks would need a user-run tracker (e.g. TempestExtremes).
+- **Other warning centres** (IMD, Météo-France La Réunion, Fiji, JMA as RSMC Tokyo): not yet checked for downloadable track files.
+
+---
+
+## Related entries
+
+- **Tropical cyclone models in this folder:** [HAFS](./hafs.md), [HWRF](./hwrf.md), [HMON](./hmon.md)
+- **Global models whose entries document their track files:** [IFS](../nwp_models/global/eu/ifs.md), [IFS ENS](../ensemble_models/global/eu/ifs-ens.md), [AIFS Single](../nwp_models/global/eu/aifs-single.md), [AIFS ENS](../ensemble_models/global/eu/aifs-ens.md), [TJ-NWP](../nwp_models/non_governmental/tj-nwp.md)
+- **Global models whose tracks are in the a-decks:** [GFS](../nwp_models/global/usa/gfs.md) (`AVNO`), [GEFS](../ensemble_models/global/usa/gefs.md) (`AP01`–`AP30`), [GDPS](../nwp_models/global/canada/gdps-geml.md) (`CMC`), [GEPS](../ensemble_models/global/canada/geps.md) (`CC00`/`CP01`–`CP20`), [NAVGEM](../nwp_models/global/usa/navgem.md) (`NVGM`)
+- **AI models:** [`AI_MODELS.md`](../../AI_MODELS.md); [AIGFS](../nwp_models/global/usa/aigfs.md), [AIGEFS](../ensemble_models/global/usa/aigefs.md), [HGEFS](../ensemble_models/global/usa/hgefs.md) (no open tracks found, see above)
+- **Storm surge:** [`../storm_surge_models/`](../storm_surge_models/), surge forecasts driven by these tracks
+
+---
+
+## Contributing
+
+1. **Model entries** (storm-following TC models like HAFS) use the [tropical cyclone model template](../../templates/tropical-cyclone-model.template.md) and go in this folder.
+2. **Track and cone sources** are added to this README, not as separate entries, unless the track product is the only open output of a system that has no other entry.
+3. Verify the source is free and downloadable through a permanent open channel, and record the licence. Several sources above are open to access with the licence still unconfirmed, and they're marked TBD rather than assumed.
+4. Check a real file. Model IDs, member counts and file naming have repeatedly differed from documentation (see the ECMWF archive naming and the ATCF ID list).
+
+---
+
+## A note on seasonality
+
+Most track sources only produce files when a storm exists, so whether a feed is live depends on the season. This README was verified in early December 2026: Atlantic, Pacific and Canadian feeds were checked from their archives and 2026 season files, while the live checks drew on the Southern Hemisphere and North Indian Ocean storms active at the time. The real-time behaviour of NHC's GIS feed, the CHC GeoJSON and the Atlantic a-decks should be re-checked during the next Atlantic season (June 2027).
