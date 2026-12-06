@@ -57,6 +57,7 @@ All three appear in the 2026 public a-decks under their ATCF IDs (`HFSA`/`HFSB`,
 | NHC GIS forecast files | 3 | NOAA / NHC | Official track, cone, watches/warnings, wind radii | Shapefile (zip) / KMZ | Open (no account) | Public domain |
 | ECCC Canadian Hurricane Centre | 3 | ECCC / CHC | Official CHC tracks (Atlantic tracks for storms threatening Canada) | GeoJSON | Open (no account) | ECCC Data Servers End-use Licence |
 | RSMC La Réunion warnings | 3 | Météo-France | Official SW Indian Ocean forecasts (`WTIO30`) | PDF | Open (no account); latest only | TBD |
+| RSMC Tokyo CAP feed | 3 | JMA | Official W. Pacific advisories with 70% probability circles (experimental) | CAP XML in Atom | Open (no account); latest only | TBD |
 | JTWC warnings | 3 | US Navy / JTWC | Official JTWC forecasts (W. Pacific, Indian Ocean, S. Hemisphere) | Text / `.tcw` / KMZ | Open (no account); blocks some cloud IPs | TBD |
 
 ---
@@ -248,6 +249,18 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 - **Format:** PDF only for the English bulletins seen so far. The text is extractable (`pdftotext`) and the layout is regular, but there's no machine-readable track file. **TBD** whether a KML/GIS or text version exists.
 - **Licence:** **TBD**
 
+### JMA: RSMC Tokyo-Typhoon Center (CAP feed)
+
+- **Basin:** Western North Pacific and the South China Sea
+- **Feed:** https://www.data.jma.go.jp/cap-rsmctk/atom.xml, an Atom feed with the TC advisory (GTS `WTPQ20`–`25 RJTD`) embedded as CAP 1.2 XML. The profile is documented at https://www.jma.go.jp/jma/jma-eng/jma-center/rsmc-hp-pub-eg/cap-rsmctk.html (PDF: `…/cap-rsmctk.pdf`).
+- **Content:** one CAP message per analysis or forecast time, each with position, movement, central pressure, max sustained wind and gust, and 30/50-kt wind radii (max/min radius with direction, in km). Forecast positions come with a **70% probability circle**, which is JMA's equivalent of a cone (the profile notes no cone polygon is provided, so you have to connect the circles yourself). Each storm is identified by the `TC_Number` parameter.
+- **Lead times:** the profile (2012) describes analysis plus 24/48/72 h forecasts, updated every 3 h (24 h) and every 6 h (48/72 h). JMA has since extended its advisories to 120 h. **TBD** whether the CAP feed carries the longer leads: the feed held only an analysis message when checked.
+- **Status:** labelled **experimental**, "not intended for operational use", with no availability guarantee. It is still live, though: on 2026-12-06 the feed (reachable from a cloud server, no account) held the final advisory for CEMPAKA (2632), last updated 2026-11-11.
+- **Latest only:** the feed holds only the most recent messages, and there's no archive, so you have to poll it (JMA suggests every 10 minutes) to keep history.
+- **Units:** 10-minute sustained winds (like La Réunion, unlike JTWC's 1-minute); radii in km
+- **Licence:** **TBD** (no statement in the feed)
+- **Best tracks** (JMA's RSMC best-track archive and viewer) are out of scope for this README as historical data.
+
 ---
 
 ## Format notes
@@ -284,7 +297,7 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 - **WindBorne WeatherMesh-6**: runs a tracker across all 128 ensemble members, but data is restricted to partners and clients.
 - **NOAA/CIRA AIWP archive** (`noaa-oar-mlwp-data`): gridded Aurora, FourCastNet, GraphCast and Pangu runs ([see AI_MODELS.md](../../AI_MODELS.md)). It has no track files. Its `Derived/` folder holds derived gridded fields, so tracks would need a user-run tracker (e.g. TempestExtremes).
 - **BMKG TCWC Jakarta** (official warnings for roughly 0–10°S, 90–125°E): publishes a "TCWC API Public Data" (OpenAPI 3.0, documented at https://tropicalcyclone.bmkg.go.id/doc/source-data) with endpoints for current and historical storms, trajectories, forecast warnings by analysis time, and per-storm GeoJSON, served from `https://tropicalcyclone.bmkg.go.id/cms/service-api/…` (alternate server `https://tcwc.geo.id/cms`). Despite the name, the endpoints need authorization. Unauthenticated requests got **HTTP 401** from a home connection and **403** from a cloud server (2026-12-06), and the Swagger docs show an Authorize step. **TBD** how credentials are issued and whether international users can get them.
-- **Other warning centres** (IMD, Fiji, JMA as RSMC Tokyo): not yet checked for downloadable track files.
+- **Other warning centres** (IMD, Fiji): not yet checked for downloadable track files.
 
 ---
 
