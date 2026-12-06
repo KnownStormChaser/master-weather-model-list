@@ -272,6 +272,7 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 - **NCEP GFS/GEFS tracker files on NOMADS** (`ens_tracker`): the same tracks are in the a-decks (`AVNO`, `AP01`–`AP30`). Standalone files not verified, because NOMADS was unreachable from the test environment.
 - **WindBorne WeatherMesh-6**: runs a tracker across all 128 ensemble members, but data is restricted to partners and clients.
 - **NOAA/CIRA AIWP archive** (`noaa-oar-mlwp-data`): gridded Aurora, FourCastNet, GraphCast and Pangu runs ([see AI_MODELS.md](../../AI_MODELS.md)). It has no track files. Its `Derived/` folder holds derived gridded fields, so tracks would need a user-run tracker (e.g. TempestExtremes).
+- **BMKG TCWC Jakarta** (official warnings for roughly 0–10°S, 90–125°E): publishes a "TCWC API Public Data" (OpenAPI 3.0, documented at https://tropicalcyclone.bmkg.go.id/doc/source-data) with endpoints for current and historical storms, trajectories, forecast warnings by analysis time, and per-storm GeoJSON, served from `https://tropicalcyclone.bmkg.go.id/cms/service-api/…` (alternate server `https://tcwc.geo.id/cms`). Despite the name, the endpoints need authorization. Unauthenticated requests got **HTTP 401** from a home connection and **403** from a cloud server (2026-12-06), and the Swagger docs show an Authorize step. **TBD** how credentials are issued and whether international users can get them.
 - **Other warning centres** (IMD, Météo-France La Réunion, Fiji, JMA as RSMC Tokyo): not yet checked for downloadable track files.
 
 ---
