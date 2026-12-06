@@ -56,6 +56,7 @@ All three appear in the 2026 public a-decks under their ATCF IDs (`HFSA`/`HFSB`,
 | Met Office TC guidance | 2 | UK Met Office | Met Office global model (deterministic) | Plain-text bulletin | Open (no account) | TBD |
 | NHC GIS forecast files | 3 | NOAA / NHC | Official track, cone, watches/warnings, wind radii | Shapefile (zip) / KMZ | Open (no account) | Public domain |
 | ECCC Canadian Hurricane Centre | 3 | ECCC / CHC | Official CHC tracks (Atlantic tracks for storms threatening Canada) | GeoJSON | Open (no account) | ECCC Data Servers End-use Licence |
+| RSMC La Réunion warnings | 3 | Météo-France | Official SW Indian Ocean forecasts (`WTIO30`) | PDF | Open (no account); latest only | TBD |
 | JTWC warnings | 3 | US Navy / JTWC | Official JTWC forecasts (W. Pacific, Indian Ocean, S. Hemisphere) | Text / `.tcw` / KMZ | Open (no account); blocks some cloud IPs | TBD |
 
 ---
@@ -237,6 +238,16 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 - **Licence:** **TBD** (a US government product, likely public domain; no licence statement in the files)
 - **Not in the public a-decks:** the `JTWC` official-forecast ID doesn't appear in UCAR's W. Pacific file either.
 
+### Météo-France: RSMC La Réunion
+
+- **Basin:** South-West Indian Ocean, from the Equator to 40°S and from the African coast to 90°E
+- **Forecast warning (`CMRSA`):** the official RSMC forecast (GTS header `WTIO30 FMEE`) as a PDF, e.g. `http://www.meteo.fr/temps/domtom/La_Reunion/webcmrs9.0/anglais/activiteope/bulletins/cmrs/CMRSA_202612061912.pdf`. Content: analysed position, Dvorak analysis, central pressure, radius of maximum winds, then forecasts at 12, 24, 36, 48, 60 and 72 h plus a 96–120 h outlook, each with position, maximum wind and wind radii per quadrant, followed by the forecaster discussion.
+- **Units differ from NHC/JTWC:** winds are **10-minute averages** (JTWC uses 1-minute, so the same storm reads lower; Bertrand was 80 kt here versus 90 kt from JTWC at 06Z on 2026-12-06). Radii are in **km**, with **28, 34, 48 and 64 kt** thresholds rather than ATCF's 34/50/64.
+- **Cyclonic activity bulletin (`ZCITA`, `AWIO20 FMEE`):** a daily basin discussion and 5-day genesis likelihood, under `…/bulletins/zcit/`. It has no track data, so it's context only.
+- **Access:** open, no account; files download from a cloud server too (checked 2026-12-06). **No directory listing** (403), and the timestamp in the filename doesn't match the bulletin time (the `…1912` file holds the 1838Z bulletin for 18Z), so URLs can't be built in advance. The files have to be found via the RSMC's bulletin web pages. Older bulletins were not found at guessed URLs, so treat it as latest-only.
+- **Format:** PDF only for the English bulletins seen so far. The text is extractable (`pdftotext`) and the layout is regular, but there's no machine-readable track file. **TBD** whether a KML/GIS or text version exists.
+- **Licence:** **TBD**
+
 ---
 
 ## Format notes
@@ -273,7 +284,7 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 - **WindBorne WeatherMesh-6**: runs a tracker across all 128 ensemble members, but data is restricted to partners and clients.
 - **NOAA/CIRA AIWP archive** (`noaa-oar-mlwp-data`): gridded Aurora, FourCastNet, GraphCast and Pangu runs ([see AI_MODELS.md](../../AI_MODELS.md)). It has no track files. Its `Derived/` folder holds derived gridded fields, so tracks would need a user-run tracker (e.g. TempestExtremes).
 - **BMKG TCWC Jakarta** (official warnings for roughly 0–10°S, 90–125°E): publishes a "TCWC API Public Data" (OpenAPI 3.0, documented at https://tropicalcyclone.bmkg.go.id/doc/source-data) with endpoints for current and historical storms, trajectories, forecast warnings by analysis time, and per-storm GeoJSON, served from `https://tropicalcyclone.bmkg.go.id/cms/service-api/…` (alternate server `https://tcwc.geo.id/cms`). Despite the name, the endpoints need authorization. Unauthenticated requests got **HTTP 401** from a home connection and **403** from a cloud server (2026-12-06), and the Swagger docs show an Authorize step. **TBD** how credentials are issued and whether international users can get them.
-- **Other warning centres** (IMD, Météo-France La Réunion, Fiji, JMA as RSMC Tokyo): not yet checked for downloadable track files.
+- **Other warning centres** (IMD, Fiji, JMA as RSMC Tokyo): not yet checked for downloadable track files.
 
 ---
 
