@@ -102,6 +102,7 @@ ERA5 is the most widely used reanalysis for general weather and climate work. It
 - **Downstream:**
   - [CERRA](../../regional/sweden/cerra.md), the 5.5 km European regional reanalysis, takes its lateral boundary conditions from ERA5, and its ensemble from the ERA5 ensemble
   - [COSMO-R6G2](../../regional/germany/cosmo-r6g2.md), DWD's 6 km European regional reanalysis, takes its lateral boundary conditions from ERA5
+  - [CARRA2](../../regional/norway/carra2.md), the C3S 2.5 km pan-Arctic regional reanalysis, takes its lateral boundaries and large-scale constraint from ERA5
   - [BARRA2](../../regional/australia/barra2.md), the Bureau of Meteorology's 12 km Australasian regional reanalysis, takes its boundaries from ERA5 (and its ensemble from the ERA5 ensemble)
   - [CaSR](../../regional/canada/casr.md), ECCC's 10 km North American surface and precipitation reanalysis, is driven by ERA5 (from v3) through ECCC's global reforecast system
   - [CERRA-Land](../../../land/regional/france/cerra-land.md) is driven by CERRA, so it depends on ERA5 indirectly. Over Europe it is the catalogued alternative to ERA5-Land, with a gauge-based precipitation analysis

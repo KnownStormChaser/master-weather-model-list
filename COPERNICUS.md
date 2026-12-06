@@ -12,7 +12,7 @@ The single most practical thing to know about the Copernicus portfolio is that i
 |---|---|---|
 | Marine (CMEMS) | Marine Data Store (MDS) | 7 wave systems, 9 ocean physics systems, 1 tide and storm surge system |
 | Atmosphere (CAMS) | Atmosphere Data Store (ADS) | 2 global, 1 regional ensemble |
-| Climate Change (C3S) | Climate Data Store (CDS) | 3 seasonal systems, 3 reanalyses |
+| Climate Change (C3S) | Climate Data Store (CDS) | 3 seasonal systems, 4 reanalyses |
 | Emergency Management (CEMS) | Early Warning Data Store (EWDS) | 3 flood systems, 1 fire danger system |
 
 The licences differ too:
@@ -336,6 +336,12 @@ C3S is the climate branch of Copernicus, coordinated by ECMWF, with products dis
 - **Resolution:** 5.5 km Lambert conformal (1069 × 1069), 106 levels to 1 hPa; 3D-Var every 3 hours
 - **Ensemble:** 10-member CERRA-EDA at 11 km
 - **Note:** driven by ERA5 at its boundaries. Its predecessor UERRA-HARMONIE (1961–2019) is still on the CDS but not catalogued, pending CERRA's back extension.
+
+#### [CARRA2 — Arctic](./reanalyses/atmosphere/regional/norway/carra2.md)
+- **Production Unit:** MET Norway (with Nordic met services, Météo-France and GEUS)
+- **Coverage:** Pan-Arctic, September 1985 to December 2025; monthly near-real-time updates being implemented
+- **Resolution:** 2.5 km polar stereographic (2869 × 2869 delivered), 65 levels; 3D-Var every 3 hours
+- **Note:** listed on the CDS as "Pan-Arctic regional reanalysis" (`reanalysis-pan-carra`). Replaces CARRA1 (two domains, from 1990), which stays in production only until March 2027 and is not catalogued.
 
 #### [CERRA-Land — Europe](./reanalyses/land/regional/france/cerra-land.md)
 - **Production Unit:** Météo-France

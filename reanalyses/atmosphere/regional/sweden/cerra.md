@@ -113,7 +113,7 @@ It is a **full-input** reanalysis: it assimilates conventional and satellite obs
 - **Native Lambert grid.** Unlike ERA5 on the CDS, CERRA is not regridded to latitude–longitude. Most GIS tools read the projection from the GRIB2 header; NetCDF output carries 2D latitude/longitude arrays.
 - **Two products per time.** The same parameter can come as an analysis or as a short forecast, and some (precipitation, fluxes, gusts, max/min temperature) are forecast-only. Accumulations and "since previous post-processing" fields follow CERRA's own step conventions (verified: total precipitation decodes as an accumulation over step 0–3 h).
 - **Limitations noted by the producer:** less reliable in complex terrain and coastal areas, difficulty with precipitation and absolute extremes, and quality that changes with observation availability over time.
-- **Arctic sibling.** C3S also publishes Arctic regional reanalyses (CARRA and Pan-CARRA) from the same family of HARMONIE-based systems. They are not catalogued here yet.
+- **Arctic sibling.** C3S also publishes an Arctic regional reanalysis from the same family of HARMONIE-based systems: [CARRA2](../norway/carra2.md) (2.5 km, pan-Arctic, from 1985), which overlaps CERRA over northern Scandinavia, Iceland and the Norwegian Sea.
 
 ---
 

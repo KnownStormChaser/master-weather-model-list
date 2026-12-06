@@ -93,6 +93,7 @@ Ensemble products derived from the 30+1 members include ensemble means and sprea
 ---
 
 ## Notes
+- **Reanalysis counterpart:** the C3S Arctic reanalysis [CARRA2](../../../../reanalyses/atmosphere/regional/norway/carra2.md) adapts the same HARMONIE-AROME system (cycle 46h1, hydrostatic, 2.5 km) for a pan-Arctic reanalysis from 1985.
 - **Repository location:** MEPS is an ensemble system, but is currently filed under `nwp_models/regional/norway/` rather than `ensemble_models/regional/norway/`. Consider relocating to align with the repository's convention of separating deterministic and ensemble systems (and using `ensemble-model.template.md` for ensemble-specific fields like perturbation strategy).
 - **Geographically distributed production.** The MEPS workload is split across three HPC platforms hosted by the partner institutes: Cirrus and Stratus (jointly hosted by SMHI and MET Norway) and Vinha (FMI). Each HPC runs a subset of the 31 members; the geo-redundancy makes the production robust against scheduled maintenance and technical issues at any single site.
 - **Companion suites — MNWC and MECaS.** MetCoOp also runs two operational products built on the same modelling grid as MEPS:
