@@ -57,7 +57,7 @@ All three appear in the 2026 public a-decks under their ATCF IDs (`HFSA`/`HFSB`,
 | NHC GIS forecast files | 3 | NOAA / NHC | Official track, cone, watches/warnings, wind radii | Shapefile (zip) / KMZ | Open (no account) | Public domain |
 | ECCC Canadian Hurricane Centre | 3 | ECCC / CHC | Official CHC tracks (Atlantic tracks for storms threatening Canada) | GeoJSON | Open (no account) | ECCC Data Servers End-use Licence |
 | RSMC La Réunion warnings | 3 | Météo-France | Official SW Indian Ocean forecasts (`WTIO30`) | PDF | Open (no account); latest only | TBD |
-| RSMC Tokyo CAP feed | 3 | JMA | Official W. Pacific advisories with 70% probability circles (experimental) | CAP XML in Atom | Open (no account); latest only | TBD |
+| RSMC Tokyo CAP feed | 3 | JMA | Official W. Pacific advisories with 70% probability circles (experimental) | CAP XML in Atom | Open (no account); latest only | JMA terms (PDL 1.0, CC BY 4.0-compatible) |
 | JTWC warnings | 3 | US Navy / JTWC | Official JTWC forecasts (W. Pacific, Indian Ocean, S. Hemisphere) | Text / `.tcw` / KMZ | Open (no account); blocks some cloud IPs | TBD |
 
 ---
@@ -258,7 +258,7 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 - **Status:** labelled **experimental**, "not intended for operational use", with no availability guarantee. It is still live, though: on 2026-12-06 the feed (reachable from a cloud server, no account) held the final advisory for CEMPAKA (2632), last updated 2026-11-11.
 - **Latest only:** the feed holds only the most recent messages, and there's no archive, so you have to poll it (JMA suggests every 10 minutes) to keep history.
 - **Units:** 10-minute sustained winds (like La Réunion, unlike JTWC's 1-minute); radii in km
-- **Licence:** **TBD** (no statement in the feed)
+- **Licence:** JMA's [terms of use](https://www.jma.go.jp/jma/en/copyright.html), based on the [Public Data License 1.0](https://www.digital.go.jp/en/resources/open_data/public_data_license_v1.0) (PDL 1.0) and compatible with CC BY 4.0: commercial use and modification are allowed, with a source credit (e.g. "Source: Japan Meteorological Agency website (URL)") and a note if the content was edited. The terms don't name `data.jma.go.jp` or RSMC products specifically, but the feed carries no separate rights notice, so the site-wide terms apply. Use is still subject to Japan's Meteorological Service Act, which mainly restricts running forecasting services and issuing warnings inside Japan, not reusing the data.
 - **Best tracks** (JMA's RSMC best-track archive and viewer) are out of scope for this README as historical data.
 
 ---
