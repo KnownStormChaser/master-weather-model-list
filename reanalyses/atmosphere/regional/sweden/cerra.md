@@ -104,6 +104,7 @@ It is a **full-input** reanalysis: it assimilates conventional and satellite obs
 - **Driving reanalysis:** [ERA5](../../global/eu/era5.md) provides the lateral boundary conditions (and its ensemble those of CERRA-EDA)
 - **Land component:** [CERRA-Land](../../../land/regional/france/cerra-land.md) — an offline land-surface reanalysis on the same 5.5 km grid, driven by CERRA with its own daily precipitation analysis
 - **Other European regional reanalyses:** [COSMO-R6G2](../germany/cosmo-r6g2.md) (DWD, about 6 km, nudging, ERA5-driven) and the ICON-based [ICON-DREAM](../../global/germany/icon-dream.md) European nest (6.5 km, from 2010)
+- **Other regional reanalysis outside Europe:** [BARRA2](../australia/barra2.md) (Australasia, 12 km, 4D-Var)
 - **Model family:** HARMONIE-AROME and HARMONIE-ALADIN configurations are run operationally by several European services (e.g., MetCoOp's MEPS); CERRA uses the ALADIN-physics configuration at reanalysis settings
 
 ---

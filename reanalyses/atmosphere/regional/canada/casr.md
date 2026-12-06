@@ -117,6 +117,7 @@ CaSR is produced as **fixed-period releases**, not extended continuously. v3.2 i
 - **Land and river sub-products (not catalogued):**
   - **CaSR-Land** reruns the SVS land-surface model driven by CaSR. ECCC itself calls it "technically a hindcast", because it does not assimilate observations directly, so it is treated like ERA5-Land. Its derived statistics are on the Datamart at `reanalysis_casr/casr-land/` (1968–2024 for v3.2).
   - **CaSR-Rivers** (1 km river and lake routing over ten major watersheds) does assimilate streamflow observations. It may qualify once its data is distributed; ECCC says Datamart products are coming.
+- **Other regional reanalysis:** [BARRA2](../australia/barra2.md) (Australasia, 12 km, ERA5-driven)
 - **Operational counterparts:** the [RDPS](../../../../models/nwp_models/regional/canada/rdps.md) and the operational CaPA precipitation analysis (RDPA, an analysis product and not catalogued). ECCC suggests combining the two to build CaSR-like files after 2024.
 
 ---
