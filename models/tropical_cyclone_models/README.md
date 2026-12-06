@@ -48,7 +48,7 @@ All three appear in the 2026 public a-decks under their ATCF IDs (`HFSA`/`HFSB`,
 | Source | Section | Operator | Models / content | Format | Access | Licence |
 |---|---|---|---|---|---|---|
 | NHC `aid_public` a-decks | 1 | NOAA / NHC | ~90 IDs: official forecast, GFS/GEFS, GEM/GEPS mean, NAVGEM, HAFS, HWRF, HMON, COAMPS-TC, Google DeepMind, consensus, statistical | ATCF a-deck text (gzip) | Open (no account) | Public domain |
-| UCAR/RAL `adecks_open` | 1 | NSF NCAR / RAL | Everything in NHC's files plus GEPS members, Navy ensemble, CHIP, UKM; all basins | ATCF a-deck text | Open (no account) | TBD |
+| UCAR/RAL `adecks_open` | 1 | NSF NCAR / RAL | Everything in NHC's files plus GEPS members, Navy ensemble, CHIP, UKM; all basins | ATCF a-deck text | Open (no account) | UCAR data terms (CC BY 4.0 default); NOAA content public domain |
 | ECMWF open data, `tf` files | 2 | ECMWF | IFS HRES, IFS ENS, AIFS Single, AIFS ENS | BUFR | Open (no account) | CC BY 4.0 + ECMWF Terms of Use |
 | ECMWF TC Track Archive | 2 | ECMWF | IFS ENS (control + members + HRES), 2010 onward | BUFR | Open (no account) | CC BY 4.0 + ECMWF Terms of Use |
 | Google Weather Lab | 2 | Google DeepMind | WeatherNext Cyclones: operational, WN3, WN2 r1/r2, 1000-member r2 | CSV / ATCF / NetCDF | Open (no account) | CC BY 4.0 once ≥ 1 h old; real-time data under GDM terms |
@@ -56,7 +56,7 @@ All three appear in the 2026 public a-decks under their ATCF IDs (`HFSA`/`HFSB`,
 | Met Office TC guidance | 2 | UK Met Office | Met Office global model (deterministic) | Plain-text bulletin | Open (no account) | TBD |
 | NHC GIS forecast files | 3 | NOAA / NHC | Official track, cone, watches/warnings, wind radii | Shapefile (zip) / KMZ | Open (no account) | Public domain |
 | ECCC Canadian Hurricane Centre | 3 | ECCC / CHC | Official CHC tracks (Atlantic tracks for storms threatening Canada) | GeoJSON | Open (no account) | ECCC Data Servers End-use Licence |
-| JTWC warnings | 3 | US Navy / JTWC | Official JTWC forecasts (W. Pacific, Indian Ocean, S. Hemisphere) | Text / KMZ | TBD | TBD |
+| JTWC warnings | 3 | US Navy / JTWC | Official JTWC forecasts (W. Pacific, Indian Ocean, S. Hemisphere) | Text / `.tcw` / KMZ | Open (no account); blocks some cloud IPs | TBD |
 
 ---
 
@@ -87,7 +87,7 @@ ATCF a-decks are the standard multi-model format: one comma-separated text file 
   - **Atlantic:** 144 IDs, a superset of NHC's 93. The extras are the 20 GEPS members (`CC00`, `CP01`–`CP20`), a second 20-member ensemble (`NC00`, `NP01`–`NP20`, apparently the Navy's), `CHIP`, and `UKM`.
   - **W. Pacific** (`awp012026`): 88 IDs. Mostly global models and ensembles (GEFS, GEPS, Navy ensemble, CHIP, UKM). No HAFS, HWRF, official-forecast or consensus lines.
 - **Same restriction as NHC:** no ECMWF or Met Office tracks.
-- **Licence:** not stated on the server. **TBD** (the data is redistributed NOAA/ATCF guidance).
+- **Licence:** the server has no dataset-specific statement, so the general [UCAR data terms](https://www.ucar.edu/terms-of-use/data) apply. They license copyrighted material under CC BY 4.0 "unless otherwise stated", and allow material not protected by copyright to be used for any lawful purpose. Most of the content is NOAA/ATCF guidance (US government, public domain). The terms don't address third-party data, and `adecks_open` has no recommended citation, so attribute "NSF NCAR/RAL Tropical Cyclone Guidance Project" plus the original model providers.
 - **Timestamp quirk:** every file on the server carried the same modification date on 2026-12-06, so the server's timestamps can't be used to judge freshness.
 
 A browsable KML/shapefile rendering of the same a-deck data is published by UW–Milwaukee (https://web.uwm.edu/hurricane-models/). It is a convenience layer on top of the a-decks, not an independent source.
@@ -218,10 +218,23 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 
 ### JTWC warnings
 
-- **Feed:** https://www.metoc.navy.mil/jtwc/rss/jtwc.rss (reachable). It lists, per active storm, a warning text (`{storm}web.txt`), a `.tcw` track file, a forecast-reasoning text (`prog.txt`), a fix list and a `.kmz`, e.g. `https://www.metoc.navy.mil/jtwc/products/sh0527.kmz`.
-- **Access:** **TBD**. The product files and the JTWC home page returned **HTTP 403** from a cloud server on 2026-12-06 while the RSS feed loaded, which suggests blocking by IP or client rather than a closed product. Re-check from a home connection.
+- **Feed:** https://www.metoc.navy.mil/jtwc/rss/jtwc.rss lists the current product links for each active storm.
+- **Product URLs:** `https://www.metoc.navy.mil/jtwc/products/{storm}{suffix}`, where `{storm}` is basin + number + 2-digit year (e.g. `sh0527` = 05S, 2026–27 season; `wp9226` = invest 92W)
+- **Access:** open, no account. Products download fine from a home connection (checked 2026-12-06 with TC 05S Bertrand). From a cloud server the product files and the JTWC home page returned **HTTP 403** while the RSS feed loaded, so automated pulls from cloud hosts may be blocked.
+- **Cadence:** warnings every 12 hours (the 06Z-position warning was issued at 09Z), forecasts out to 120 h
+- **Products per storm:**
+
+| Suffix | Content |
+|---|---|
+| `.tcw` | **Machine-readable warning** (`WTXS51`, ATCG format). Header line, then one line per forecast hour (`T000`–`T120`) with position in tenths of a degree, max wind (kt), and 34/50/64-kt radii per quadrant (nmi). Then the full warning text, then the storm's **best-track history** (6-hourly position and intensity since genesis). The easiest JTWC file to parse. |
+| `web.txt` | Warning text (`WTXS31`): the same forecast as the `.tcw` in plain language, with gusts and motion vectors |
+| `prog.txt` | Prognostic reasoning (`WDXS31`): the forecaster discussion, including which models the forecast leans on |
+| `.kmz` | Forecast points with 34/50/64-kt wind-radius polygons, the forecast track line, a **34-knot danger swath** (JTWC's equivalent of a cone, though it is built from wind radii, not track error), and previous best-track positions |
+| `fix.txt` | Position fixes |
+| `.gif`, `sair.jpg` | Rendered graphic and satellite image, not data |
+
 - **Basins:** Western North Pacific, North Indian Ocean, Southern Hemisphere (the regions NHC doesn't cover)
-- **Licence:** **TBD** (a US government product, likely public domain)
+- **Licence:** **TBD** (a US government product, likely public domain; no licence statement in the files)
 - **Not in the public a-decks:** the `JTWC` official-forecast ID doesn't appear in UCAR's W. Pacific file either.
 
 ---
@@ -255,7 +268,7 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 - **ECMWF in the a-decks**: restricted. The ECMWF BUFR sources in section 2 cover the same systems directly.
 - **JMA** (GSM / GEPS tracks): no open source found. `JGSM` is not in the public a-decks.
 - **BoM (Australia)**: BoM says its CXML track products (including TC ensemble tracks) are on its public FTP alongside its warnings, and lists TC Statistical Ensemble Tracks and Real-Time Event Data products. Not verified: the FTP wasn't reachable from the test environment, and BoM's licence terms need checking. Candidate for section 3.
-- **NOAA AIGFS / AIGEFS / HGEFS tracks**: none of NOAA's operational AI models appear in the 2026 public a-decks, and neither does GraphCast (`GRPH`). NOAA promotes their track skill, but no open track file was found. **TBD**: check NOMADS (it returned empty listings to the test environment).
+- **NOAA AIGFS / AIGEFS / HGEFS tracks**: none of NOAA's operational AI models appear in the 2026 public a-decks, and neither does GraphCast (`GRPH`). NOAA promotes their track skill, but no open track file was found. The tracks do exist operationally: JTWC's prognostic reasoning for TC 05S (2026-12-06) names AI-GFS, AIFS, Google DeepMind, a JTWC consensus (`CONW`) and an AI-model mean (`AICN`) among its guidance. **TBD**: check NOMADS (it returned empty listings to the test environment).
 - **NCEP GFS/GEFS tracker files on NOMADS** (`ens_tracker`): the same tracks are in the a-decks (`AVNO`, `AP01`–`AP30`). Standalone files not verified, because NOMADS was unreachable from the test environment.
 - **WindBorne WeatherMesh-6**: runs a tracker across all 128 ensemble members, but data is restricted to partners and clients.
 - **NOAA/CIRA AIWP archive** (`noaa-oar-mlwp-data`): gridded Aurora, FourCastNet, GraphCast and Pangu runs ([see AI_MODELS.md](../../AI_MODELS.md)). It has no track files. Its `Derived/` folder holds derived gridded fields, so tracks would need a user-run tracker (e.g. TempestExtremes).
