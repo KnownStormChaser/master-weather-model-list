@@ -205,6 +205,8 @@ All three serve **anonymous HTTP 206 byte-range requests** with `GRIB` magic at 
 
 > **Byte-range retrieval matters more here than almost anywhere else in the catalog.** A single `pgrb2b` step file is ~98 MB with 505 records, and a full 00 UTC cycle across all 31 members is 549 GB for that product alone. Pulling one parameter across all members via the `.idx` offsets is the difference between megabytes and hundreds of gigabytes.
 
+- **Storm tracks:** NCEP's GFDL-tracker output is on NOMADS under `https://nomads.ncep.noaa.gov/pub/data/nccf/com/ens_tracker/prod/` → `gefs.{YYYYMMDD}/{HH}/` (all 31 members plus mean, CXML, genesis tracks and track probabilities), 2-day rolling retention. See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#noaa--ncep-ens_tracker-on-nomads).
+
 ---
 
 ## Notes

@@ -131,6 +131,8 @@ The parameter set is **identical to [AIGEFS](./aigefs.md)**, not to GEFS. HGEFS 
 
 > **Note on HTTP status codes when probing this tree.** NOMADS returns **403** for a path whose *directory* does not exist and **404** for a missing file inside a directory that does exist. A probe of `hgefs.YYYYMMDD/CC/mem000/...` returns 403, identical to the response for an invented directory name, while a bogus filename under the real `ensstat/products/atmos/grib2/` returns 404. Scripts that treat 403 as "access denied, retry with credentials" will mis-diagnose a simply-absent path.
 
+- **Storm tracks:** NCEP's GFDL-tracker output is on NOMADS under `https://nomads.ncep.noaa.gov/pub/data/nccf/com/ens_tracker/prod/` → `hgefs.{YYYYMMDD}/{HH}/` (ensemble mean `AHMN` only); HGEFS tracks are not in the public NHC/UCAR a-decks, 2-day rolling retention. See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#noaa--ncep-ens_tracker-on-nomads).
+
 ---
 
 ## Relationship to other models

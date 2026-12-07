@@ -50,6 +50,7 @@ All three appear in the 2026 public a-decks under their ATCF IDs (`HFSA`/`HFSB`,
 | NHC `aid_public` a-decks | 1 | NOAA / NHC | ~90 IDs: official forecast, GFS/GEFS, GEM/GEPS mean, NAVGEM, HAFS, HWRF, HMON, COAMPS-TC, Google DeepMind, consensus, statistical | ATCF a-deck text (gzip) | Open (no account) | Public domain |
 | UCAR/RAL `adecks_open` | 1 | NSF NCAR / RAL | Everything in NHC's files plus GEPS members, Navy ensemble, CHIP, UKM; all basins | ATCF a-deck text | Open (no account) | UCAR data terms (CC BY 4.0 default); NOAA content public domain |
 | ECMWF open data, `tf` files | 2 | ECMWF | IFS HRES, IFS ENS, AIFS Single, AIFS ENS | BUFR | Open (no account) | CC BY 4.0 + ECMWF Terms of Use |
+| NCEP `ens_tracker` (NOMADS) | 2 | NOAA / NCEP | GFS, GEFS, AIGFS, AIGEFS (31 members), HGEFS mean, plus NCEP-tracked GEM/GEPS and Navy ensemble; genesis tracks and probabilities | ATCF-style text, CXML | Open (no account); 2-day rolling | Public domain |
 | ECCC GDPS / GEPS / RDPS storm tracks | 2 | ECCC | GDPS and RDPS (deterministic), GEPS (21 members): tropical and extratropical tracks | GeoJSON | Open (no account); ~30-day archive | ECCC Data Servers End-use Licence |
 | ECMWF TC Track Archive | 2 | ECMWF | IFS ENS (control + members + HRES), 2010 onward | BUFR | Open (no account) | CC BY 4.0 + ECMWF Terms of Use |
 | Google Weather Lab | 2 | Google DeepMind | WeatherNext Cyclones: operational, WN3, WN2 r1/r2, 1000-member r2 | CSV / ATCF / NetCDF | Open (no account) | CC BY 4.0 once ≥ 1 h old; real-time data under GDM terms |
@@ -87,7 +88,7 @@ ATCF a-decks are the standard multi-model format: one comma-separated text file 
 - **Endpoint:** https://hurricanes.ral.ucar.edu/repository/data/adecks_open/ (current year at root; `2003/`–`2025/` year folders)
 - **Files:** plain `.dat`, not gzipped, same naming as NHC plus `awp` (W. Pacific), `aio` (N. Indian) and `ash` (S. Hemisphere)
 - **Content:**
-  - **Atlantic:** 144 IDs, a superset of NHC's 93. The extras are the 20 GEPS members (`CC00`, `CP01`–`CP20`), a second 20-member ensemble (`NC00`, `NP01`–`NP20`, apparently the Navy's), `CHIP`, and `UKM`.
+  - **Atlantic:** 144 IDs, a superset of NHC's 93. The extras are the 20 GEPS members (`CC00`, `CP01`–`CP20`), the 20-member FNMOC Navy ensemble (`NC00`, `NP01`–`NP20`), `CHIP`, and `UKM`.
   - **W. Pacific** (`awp012026`): 88 IDs. Mostly global models and ensembles (GEFS, GEPS, Navy ensemble, CHIP, UKM). No HAFS, HWRF, official-forecast or consensus lines.
 - **Same restriction as NHC:** no ECMWF or Met Office tracks.
 - **Licence:** the server has no dataset-specific statement, so the general [UCAR data terms](https://www.ucar.edu/terms-of-use/data) apply. They license copyrighted material under CC BY 4.0 "unless otherwise stated", and allow material not protected by copyright to be used for any lawful purpose. Most of the content is NOAA/ATCF guidance (US government, public domain). The terms don't address third-party data, and `adecks_open` has no recommended citation, so attribute "NSF NCAR/RAL Tropical Cyclone Guidance Project" plus the original model providers.
@@ -129,6 +130,33 @@ ECMWF's open data server carries a BUFR trajectory file (`type=tf`) per cycle fo
 
   Scripts built from the documented pattern will not match.
 - **IFS ENS only.** AIFS tracks are not in the archive (checked by filename), so AIFS track history is limited to the open data rolling window.
+
+### NOAA / NCEP: `ens_tracker` on NOMADS
+
+NCEP runs the GFDL vortex tracker on its own global models and ensembles, plus the Canadian and Navy ensembles it receives, and publishes the output per model and cycle. This is the only open source found for NOAA's **operational AI models' tracks** (AIGFS, AIGEFS, HGEFS), which don't appear in the public a-decks. The files are **global**, covering every basin with JTWC-style IDs (e.g. `SI 05` for TC 05S Bertrand, `WP 92`, `BB 93`).
+
+- **Path:** `https://nomads.ncep.noaa.gov/pub/data/nccf/com/ens_tracker/prod/{model}.{YYYYMMDD}/{HH}/{tctrack|genesis}/`. `v1.3/` held identical content when checked; `prod/` is the stable path across version changes.
+- **Retention:** 2 daily directories (rolling), the same as the AI model output itself. There's no archive, so pull daily to keep history.
+- **Access:** open, no account, public domain. NOMADS listings came back empty to some scripted clients; forcing HTTP/1.1 (`curl --http1.1`) worked.
+
+| `{model}` | Cycles | `tctrack/` files (ATCF IDs) | `genesis/` |
+|---|---|---|---|
+| `gfs` | 00, 06, 12, 18 | `avno` (`AVNO`), `avnop` (extra parameters), `avnx` (`AVNX`), CXML | Yes (`gfso`) |
+| `gefs` | 00, 06, 12, 18 | `ac00`, `ap01`–`ap30`, `aemn`, CXML | Yes, plus track probabilities |
+| `aigfs` | 00, 06, 12, 18 | `agfs` (`AGFS`), `agfsp` (extra parameters) | — |
+| `aigefs` | 00, 06, 12, 18 | `a000`–`a030` (`A000`–`A030`, 31 members), each with a `p` variant, plus `aimn` (`AIMN`, mean) | — |
+| `hgefs` | 00, 06, 12, 18 | `ahmn` (`AHMN`, mean only) | — |
+| `cmce` | 00, 12 | `cmc`, `cc00`, `cp01`–`cp20`, `cemn`, CXML (deterministic + ensemble) | Yes, plus track probabilities |
+| `fens` | 00, 12 | `ngx` (NAVGEM), `nc00`, `np01`–`np20`, `nemn` (FNMOC Navy ensemble) | Yes, plus track probabilities |
+
+- **File types:**
+  - `{id}.t{HH}z.cyclone.trackatcfunix`: ATCF a-deck-style lines for existing storms and invests, out to **240 h**
+  - `{id}p.t{HH}z.cyclone.trackatcfunix`: the same tracks with extra columns (about 43 rather than 20), including a `THERMO PARAMS` block for cyclone phase-space parameters (the values were mostly `-9999` in the files checked)
+  - `kwbc_{YYYYMMDDHH}0000_{GFS|GEFS|CMC|CENS}_glob_prod_{sttr|esttr}_glo.xml`: **CXML**, the THORPEX/TIGGE cyclone XML format. Some header metadata is stale: the GFS file still describes a T574 resolution.
+  - `genesis/storms.{id}.atcf_gen.altg.{YYYYMMDDHH}`: every feature the tracker follows, including **genesis tracks** for systems that don't exist yet (`TG` IDs with a genesis-time/position tag, and `HC` hypothetical cyclones), with extra structure columns
+  - `genesis/{mean}.trkprob.{storm}.65nm.{YYYYMMDDHH}.indiv.gene`: **ensemble track probabilities** within 65 nmi, one file per storm or genesis candidate, from the ensemble-mean perspective (`aemn`, `cemn`, `nemn`), out to 120 h
+- **Relationship to the a-decks:** the GFS, GEFS, GEM/GEPS and Navy-ensemble IDs match the a-decks (`AVNO`, `AP01`–`AP30`, `CMC`, `CP01`–`CP20`, `NC00`/`NP01`–`NP20`), so these files appear to be the a-decks' source for those models. The AI IDs (`AGFS`, `A000`–`A030`, `AIMN`, `AHMN`) are found only here.
+- **Not included:** ECMWF and Met Office tracks (restricted, as in the a-decks)
 
 ### ECCC: GDPS, GEPS and RDPS storm tracks
 
@@ -320,8 +348,7 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 - **ECMWF in the a-decks**: restricted. The ECMWF BUFR sources in section 2 cover the same systems directly.
 - **JMA** (GSM / GEPS tracks): no open source found. `JGSM` is not in the public a-decks.
 - **BoM (Australia)**: BoM says its CXML track products (including TC ensemble tracks) are on its public FTP alongside its warnings, and lists TC Statistical Ensemble Tracks and Real-Time Event Data products. Not verified: the FTP wasn't reachable from the test environment, and BoM's licence terms need checking. Candidate for section 3.
-- **NOAA AIGFS / AIGEFS / HGEFS tracks**: none of NOAA's operational AI models appear in the 2026 public a-decks, and neither does GraphCast (`GRPH`). NOAA promotes their track skill, but no open track file was found. The tracks do exist operationally: JTWC's prognostic reasoning for TC 05S (2026-12-06) names AI-GFS, AIFS, Google DeepMind, a JTWC consensus (`CONW`) and an AI-model mean (`AICN`) among its guidance. **TBD**: check NOMADS (it returned empty listings to the test environment).
-- **NCEP GFS/GEFS tracker files on NOMADS** (`ens_tracker`): the same tracks are in the a-decks (`AVNO`, `AP01`–`AP30`). Standalone files not verified, because NOMADS was unreachable from the test environment.
+- **NOAA AI models in the a-decks**: AIGFS, AIGEFS and HGEFS (and GraphCast's `GRPH`) are absent from the 2026 public a-decks. The operational AI tracks are covered by [NCEP `ens_tracker`](#noaa--ncep-ens_tracker-on-nomads) instead. JTWC's prognostic reasoning for TC 05S (2026-12-06) names AI-GFS, AIFS, Google DeepMind, a JTWC consensus (`CONW`) and an AI-model mean (`AICN`) among its guidance.
 - **WindBorne WeatherMesh-6**: runs a tracker across all 128 ensemble members, but data is restricted to partners and clients.
 - **NOAA/CIRA AIWP archive** (`noaa-oar-mlwp-data`): gridded Aurora, FourCastNet, GraphCast and Pangu runs ([see AI_MODELS.md](../../AI_MODELS.md)). It has no track files. Its `Derived/` folder holds derived gridded fields, so tracks would need a user-run tracker (e.g. TempestExtremes).
 - **BMKG TCWC Jakarta** (official warnings for roughly 0–10°S, 90–125°E): publishes a "TCWC API Public Data" (OpenAPI 3.0, documented at https://tropicalcyclone.bmkg.go.id/doc/source-data) with endpoints for current and historical storms, trajectories, forecast warnings by analysis time, and per-storm GeoJSON, served from `https://tropicalcyclone.bmkg.go.id/cms/service-api/…` (alternate server `https://tcwc.geo.id/cms`). Despite the name, the endpoints need authorization. Unauthenticated requests got **HTTP 401** from a home connection and **403** from a cloud server (2026-12-06), and the Swagger docs show an Authorize step. **TBD** how credentials are issued and whether international users can get them.
@@ -332,9 +359,9 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 ## Related entries
 
 - **Tropical cyclone models in this folder:** [HAFS](./hafs.md), [HWRF](./hwrf.md), [HMON](./hmon.md)
-- **Models with their own published track files:** [GDPS](../nwp_models/global/canada/gem-global.md), [GEPS](../ensemble_models/global/canada/geps.md), [RDPS](../nwp_models/regional/canada/rdps.md), [IFS](../nwp_models/global/eu/ifs.md), [IFS ENS](../ensemble_models/global/eu/ifs-ens.md), [AIFS Single](../nwp_models/global/eu/aifs-single.md), [AIFS ENS](../ensemble_models/global/eu/aifs-ens.md), [TJ-NWP](../nwp_models/non_governmental/tj-nwp.md)
+- **Models with their own published track files:** [GFS](../nwp_models/global/usa/gfs.md), [GEFS](../ensemble_models/global/usa/gefs.md), [AIGFS](../nwp_models/global/usa/aigfs.md), [AIGEFS](../ensemble_models/global/usa/aigefs.md), [HGEFS](../ensemble_models/global/usa/hgefs.md) (NCEP `ens_tracker`), [GDPS](../nwp_models/global/canada/gem-global.md), [GEPS](../ensemble_models/global/canada/geps.md), [RDPS](../nwp_models/regional/canada/rdps.md), [IFS](../nwp_models/global/eu/ifs.md), [IFS ENS](../ensemble_models/global/eu/ifs-ens.md), [AIFS Single](../nwp_models/global/eu/aifs-single.md), [AIFS ENS](../ensemble_models/global/eu/aifs-ens.md), [TJ-NWP](../nwp_models/non_governmental/tj-nwp.md)
 - **Global models whose tracks are in the a-decks:** [GFS](../nwp_models/global/usa/gfs.md) (`AVNO`), [GEFS](../ensemble_models/global/usa/gefs.md) (`AP01`–`AP30`), [GDPS](../nwp_models/global/canada/gem-global.md) (`CMC`), [GEPS](../ensemble_models/global/canada/geps.md) (`CC00`/`CP01`–`CP20`), [NAVGEM](../nwp_models/global/usa/navgem.md) (`NVGM`)
-- **AI models:** [`AI_MODELS.md`](../../AI_MODELS.md); [AIGFS](../nwp_models/global/usa/aigfs.md), [AIGEFS](../ensemble_models/global/usa/aigefs.md), [HGEFS](../ensemble_models/global/usa/hgefs.md) (no open tracks found, see above)
+- **AI models:** [`AI_MODELS.md`](../../AI_MODELS.md); [AIGFS](../nwp_models/global/usa/aigfs.md), [AIGEFS](../ensemble_models/global/usa/aigefs.md), [HGEFS](../ensemble_models/global/usa/hgefs.md) (tracks via NCEP `ens_tracker`)
 - **Storm surge:** [`../storm_surge_models/`](../storm_surge_models/), surge forecasts driven by these tracks
 
 ---

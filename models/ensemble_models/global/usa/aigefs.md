@@ -142,6 +142,7 @@ Two derived products are distributed under `ensstat/products/atmos/grib2/`, each
 - **Total GRIB2 messages per cycle:** 178,002 (167,214 across the 31 members, 10,788 across the two statistics products).
 - **Retention:** **Only 2 daily directories** on NOMADS as of 2026-08-06 (`aigefs.20260805`, `aigefs.20260806`) — substantially shorter than the ~10-day window for [AIGFS](../../../nwp_models/global/usa/aigfs.md), and consistent with the 27× larger daily volume. **Anyone building a workflow on AIGEFS should assume roughly a 48-hour window and mirror promptly.** There is no NOAA-operated public archive of operational AIGEFS output.
 - **NCEP Product Inventory:** https://www.nco.ncep.noaa.gov/pmb/products/aigefs/ (note: the NCEP inventory pages for the AI suite have not been refreshed since December 2025)
+- **Storm tracks:** NCEP's GFDL-tracker output is on NOMADS under `https://nomads.ncep.noaa.gov/pub/data/nccf/com/ens_tracker/prod/` → `aigefs.{YYYYMMDD}/{HH}/` (31 members `A000`–`A030` plus mean `AIMN`); AIGEFS tracks are not in the public NHC/UCAR a-decks, 2-day rolling retention. See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#noaa--ncep-ens_tracker-on-nomads).
 
 ---
 

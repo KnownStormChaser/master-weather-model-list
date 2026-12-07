@@ -212,6 +212,8 @@ They are **byte-identical, not merely equivalent**. For `gfs.20260731/12/atmos/g
 
 > **One real content difference across all three clouds.** The exploded `bufr.tCCz/` directory of individual BUFR sounding files — present on NOMADS — **stopped appearing on the cloud mirrors after 2026-02-20** (present on the 20th, absent from the 21st onward; verified by date bisection on AWS). Historical cycles retain it. Only the `bufrsnd.tar.gz` bundle survives on the clouds for current cycles. Users needing per-station BUFR files for recent runs must use NOMADS.
 
+- **Storm tracks:** NCEP's GFDL-tracker output is on NOMADS under `https://nomads.ncep.noaa.gov/pub/data/nccf/com/ens_tracker/prod/` → `gfs.{YYYYMMDD}/{HH}/` (`AVNO`/`AVNX`, CXML, genesis tracks), 2-day rolling retention. See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#noaa--ncep-ens_tracker-on-nomads).
+
 ---
 
 ## Notes

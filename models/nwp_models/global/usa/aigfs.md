@@ -173,6 +173,7 @@ AIGFS is part of a broader family of operational productionizations of the Graph
 - **Per-cycle data volume:** **5.62 GiB (6.04 GB)** across 130 GRIB2 files — 65 `pres` files at 80.7–84.9 MiB each (5.33 GiB total) and 65 `sfc` files at 3.5–4.9 MiB each (304 MiB total), plus 130 `.idx` files. Live-measured on the 2026-08-06 12 UTC cycle.
 - **Retention:** ~10 daily directories on NOMADS (rolling). There is no NOAA-operated public archive of operational AIGFS output beyond this window.
 - **NCEP Product Inventory:** https://www.nco.ncep.noaa.gov/pmb/products/aigfs/ (note: this page has not been refreshed since December 2025 and does not reflect v1.1)
+- **Storm tracks:** NCEP's GFDL-tracker output is on NOMADS under `https://nomads.ncep.noaa.gov/pub/data/nccf/com/ens_tracker/prod/` → `aigfs.{YYYYMMDD}/{HH}/` (`AGFS`); AIGFS tracks are not in the public NHC/UCAR a-decks, 2-day rolling retention. See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#noaa--ncep-ens_tracker-on-nomads).
 
 ---
 
