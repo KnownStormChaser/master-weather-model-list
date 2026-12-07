@@ -358,6 +358,7 @@ The fifth forecast week added in v8.0.0 and the new Monday cycle together expand
   - **Dated archive:** `https://dd.weather.gc.ca/{YYYYMMDD}/WXO-DD/ensemble/geps/grib2/…` — note the `WXO-DD/` path component, which is absent from the `/today/` form
 - **Retention:** ~30 days rolling (dated directories from 2026-07-10 present on 2026-08-08). There is no long-term open archive of GEPS on the Datamart.
 - **Push notification:** MSC Datamart AMQP (Sarracenia) feed announces files as they land
+- **Storm tracks:** per-member tropical and extratropical cyclone tracks (all 21 members, GeoJSON) at `https://dd.weather.gc.ca/today/model_geps/storm-tracks/{HH}/{hhh}/` (00/12 UTC runs, to 240 h). See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#eccc-gdps-geps-and-rdps-storm-tracks) and the [storm-track documentation](https://eccc-msc.github.io/open-data/msc-data/nwp_geps/readme_geps-stormtrack-datamart_en/).
 - **Also available via:** MSC GeoMet WMS/WCS/OGC API (rendered and coverage services — out of scope for this catalog as raw gridded data, but useful for reference)
 - **Per-cycle volume:**
 

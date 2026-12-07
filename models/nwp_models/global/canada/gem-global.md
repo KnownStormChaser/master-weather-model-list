@@ -97,6 +97,7 @@ See [GEML](./gdps-geml.md) for details of the AI model itself. (Husain et al., 2
   - **Path template:** `https://dd.weather.gc.ca/today/model_gdps/15km/{HH}/{hhh}/` — `{HH}` = run (`00`/`12`), `{hhh}` = 3-digit lead time (`000`–`240`)
   - **Filename convention:** `{YYYYMMDD}T{HH}Z_MSC_GDPS_{Var}_{LevelType}-{Level}_LatLon0.15_PT{hhh}H.grib2` (e.g. `20260714T00Z_MSC_GDPS_AirTemp_IsbL-0500_LatLon0.15_PT000H.grib2`)
 - **Open data documentation:** https://eccc-msc.github.io/open-data/msc-data/nwp_gdps/readme_gdps-datamart_en/
+- **Storm tracks:** ECCC also publishes GDPS-derived tropical and extratropical cyclone tracks as GeoJSON at `https://dd.weather.gc.ca/today/model_gdps/storm-tracks/{HH}/{hhh}/` (00/12 UTC runs; tropical tracks to 168 h), plus lagged analysis tracks. See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#eccc-gdps-geps-and-rdps-storm-tracks) and the [storm-track documentation](https://eccc-msc.github.io/open-data/msc-data/nwp_gdps/readme_gdps-stormtrack-datamart_en/).
 
 ---
 

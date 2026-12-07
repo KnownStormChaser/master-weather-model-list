@@ -90,6 +90,7 @@ RDPS provides the primary deterministic NWP guidance for forecast days 1 and 2 i
   - Available for **all four runs (00, 06, 12, 18 UTC)**, each out to **+84 h** (file-verified 2026-07-13)
   - ISO-8601 filename nomenclature: `{YYYYMMDD}T{HH}Z_MSC_RDPS_{VAR}_{LVLTYPE-LVL}_RLatLon0.09_PT{hhh}H.grib2`
 - **Open data documentation:** https://eccc-msc.github.io/open-data/msc-data/nwp_rdps/readme_rdps-datamart_en/
+- **Storm tracks:** ECCC also publishes RDPS-derived tropical and extratropical cyclone tracks as GeoJSON at `https://dd.weather.gc.ca/today/model_rdps/storm-tracks/{HH}/{hhh}/` (all four runs, to 84 h, RDPS domain only). See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#eccc-gdps-geps-and-rdps-storm-tracks) and the [storm-track documentation](https://eccc-msc.github.io/open-data/msc-data/nwp_rdps/readme_rdps-stormtrack-datamart_en/).
 
 ---
 

@@ -50,6 +50,7 @@ All three appear in the 2026 public a-decks under their ATCF IDs (`HFSA`/`HFSB`,
 | NHC `aid_public` a-decks | 1 | NOAA / NHC | ~90 IDs: official forecast, GFS/GEFS, GEM/GEPS mean, NAVGEM, HAFS, HWRF, HMON, COAMPS-TC, Google DeepMind, consensus, statistical | ATCF a-deck text (gzip) | Open (no account) | Public domain |
 | UCAR/RAL `adecks_open` | 1 | NSF NCAR / RAL | Everything in NHC's files plus GEPS members, Navy ensemble, CHIP, UKM; all basins | ATCF a-deck text | Open (no account) | UCAR data terms (CC BY 4.0 default); NOAA content public domain |
 | ECMWF open data, `tf` files | 2 | ECMWF | IFS HRES, IFS ENS, AIFS Single, AIFS ENS | BUFR | Open (no account) | CC BY 4.0 + ECMWF Terms of Use |
+| ECCC GDPS / GEPS / RDPS storm tracks | 2 | ECCC | GDPS and RDPS (deterministic), GEPS (21 members): tropical and extratropical tracks | GeoJSON | Open (no account); ~30-day archive | ECCC Data Servers End-use Licence |
 | ECMWF TC Track Archive | 2 | ECMWF | IFS ENS (control + members + HRES), 2010 onward | BUFR | Open (no account) | CC BY 4.0 + ECMWF Terms of Use |
 | Google Weather Lab | 2 | Google DeepMind | WeatherNext Cyclones: operational, WN3, WN2 r1/r2, 1000-member r2 | CSV / ATCF / NetCDF | Open (no account) | CC BY 4.0 once ≥ 1 h old; real-time data under GDM terms |
 | [TJ-NWP](../nwp_models/non_governmental/tj-nwp.md) typhoon track | 2 | Tianji Weather | TJ-NWP ensemble-derived track, Western North Pacific | NetCDF4 | Open (no account) | CC BY 4.0 |
@@ -128,6 +129,33 @@ ECMWF's open data server carries a BUFR trajectory file (`type=tf`) per cycle fo
 
   Scripts built from the documented pattern will not match.
 - **IFS ENS only.** AIFS tracks are not in the archive (checked by filename), so AIFS track history is limited to the open data rolling window.
+
+### ECCC: GDPS, GEPS and RDPS storm tracks
+
+ECCC runs its own tracker on [GDPS](../nwp_models/global/canada/gem-global.md), [GEPS](../ensemble_models/global/canada/geps.md) and [RDPS](../nwp_models/regional/canada/rdps.md) output (REPS and HRDPS have no storm-track product) and publishes the results as GeoJSON on the MSC Datamart. These tracks are separate from the `CMC`, `CEMN` and `CP01`–`CP20` lines in the a-decks: they use a different tracker, include genesis tracks, and cover extratropical lows too.
+
+- **Path:** `https://dd.weather.gc.ca/today/model_{gdps|geps|rdps}/storm-tracks/{HH}/{hhh}/`. The dated archive is `https://dd.weather.gc.ca/{YYYYMMDD}/WXO-DD/model_{gdps|geps|rdps}/storm-tracks/…`, kept for about 30 days (2026-11-07 to 2026-12-07 when checked). Note that `today/` follows the **UTC** date, so it empties out at 00 UTC until the first run lands.
+- **Files:** `{YYYYMMDD}T{HH}Z_MSC_{GDPS|GEPS|RDPS}-StormTracks_{tracker}_PT{hhh}H.json`, where `{tracker}` is:
+  - `TropicalCyclone`: a dedicated TC algorithm (850 hPa vorticity, 250–850 hPa thickness, surface wind, low-level baroclinicity), with each point classed as tropical depression, tropical storm, hybrid, extra-tropical or remnant
+  - `Pressure-MSL`, `GradientWindVorticity-IsbL-1000`, `GradientWindVorticity-IsbL-0500`: extratropical cyclone tracks (out of scope here, but useful for winter storm maps)
+- **One file per lead time.** Each file holds, for every storm (and every member for GEPS), a `Point` at that lead plus a `LineString` of the track up to it. For the full track, use the latest lead's `LineString`s, or collect the points across files.
+- **Point properties:** MSLP (hPa), maximum surface wind (kt), vorticity, thickness and structure parameters, `classification`, `storm_duration`, and `member` (GEPS only)
+- **Storm IDs are model-generated** from the genesis time and position (e.g. `GDPS-TROPIC-2026120600_50S_848E` is TC 05S Bertrand), not official names or numbers. Matching them to real storms is up to the user.
+- **Tracks are linked** with Sinclair's (1997) method, and only systems lasting at least 24 h are kept.
+
+| | GDPS | GEPS | RDPS |
+|---|---|---|---|
+| Forecast runs | 00, 12 UTC | 00, 12 UTC | 00, 06, 12, 18 UTC |
+| Lead folders | `000`–`240`, every 3 h | `000`–`240`, every 3 h (the documentation says 6 h; 3-hourly folders are present) | `000`–`084`, every 3 h (the documentation says 6 h; 3-hourly folders are present) |
+| `TropicalCyclone` files to | **168 h** | **240 h** | **84 h** |
+| Members | — | 21 (`member` 0–20) | — |
+| Coverage | Global | Global | RDPS output domain only: North America and adjacent oceans to the Caribbean and Mexico (extratropical tracks on 2026-12-06 spanned about 163°W–24°W, 33°N–67°N) |
+| Extras | Lagged **analysis** tracks (`GDPS-Analysis48H-…`, `GDPS-Analysis96H-…`) at 00/06/12/18, which are observed-style tracks, so out of scope here | — | — |
+
+- **Size:** small. One GEPS `TropicalCyclone` file at 48 h was about 150 KB with 126 features; GDPS was about 5 KB.
+- **Empty files aren't empty:** when no storm exists, a file still has one feature, with `"geometry": null` and empty `properties` (seen in RDPS `TropicalCyclone` files on 2026-12-06). Parsers need to skip null geometries.
+- **Documentation:** [GDPS storm tracks](https://eccc-msc.github.io/open-data/msc-data/nwp_gdps/readme_gdps-stormtrack-datamart_en/), [GEPS storm tracks](https://eccc-msc.github.io/open-data/msc-data/nwp_geps/readme_geps-stormtrack-datamart_en/), [RDPS storm tracks](https://eccc-msc.github.io/open-data/msc-data/nwp_rdps/readme_rdps-stormtrack-datamart_en/)
+- **Licence:** ECCC Data Servers End-use Licence (attribution; commercial use permitted)
 
 ### Google DeepMind: Weather Lab (WeatherNext Cyclones)
 
@@ -216,7 +244,7 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 - **Retention:** the Datamart's dated folders went back about 30 days when checked (to 2026-11-07). The folder was empty out of season, with no storms in that window.
 - **Also on MSC GeoMet** as WMS layers (e.g. `HURRICANE_RESPONSE_ZONE`). Those are rendered maps, not data.
 - **Licence:** ECCC Data Servers End-use Licence (https://eccc-msc.github.io/open-data/licence/readme_en/)
-- **Not model output.** GEM and GEPS tracks are in the a-decks (`CMC`, `CEMN`, `CC00`/`CP01`–`CP20`).
+- **Not model output.** For GDPS/GEPS/RDPS model tracks, see [ECCC: GDPS, GEPS and RDPS storm tracks](#eccc-gdps-geps-and-rdps-storm-tracks) and the a-decks (`CMC`, `CEMN`, `CC00`/`CP01`–`CP20`).
 
 ### JTWC warnings
 
@@ -304,8 +332,8 @@ Plain-text track forecasts from the Met Office global model, one bulletin per ba
 ## Related entries
 
 - **Tropical cyclone models in this folder:** [HAFS](./hafs.md), [HWRF](./hwrf.md), [HMON](./hmon.md)
-- **Global models whose entries document their track files:** [IFS](../nwp_models/global/eu/ifs.md), [IFS ENS](../ensemble_models/global/eu/ifs-ens.md), [AIFS Single](../nwp_models/global/eu/aifs-single.md), [AIFS ENS](../ensemble_models/global/eu/aifs-ens.md), [TJ-NWP](../nwp_models/non_governmental/tj-nwp.md)
-- **Global models whose tracks are in the a-decks:** [GFS](../nwp_models/global/usa/gfs.md) (`AVNO`), [GEFS](../ensemble_models/global/usa/gefs.md) (`AP01`–`AP30`), [GDPS](../nwp_models/global/canada/gdps-geml.md) (`CMC`), [GEPS](../ensemble_models/global/canada/geps.md) (`CC00`/`CP01`–`CP20`), [NAVGEM](../nwp_models/global/usa/navgem.md) (`NVGM`)
+- **Models with their own published track files:** [GDPS](../nwp_models/global/canada/gem-global.md), [GEPS](../ensemble_models/global/canada/geps.md), [RDPS](../nwp_models/regional/canada/rdps.md), [IFS](../nwp_models/global/eu/ifs.md), [IFS ENS](../ensemble_models/global/eu/ifs-ens.md), [AIFS Single](../nwp_models/global/eu/aifs-single.md), [AIFS ENS](../ensemble_models/global/eu/aifs-ens.md), [TJ-NWP](../nwp_models/non_governmental/tj-nwp.md)
+- **Global models whose tracks are in the a-decks:** [GFS](../nwp_models/global/usa/gfs.md) (`AVNO`), [GEFS](../ensemble_models/global/usa/gefs.md) (`AP01`–`AP30`), [GDPS](../nwp_models/global/canada/gem-global.md) (`CMC`), [GEPS](../ensemble_models/global/canada/geps.md) (`CC00`/`CP01`–`CP20`), [NAVGEM](../nwp_models/global/usa/navgem.md) (`NVGM`)
 - **AI models:** [`AI_MODELS.md`](../../AI_MODELS.md); [AIGFS](../nwp_models/global/usa/aigfs.md), [AIGEFS](../ensemble_models/global/usa/aigefs.md), [HGEFS](../ensemble_models/global/usa/hgefs.md) (no open tracks found, see above)
 - **Storm surge:** [`../storm_surge_models/`](../storm_surge_models/), surge forecasts driven by these tracks
 
