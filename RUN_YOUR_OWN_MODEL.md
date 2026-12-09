@@ -4,7 +4,7 @@ This page lists weather, ocean, wave and climate models whose code (and, for AI 
 
 It is a companion to the main catalog, not part of it. The rest of this repository documents freely downloadable *model output*. This page documents the *software*, with a short description and links to official documentation and source code for each one. Where output from a model is already documented elsewhere in the repository, the entry links to it.
 
-Last updated: November 2026.
+Last updated: December 2026.
 
 ---
 
@@ -128,6 +128,18 @@ Runs globally or regionally on an unstructured, variable-resolution mesh, so one
 - **Documentation:** https://mpas-dev.github.io/
 - **Source:** https://github.com/MPAS-Dev/MPAS-Model
 - **In this catalog:** [NSSL MPAS](./models/nwp_models/regional/usa/nssl-mpas.md)
+
+### MONAN (Model for Ocean-laNd-Atmosphere predictioN)
+Brazil's community weather and climate model, built on the MPAS-Atmosphere dynamical core with INPE's own physics, including its GF-MONAN convection scheme. INPE has run it operationally as its global forecast model since September 2026. The data packages needed to build initial conditions, previously kept on INPE's supercomputer, are now published for outside users. The run scripts in the companion MONAN-Scripts repository are written for INPE's own clusters, so on other machines it is set up much like MPAS-Atmosphere.
+- **Developer:** INPE (Earth System Numerical Modeling Division) with Brazilian and international partners, managed by a scientific committee appointed by INPE — Brazil
+- **Type:** Global and regional NWP (limited-area runs supported); planned to become a coupled Earth-system model
+- **Licence:** Open (GPL-3.0; the underlying MPAS code keeps its BSD-style licence)
+- **Status:** Active (latest stable release 1.4.5; 2.0.0 release candidate, based on MPAS 8.3.1, published August 2026)
+- **Typical scale:** PC (coarse global meshes) to Cluster / HPC. a November 2026 INPE run log shows the 10 km global set-up running on 8,192 MPI tasks
+- **Starting data:** Global analyses, such as GFS, processed with MONAN's `init_atmosphere` step. It also needs static data (terrain, land use and similar) from INPE's version-specific data packages (about 18–20 GB each, one for 1.4.x and one for 2.0.x; the two are not interchangeable)
+- **Documentation:** https://github.com/monanadmin/MONAN-Model (README and version history); initial-condition data guide at https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/dados/README.md
+- **Source:** https://github.com/monanadmin/MONAN-Model (model) and https://github.com/monanadmin/MONAN-Scripts (run scripts)
+- **In this catalog:** [MONAN (INPE)](./models/nwp_models/global/brazil/monan-cptec.md)
 
 ### ICON (ICOsahedral Nonhydrostatic)
 The model behind DWD's operational global and regional forecasts, also used for climate research. It runs globally, regionally (ICON-LAM) or coupled, and has been open source since 2024.

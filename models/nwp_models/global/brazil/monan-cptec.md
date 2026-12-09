@@ -109,7 +109,7 @@ Plain Apache directory listings over HTTPS, with no authentication. Byte-range r
 - **Other public MONAN products (out of scope):** `monan/10km/sondagem/` holds forecast point soundings (text) for selected locations. `monan/10km/ventoDSAT/` holds small 1° GRIB2 wind files (U/V at 8 levels, 0–24 h) for INPE's wind visualization. Neither is a full gridded forecast product.
 - **Relationship to siblings:** MONAN replaces [BAM](./bam-cptec.md) as INPE's operational global model. INPE says BAM forecasts will continue temporarily during the transition. MONAN may eventually drive CPTEC's regional [Eta](../../regional/brazil/eta-cptec.md), [WRF](../../regional/brazil/wrf-cptec.md) and [BRAMS](../../regional/brazil/brams-cptec.md) runs, but no change of driver has been announced (TBD).
 - **Related US system:** MPAS is also the planned core for NOAA's RRFSv2 (see [UFS.md](../../../../UFS.md)). MONAN is an independent INPE development and not part of the UFS.
-- **Running it yourself:** MONAN's code, containers and initial-condition data packages are public (GitHub, plus `https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/dados/`).
+- **Running it yourself:** MONAN's code and the data packages for building initial conditions are public (GitHub, plus `https://dataserver.cptec.inpe.br/dataserver_dimnt/monan/dados/`). See the [MONAN section of Run Your Own Model](../../../../RUN_YOUR_OWN_MODEL.md#monan-model-for-ocean-land-atmosphere-prediction).
 
 ---
 
