@@ -67,7 +67,7 @@ Deterministic global forecasts of:
 - **Is the data free?** Yes
 - **License:** Distributed through CMA's GISC/WMC Beijing node of the WMO Information System (WIS) as WMO "essential" data under the **WMO Unified Data Policy (Resolution 1, Cg-Ext-2021, successor to Resolution 40)**, which provides for free and unrestricted international exchange. No CC-style license is published for this specific product; users should follow WMO data-policy attribution conventions. (TBD — no product-specific open-data license located.)
 - **Is the data downloadable?** Yes
-- **Data formats:** GRIB2, **JPEG 2000 packed** (`packingType = grid_jpeg`, 12–16 bits/value). Some GRIB tooling requires an explicit JPEG 2000 codec (e.g. OpenJPEG or Jasper) to decode these; plain simple-packing readers will fail.
+- **Data formats:** GRIB2, **JPEG 2000 packed** (`packingType = grid_jpeg`). Most messages use 11–16 bits per value; the four accumulated precipitation fields use 24 bits (live-verified, December 2026). Some GRIB tooling requires an explicit JPEG 2000 codec (e.g. OpenJPEG or Jasper) to decode these; plain simple-packing readers will fail.
 - **Official download location:**
   http://data.wis.cma.cn/DCPC_WMC_BJ/open/nwp/gmf_gra/
 
@@ -86,9 +86,9 @@ Data is organized as `<cycle>/<forecast-range>/<files>` — note the intermediat
 where `<YYYYMMDDHHMMSS>` is the cycle initialization time and `<HHHMM>` is the forecast step encoded as hours and minutes — so `02400` is 24 h and `24000` is 240 h, not 24 000 of anything. Example:
 `Z_NAFP_C_BABJ_20260729180000_P_NWPC-GRAPES-GFS-GLB-02400.grib2`
 
-**Volume and retention:** each step file is ~1.35–1.55 GiB and holds **861 GRIB2 messages** (inventory verified identical at f000 and f024). A 240 h cycle is ~111 GiB, a 120 h cycle ~56 GiB, giving **~335 GiB/day** for all four cycles. Retention on the open endpoint is a rolling window of roughly 2–3 days; there is no long-term archive here.
+**Volume and retention:** each step file holds **861 GRIB2 messages** (inventory verified identical at f000 and f024, July and December 2026). The 0 h file is ~1.07 GiB; later steps are ~1.30–1.40 GiB. A 240 h cycle is ~115–117 GiB and a 120 h cycle ~56–58 GiB, giving **~345 GiB/day** for all four cycles (December 2026). Retention on the open endpoint is a rolling window of about two days: each cycle directory holds the two most recent runs, plus any run still arriving. There is no long-term archive here.
 
-**Latency:** the first file of a cycle appears ~4.2–4.6 h after cycle time; a 120 h cycle finishes ~4.8 h after cycle time and a 240 h cycle ~5.6 h (measured from HTTP `Last-Modified` on the 2026-07-29 12 UTC and 18 UTC cycles).
+**Latency:** the first file of a cycle appears ~4.1–4.6 h after cycle time; a 120 h cycle finishes ~4.7–4.8 h after cycle time and a 240 h cycle ~5.0–5.6 h (measured from HTTP `Last-Modified` and listing timestamps on the 2026-07-29 12/18 UTC and 2026-12-07/08 cycles).
 
 The `gmf_gra` path component retains the legacy "GRAPES" naming despite the rebranding to CMA-GFS.
 
@@ -98,6 +98,8 @@ The `gmf_gra` path component retains the legacy "GRAPES" naming despite the rebr
 - CMA-GFS is the deterministic counterpart to CMA's global ensemble system (CMA-GEPS), which also uses the GRAPES/CMA dynamical core and was described in earlier literature as GRAPES-GEPS. **The GEPS directories on this same endpoint (`open/nwp/cma_geps_glb/` and `open/nwp/gra_geps_glb/`) are dormant** — the directory trees exist but the leaf directories are empty, with last activity in January 2026 and 2022–23 respectively. This endpoint is not currently a working route to CMA-GEPS data. The neighbouring `open/sds_cuace_dust/`, `open/bcccsm-monthly-average/` and `open/bcccsm-seasonal-average/` directories are also empty.
 
 ### Decoding notes (live-verified)
+- **The 0 h step is flagged as an analysis.** Every message in the 0 h file carries `typeOfGeneratingProcess = 0` (analysis), and its accumulated fields have `stepRange = 0`. All later steps carry `typeOfGeneratingProcess = 2` (forecast). Messages carry centre `babj` and `generatingProcessIdentifier = 15`.
+- **Constant fields:** 27 messages are encoded with 0 bits per value (constant fields). They are the cloud water, rain, ice, snow and graupel mixing ratios and local parameter 16/225 on the top four or five of their 30 levels.
 - **Accumulated fields are run-totals, not per-interval buckets.** `stepRange` reads `0-3`, `0-6`, `0-24` and so on, for precipitation (convective, large-scale, total, snowfall) and all accumulated radiation and flux fields. Period values require differencing consecutive step files.
 - **`tablesVersion = 4`** is encoded in Section 1, which is old enough that current eccodes returns `shortName = 'unknown'` for a number of parameters that are in fact standard WMO entries. Resolving `discipline` / `parameterCategory` / `parameterNumber` against WMO GRIB2 Code Table 4.2 identifies these as: total precipitation (0/1/8, APCP), total snowfall (0/1/29, ASNOW), dew point depression (0/0/7), total column integrated water vapour / cloud water / cloud ice (0/1/64, 0/1/69, 0/1/70), cloud base (0/6/11), CAPE (0/7/6), CIN (0/7/7), and Showalter index (0/7/13).
 - **23 distinct local-use parameters** (parameter number ≥ 192) account for **198 of the 861 messages** in every file. These cannot be identified without CMA's local parameter table, which does not appear to be published. Among them, category 16 (forecast radar imagery) number 225 is present on all 30 levels and is most likely simulated reflectivity — **TBD, unconfirmed.**
@@ -112,7 +114,7 @@ The `gmf_gra` path component retains the legacy "GRAPES" naming despite the rebr
 ## Recent version history
 
 ### CMA-GFS V4.0 — operational 22 May 2023
-(Passed operational review 21 February 2023.)
+(Passed operational review 21 February 2023. Replaced CMA-GFS V3.3.)
 - Horizontal resolution increased from 0.25° (~25 km) to 0.125° (~12.5 km)
 - Northern Hemisphere predictable days exceeded 8 for the first time
 - Precipitation phase/state products added
@@ -127,7 +129,11 @@ The `gmf_gra` path component retains the legacy "GRAPES" naming despite the rebr
 - Updated land surface model (including supercooled soil water)
 - Improved moist physical processes / cumulus convection (revised trigger, auto-conversion, sub-cloud treatment, shallow-convection entrainment/detrainment)
 
-### CMA-GFS V3.0 — dynamical core upgrade, operational June 2020
+### GRAPES-GFS / CMA-GFS V3.2 and V3.3 — between April 2021 and May 2023
+- Intermediate versions between V3.1 and V4.0; their details are not documented in English-language sources (TBD).
+- CMA completed a GRAPES-GFS upgrade on 1 September 2021 that extended WMC Beijing's tropical cyclone forecasts from the Northwest Pacific and South China Sea to the whole globe. Which version number this was is not stated.
+
+### GRAPES-GFS V3.0 — dynamical core upgrade, operational June 2020
 (Described in Shen et al., 2023.)
 - Classical 2TL SISL scheme extended to a predictor–corrector formulation (avoiding the temporal extrapolation of nonlinear residuals and midpoint winds that caused instability)
 - 3D reference profile replaces the original isothermal reference profile
@@ -143,6 +149,7 @@ The `gmf_gra` path component retains the legacy "GRAPES" naming despite the rebr
 - CMA-GFS V4.0 operational announcement (CMA): https://www.cma.gov.cn/en2014/research/News/202306/t20230601_5545266.html
 - CMA-GFS V4.0 operational review (CMA): https://www.cma.gov.cn/en2014/news/News/202303/t20230306_5344412.html
 - GRAPES-GFS V3.1 upgrade (WMC Beijing): http://www.wmc-bj.net/publish/cms/view/40ee0aaf59874b0c821993238e7726b4.html
+- GRAPES-GFS September 2021 upgrade, global tropical cyclone forecasts (WMO): https://wmo.int/node/14200
 - CMA Earth System Modeling and Prediction Centre: https://www.cma.gov.cn/
 
 ### Key references
