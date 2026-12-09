@@ -310,6 +310,10 @@ These systems are publicly signaled but have **no formal retirement notification
 - [HRRR](./models/nwp_models/regional/usa/hrrr.md) — expected with RRFSv2
 - [RAP](./models/nwp_models/regional/usa/rap.md) — expected with RRFSv2
 
+Outside NOAA:
+
+- [BAM (CPTEC/INPE)](./models/nwp_models/global/brazil/bam-cptec.md) — expected after the transition to [MONAN](./models/nwp_models/global/brazil/monan-cptec.md), which became INPE's operational NWP model in September 2026. INPE has said only that BAM forecasts will continue "temporarily", with no end date. The public BAM feed was still complete as of 8 December 2026.
+
 ---
 
 ## Experimental and pre-operational systems

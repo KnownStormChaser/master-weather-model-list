@@ -73,7 +73,7 @@ Deterministic regional forecasts distributed as GRIB2 (89 variables per timestep
 - **Tooling:** CPTEC maintains a Python package, CPTECModels, for reading its model output, linked from the dados.gov.br listing (https://cptec-model.readthedocs.io/en/latest/usage.html#modelos-disponiveis).
 - **dados.gov.br listing quirks:** The dataset page names CGU as the publishing organization in its header, while listing INPE's DIPTC/DIMNT as the responsible technical area. Its description text begins "Modelo numérico BRAMS…", an apparent copy-paste error; the title, resource, and filename pattern are all WRF.
 - **Naming on gov.br:** The gov.br PNT service page lists this as "WRF 05km", which conflicts with the ~7 km resolution of the `ams_07km` feed; the dataserver path and filenames are treated as authoritative here.
-- **Relationship to siblings:** Run alongside the [Eta](./eta-cptec.md) and [BRAMS](./brams-cptec.md) regional systems, and complements [BAM](../../global/brazil/bam-cptec.md) (global). WRF also contributes to CPTEC's SMEC multi-model ensemble (Eta + WRF + BRAMS).
+- **Relationship to siblings:** Run alongside the [Eta](./eta-cptec.md) and [BRAMS](./brams-cptec.md) regional systems, and complements CPTEC/INPE's global models, [BAM](../../global/brazil/bam-cptec.md) and its operational successor [MONAN](../../global/brazil/monan-cptec.md). WRF also contributes to CPTEC's SMEC multi-model ensemble (Eta + WRF + BRAMS).
 
 ---
 

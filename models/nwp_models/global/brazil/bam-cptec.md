@@ -3,7 +3,7 @@
 ## What this model is
 The Brazilian Global Atmospheric Model (BAM) is the global spectral numerical weather prediction (NWP) model developed and run by CPTEC/INPE. It has been CPTEC's operational global medium-range model since January 2016, and its public run produces an 11-day deterministic forecast once a day.
 
-BAM is also the atmospheric component of the Brazilian Earth System Model (BESM) and is used for CPTEC's subseasonal and seasonal products. Since September 2026, INPE's new MONAN model is the institute's official operational NWP model; BAM forecasts continue to be produced during the transition (see **Notes**).
+BAM is also the atmospheric component of the Brazilian Earth System Model (BESM) and is used for CPTEC's subseasonal and seasonal products. Since September 2026, INPE's new [MONAN](./monan-cptec.md) model is the institute's official operational NWP model; BAM forecasts continue to be produced during the transition (see **Notes**).
 
 ---
 
@@ -117,7 +117,7 @@ Example: `GPOSNMC20261208002026121900P.fct.TQ0666L064.grb` is the 264 h forecast
 - **Stability:** The `.ctl` descriptors and inventories are identical across the archive (January 2025, July 2025, March 2026 and December 2026 compared), so the output structure has not changed since at least the start of 2025.
 
 ### Context
-- **MONAN transition:** INPE began official operation of MONAN (Model for Ocean, Land and Atmosphere Predictions; ~10 km, 00 and 12 UTC, 11 days) in September 2026 on the new Jaci supercomputer, as its new operational NWP model. INPE stated that BAM forecasts will continue to be produced temporarily. BAM's public run was still complete as of 8 December 2026, but **it may be retired once the transition ends.** MONAN output appears under `dataserver_modelos/monan/` on the same server and is not yet in this repository.
+- **MONAN transition:** INPE began official operation of MONAN (Model for Ocean, Land and Atmosphere Predictions; ~10 km, 00 and 12 UTC, 11 days) in September 2026 on the new Jaci supercomputer, as its new operational NWP model. INPE stated that BAM forecasts will continue to be produced temporarily. BAM's public run was still complete as of 8 December 2026, but **it may be retired once the transition ends.** See the [MONAN](./monan-cptec.md) entry for the successor's public 10 km global feed.
 - **SMNA stream:** A BAM + GSI run at TQ0299L064 (~44 km) was published under `dataserver_modelos/smna/brutos/` (files prefixed `GPOSCPT`) from February 2023. It has published no new runs since 27 August 2026, so it is not catalogued separately.
 - **Relationship to siblings:** CPTEC's regional [Eta](../../regional/brazil/eta-cptec.md), [WRF](../../regional/brazil/wrf-cptec.md) and [BRAMS](../../regional/brazil/brams-cptec.md) systems complement BAM, though their boundary source for the public feeds is not confirmed. BAM's atmospheric component also underlies the long-range [BESM](../../../long_range_models/global/brazil/besm-cptec.md) system, and BAM is plausibly the wind forcing for the [WWATCH](../../../wave_models/global/brazil/wwatch-cptec.md) global wave model (unconfirmed).
 - **Physics (as described in Figueroa et al., 2016; current operational settings not confirmed):** Park–Bretherton shallow convection; Grell–Dévényi ensemble deep convection (or a modified version); Morrison two-moment bulk microphysics; RRTMG shortwave and longwave radiation with McICA; IBIS 2.6 land surface model.
