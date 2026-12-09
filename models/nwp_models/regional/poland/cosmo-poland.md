@@ -67,7 +67,7 @@ Bounding box ≈ **46.60–57.70 N, 10.96–28.38 E**. Model orography (`HSURF`)
 
 ## Data assimilation
 - **Data assimilation:** Yes — **nudging** (Newtonian relaxation), per the IMGW poster series, which lists a nudging assimilation scheme for COSMO-CE PL in every year sampled. The GRIB headers carry no assimilation indicator, so the files can neither confirm nor contradict this.
-- **Related but separate:** IMGW also runs a **COSMO-RUC** rapid-update configuration at 2.8 km — 1 h analysis, 3 h forecasts, refreshed every **30 minutes (48 runs/day)** — assimilating OPERA radar surface rain intensity (SRI) via latent heat nudging, AMDAR, and ~380 telemetric surface stations. It serves aviation, nowcasting and flash-flood applications (SCENE / HAIL / SPT). Planned: replacing 15-minute OPERA input with 5/10-minute RainGRS+ composites, and two-moment microphysics (graupel and hail) "to be running operationally soon" (COSMO GM 2026). That output is not part of this public feed.
+- **Related but separate:** IMGW also runs a **COSMO-RUC** rapid-update configuration at 2.8 km — 1 h analysis, 3 h forecasts, refreshed every **30 minutes (48 runs/day)** — assimilating OPERA radar surface rain intensity (SRI) via latent heat nudging (IMGW's own POLRAD radar and RainGRS products are documented in [IMGW-PIB Radar](../../../../observations/radar/poland/imgw-radar.md)), AMDAR, and ~380 telemetric surface stations. It serves aviation, nowcasting and flash-flood applications (SCENE / HAIL / SPT). Planned: replacing 15-minute OPERA input with 5/10-minute RainGRS+ composites, and two-moment microphysics (graupel and hail) "to be running operationally soon" (COSMO GM 2026). That output is not part of this public feed.
 
 ---
 
