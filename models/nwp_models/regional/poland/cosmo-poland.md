@@ -5,11 +5,13 @@ COSMO is the convection-permitting regional deterministic limited-area model run
 
 The full model output is published as GRIB1 through IMGW-PIB's public data portal under the product family `COSMO_HVD_*`. Unlike the [ALARO](./alaro-poland.md) and [AROME](./arome-poland.md) public products, **this feed is not regridded, not cropped and not downsampled in time**: it is delivered on the native rotated grid, at full domain size, on all 50 model levels, hourly to the full operational range.
 
-IMGW-PIB has stated (June 2026) that it is moving its public model data from COSMO to ICON-LAM. **No transition date has been announced** — the COSMO General Meeting 2026 report does not give one either — and the COSMO feed remains live and complete (re-checked 2026-10-04: no ICON-LAM product on either portal host). This entry documents the feed as it currently exists; it is expected to be superseded by an ICON-LAM entry when that product appears.
+IMGW-PIB has stated (June 2026) that it is moving its public model data from COSMO to ICON-LAM. **No transition date has been announced** — the COSMO General Meeting 2026 report does not give one either — and the COSMO feed remains live and complete (re-checked 2026-12-09: no ICON-LAM product on either portal host). This entry documents the feed as it currently exists; it is expected to be superseded by an ICON-LAM entry when that product appears.
 
 > **Live-verified 2026-08-16** against the `COSMO_HVD_*` datastore using ecCodes 2.48.0 on the 2026-08-15 06 UTC cycle (`+000` and `+012` from both output streams, plus the constant file), together with HTTP probing of the full step and cycle space and the portal's own `getFilesList` / `getProductList` endpoints. Fields marked **(verified)** were read from the GRIB headers or from live server responses rather than taken from documentation. The `readme.txt` shipped with the data contradicts the files on several points — see *Decoding notes*.
 >
 > **Spot re-check 2026-10-04:** portal product list (no ICON-LAM product on `dane.imgw.pl` or `danepubliczne.imgw.pl`), and the 2026-10-03 00 UTC `+012` `/01` file (unchanged size, 120 messages, 50 hybrid layers).
+>
+> **Spot re-check 2026-12-09:** both hosts still list the same 100 operational products, with no ICON-LAM product, and COSMO is still absent from the archive list. All eight `COSMO_HVD_*` directories hold 62 files (61 steps plus the constant file), covering the 2026-12-08 06, 12, 18 UTC and 2026-12-09 00 UTC runs. The 2026-12-08 12 UTC `+012` `/01` file is unchanged: 36,980,160 B, 120 messages, 50 hybrid layers, same rotated grid, centre 78 and process 132. Code 201.219 was still identically zero.
 
 ---
 
