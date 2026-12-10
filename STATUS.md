@@ -189,18 +189,19 @@ No parameters are added or removed, and the encoding is unchanged. The one outpu
   - **Reading the key:** it sits in GRIB2 section 2, local definition 253 for the forecasts and 254 for KENDA. Because the centre is `lssw`, stock ecCodes does not decode it and needs the COSMO definitions. Without them, read bytes 18–19 of section 2 as a big-endian integer.
   - **Not checked:** whether the parameter set is unchanged.
 
-### GloFAS v5.0 — scheduled for December 10, 2026
-The Global Flood Awareness System moves from v4.5 to v5.0. Model changes:
+### GloFAS v5.0 — operational December 9, 2026 (00 UTC); EWDS datasets switched December 10
+The Global Flood Awareness System moved from v4.5 to v5.0 with the 00 UTC run of December 9, 2026 (ECMWF latest-release page). The CEMS Early Warning Data Store switched over the next day. Model changes:
 - **Hydrological model:** open-source LISFLOOD v5.0.0.
 - **Inputs:** revised 0.05° input maps, including soil hydraulic properties, and updated lake and reservoir inputs.
 - **Calibration:** recalibrated at **5,378** in-situ gauging stations, up from 1,995 at v4.0.
-- **Thresholds:** new return-period thresholds based on a 1979–2025 climatology. ECMWF's technical table gives 1980–2025, without explaining the difference.
+- **Thresholds:** new return-period thresholds with trend adjustment, based on a 1979–2025 climatology. ECMWF's technical table gives 1980–2025, without explaining the difference.
+- **Reporting points:** 18,414, with the minimum upstream area lowered to 150 km².
 - **Unchanged:** the grid stays at 0.05°.
 
-v5.0 has run pre-operationally on the GloFAS Stage Platform (registration required) since the 00 UTC run of November 12, 2026, and the v5 reanalysis is already available as `version_5_0` in `cems-glofas-historical`. **The EWDS datasets change on release day, and existing API requests may break** — see *Format and distribution changes*. EFAS, which has its own version series (v5.6 since February 2026), is not affected.
-- **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
-- **Authority:** EWDS dataset notices of November 26, 2026 (give the December 10 date); ECMWF Confluence, [Pre-operational GloFAS release v5](https://confluence.ecmwf.int/spaces/CEMS/pages/554157279/Pre-operational+GloFAS+release+v5) (stage release; operational "Q4 2026")
-- **Verification note:** Not yet verified in live data. As of 2026-11-29 the forecast and seasonal datasets still serve v4.5 and offer only `operational`, `version_2_x` and `version_3_1`. After the cutover, check the new system-version value, the renamed variables and the GRIB encoding, and re-verify both entries.
+**v4.0 keeps running in parallel for 10 months**, but its runs after December 8 are not yet on EWDS. **The release changed far more on the data store than the November notices described.** In particular, the 30-day forecast product is gone and a new 46-day dataset replaces it — see *Format and distribution changes* and *Recent retirements*. EFAS, which has its own version series (v5.6 since February 2026), is not affected.
+- **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Sub-seasonal](./models/hydrological_models/global/eu/cems-glofas-subseasonal.md) (new) · [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
+- **Authority:** ECMWF Confluence, [Latest operational GloFAS release](https://confluence.ecmwf.int/display/CEMS/Latest+operational+GloFAS+release) (v5.0 "launched on 09 December 2026 00z"); EWDS dataset messages of December 10, 2026
+- **Verification note:** Verified live on December 10, 2026 by decoding GRIB2 retrieved from all three datasets with an account key. v5.0 files carry `generatingProcessIdentifier` **42**, and v4.0 files carry **41** — the only version marker in the headers, since the v4.0 archive was re-encoded to the new scheme as well. The medium-range ensemble and the sub-seasonal ensemble are bit-for-bit identical for days 1–15.
 
 ### HARMONIE-AROME Cy43 → Cy46 (KNMI / UWC-West) — postponed to mid-January 2027
 UWC-West's shared HARMONIE-AROME configuration moves from Cycle 43 to Cycle 46. **KNMI
@@ -294,6 +295,11 @@ The models themselves left the public feed in June 2026, when C-LAEF AlpeAdria o
 - **The "last legacy runs" are AlpeAdria output, not AROME-Aut or C-LAEF.** The 2.5 km endpoints had carried interpolated AlpeAdria data since about mid-June. The last genuine AROME-Aut and C-LAEF forecasts were distributed around then, and the exact date has not been published.
 - **Old output is still listed for now.** The final legacy files and the v1 API datasets remained reachable on November 4 but receive no new runs.
 - **Authority:** see the C-LAEF AlpeAdria item under *Imminent or recent changes*.
+
+### GloFAS 30-day forecast — withdrawn from the CEMS Early Warning Data Store, December 10, 2026
+With GloFAS v5.0, `cems-glofas-forecast` stopped offering the 30-day product: IFS ENS for days 1–15 spliced onto one-day-old extended-range meteorology for days 16–30. ECMWF had kept it on EWDS for "continued access" after the portal moved to 46 days at v4.3. Both the v5.0 and the legacy v4.0 series now stop at 15 days. The extended range is the new 46-day [GloFAS Sub-seasonal](./models/hydrological_models/global/eu/cems-glofas-subseasonal.md) dataset. Pre-v4.0 forecasts (2019-11-05 to 2023-07-25) were also dropped from the dataset.
+- **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Sub-seasonal](./models/hydrological_models/global/eu/cems-glofas-subseasonal.md)
+- **Knock-on:** NOAA's [STOFS-3D-Pacific](./models/storm_surge_models/regional/usa/stofs-3d-pacific.md) stages `GLOFAS-global-30day_YYYYMMDD.nc` files from this product. The latest when checked (23:17 UTC on December 10, just after the feed's usual daily upload time of about 23:16 UTC) was the December 8 run. Whether its river forcing moves to another dataset is not yet known.
 
 ---
 
@@ -507,20 +513,36 @@ On the same date DWD deletes **`https://opendata.dwd.de/weather/lib/cdo/`**, whi
 - **Entries:** [ICON-EU](./models/nwp_models/regional/germany/icon-eu.md) · [ICON-D2](./models/nwp_models/regional/germany/icon-d2.md) · [ICON-D2-EPS](./models/ensemble_models/regional/germany/icon-d2-eps.md) · [ICON-D2-RUC](./models/nwp_models/regional/germany/icon-d2-ruc.md) · [ICON-D2-RUC-EPS](./models/ensemble_models/regional/germany/icon-d2-ruc-eps.md) · [ICON-ART-EU](./models/air_quality_models/regional/germany/icon-art-eu.md) (VIS); [ICON Global](./models/nwp_models/global/germany/icon-global.md) · [ICON-EPS](./models/ensemble_models/global/germany/icon-eps.md) · [ICON-ART](./models/air_quality_models/global/germany/icon-art.md) (lib/cdo)
 - **Authority:** DWD Open Data newsletter, [2 September 2026](https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html), which lists the six affected `VIS` paths explicitly
 
-### GloFAS on the CEMS Early Warning Data Store — request forms change, December 10, 2026
-Four GloFAS datasets carry EWDS notices dated November 26, 2026 for the v5.0 release. **API requests written for the current forms may stop working after this date.**
-- **All three remaining datasets** (`cems-glofas-forecast`, `cems-glofas-seasonal`, `cems-glofas-reforecast`):
-  - They gain new options, such as "Timespan".
-  - Variables are renamed — "River discharge in the last 24 hours" becomes "Average river discharge in the last 24 hours".
-  - v4 and v5 are both offered.
-- **`cems-glofas-forecast`:** a new forcing key (`ecmwf-ifs` or `ecmwf-aifs`) and a new product type, "AIFS single forecast". This makes the AIFS-forced GloFAS run downloadable for the first time, alongside the IFS ENS-forced ensemble rather than replacing it.
-- **`cems-glofas-seasonal`:** the seasonal reforecast is merged in, so the dataset covers 1981 to real time for both v4 and v5.
-- **`cems-glofas-reforecast`:** two date options, a reference date and a hindcast date (up to 20 years in the past).
-- **`cems-glofas-seasonal-reforecast` is retired on December 10.** Requests to it will stop working, and its data moves into `cems-glofas-seasonal`.
+### GloFAS on the CEMS Early Warning Data Store — v5.0 forms and datasets, December 10, 2026
+The GloFAS datasets switched to v5.0 on December 10. **API requests written for the old forms no longer work.** An old-style forecast request is accepted, then fails with `MultiAdaptorNoDataError`.
+- **All GloFAS datasets:**
+  - `system_version` is now `version_5_0` (operational) or `version_4_0` (legacy). `operational`, `version_2_x` and `version_3_1` are gone.
+  - Discharge is renamed `average_river_discharge_in_the_last_24_hours`.
+  - A required `timespan` key must match the variable: `time_mean` for discharge and runoff, `instantaneous` for soil wetness and snow.
+  - The format value is now `grib`, not `grib2`.
+  - The catalogue bounding boxes are corrected to −180/180, −60/90.
+- **GRIB re-encoded, back-archive included:**
+  - class `ce` → **`gf`**;
+  - discharge `dis24` (240024) → **`avg_dis` (235270)**;
+  - streams `wfas` → **`enfo`** (medium range), **`eefo`** (sub-seasonal, new) and `wfse` → **`mmsf`** (seasonal).
 
-`efas-seasonal` carries no notice and is unaffected.
-- **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
-- **Authority:** EWDS dataset notices of November 26, 2026 (`cads:message` in each dataset's catalogue record, also returned with API requests); ECMWF Confluence, [Pre-operational GloFAS release v5](https://confluence.ecmwf.int/spaces/CEMS/pages/554157279/Pre-operational+GloFAS+release+v5)
+  Version marker: `generatingProcessIdentifier` 41 (v4.0) / 42 (v5.0).
+- **`cems-glofas-forecast` is now 15 days, not 30.** The 30-day spliced product was withdrawn for both versions — see *Recent retirements*. The dataset also gained:
+  - a required `forcing` key (`ecmwf_ifs` / `ecmwf_aifs`);
+  - an `aifs_single_forecast` product type (v5.0 only), which makes the AIFS-forced run downloadable for the first time;
+  - static fields, including a new local drain direction. These come as NetCDF-4 whatever format is requested.
+
+  Its archive now starts 2023-07-26 (v4.0), not 2019-11-05.
+- **New dataset `cems-glofas-subseasonal`:** 46 days, 51 members, daily at 00 UTC, v5.0 only, archive from 2026-12-09, DOI 10.24381/ec3214ea. It carries on the same run as the medium-range ensemble past day 15.
+- **`cems-glofas-seasonal`:**
+  - The seasonal reforecast is merged in, so the archive now starts in 1981. A December 10 notice says much of the v5.0 back-series (most starts from 1981 to 2005, some later) and some v4.0 non-discharge variables are still being archived.
+  - One variable per request.
+- **`cems-glofas-reforecast`:** reference date plus hindcast date, with v4.0 reference dates from August 29, 2025 to December 5, 2026 still being migrated.
+- **`cems-glofas-seasonal-reforecast` is deprecated.** Requests are refused, and the record is kept, hidden, for traceability.
+
+`efas-seasonal` is unaffected — its form was unchanged on December 10.
+- **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Sub-seasonal](./models/hydrological_models/global/eu/cems-glofas-subseasonal.md) · [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
+- **Authority:** EWDS catalogue records, request forms, constraints and dataset messages, checked December 10, 2026; earlier EWDS notices of November 26, 2026
 
 ### KNMI HARMONIE-AROME — GRIB1 to GRIB2 at the Cy46 cutover (postponed to mid-January 2027)
 Every KNMI HARMONIE dataset currently ships GRIB **edition 1** with KNMI local

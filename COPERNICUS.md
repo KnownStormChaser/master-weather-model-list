@@ -13,7 +13,7 @@ The single most practical thing to know about the Copernicus portfolio is that i
 | Marine (CMEMS) | Marine Data Store (MDS) | 7 wave systems, 9 ocean physics systems, 1 tide and storm surge system |
 | Atmosphere (CAMS) | Atmosphere Data Store (ADS) | 2 global, 1 regional ensemble |
 | Climate Change (C3S) | Climate Data Store (CDS) | 3 seasonal systems, 4 reanalyses |
-| Emergency Management (CEMS) | Early Warning Data Store (EWDS) | 3 flood systems, 1 fire danger system |
+| Emergency Management (CEMS) | Early Warning Data Store (EWDS) | 4 flood systems, 1 fire danger system |
 
 The licences differ too:
 - **Marine:** the Copernicus Marine licence.
@@ -362,20 +362,29 @@ CEMS-Flood comprises the Global and European Flood Awareness Systems, both runni
 #### [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md)
 - **Model core:** LISFLOOD
 - **Resolution:** 0.05° (~5 km), 90°N–60°S
-- **Forecast length:** 30 days, daily at 00 UTC
-- **Forcing:** IFS ENS days 1–15 spliced onto one-day-old extended-range ENS for days 16–30; AIFS Single added at v4.4
+- **Forecast length:** 15 days, daily at 00 UTC
+- **Forcing:** IFS ENS (51 members), plus a separate deterministic AIFS Single-forced run (`aifs_single_forecast`, downloadable from v5.0)
+- **Ensemble size:** 51, plus 1 AIFS run
+- **Version:** v5.0 (operational 9 December 2026; EWDS switchover 10 December); v4.0 retained as legacy. Old API requests no longer work — see [`STATUS.md`](./STATUS.md)
+- **Note:** until v5.0 the EWDS dataset was a **30-day** spliced product. That product was withdrawn, and lead times past day 15 moved to GloFAS Sub-seasonal. Days 1–15 of the two datasets are the same run.
+
+#### [GloFAS Sub-seasonal](./models/hydrological_models/global/eu/cems-glofas-subseasonal.md)
+- **Model core:** LISFLOOD
+- **Resolution:** 0.05° (~5 km), 90°N–60°S
+- **Forecast length:** 46 days, daily at 00 UTC
+- **Forcing:** IFS ENS days 1–15, blended member by member into the extended-range ensemble to day 46
 - **Ensemble size:** 51
-- **Version:** v4.5 (16 April 2026). **v5.0 is due on 10 December 2026**, when the EWDS request form changes and existing API requests may break — see [`STATUS.md`](./STATUS.md)
-- **Note:** the EWDS dataset is the **30-day legacy configuration**. The GloFAS web portal moved to a 46-day sub-seasonal chain at v4.3; ECMWF states users are given continued access to the 30-day forecasts through EWDS.
+- **Version:** v5.0 only; dataset new on 10 December 2026, archive from 2026-12-09
+- **Note:** the configuration behind the GloFAS web portal since v4.3, downloadable for the first time
 
 #### [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
 - **Model core:** LISFLOOD
 - **Resolution:** 0.05° (~5 km)
 - **Forecast length:** 215 days, monthly from the 1st, published on the 10th
 - **Forcing:** downscaled **runoff** from SEAS5 — not meteorology
-- **Ensemble size:** 51
-- **Version:** v4.5; **v5.0 is due on 10 December 2026**, when the request form changes and the seasonal reforecast (currently a separate dataset) is merged in, covering 1981 to real time — see [`STATUS.md`](./STATUS.md)
-- **Note:** the EWDS description states 123 days; the live request constraints expose 215. The forecast has been 215 days since June 2021.
+- **Ensemble size:** 51 (25 for 1981–2016 hindcast starts)
+- **Version:** v5.0 (from 10 December 2026 on EWDS); v4.0 retained as legacy. The former seasonal reforecast dataset is merged in, covering 1981 to real time, but the v5.0 back-series is still being filled — see [`STATUS.md`](./STATUS.md)
+- **Note:** the EWDS description said 123 days until v5.0; the forecast has been 215 days since June 2021, and the rewritten description now says so.
 
 ### Flood — Europe
 
@@ -402,8 +411,8 @@ CEMS-Flood comprises the Global and European Flood Awareness Systems, both runni
 
 ### Observations at a glance
 
-- **Two LISFLOOD systems, one model, two resolutions.** GloFAS at 0.05° globally and EFAS at 1 arcminute over Europe run the same hydrological core with independent calibrations — 1995 gauging stations for GloFAS v4.0 (5,378 from v5.0), 1903 for EFAS v5.0.
-- **The two seasonal flood chains are not the same design.** GloFAS Seasonal is forced with downscaled runoff from SEAS5; EFAS Seasonal is forced with SEAS5 meteorology. Their reference climatologies differ too — 1979–2022 against 1992–2022 — so anomalies from the two are not directly comparable.
+- **Two LISFLOOD systems, one model, two resolutions.** GloFAS at 0.05° globally and EFAS at 1 arcminute over Europe run the same hydrological core with independent calibrations — 5,378 gauging stations for GloFAS v5.0 (1995 at v4.0), 1903 for EFAS v5.0.
+- **The two seasonal flood chains are not the same design.** GloFAS Seasonal is forced with downscaled runoff from SEAS5; EFAS Seasonal is forced with SEAS5 meteorology. Their reference climatologies differ too — 1979–2025 for GloFAS v5.0 (1979–2022 at v4.0) against 1992–2022 for EFAS — so anomalies from the two are not directly comparable.
 - **Embargo is product-specific, not service-wide.** Within EFAS, the medium-range forecast runs 30 days behind the public feed and the historical simulation 6 days behind, both with real-time access limited to partners, while the seasonal product is current. The CEMS-FLOODS licence's Article 12 restricted-data clause is what makes this possible under a single licence.
 - **The operational daily fire danger forecast has no in-scope channel.** ECMWF directs real-time fire danger users to EFFIS web services, which expose the GEFF fields over WMS only. A WCS request against the EFFIS endpoint returns an error stating the rasters are tile-indexed without WCS metadata, and WCS 1.0.0 exposes only two static layers. The seasonal dataset is the only openly retrievable GEFF product. Canada's [CWFIS](./models/fire_danger_models/regional/canada/cwfis.md) is the national system that does publish an operational gridded forecast, through WCS.
 
@@ -413,7 +422,7 @@ CEMS-Flood comprises the Global and European Flood Awareness Systems, both runni
 
 Copernicus products also appear in topic-based indexes where relevant:
 
-- [`AI_MODELS.md`](./AI_MODELS.md) — indexes the AI-related models. No Copernicus product in this index is itself AI-based, though ECMWF's AIFS line is adjacent to CAMS Global architecturally, and GloFAS has run a separate AIFS Single-forced forecast to 15-day lead time since v4.4 (10 September 2025), alongside the IFS ENS-forced ensemble. That run becomes downloadable on EWDS as an "AIFS single forecast" product type from 10 December 2026. It is a downstream AI-influenced relationship not yet indexed there
+- [`AI_MODELS.md`](./AI_MODELS.md) — indexes the AI-related models. No Copernicus product in this index is itself AI-based, though ECMWF's AIFS line is adjacent to CAMS Global architecturally, and GloFAS has run a separate AIFS Single-forced forecast to 15-day lead time since v4.4 (10 September 2025), alongside the IFS ENS-forced ensemble. Since GloFAS v5.0 (10 December 2026) that run is downloadable on EWDS as the `aifs_single_forecast` product type. It is a downstream AI-influenced relationship not yet indexed there
 - [`STATUS.md`](./STATUS.md) — tracks upcoming implementations and retirements
 
 ---
@@ -422,7 +431,7 @@ Copernicus products also appear in topic-based indexes where relevant:
 
 - **Model-only historical simulations** (ERA5-Land, GloFAS and EFAS historical simulations, CEMS fire danger historical data) — these are driven by a reanalysis but do not assimilate observations themselves, so they fall outside the repository's reanalysis scope
 - **Copernicus reanalyses not yet catalogued** — other Copernicus reanalyses (for example CAMS EAC4, GLORYS12 and the CMEMS regional reanalyses) may be added under [`reanalyses/`](./reanalyses/) over time
-- **Reforecast and hindcast archives** (GloFAS and EFAS medium-range and seasonal reforecasts) — historical-only, and covered within the parent forecast entries rather than given their own
+- **Reforecast and hindcast archives** (GloFAS and EFAS medium-range reforecasts, EFAS seasonal reforecasts) — historical-only, and covered within the parent forecast entries rather than given their own. Since GloFAS v5.0 the GloFAS seasonal reforecasts sit inside the seasonal forecast dataset itself
 - **Copernicus Land and Security services** — these remain outside the repository's scope. Note that Climate Change (C3S) and Emergency Management (CEMS) products **are** now included where they are forward-looking operational forecasts: seasonal prediction under C3S, and flood and fire danger forecasting under CEMS. Their reanalyses fall under the repository's reanalysis rules; model-only historical simulations remain excluded.
 - **Embargoed Copernicus forecasts** — the EFAS medium-range forecast (`efas-forecast`) is published with a 30-day delay and real-time access restricted to EFAS partners, which puts it outside the repository's open-access rule despite being a Copernicus forecast product
 - **Copernicus products distributed only as rendered imagery** — the operational EFFIS and GWIS fire danger layers are served over WMS with no coverage retrieval available
