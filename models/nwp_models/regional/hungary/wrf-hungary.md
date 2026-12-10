@@ -39,13 +39,13 @@ Despite being operated under the "nowcasting project" umbrella, WRF is a full NW
 ---
 
 ## Data assimilation
-- **Data assimilation:** Not documented. The public dataset description does not state whether the HungaroMet WRF runs its own analysis (e.g. WRFDA) or operates purely as downscaling from a driving model (TBD).
+- **Data assimilation:** Not documented in current sources. HungaroMet's 2016 WMO progress report describes WRF as running from an **ECMWF first guess** (i.e. no own analysis at that time). Whether that's still true is TBD.
 
 ---
 
 ## Initial and boundary conditions
-- **Initial conditions:** TBD (not documented)
-- **Lateral boundary conditions:** TBD — the driving global/host model is not stated in the dataset description (TBD)
+- **Initial conditions:** ECMWF first guess, per HungaroMet's 2016 WMO DPFS progress report (current status TBD)
+- **Lateral boundary conditions:** ECMWF, per the same 2016 report (current status TBD). That report also says WRF provided the first-guess background for the **MEANDER** nowcasting system, and gave forecast ranges then of 48/36/48/48 h at 00/06/12/18 UTC. The current public product runs all four cycles to 36 h.
 
 ---
 
@@ -62,10 +62,10 @@ Deterministic short-range forecast fields, distributed as one variable per file.
 | `maxLogz` | Derived maximum (column) radar reflectivity | dBZ |
 | `PSEALVLC` | Mean sea-level pressure | Pa |
 | `CLOUD_BASE` | Cloud base height | m |
-| `CLOUD_HIGH` | High cloud cover | octa |
-| `CLOUD_MID` | Middle cloud cover | octa |
-| `CLOUD_LOW` | Low cloud cover | octa |
-| `CLOUD_TOTAL` | Total cloud cover | octa |
+| `CLOUD_HIGH` | High cloud cover | **%** (0–100) |
+| `CLOUD_MID` | Middle cloud cover | **%** (0–100) |
+| `CLOUD_LOW` | Low cloud cover | **%** (0–100) |
+| `CLOUD_TOTAL` | Total cloud cover | okta (0–8) |
 | `RAIN_TOT` | Accumulated total grid-scale precipitation | mm |
 | `WGUST` | Wind gust | m/s |
 | `SWDOWN` | Downward short-wave flux at ground surface | W/m² |
@@ -86,7 +86,7 @@ Deterministic short-range forecast fields, distributed as one variable per file.
 
 | Variable | Description | Unit |
 |---|---|---|
-| `T_pbl` | ⚠ File `long_name` is **"perturbation potential temperature theta"** with `levelType = "PBLLevel"` — *not* plain air temperature. Whether the distributed values are temperature, full potential temperature, or WRF perturbation θ is unclear from the file (observed range ~280–302 K). Flagged pending confirmation | K |
+| `T_pbl` | Air temperature at 100 m above ground. The file's `long_name` reads "perturbation potential temperature theta", but that's a mislabel. Over 1500–3000 m terrain, potential temperature would run 15–25 K above T2, while `T_pbl` stays within ~0.5 K of T2 there and behaves like AROME's 100 m temperature. `wrf.json` also describes it simply as "temperature". *(Checked against the 2026-12-10 00 UTC +24 h files.)* | K |
 
 ---
 
@@ -102,6 +102,10 @@ Deterministic short-range forecast fields, distributed as one variable per file.
   - 3-D pressure-level fields: `WRF-<variable>_p<pressure_level>-<YYYYMMDD>_<HHmm>+<TTTtt>.nc.zip`
   - 3-D height-level fields: `WRF-<variable>_h<height_level>-<YYYYMMDD>_<HHmm>+<TTTtt>.nc.zip`
   - where `<HHmm>` is the run initial time (UTC) and `<TTTtt>` is the lead time in hours (TTT) and minutes (tt)
+- **Folder layout:** one sub-folder per cycle (`00/`, `06/`, `12/`, `18/`), each with about 1,330 files per run (36 variables × 37 hourly steps). Files are NetCDF-3 classic.
+- **Machine-readable metadata:** `wrf.json` in the dataset root (https://odp.met.hu/weather/nwp/WRF/wrf.json, updated September 2025) lists cycles, forecast length, grid geometry, levels and variables. Three caveats: it **omits `RAIN_TOT`**, which is present in every run; its `lon_east`/`lon_west` labels are swapped; and it gives the three cloud layers as %, total cloud as okta — which matches the files.
+- **Archive:** **None.** Each cycle folder holds only that cycle's most recent run (checked December 2026).
+- **Availability / latency:** The 00 UTC run is complete by about 03:15 UTC (~3.3 h after the cycle time; December 2026).
 
 ---
 
@@ -109,7 +113,7 @@ Deterministic short-range forecast fields, distributed as one variable per file.
 - **Taxonomy / placement (for review):** The dataset description says WRF "runs four times a day within the framework of the nowcasting project of the Hungarian Meteorological Service." Despite the "nowcasting" wording, the system is a deterministic NWP model (0–36 h range, 4×/day cycling, hourly output) rather than a nowcasting system under the repository's definition (observation extrapolation / sub-hourly blend, ~0–6 h). HungaroMet's actual nowcasting/analysis product is **MEANDER**, listed separately. Catalogued here under regional NWP accordingly — flagging in case you'd prefer a cross-reference from the nowcasting category.
 - **Sibling models at HungaroMet:** WRF is one of HungaroMet's publicly distributed forecast models alongside [AROME Hungary](./arome-hungary.md) (2.5 km AROME) and the [CHIMERE Hungary](../../../air_quality_models/regional/hungary/chimere-hungary.md) air-quality forecast. The HungaroMet map-model menu also lists ECMWF, AROME, WRF, and MEANDER. Of HungaroMet's in-house NWP, both AROME and WRF are openly distributed on ODP (ALADIN/HU and AROME-EPS are not).
 - **Convective orientation:** The public field set is geared toward short-range/convective applications — derived maximum radar reflectivity (`maxLogz`), wind gusts, layered cloud cover, and grid-scale precipitation — consistent with the nowcasting-project context.
-- **Largely undocumented configuration:** The dynamical core, code version, vertical levels, model top, data assimilation, and driving/host model are **not documented**. Direct inspection of the distributed `.nc` files (at +25 h) confirmed these cannot be recovered from the data either: the files are post-processed into HungaroMet's stripped **"LFS"** format and carry only `history`, `title`, `version`, `conventions`, and the grid corner/spacing — all WRF namelist/global metadata is removed. These fields remain TBD pending a more detailed HungaroMet source.
+- **Largely undocumented configuration:** The dynamical core, code version, vertical levels, model top and data assimilation are **not documented** in current sources (the driving model is known only from a 2016 WMO report — see *Initial and boundary conditions*). Direct inspection of the distributed `.nc` files (at +25 h) confirmed these cannot be recovered from the data either: the files are post-processed into HungaroMet's stripped **"LFS"** format and carry only `history`, `title`, `version`, `conventions`, and the grid corner/spacing — all WRF namelist/global metadata is removed. These fields remain TBD pending a more detailed HungaroMet source.
 - **`title = "MM5 OUTPUT"` / `version = 9991.0` (legacy artifacts):** Every WRF file's `title` reads `MM5 OUTPUT` and `version` is `9991.0` — the same placeholder seen in MEANDER. A post-processor artifact; it does **not** indicate an MM5 core or a real version number.
 - **Trust values over units strings:** Several `long_name`/`units` attributes are truncated or garbled (MSLP units render as `Parcent`, reflectivity as `dbZcent`, `CLOUD_BASE` units as `mm` despite values of 125–10939 m). Confirm variable identity by physical range, not the units string. `PSEALVLC` values (~101500–102200) confirm it is genuinely **Pa** — no MEANDER-style hPa trap.
 
@@ -127,6 +131,7 @@ Deterministic short-range forecast fields, distributed as one variable per file.
 - HungaroMet open data portal (root): https://odp.met.hu/
 - HungaroMet ODP WRF download folder: https://odp.met.hu/weather/nwp/WRF/nc/
 - WRF model home (NCAR/UCAR): https://www.mmm.ucar.edu/weather-research-and-forecasting-model
+- HungaroMet (2016). *Joint WMO Technical Progress Report on the GDPFS and NWP Research Activities for 2016 — Hungary.* https://old.wmo.int/extranet/pages/prog/www/DPFS/documents/Hungary_2016.pdf
 
 ### Contact
 - Open data technical contact: odp@met.hu
