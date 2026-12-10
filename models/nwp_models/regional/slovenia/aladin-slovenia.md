@@ -29,7 +29,7 @@ It is part of the **ALADIN limited-area model system** (developed within the ALA
 - **Vertical levels:** 87
 - **Time step:** 180 s
 - **Forecast length:** Up to **72 hours**
-- **Update frequency / cycles:** 4× daily
+- **Update frequency / cycles:** **4× daily on the download server** (00/06/12/18 UTC, all to +72 h; ARSO's GRIB documentation describes the feed as refreshed every 6 h). Operationally ARSO runs **8 per day** — 4 × +72 h plus 4 × +36 h intermediate runs, per its 2020–2026 status posters (see *Recent version history*). The intermediate runs aren't published.
 - **Cut-off time:** ~110 min after nominal (operational long cut-off)
 - **Temporal output resolution:** Hourly — every field (surface and all four pressure levels) is output at every step from +0 to +72 h.
 
@@ -67,6 +67,9 @@ Deterministic forecasts of:
 - near-surface temperature, relative humidity, and wind (2 m / 10 m)
 - **geopotential**, temperature, relative humidity, and wind at standard pressure levels
   (925 hPa, 850 hPa, 700 hPa, 500 hPa)
+- model orography (surface geopotential) — at step 0 only, in place of precipitation
+
+Each hourly GRIB file holds **28 messages**: 7 surface/near-surface fields + 5 fields × 4 pressure levels + precipitation (or orography at step 0). **Unit traps:** relative humidity (2 m and pressure-level) and total cloud cover are **fractions (0–1)**, not %. *(Verified from the 2026-12-10 00 UTC run.)*
 
 Operationally also serves as the meteorological driver for ARSO's downstream **CAM-X** (air quality) and **NEMO** (ocean) modeling systems.
 
@@ -77,9 +80,10 @@ Operationally also serves as the meteorological driver for ARSO's downstream **C
 - **License:** Open with mandatory attribution. ARSO publishes information from meteo.arso.gov.si as freely reusable on the condition that the source is cited as "Vir: Agencija Republike Slovenije za okolje" or "Vir: ARSO" (in English: "Source: Slovenian Environment Agency" or "Source: ARSO"). Mandatory attribution is stipulated by **Article 14 of the Slovenian Act on the State Meteorological, Hydrological, Oceanographic and Seismological Service** (Official Gazette of the Republic of Slovenia, No. 60/17). No specific named open-data licence (e.g., CC BY) is asserted; reuse terms are governed by the ARSO site policy and Slovenian law.
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB edition 1, one `.grb` message file per hourly step, packaged as a per-run ZIP.
-- **Distributed grid:** The downloadable product is **not** the native 300 × 300 Lambert model grid. It is a **regular lat/lon 111 × 71 grid** covering **11.625–17.895 °E, 44.642–47.407 °N** (Slovenia + immediate surroundings, ~485 × 306 km) at 0.057 ° × 0.04 ° (~4.4 km effective). GRIB centre code 219 (ARSO), WMO parameter table 2. *(Verified from the 2026-07-13 00 UTC run.)*
+- **Distributed grid:** The downloadable product is **not** the native 300 × 300 Lambert model grid. It is a **regular lat/lon 111 × 71 grid** covering **11.625–17.895 °E, 44.642–47.407 °N** (Slovenia + immediate surroundings, ~485 × 306 km) at 0.057 ° × 0.04 ° (~4.4 km effective). GRIB centre code 219 (ARSO), WMO parameter table 2. *(Verified from the 2026-07-13 00 UTC run, and re-verified unchanged on the 2026-12-10 00 UTC run.)*
 - **File naming:** `nwp_YYYYMMDD-HHMM.zip` (run) containing `nwp_YYYYMMDDHH_SSSS.grb` (step in hours, zero-padded, +0000 to +0072).
 - **Retention:** Roughly the last four cycles (00/06/12/18 UTC) — a rolling ~24 h window.
+- **Availability / latency:** Each run ZIP (~30 MB) appears about **3 h** after the cycle time (e.g. the 00 UTC run at ~03:02 UTC; December 2026).
 - **Official download location:**  
   https://meteo.arso.gov.si/uploads/probase/www/model/data/
 
@@ -97,6 +101,7 @@ Operationally also serves as the meteorological driver for ARSO's downstream **C
     - **Open data and catalog entries:** GeoSphere Austria publishes it as open data under CC BY 4.0. It is cataloged as [C-LAEF AlpeAdria](../../../ensemble_models/regional/austria/c-laef-alpeadria.md) (ensemble) and [C-LAEF AlpeAdria deterministic](../austria/c-laef-alpeadria-deterministic.md) (control member).
     - **Coverage of the public grid:** About 43.0–51.5 °N, 5.0–22.6 °E, which covers all of Slovenia.
     - **ARSO distribution:** ARSO's own download server (`/uploads/probase/www/model/data/`) carries only the ALADIN-SI run ZIPs, with no C-LAEF AlpeAdria files (checked 4 October 2026).
+- ARSO's open **1 km INCA nowcast** (temperature, wind, precipitation, sky openness) is published at a sibling endpoint (`.../www/nowcast/data/`) and catalogued as [ARSO Nowcast — INCA](../../../nowcasting_models/regional/slovenia/arso-nowcast.md).
 - ARSO also contributes to the EU **Destination Earth (DE_330)** initiative — providing IFS-driven LBCs over a large European domain (DEOL) and observation monitoring with 30 min and 12 h cut-offs to support local DestinE digital twins. This is a separate activity from ALADIN-SI.
 - **Near-term development** includes migration from cy43t2 to **cy48t3 (export)** with 3D-Var via **OOPS** — the March 2025 ASW poster reports cy48t3 running ~15 % faster than cy43t2 but with hybrid MPI/OpenMP segmentation-fault issues still under investigation on the test cluster — and cooperation with DHMZ on **all-sky IR radiances** (IASI, IRS). (The C-LAEF AlpeAdria 1 km ensemble, previously listed here as near-term development, went operational in 2026; see above.)
 
@@ -129,4 +134,4 @@ The operational ALADIN-SI 4.4 km suite (cy43t2_bf10, ALARO-1vB, 432 × 432, 87 l
 - Cedilnik et al. (2023): *NWP activities at ARSO (Slovenia)* — poster, EWGLAM, September 2023
 - Strajnar (2024): *Data assimilation status and activities in Slovenia – 2024* — RC LACE
 - Cedilnik et al. (2025): *ACCORD activities at ARSO (Slovenia)* — poster, 5th ACCORD All-Staff Workshop, Zalakaros, 31 March – 4 April 2025
-- Cedilnik et al. (2026): *ACCORD activities at ARSO (Slovenia)* — poster, 6th ACCORD All-Staff Workshop, 13–17 April 2026. *(Workshop number inferred from the 2021–2025 sequence; venue to confirm.)*
+- Cedilnik et al. (2026): *ACCORD activities at ARSO (Slovenia)* — poster, 6th ACCORD All-Staff Workshop, Marrakech, Morocco, 13–18 April 2026. *(Workshop, venue and dates per the ELTE Department of Meteorology's poster list for the same workshop.)*
