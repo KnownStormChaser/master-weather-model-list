@@ -19,8 +19,9 @@ Internally, CHMI also generates **operational biometeorological diagnostics** (m
 ## What area it covers
 - **Coverage:** Central Europe, with Czechia near the centre
 - **Distributed grids:**
-  - **Lambert_2.3km** — the **native model grid** ("internal computational domain"); Central Europe on a Lambert projection, 1069 × 853 grid points, ~2.3 km spacing. Includes both surface and pressure-level fields.
-  - **CZ_1km** — a **post-processing product**: the same forecast bilinearly reprojected onto a regular geographic-coordinates raster at ~1 km, covering Czechia and immediate surroundings. Surface fields only (no pressure levels), and a slightly reduced parameter set vs. Lambert_2.3km.
+  - **Lambert_2.3km** — the model's **inner computational domain** ("vnitřní výpočetní oblast" in `Popis_obsahu.xlsx`) on its native Lambert grid: **1053 × 837** grid points at **2325 m** spacing. This is the 1069 × 853 model domain minus its 16-point extension zone. Lambert conformal, tangent at 46.244° N, LoV 17° E. Corners run from about 38.6° N 1.3° E (SW) and 39.0° N 29.5° E (SE) to 55.6° N 4.7° W (NW) and 56.2° N 34.4° E (NE), so the domain reaches from the Balearics and Scotland to western Turkey and western Russia, with Czechia near the centre. Includes both surface and pressure-level fields.
+  - **CZ_1km** — a **post-processing product**: the same forecast bilinearly reprojected onto a regular lat-lon raster of **501 × 290** points at **0.014° × 0.009°** (~1 km), spanning **12.0–18.995° E, 48.5–51.098° N** (Czechia and immediate surroundings). Surface fields only (no pressure levels), and a slightly reduced parameter set vs. Lambert_2.3km.
+  - *(Grid geometry decoded from the live GRIB files, December 2026.)*
 
 ---
 
@@ -29,12 +30,12 @@ Internally, CHMI also generates **operational biometeorological diagnostics** (m
 - **Model system / core:** ALADIN, with **ALARO-1vB** physics package
 - **Dynamical formulation:** Non-hydrostatic (NH), spectral, semi-Lagrangian advection, semi-implicit time integration; ICI scheme with 1 iteration
 - **Convection-allowing:** Yes (deep convection explicitly resolved at the 2.3 km native resolution)
-- **Native horizontal resolution:** ~2.3 km (Lambert projection, 1069 × 853 grid points, linear truncation E539 × 431)
-- **Public distribution grids:** Lambert_2.3km (native) and CZ_1km (~1 km regular lat-lon raster, post-processing reprojection over Czechia)
+- **Native horizontal resolution:** ~2.3 km (2325 m; Lambert projection, 1069 × 853 grid points including the extension zone, linear truncation E539 × 431)
+- **Public distribution grids:** Lambert_2.3km (native grid, inner computational domain, 1053 × 837 points) and CZ_1km (501 × 290 regular lat-lon raster at ~1 km, post-processing reprojection over Czechia)
 - **Vertical levels:** 87 (mean orography)
 - **Time step:** 90 s
-- **Forecast length:** Up to **+72 h** for the four publicly distributed cycles (00, 06, 12, 18 UTC), all to +72 h since January 2025 (previously the 18 UTC run went only to +54 h). The intermediate operational cycles (03, 09, 15, 21 UTC) run only to the end of the following day and are **not** publicly distributed — see Update frequency.
-- **Update frequency:** **Operationally 8× daily since 10 June 2025** — the four main synoptic cycles (00, 06, 12, 18 UTC, to +72 h) plus four intermediate cycles (03, 09, 15, 21 UTC, to end of the following day). **Only the four main synoptic cycles are published on the open-data portal**; the four intermediate cycles run operationally but are not openly distributed (portal directory structure exposes `{00,06,12,18}` only; confirmed against the live portal, June 2026).
+- **Forecast length:** Up to **+72 h** for the four publicly distributed cycles (00, 06, 12, 18 UTC), all to +72 h since January 2025 (previously the 18 UTC run went only to +54 h). Confirmed in the open-data GRIB files for all four cycles (hourly steps 0–72; December 2026). The intermediate operational cycles (03, 09, 15, 21 UTC) run only to the end of the following day and are **not** publicly distributed — see Update frequency.
+- **Update frequency:** **Operationally 8× daily since 10 June 2025** — the four main synoptic cycles (00, 06, 12, 18 UTC, to +72 h) plus four intermediate cycles (03, 09, 15, 21 UTC, to end of the following day). **Only the four main synoptic cycles are published on the open-data portal**; the four intermediate cycles run operationally but are not openly distributed (portal directory structure exposes `{00,06,12,18}` only; confirmed against the live portal, June and December 2026).
 - **Temporal output resolution:** Hourly
 - **Cycle / model code version:** ALADIN cycle **48t3mas_op1** (base cycle **cy48t3**, operational since 18 December 2025); previous operational cycles: 46t1as_op1 (2024–2025), 46t1mp (2023–2024), 43t2ag (2022)
 
@@ -60,7 +61,8 @@ Internally, CHMI also generates **operational biometeorological diagnostics** (m
 Deterministic forecasts on the model grid, with the following parameters distributed publicly. The two distributed grids share most surface fields; the **Lambert_2.3km** grid additionally carries pressure-level fields and a few surface variables not present on **CZ_1km**.
 
 **Surface fields (both Lambert_2.3km and CZ_1km):**
-- 2 m temperature (incl. hourly maxima/minima at 6 and 18 UTC), dew point, wet-bulb temperature, relative humidity
+- 2 m temperature, dew point, wet-bulb temperature, relative humidity
+- 2 m maximum and minimum temperature, valid only at 06 and 18 UTC (six values per run). The averaging window is not stated in `Popis_obsahu.xlsx` and isn't encoded in the GRIB headers.
 - 10 m wind speed and direction
 - maximum 1-hour wind gust (Lambert: split as U and V components; CZ_1km: combined gust speed)
 - mean sea-level pressure, surface temperature, surface geopotential
@@ -88,10 +90,13 @@ Internally CHMI also runs a richer convective-diagnostics package for forecaster
 - **Is the data free?** Yes
 - **License:** **Creative Commons Attribution 4.0 International (CC BY 4.0)** — per CHMI's open-data FAQ ("You can use ČHMÚ open data free of charge while respecting the Creative Commons BY 4.0 license"; https://en.chmi.cz/web/chmi.cz/-/jak-mohu-pou%C5%BE%C3%ADvat-otev%C5%99en%C3%A1-data-%C4%8Dhm%C3%BA-). Attribution required.
 - **Is the data downloadable?** Yes
-- **Data formats:** GRIB (distributed as **bzip2-compressed `.grb.bz2`** files; one file per parameter per cycle, containing all forecast steps for that parameter)
+- **Data formats:** **GRIB edition 1** (distributed as **bzip2-compressed `.grb.bz2`** files; one file per parameter (and per pressure level) per cycle, containing all forecast steps for that parameter). Centre 89 (Prague), simple packing, spherical earth (R = 6 367 470 m). Most parameters use CHMI's **local parameter table** (table2Version 1), so ecCodes and wgrib show them as "unknown" unless the `gribtab` / `grib2table` files below are used.
+- **File naming:** `ALADLAMB4opendata_YYYYMMDDHH_<FIELD>.grb.bz2` (Lambert_2.3km) and `ALADCZ1K4opendata_YYYYMMDDHH_<FIELD>.grb.bz2` (CZ_1km). Each cycle has **154 files** on Lambert_2.3km (35 surface fields + 7 fields × 17 pressure levels) and **31 files** on CZ_1km.
 - **Official download location:**  
   https://opendata.chmi.cz/meteorology/weather/nwp_aladin/  
   with sub-directories `Lambert_2.3km/{00,06,12,18}/` and `CZ_1km/{00,06,12,18}/`
+- **Availability / latency:** Files for a cycle appear about **3.5 h** after the cycle time (e.g. the 00 UTC run is complete around 03:30–03:45 UTC).
+- **Archive:** **Rolling, about 2 days.** Each cycle directory holds only the last 2–3 runs. Older runs are purged daily, so there is no long-term archive on the portal (checked December 2026).
 - **Reference files at the same location:**
   - `Popis_obsahu.xlsx` — content description with one sheet per distributed grid (Lambert, CZ1K), listing parameter codes, physical quantity, units, and the precipitation-type index table (in Czech)
   - `grib2table` and `gribtab` — GRIB code tables for the distributed parameters (consumable by `wgrib2` and `wgrib` respectively)
@@ -171,7 +176,7 @@ The non-hydrostatic 2.3 km, 87-level configuration with ALARO-1vB physics replac
 - Brožková, R. et al. (2024): *Numerical Weather Prediction activities at CHMI*, ACCORD All-Staff Workshop 2024 poster.
 - Bučánek, A., Trojáková, A., Brožková, R. (2024): *Data assimilation activities CHMI*, RC LACE Data Assimilation Working Days 2024.
 - Brožková, R., Bučánek, A., Mašek, J., Němec, D., Šljivić, A., Ševčík, J., Smolíková, P., Trojáková, A. (2025): *Numerical Weather Prediction activities at CHMI*, 5th ACCORD All-Staff Workshop poster, Zalakaros.
-- Brožková, R., Bučánek, A., Derková, M., Imrišek, M., Mašek, J., Němec, D., Otruba, A., Šljivić, A., Ševčík, J., Smolíková, P., Trojáková, A. (2026): *Numerical Weather Prediction activities at CHMI*, ACCORD All-Staff Workshop national poster. *(Exact workshop number/venue to confirm.)*
+- Brožková, R., Bučánek, A., Derková, M., Imrišek, M., Mašek, J., Němec, D., Otruba, A., Šljivić, A., Ševčík, J., Smolíková, P., Trojáková, A. (2026): *Numerical Weather Prediction activities at CHMI*, 6th ACCORD All-Staff Workshop national poster, Marrakech (13–18 April 2026).
 
 ### Key references
 - Termonia, P. et al. (2018): *The ALADIN System and its canonical model configurations AROME CY41T1 and ALARO-0 CY40T1*, Geosci. Model Dev. 11, 257–281. https://doi.org/10.5194/gmd-11-257-2018
