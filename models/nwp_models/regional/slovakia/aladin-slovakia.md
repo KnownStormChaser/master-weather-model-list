@@ -16,6 +16,7 @@ It is based on the **ALADIN** modeling system, in the **ALARO Canonical Model Co
 ## What area it covers
 - **Coverage:** Slovakia and a large part of Central Europe
 - **Domain details:** 625 × 576 grid points at 4.5 km spacing, centred on Slovakia and covering most of Central Europe and the surrounding Mediterranean / Baltic margins
+- **⚠ Open-data coverage is much smaller than the model domain:** the public files cover only a **94 × 48 point cut-out** of the native 4.5 km Lambert grid. It spans roughly **16.8–22.6° E, 47.6–49.6° N**, and every point outside Slovakia's borders is masked as missing (a GRIB2 bitmap; about 55 % of the 4512 points carry data). So the open data is **Slovakia only**, not Central Europe. *(Decoded from the live GRIB2 files, December 2026.)*
 
 ---
 
@@ -30,11 +31,11 @@ It is based on the **ALADIN** modeling system, in the **ALARO Canonical Model Co
 - **Grid dimensions:** 625 × 576 horizontal grid points
 - **Vertical levels:** 87 (the L63 → L87 upgrade is operational; first shown operational in the **47th EWGLAM 2025 poster** — September 2025 — having still been L63 at the 5th ACCORD ASW / April 2025, so the change went operational between April and September 2025. See *Notes* and version history.)
 - **Time step:** 180 s
-- **Forecast length:** Up to **102 hours** in the operational suite since mid-2025 (first shown in the 47th EWGLAM 2025 poster) — **102/72/72/72 h** at 00/06/12/18 UTC respectively (previously 78/72/72/60 h, i.e. the 00 UTC run extended from +78 h to +102 h and the 18 UTC run from +60 h to +72 h). The publicly distributed open-data product mirrors this: the **00 UTC cycle now runs to +102 h** on the open-data portal (confirmed against the live URL, June 2026), with the other three cycles at +72 h.
+- **Forecast length:** Up to **102 hours** in the operational suite since mid-2025 (first shown in the 47th EWGLAM 2025 poster) — **102/72/72/72 h** at 00/06/12/18 UTC respectively (previously 78/72/72/60 h, i.e. the 00 UTC run extended from +78 h to +102 h and the 18 UTC run from +60 h to +72 h). The publicly distributed open-data product mirrors this: the **00 UTC cycle now runs to +102 h** on the open-data portal (confirmed against the live URL, June and December 2026), with the other three cycles at +72 h.
 - **Update frequency:** 4× daily (00, 06, 12, 18 UTC)
 - **Temporal output resolution:** 1 hour
 - **Cut-off:** Long cut-off (operational); short cut-off LBCs are also used internally
-- **Output availability:** Approximately 3–4 hours after the cycle reference time
+- **Output availability:** Approximately 3–4.5 hours after the cycle reference time. On the open-data portal the 00 UTC run is complete around 03:35–03:45 UTC, 06 UTC around 10:10–10:30, 12 UTC around 15:00–15:20, and 18 UTC around 22:10–22:20 (December 2026).
 
 ---
 
@@ -60,14 +61,22 @@ It is based on the **ALADIN** modeling system, in the **ALARO Canonical Model Co
 ---
 
 ## What it provides
-Deterministic forecasts of standard meteorological variables on the model grid, including:
-- temperature, humidity, and wind (3D atmosphere; surface and selected vertical levels)
-- surface and mean sea-level pressure
-- hourly precipitation
-- cloud cover and radiation variables
-- derived parameters used for warnings, hydrology, and aviation
+The public open-data feed carries a **small set of 36 fields** per forecast hour, on the Slovakia-only cut-out described above:
 
-Outputs are used operationally for **weather forecasting, warnings, aviation, hydrology, and emergency management** in Slovakia.
+**Surface / single-level fields:**
+- 2 m temperature
+- 10 m U and V wind components
+- 10 m wind gust, as U and V components over the previous hour
+- mean sea-level pressure
+- total precipitation, accumulated over the previous hour (local parameter; values are in kg m⁻², i.e. mm, though ecCodes labels the unit as "m")
+- low, medium and total cloud cover (local parameters, fraction 0–1; **no high cloud**)
+- CAPE
+- model orography (step 0 only, in place of precipitation)
+
+**Pressure-level fields** on **5 levels** (925, 850, 700, 500, 250 hPa):
+- geopotential, temperature, U and V wind, relative humidity
+
+The open feed includes **no** radiation, humidity or dew point at 2 m, snow, visibility, precipitation type or other derived warning fields. The simulated METEOSAT imagery added in 2025 isn't in it either (see Notes). Internally the model produces a much richer output set, used operationally for **weather forecasting, warnings, aviation, hydrology, and emergency management** in Slovakia.
 
 ---
 
@@ -75,10 +84,11 @@ Outputs are used operationally for **weather forecasting, warnings, aviation, hy
 - **Is the data free?** Yes (publicly accessible at the SHMÚ open-data portal)
 - **License:** **Creative Commons Attribution 4.0 International (CC BY 4.0)**, as stated in the README at the root of the SHMÚ open-data portal (https://opendata.shmu.sk/README.txt). The licence applies to all data published under that portal, including the ALADIN/SHMÚ NWP outputs.
 - **Is the data downloadable?** Yes
-- **Data formats:** GRIB2
+- **Data formats:** GRIB2 (uncompressed). Centre 217 (Bratislava), Lambert conformal grid (tangent 46.2447° N, LoV 17° E, 4500 m spacing, 94 × 48 points), simple packing with a bitmap (missing value 9999 outside Slovakia). Cloud-cover fields use local discipline 192 and precipitation uses local parameter 0/1/193, so check them in a decoder before use.
 - **Official download location:**  
   https://opendata.shmu.sk/meteorology/weather/nwp/aladin/sk/4.5km/  
-  (one file per forecast hour; each file contains all distributed meteorological elements)
+  laid out as `YYYYMMDD/HHMM/al-grib_sk_FFF-YYYYMMDD-HHMM-nwp-.grb`, where `FFF` is the forecast hour. There is one file of about 160–180 KB per forecast hour, and each file contains all 36 distributed fields. A cycle has 103 files at 00 UTC (+0 to +102 h) and 73 files at 06/12/18 UTC (+0 to +72 h).
+- **Archive:** **Rolling, about one month.** On 10 December 2026 the oldest day folder was 9 November 2026.
 
 ---
 
@@ -90,7 +100,8 @@ Outputs are used operationally for **weather forecasting, warnings, aviation, hy
   - **A-LAEF** — the ACCORD Limited Area Ensemble Forecasting system (ALARO-1vB, multi-physics + surface SPPT; 4.8 km, 1250 × 750, L60, 180 s), run operationally at ECMWF (Atos Sequana XH2000, 85 nodes) and shared as the common RC LACE ensemble. Per the 2026 ASW poster the operational version is **CY40T1bf07+** with ESDA (ensemble surface DA by CANARI) + DFI spectral blending, ECMWF-ENS-coupled (6 h, time-lagged), running 00 and 12 UTC to +72 h hourly. A **CY46T1+ e-suite** (control member running since 12 June 2025; new multiphysics + stochastic physics, inline GRIB2 fullpos) has been prepared but is not yet operational — operational implementation will probably be handled by the **IMGW** team. Following the departure of its principal developer from SHMÚ in 2025, A-LAEF emergency maintenance has since **January 2026** been shared on a weekly rotation by an RC LACE team spanning five countries (CZ, HR, PL, SI, SK).
   - **ALA2E** — a non-hydrostatic 2 km configuration (512 × 384, L87, 90 s) on CY48T3 with ALARO-1vB physics, initialised by downscaling the A-LAEF control with DFI and coupled to ECMWF (3 h, time-lagged). **Operational since May 2024**; runs 00 and 12 UTC to +84 h with **30-minute output frequency** (per the 2026 poster's operational highlights). Primarily feeds the CMAQ chemical-transport model and provides high-resolution forecaster input.
   - **RUC1 / ALA1** — a 1 km **test-mode** rapid-update cycle (1024 × 768, L87, 30 s) on CY46T1bf07, ARPEGE-coupled (1 h, time-lagged, SCC) with CANARI surface DA + 3D-Var upper-air and DFI initialisation, on 60 nodes; hourly cycling to +12 h (extended to +30 h at 00 UTC). **ALA1** is the variant that adds **OPERA radar-reflectivity assimilation** (RUC1 is the no-radar baseline); the 2026 poster shows ALA1's radar DA producing sharper, more localised wind-field structure than RUC1 in a Bratislava convective case. RUC1 is also being adapted for a global-radiation nowcasting project (APVV). Planned development: upgrade to **CY48T3**, AI/ML nowcasting, single precision, and severe-weather diagnostics.
-- **New diagnostic outputs (L87 bundle):** the 47th EWGLAM 2025 poster reports that new parameters were added to ALADIN/SHMÚ outputs alongside the L87 upgrade, including **simulated METEOSAT satellite imagery**. The poster states these were "added to outputs" but does not say whether they reach the public open-data GRIB2 feed or only internal forecaster products — **flag: verify against the portal before listing under *What it provides***.
+- **New diagnostic outputs (L87 bundle):** the 47th EWGLAM 2025 poster reports that new parameters were added to ALADIN/SHMÚ outputs alongside the L87 upgrade, including **simulated METEOSAT satellite imagery**. The poster states these were "added to outputs". Checked against the portal in December 2026: they are **not** in the public open-data GRIB2 feed, which carries only the 36 fields listed under *What it provides*. They are internal forecaster products.
+- **Open-data scope:** the public feed is a reduced product (Slovakia-masked 94 × 48 cut-out, 36 fields, 5 pressure levels), not the full model output. Anyone needing the wider Central European domain or a richer parameter set should look at the neighbouring open feeds, e.g. [ALADIN CHMI](../czechia/chmi-lam.md), whose public Lambert_2.3km domain covers Slovakia and much of Europe with 17 pressure levels.
 - **CANARI deep-soil-wetness smoothing — tested, not operational:** the 47th EWGLAM 2025 poster notes that smoothing of the deep soil wetness (PROFRESERV.EAU) in CANARI was tested for ALADIN/SHMÚ but **not implemented operationally**. (Related smoothing experiments in the same and later posters appear in the RUC1 columns; those belong to the RUC1/ALA1 development line, not the operational deterministic suite — don't conflate.)
 
 ---
