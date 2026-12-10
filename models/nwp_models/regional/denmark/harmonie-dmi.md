@@ -29,11 +29,13 @@ Both share the same dynamical core, physics, vertical grid, GRIB encoding, and o
 - **Coverage:** Denmark, Iceland, Netherlands, Ireland and the surrounding seas; extends from East Greenland to southern Italy at the corners of the integration domain
 - **Approximate domain bounds:** 43°W – 40°E, 37°N – 70°N
 - **Native projection:** Lambert conformal conic, false origin 55.5°N / −8°E, single standard parallel 55.5°N, on a sphere of radius 6,371,229 m
+- **Grid (decoded from the open-data GRIB2, December 2026):** **1906 × 1606** points at 2000 m; first grid point 39.671°N, 25.422°W
 
 ### IG configuration
 - **Coverage:** Iceland, Greenland, and adjacent Arctic and North Atlantic waters
 - **Approximate domain bounds:** 109°W – 37°E, 56°N – 86°N
 - **Native projection:** Lambert conformal conic, false origin 72°N / −36°E, single standard parallel 72°N, on a sphere of radius 6,371,229 m
+- **Grid (decoded from the open-data GRIB2, December 2026):** **1339 × 1589** points at 2000 m; first grid point 55.776°N, 57.124°W
 
 ---
 
@@ -52,6 +54,7 @@ Both share the same dynamical core, physics, vertical grid, GRIB encoding, and o
 - **Update frequency / cycles:** 8× daily (00, 03, 06, 09, 12, 15, 18, 21 UTC). The model itself runs hourly on the supercomputer, but DMI collects and distributes the deterministic output every third hour.
 - **Temporal output resolution:** 1 hour
 - **Boundary conditions:** ECMWF IFS. The deterministic IG production and the DINI-EPS control take boundaries from IFS-HRES; the DINI-EPS perturbed members are coupled to IFS-ENS (1+30 LBCs — HRES for the control, ENS members 001–030 for the perturbed members).
+
 ---
 
 ## Data assimilation
@@ -81,9 +84,16 @@ All other model parameters (resolution, vertical levels, cycle, physics, output 
 ## What it provides
 Output is distributed in three level-type files for each domain:
 
-- **Surface files (sf)** — surface-scheme outputs and atmosphere-integrated fields, including 2 m temperature and dewpoint, 10 m wind components, wind gusts, total precipitation, snow depth (water equivalent), surface and mean sea level pressure, cloud cover (low/medium/high/total), cloud base and top, mixed-layer depth, CAPE and CIN, visibility, total column water vapour and cloud water/ice, radiation fluxes (short-wave, long-wave, net, downward, global), latent and sensible heat fluxes, momentum fluxes, land-sea mask, and a set of fields at 50 / 100 / 150 / 250 m above ground.
-- **Model-level files (ml)** — 3D fields on the 90 hybrid levels: temperature, specific humidity, cloud fraction and condensate, U and V wind components, and others.
-- **Pressure-level files (pl)** — selected fields interpolated to 16 standard pressure levels (1000, 950, 925, 900, 850, 800, 700, 600, 500, 400, 300, 250, 200, 150, 100, 50 hPa): temperature, U/V wind, geometric vertical velocity, geopotential, relative humidity, and pseudo-adiabatic potential temperature (the IG pressure-level set is somewhat smaller than DINI's).
+- **Surface files (sf)** — surface-scheme outputs and atmosphere-integrated fields, including 2 m temperature and dewpoint, 10 m wind components, wind gusts, total precipitation, snow depth (water equivalent), surface and mean sea level pressure, cloud cover (low/medium/high/total), cloud base and top, mixed-layer depth, CAPE and CIN, visibility, total column water vapour and cloud water/ice, radiation fluxes (short-wave, long-wave, net, downward, global), latent and sensible heat fluxes, momentum fluxes, land-sea mask, and a set of fields at 50 / 100 / 150 / 250 m above ground. Each step file holds **93 messages for DINI and 91 for IG** (IG lacks the instantaneous downward short-wave and upward long-wave fluxes). Precipitation and radiation/flux fields are **accumulated from forecast start**. Gusts and 2 m max/min temperature cover the **previous hour**. Three fields use DMI-local GRIB2 parameter codes (centre 94, local table 1), so generic decoders show them as unknown.
+- **Model-level files (ml)** — 3D fields on the 90 hybrid levels: temperature, specific humidity, dewpoint, cloud fraction, cloud liquid water, TKE, geometric vertical velocity, and U/V wind, plus surface pressure and surface geopotential. IG carries the same set **minus dewpoint**.
+- **Pressure-level files (pl)** — selected fields on **15 standard pressure levels** (1000, 950, 925, 900, 850, 800, 700, 600, 500, 400, 300, 250, 200, 150, 100 hPa). DMI's documentation page lists 50 hPa as a 16th level, but no parameter is actually distributed on it — its own per-parameter tables omit it, and so do the files (December 2026). Not every parameter has every level:
+
+  | Parameter | DINI levels (hPa) | IG levels (hPa) |
+  |---|---|---|
+  | U/V wind, geometric vertical velocity, geopotential | all 15 | all 15 |
+  | Temperature | 1000, 950, 925, 850, 700, 600, 500, 400, 300, 200, 100 | 1000, 950, 925, 850, 700, 500, 300 |
+  | Relative humidity | 1000, 925, 850, 700, 600, 400, 200, 100 | 925, 850, 700 |
+  | Pseudo-adiabatic potential temperature | 925, 850, 500 | 925, 850, 500 |
 
 HARMONIE-DMI output also provides atmospheric forcing for DMI's downstream marine modelling chain — the [**DKSS**](../../../storm_surge_models/regional/denmark/dkss.md) storm-surge model and the [**WAM**](../../../wave_models/regional/denmark/wam-dmi.md) wave model.
 
@@ -104,6 +114,9 @@ Both configurations use a Lambert conformal conic projection (different paramete
   - S3 bucket: `s3://dmi-opendata/` (region `eu-north-1`, anonymous access via `aws s3 ls --no-sign-request s3://dmi-opendata/`)
   - DMI Forecast EDR API: https://www.dmi.dk/friedata/dokumentation/forecast-data-edr-api (collections include `harmonie_dini_sf`, `harmonie_dini_ml`, `harmonie_dini_pl`, `harmonie_ig_sf`, `harmonie_ig_ml`, `harmonie_ig_pl`)
   - DMI Forecast STAC API: https://www.dmi.dk/friedata/dokumentation/forecast-data-stac-api
+- **S3 file layout:** `forecastdata/HARMONIE_{DINI,IG}_{SF,ML,PL}/HARMONIE_<DOMAIN>_<LEVELTYPE>_<runtime>_<validtime>.grib` (e.g. `HARMONIE_DINI_SF_2026-12-10T000000Z_2026-12-10T010000Z.grib`) — one file per level type per forecast step, about 600 MB each for DINI surface files. Every GRIB file has a wgrib2-style `.grib.index` sidecar giving each message's byte offset, so single fields can be fetched with HTTP range requests instead of whole files.
+- **S3 retention:** **about 3 days** of runs (on 10 December 2026 the oldest DINI run was 7 December 00 UTC). DMI's documentation doesn't state a retention period.
+- **GRIB2 encoding difference:** DINI messages are encoded as an **ensemble control forecast** (product definition template 1, perturbation number 0, 31 forecasts in the ensemble). IG messages are plain deterministic forecasts (template 0). Tools that filter by product type (e.g. cfgrib) need different settings for the two domains.
 
 ---
 
@@ -136,8 +149,10 @@ Output appears one time-step at a time in chronological order, so users needing 
 
 ## Recent version history
 
-### Upcoming — Cycle 46 (operational October 2026)
-The UWC-West cy43 production is scheduled to be replaced by **HARMONIE-AROME cycle 46h1.1.1** in **October 2026** (configuration approved summer 2025; real-time d-suites running since September 2025). The upgrade keeps the 2 km / 90-level configuration but changes the output encoding — moving from FA to **FullPOS (WMO) GRIB2** — and introduces new physiography and lakes, scale-aware shallow convection, a windfarm parametrization, ECUME6 sea-surface fluxes, in-forecast SST/SIC updates, and assimilation of screen-level T2/RH2 and low-peaking microwave radiances. *Not yet operational as of mid-2026; this entry documents the live cy43 production.*
+### Upcoming — Cycle 46 (planned for October 2026; not live as of December 2026)
+The UWC-West cy43 production was scheduled to be replaced by **HARMONIE-AROME cycle 46h1.1.1** in **October 2026** (configuration approved summer 2025; real-time d-suites running since September 2025). The upgrade keeps the 2 km / 90-level configuration but changes the output encoding — moving from FA to **FullPOS (WMO) GRIB2** — and introduces new physiography and lakes, scale-aware shallow convection, a windfarm parametrization, ECUME6 sea-surface fluxes, in-forecast SST/SIC updates, and assimilation of screen-level T2/RH2 and low-peaking microwave radiances.
+
+**Status check, 10 December 2026:** the switch has **not** reached DMI's open data yet. DMI's HARMONIE documentation still states "cycle 43h", the S3 bucket carries only the existing `HARMONIE_DINI_*` / `HARMONIE_IG_*` products, and no switchover notice was found. KNMI has published a public **test-phase** cy46 feed (`harmonie_arome_cy46_p1`, "[TEST PHASE DATA]", coverage from 3 August 2026), so the cy46 run exists but is still labelled pre-operational. Expect the GRIB encoding (and possibly the parameter set) of the DMI files to change when it goes live — re-verify then.
 
 ### 2024 — UWC-West operational go-live (19 March 2024)
 UWC-West operational NWP went live on **19 March 2024** on the Aurora HPE supercomputer at the Icelandic Met Office. Pre-operational milestones: the IG deterministic suite ran from September 2023 and DINI-EPS from December 2023. (Distinct from the 20 June 2024 changeover at which the cy43 Aurora run replaced KNMI's legacy Cy40 P3 production — see below.)
