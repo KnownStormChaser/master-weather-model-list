@@ -18,6 +18,7 @@ HungaroMet runs three closely related operational systems on the same infrastruc
 ## What area it covers
 - **Coverage:** Hungary and the wider Carpathian Basin (Central Europe)
 - **Domain bounds (publicly distributed grid):** **14.3°E – 24.3°E**, **44.9°N – 49.5°N**
+- **Grid (confirmed from the distributed NetCDF global attributes, December 2026):** **401 (west–east) × 185 (north–south)** points at **0.025°**. The first grid point is the **northwest corner** (`La1` = 49.5° N, `Lo1` = 14.3° E), with rows running north → south. Files declare `conventions = "HMS"` and carry no CF coordinate variables, so build the lat/lon axes from `La1`/`Lo1` + `Nx`/`Ny`/`Dx`/`Dy` — the same pattern as [WRF Hungary](./wrf-hungary.md).
 
 ---
 
@@ -28,7 +29,7 @@ HungaroMet runs three closely related operational systems on the same infrastruc
 - **Dynamical formulation:** Non-hydrostatic, spectral, with semi-Lagrangian advection and semi-implicit time integration
 - **Convection-allowing:** Yes (deep convection explicitly resolved at 2.5 km; only shallow convection parameterized)
 - **Horizontal resolution:** ~2.5 km, distributed on a 0.025° × 0.025° regular latitude–longitude grid
-- **Vertical levels:** 60 (per HungaroMet's 2024 LACE status report, the 2025 and 2026 ACCORD posters, and the HungaroMet modelling activities page; the open-data PDF lists 59, an apparent inconsistency in HungaroMet documentation)
+- **Vertical levels:** 60 (per HungaroMet's 2024 LACE status report, the 2025 and 2026 ACCORD posters, and the HungaroMet modelling activities page; the open-data PDF lists 59, an apparent inconsistency in HungaroMet documentation. That PDF was last updated in June 2022, so it also predates the cy46t1 upgrade.)
 - **Model top:** ~2.7 hPa (~23 km)
 - **Time step:** 60 s
 - **Forecast length:** Up to 48 hours (publicly distributed product); HungaroMet's full operational suite produces 48 h or 36 h depending on cycle
@@ -64,12 +65,13 @@ HungaroMet runs three closely related operational systems on the same infrastruc
 Deterministic forecasts of a wide range of atmospheric fields, distributed as one variable per file. The full parameter list is documented in the official dataset description (PDF linked below); a summary follows.
 
 **2-D surface fields:**
-- 2 m temperature, dewpoint, relative humidity, daily min/max
+- 2 m temperature, dewpoint, relative humidity
+- 2 m minimum and maximum temperature **over the previous hour** (`Tmin2`, `Tmax2`) — *not* daily extremes. This follows `arome.json`, and the values in the files track the hourly T2 closely.
 - 10 m U/V wind components and wind gusts
 - Surface pressure, mean sea-level pressure
 - Total cloud cover
-- Total instantaneous precipitation, accumulated precipitation, total snow + graupel, total rainfall, snow mass, snow depth
-- Surface temperature, accumulated short-wave surface radiation
+- Total instantaneous precipitation rate (mm/h); accumulated total precipitation, total snow + graupel and total rainfall (mm, accumulated from forecast start); snow mass (kg/m²); snow depth
+- Surface temperature, accumulated short-wave surface radiation (J/m²)
 - Planetary boundary layer height
 - Convective available potential energy (CAPE), convective condensation level (CCL)
 - Surface geopotential and land–sea mask (first time step only)
@@ -80,15 +82,21 @@ Deterministic forecasts of a wide range of atmospheric fields, distributed as on
 **3-D fields on height levels (100 m above surface):**
 - U/V wind, temperature, relative humidity (planetary boundary layer)
 
+**Unit traps (verified in the files, December 2026):** relative humidity (2 m, PBL and pressure-level) and total cloud cover are **fractions (0–1), not %**. Snow depth (`Snowd`) is in **mm**, not m.
+
 ---
 
 ## Data availability
 - **Is the data free?** Yes
 - **License:** HungaroMet Open Data Portal terms (free use without modification; attribution required as *"Database: Meteorological Database, HungaroMet Nonprofit Zrt."*; modifications require written consent, with example attribution forms provided in the General Terms of Use). Warnings, alerts, and aviation forecasts may only be redistributed unmodified.
 - **Is the data downloadable?** Yes
-- **Data formats:** NetCDF (one variable per file, gzip-compressed inside ZIP archives)
+- **Data formats:** NetCDF (**NetCDF-3 classic**, one variable and one time step per file, compressed inside ZIP archives)
 - **Official download location:**
   https://odp.met.hu/weather/nwp/AROME/nc/
+  with one sub-folder per cycle (`00/`, `06/`, `12/`, `18/`). About 2,250 files per run (46 variables × 49 steps, plus the two step-0-only fields).
+- **Machine-readable metadata:** `arome.json` in the dataset root (https://odp.met.hu/weather/nwp/AROME/arome.json) lists the cycles, forecast lengths, grid geometry, levels, and every variable with its unit. In the JSON the `lon_east`/`lon_west` labels are swapped (`lon_east` = 14.3, `lon_west` = 24.3), and `Tmax2` is mis-described as "minimum temperature".
+- **Archive:** **None.** Each cycle folder holds only that cycle's most recent run, so at most the last ~24 h of runs are available (checked December 2026).
+- **Availability / latency:** The 00 UTC run's files appear from about 01:45 UTC and are complete by about 02:35 UTC (~2.5 h after the cycle time; December 2026).
 - **File naming conventions** (from the dataset description):
   - 2-D fields: `AROME-<variable>-<YYYYMMDD>_<HHmm>+<TTTtt>.nc.zip`
   - 3-D pressure-level fields: `AROME-<variable>_p<pressure_level>-<YYYYMMDD>_<HHmm>+<TTTtt>.nc.zip`
@@ -156,7 +164,8 @@ HungaroMet's native AROME 3D-Var atmospheric assimilation became operational, in
 - RC LACE Central European cooperation: http://www.rclace.eu/
 
 ### Key references
-- Szépszó, G., Kardos-Várkonyi, A., Lancz, D., Magyar, L., Szalontainé Gáspár, N., Tóth, B., Tóth, H. (2026). *NWP activities at the Hungarian Meteorological Service.* ACCORD poster, 6th ACCORD All-Staff Workshop, Marrakech, Morocco, April 2026. *(Workshop number/venue inferred from the parallel SHMÚ 2026 poster, which states 6th ACCORD ASW, 13–17 April 2026, Marrakech; confirm.)*
+- Szépszó, G., Kardos-Várkonyi, A., Lancz, D., Magyar, L., Szalontainé Gáspár, N., Tóth, B., Tóth, H. (2026). *NWP activities at the Hungarian Meteorological Service.* ACCORD poster, 6th ACCORD All-Staff Workshop, Marrakech, Morocco, 13–18 April 2026. *(Workshop and venue confirmed by the ELTE Department of Meteorology's poster list, which gives 13–18 April. That list names the co-authors as "Szépszó, G., Kardos-Várkonyi, A., Lancz, D., Magyar, L., Szalkai, Zs., Tóth B., Tóth, H." — "Szalkai, Zs." in place of "Szalontainé Gáspár, N." here; check against the poster.)*
+- Szépszó, G., Kardos-Várkonyi, A., Lancz, D., Tóth, H. (2025). *NWP activities at the Hungarian Meteorological Service.* 47th EWGLAM & 32nd SRNWP Meeting, Norrköping, Sweden, 22–25 September 2025. *(May be the same item as the "2025 RC LACE national presentation" below, which has the same authors.)*
 - Szépszó, G., Elek, P., Jávorné Radnóczi, K., Lancz, D., Tóth, B., Tóth, H. (2025). *NWP activities at the Hungarian Meteorological Service.* ACCORD / RC LACE poster.
 - Duics-Korosecz, L., Elek, P., Homonnai, V., Lancz, D., Nagy, G., Jávorné Radnóczi, K., Tóth, H. (2024). *NWP developments in Hungary in 2024.* RC LACE annual status presentation (online DA Working Days).
 - Szintai, B., Szűcs, M., Randriamampianina, R., Kullmann, L. (2015). *Application of the AROME non-hydrostatic model at the Hungarian Meteorological Service: physical parametrizations and ensemble forecasting.* Időjárás, **119**, 241–265.
