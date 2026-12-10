@@ -137,11 +137,11 @@ Note that "regional" here describes what is published, not necessarily how the m
 ### [HRRR-Cast (NOAA)](./models/nwp_models/regional/usa/hrrrcast.md)
 - **Operator:** NOAA / OAR — developed by Global Systems Laboratory (GSL); run experimentally at NWS/EMC
 - **Status:** Experimental (not operational)
-- **Approach:** Standalone AI emulator of the physics-based [HRRR](./models/nwp_models/regional/usa/hrrr.md); ensemble since V2 (members + ensemble mean)
+- **Approach:** Standalone AI emulator of the physics-based [HRRR](./models/nwp_models/regional/usa/hrrr.md) (ResHRRR residual CNN with diffusion sampling); ensemble since V2 (members, ensemble mean, spread, and threshold probabilities)
 - **Coverage:** Contiguous United States, on the native 3 km HRRR grid (1799 × 1059 Lambert conformal)
 - **Resolution:** 3 km, 20 pressure levels
-- **Forecast length:** 48 h, hourly cycles (24× daily)
-- **Note:** NOAA's first regional experimental AI forecast system and a component of Project EAGLE. Reported at 100–1000× the efficiency of the operational HRRR (laptop-runnable). Live-feed member count was in transition when documented — a stable 9 members through 2026-07-10, expanding to 14 member tokens on 2026-07-11; likely a V3-era change but unconfirmed, so re-verify. Data: GRIB2 via the `noaa-gsl-experimental-pds` S3 bucket.
+- **Forecast length:** 48 h at 00/06/12/18 UTC, 18 h at the other cycles; hourly cycles (24× daily)
+- **Note:** NOAA's first regional experimental AI forecast system and a component of Project EAGLE. Reported at 100–1000× the efficiency of the operational HRRR (laptop-runnable). 18 members on the live feed (re-verified 2026-12-09), up from 9 through 2026-07-10 and 14 from 2026-07-11; the count is a runtime setting and may change without notice. Data: GRIB2 via the `noaa-gsl-experimental-pds` S3 bucket.
 
 ---
 
