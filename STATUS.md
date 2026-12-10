@@ -313,6 +313,7 @@ These systems are publicly signaled but have **no formal retirement notification
 Outside NOAA:
 
 - [BAM (CPTEC/INPE)](./models/nwp_models/global/brazil/bam-cptec.md) — expected after the transition to [MONAN](./models/nwp_models/global/brazil/monan-cptec.md), which became INPE's operational NWP model in September 2026. INPE has said only that BAM forecasts will continue "temporarily", with no end date. The public BAM feed was still complete as of 8 December 2026.
+- [NAVGEM (FNMOC)](./models/nwp_models/global/usa/navgem.md) — expected to be replaced by NRL's nonhydrostatic NEPTUNE model. A November 2026 NRL release says NEPTUNE's first operational implementation will replace the Navy's global atmospheric prediction system, but gives no date and does not mention public data. Whether the [FNMOC Ensemble](./models/ensemble_models/global/usa/fnmoc-ensemble.md) and [FNMOC Wave Ensemble](./models/wave_models/global/usa/fnmoc-wave-ensemble.md) are affected is not stated. The NOMADS `navgem.YYYYMMDD/` feed was still complete as of 10 December 2026.
 
 ---
 

@@ -89,6 +89,7 @@ Probabilistic global wave forecasts (surface, GRIB2, all 21 members per file). L
   - Deterministic sibling: [GDWPS](./gdwps-canada.md) — same WW3 physics, higher resolution, shorter (10-day) horizon.
   - Atmospheric driver: [GEPS](../../../ensemble_models/global/canada/geps.md) 8.0.0 (per-member 10 m winds and ice).
   - Regional ensemble counterpart: [REWPS](../../regional/canada/rewps-canada.md) (Regional Ensemble Wave Prediction System) — the Great Lakes ensemble sibling.
+- **Peer global wave ensembles:** the U.S. Navy's [FNMOC Wave Ensemble](../usa/fnmoc-wave-ensemble.md) and NOAA's [GEFS-Wave](../usa/gefs-wave.md), both also WAVEWATCH III-based.
 
 ---
 
