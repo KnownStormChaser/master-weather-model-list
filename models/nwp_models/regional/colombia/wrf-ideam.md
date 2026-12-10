@@ -116,6 +116,7 @@ IDEAM also derives GeoTIFF products (24 h accumulated precipitation, ET0, min/me
 - **Forecast length:** the guide states 7 days; every published domain carries 193 hourly steps (+192 h, 8 days).
 - **Domain-specific physics:** the Caribbean domain differs substantially from the others (WSM3, Kain–Fritsch, RRTM/Dudhia, original MM5 surface layer), and the two innermost nests run without a cumulus scheme. Do not assume one domain's configuration carries across.
 - **Point products** (station text forecasts in `WRF00COLOMBIA/txt/`, meteogram images and station tables for Bogotá) and rendered maps are also published but are outside this catalog's scope.
+- **Same portal, long range:** IDEAM's monthly NMME downscaling for Colombia is documented as [IDEAM Monthly Climate Prediction](../../../long_range_models/regional/colombia/ideam-nmme-downscaling.md).
 - **Driving model:** the same IDEAM portal redistributes the [GFS (IDEAM)](./gfs-ideam.md) global guidance that initializes and bounds this WRF system.
 - **Sibling system:** for another operational South American regional WRF in this repository, see [WRF-SMN Argentina](../argentina/wrf-smn.md).
 

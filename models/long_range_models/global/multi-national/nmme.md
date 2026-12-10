@@ -93,6 +93,7 @@ Viewer-only siblings (out of scope): the CPC anomaly/probability maps, skill map
 
 ## Notes
 - **Umbrella entry.** NMME's NCEP member is documented separately as [CFSv2](../usa/cfsv2.md); the ECCC contribution is documented as [CanSIPS](../canada/cansips.md), though within NMME it appears as its two component models (CanESM5 and GEM5.2-NEMO) as distinct streams. This entry cross-references rather than re-documenting. CFSv2, CanSIPS and NASA GEOS-S2S also contribute to the [APCC MME](apcc-mme.md).
+- **Downstream national product.** IDEAM statistically downscales NMME over Colombia to 0.05° (CCA in the Climate Predictability Tool, monthly issues, six-month horizon); see [IDEAM Monthly Climate Prediction](../../regional/colombia/ideam-nmme-downscaling.md).
 - **Stale public roster.** The CPC user's-guide model-roster page still lists CanCM3/4, GEOS5, and CCSM3; treat the live `realtime_anom` and IRIDL trees as authoritative for current membership.
 - **Out of scope, but worth a wiki note.** The CPC graphical maps (viewer-only) and IMME/EuroSIP (not part of NMME; raw data unavailable) are both candidates for the *Systems Not in the Catalog* page.
 - **Subseasonal sibling.** SubX is the sub-seasonal-range counterpart (separate entry candidate), hosted at `iridl.ldeo.columbia.edu/SOURCES/.Models/.SubX/`.

@@ -81,6 +81,7 @@ IDEAM uses these GFS fields for:
   - Drives IDEAM's regional [WRF system](./wrf-ideam.md).
   - Another GFS redistribution in this repository: [GFS (CWA, Taiwan)](../taiwan/gfs-cwa.md).
   - Primary source model: [GFS](../../global/usa/gfs.md).
+  - IDEAM's seasonal product on the same portal: [IDEAM Monthly Climate Prediction](../../../long_range_models/regional/colombia/ideam-nmme-downscaling.md).
 
 ---
 
