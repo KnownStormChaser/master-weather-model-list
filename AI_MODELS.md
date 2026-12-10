@@ -73,7 +73,7 @@ These approaches reflect genuinely different theories about how AI should enter 
 - **Approach:** Standalone AI foundation model (3D Swin Transformer U-Net), initialized from operational analyses in two parallel streams — GFS and IFS
 - **Resolution:** 0.25° (~28 km), 13 pressure levels
 - **Forecast length:** 240 h (10 days), 6-hourly steps; 2× daily (00/12 UTC)
-- **Period of record:** both GFS- and IFS-initialized from January 2025 → present (shorter record than the other AIWP models)
+- **Period of record:** GFS-initialized 2025-01-01 → present, IFS-initialized 2025-01-23 → present (shorter record than the other AIWP models)
 - **Note:** Part of the AIWP archive (`noaa-oar-mlwp-data`), alongside [Pangu-Weather](./models/nwp_models/global/usa/pangu-aiwp.md), [FourCastNet](./models/nwp_models/global/usa/fourcastnet-aiwp.md), and [GraphCast](./models/nwp_models/global/usa/graphcast-aiwp.md); files are large (~4.6 GB per cycle at full 0.25°). This is the deterministic base Aurora 0.25° model — not Microsoft's newer Aurora 1.5 (ensemble/hourly). Described in Radford et al. (2025, BAMS).
 
 ### [GraphCast — AIWP reforecast archive (NOAA/CIRA)](./models/nwp_models/global/usa/graphcast-aiwp.md)
@@ -83,7 +83,7 @@ These approaches reflect genuinely different theories about how AI should enter 
 - **Resolution:** 0.25° (~28 km), 13 pressure levels
 - **Forecast length:** 240 h (10 days), 6-hourly steps; 2× daily (00/12 UTC)
 - **Period of record:** GFS-initialized 2021-12-31 → present; IFS-initialized 2022-01-01 → present
-- **Note:** **Not AIGFS and not GraphCastGFS** — same architecture, different operator, weights, format, and purpose. The richest AIWP model by field coverage: the only one carrying vertical velocity or precipitation. Files ~5.7 GB (GFS) / ~3.9 GB (IFS) per cycle.
+- **Note:** **Not AIGFS and not GraphCastGFS** — same architecture, different operator, weights, format, and purpose. The richest AIWP model by field coverage: the only one carrying vertical velocity or precipitation. Files ~5.8 GB (GFS) / ~3 GB (IFS) per cycle.
 
 ### [FourCastNet — AIWP reforecast archive (NOAA/CIRA)](./models/nwp_models/global/usa/fourcastnet-aiwp.md)
 - **Operator:** CIRA (Colorado State University) + NOAA-GSL, distributed via NODD; underlying model by NVIDIA (Pathak et al., 2022; Bonev et al., 2023)
