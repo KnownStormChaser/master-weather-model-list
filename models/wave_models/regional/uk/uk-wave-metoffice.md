@@ -20,7 +20,7 @@ easy, because both are Met Office, both are "NWS wave", and both are on AWS.
 - **Organization:** UK Met Office
 - **Country / region:** United Kingdom
 - **Production context:** Met Office operational NWP suite (`mosg__model_suite_version = 47`
-  as of July 2026), not the Operational Marine Post-Processing Shelf-Seas suite (MaPP-SS)
+  as of December 2026), not the Operational Marine Post-Processing Shelf-Seas suite (MaPP-SS)
   that produces the coupled FOAM-NWSW product.
 
 ---
@@ -45,7 +45,8 @@ easy, because both are Met Office, both are "NWS wave", and both are on AWS.
   Spherical Multiple-Cell (SMC) variable-resolution wave grid — TBD whether this
   configuration uses the same 3–1.5 km SMC arrangement as AMM15-WW3.
 - **Core wave model:** WAVEWATCH III v7.13, Met Office local branch
-  (`mowv__model_version`, live-verified)
+  (`mowv__model_version`, live-verified; v4.18b before 21 January 2026 — see
+  *Recent version history*)
 - **Base configuration:** `AMM15SL2` (`mowv__base_configuration`)
 - **Model configuration ID:** `uk_wav_det`; grid domain `uk_wave`, grid type `standard`,
   grid version 1.0.0
@@ -58,8 +59,11 @@ easy, because both are Met Office, both are "NWS wave", and both are on AWS.
 - **Temporal output resolution:** Hourly (61 timesteps per cycle)
 - **Analysis / hindcast component:** None in this feed. Every cycle begins at T+0;
   the T-48 h analysis window belongs to the coupled MaPP-SS product, not this one.
-- **Typical availability:** ~2 h 45 min after cycle time (00Z cycle files carry
-  `date_created = 02:42 UTC`, live-verified)
+- **Typical availability:** ~2 h 45 min after cycle time (all four 2026-12-10 cycles
+  posted at HH:44–HH:46 UTC, live-verified). That is about 1 h 40 min ahead of the
+  [global wave model](../../global/uk/ukmo-wave.md) that supplies its boundary
+  spectra reaches AWS. Which global wave run provides each cycle's boundaries is not
+  stated in the files (TBD).
 
 ---
 
@@ -72,9 +76,10 @@ easy, because both are Met Office, both are "NWS wave", and both are on AWS.
   [global wave model (GloWave)](../../global/uk/ukmo-wave.md)
 - **Full forcing declaration (live-verified):** `mowv__forcing_data_source =
   Met Office Global UM, NEMO AMM15, Global WW3`
-- **Parent model lag:** cycle-dependent. The 12 UTC cycle used the same-cycle 12 UTC
-  Global UM run; the 00 UTC cycle used the previous day's 18 UTC run (6 h lag).
-  Live-verified on 2026-07-26; **TBD** whether this pattern is systematic.
+- **Parent model lag (live-verified, systematic):** the 00 UTC cycle is forced by the
+  previous day's 18 UTC Global UM run (6 h lag); the 06, 12 and 18 UTC cycles use the
+  same-cycle Global UM run. Confirmed from `mowv__parent_model_forecast_reference_time`
+  on 2026-07-26 and on every cycle checked on 2026-12-08, 09 and 10.
 - **Ice forcing:** Not applicable (shelf-seas domain)
 
 ---
@@ -143,8 +148,9 @@ swell, directional spread, peak energy, and the 10 m wind field.
 - **Volume:** 79 files and ~0.70 GB per cycle; ~2.8 GB/day across four cycles.
   Individual files run ~7–14 MB.
 - **Archive retention:** advertised as a 2-year rolling archive. In practice the archive
-  **begins 13 March 2025** (earliest object: `nws-wave/2025/03/13/T1200Z/`), so as of
-  July 2026 it holds ~16 months and is still filling toward the full window.
+  **begins 13 March 2025** (earliest object: `nws-wave/2025/03/13/T1200Z/`, still present
+  on 11 December 2026), so it holds ~21 months and will reach the full window in March 2027.
+  The archive spans suites 45, 46 and 47 (see *Recent version history*).
 - **New-object notifications:** SNS topic
   `arn:aws:sns:eu-west-2:633885181284:met-office-nws-wave-model-data-object_created`
 - **Official access:**
@@ -183,6 +189,9 @@ swell, directional spread, peak energy, and the 10 m wind field.
   product, noted here because the sheet is commonly cited for both.
 - **Static depth is republished per cycle** rather than offered as a one-off static
   dataset; pipelines should fetch it once and skip it thereafter.
+- **Same file product as the global feed.** The [global wave model](../../global/uk/ukmo-wave.md)
+  bucket uses identical naming (`…-wave_global_standard_v1-…`), packaging and variable
+  set, so tooling for one works on the other.
 
 ---
 
@@ -201,6 +210,20 @@ swell, directional spread, peak energy, and the 10 m wind field.
   despite the "UK Wave" naming.
 - **[IBIWAM](../spain/ibiwam.md)** — overlapping regional coverage in the Bay of Biscay,
   Celtic Sea, and western Channel.
+
+---
+
+## Recent version history
+Dates are from the file metadata (`mosg__model_suite_version`, `mowv__model_version`) in
+the AWS archive; they match the [global wave model](../../global/uk/ukmo-wave.md)'s switches.
+- **21 January 2026, 12 UTC cycle — Operational Suite 47:** WAVEWATCH III upgraded from
+  **v4.18b to v7.13** (Met Office local branch). Configuration (`AMM15SL2`), grid, 60 h
+  forecast length, forcing sources and file layout unchanged.
+- **9 April 2025, 12 UTC cycle — Operational Suite 46:** suite version 45 → 46; WW3 v4.18b,
+  otherwise unchanged.
+- **13 March 2025:** first cycle in the AWS open-data archive (suite 45, WW3 v4.18b).
+- **Upcoming:** Operational Suite 48, expected late February or early March 2027; wave
+  changes not yet published.
 
 ---
 
