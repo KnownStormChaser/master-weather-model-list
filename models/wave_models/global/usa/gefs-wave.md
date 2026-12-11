@@ -113,7 +113,7 @@ All three NODD cloud mirrors carry the wave subtree — including the derived `m
 - Distributed on a single 0.25° global grid with 31 members plus mean/spread/probability products
 
 ### Upcoming — GEFS v13
-- GEFS v13 is under development for joint deployment with GFSv17 (proposed for October 2026); see the [GEFS entry](../../../ensemble_models/global/usa/gefs.md) for status. Wave paths/products may change; re-verify against NOMADS if that upgrade goes operational.
+- GEFS v13 is under development as the ensemble counterpart to GFSv17, whose proposed target moved from October 2026 to late 2027 in the October 28, 2026 update of PNS 26-29. No notice for GEFSv13 itself has been issued, so whether it ships with GFSv17 is TBD; see the [GEFS entry](../../../ensemble_models/global/usa/gefs.md) for status. Wave paths/products may change; re-verify against NOMADS if that upgrade goes operational.
 
 ---
 

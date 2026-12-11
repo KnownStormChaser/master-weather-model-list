@@ -104,8 +104,8 @@ The NODD cloud mirrors (AWS, Azure, GCP) carry the same production tree as NOMAD
 - RTOFS ocean-current forcing added as wave input
 - Wave forecast length extended from 180 h to 384 h
 
-### Upcoming — GFSv17 (proposed October 2026)
-- NOAA's proposed GFSv17 upgrade moves toward fully coupled atmosphere–ocean–sea-ice–wave forecasting within the Unified Forecast System; see the [GFS entry](../../../nwp_models/global/usa/gfs.md#upcoming-changes) for status. Wave file paths/domains may change; re-verify against NOMADS if that upgrade goes operational.
+### Upcoming — GFSv17 (proposed, late 2027)
+- NOAA's proposed GFSv17 upgrade moves toward fully coupled atmosphere–ocean–sea-ice–wave forecasting within the Unified Forecast System. It was first targeted for October 2026; the updated PNS 26-29 (October 28, 2026) moved it to late 2027, to be implemented alongside the NWS move to commercial-cloud computing. See the [GFS entry](../../../nwp_models/global/usa/gfs.md#upcoming-changes) for status. The notice says significant directory-structure and file-name changes are planned, so wave file paths/domains will likely change; re-verify against NOMADS when the Service Change Notice is issued (30 days before implementation).
 
 ---
 

@@ -3,7 +3,7 @@
 ## What this model is
 The Current Icing Product (CIP) is an NCEP / Aviation Weather Center in-flight icing diagnosis for the United States. Every hour it combines short-range NWP output with observations (radar, satellite, METARs, PIREPs, lightning) to produce a three-dimensional, near-real-time analysis of icing probability, icing severity, and supercooled large droplet (SLD) potential. It is a **diagnosis of current conditions, not a forecast**: each file is a single analysis valid at its cycle time, with no forward lead times. The algorithm was developed at NCAR under FAA sponsorship (originally "Current Icing Potential"; Bernstein et al., 2005).
 
-CIP version 2 (CIP2) replaces the 13 km RAP-based CIP1 with a 3 km HRRR-based configuration and, for the first time, publishes the 3 km GRIB2 output on NOMADS.
+CIP version 2 (CIP2), operational since 22 October 2026, replaced the 13 km RAP-based CIP1 with a 3 km HRRR-based configuration and, for the first time, publishes the 3 km GRIB2 output on NOMADS.
 
 ---
 
@@ -30,7 +30,7 @@ CIP version 2 (CIP2) replaces the 13 km RAP-based CIP1 with a 3 km HRRR-based co
 - **Lead time:** 0 h (diagnosis only; `forecastTime` 0, `typeOfProcessedData` = analysis)
 - **Update frequency:** Hourly (24 cycles/day, t00z–t23z)
 - **Temporal output resolution:** One analysis per hour
-- **Latency:** ~10–11 minutes after the nominal cycle hour (observed from NOMADS last-modified times on 2026-09-23; t02z was an outlier at ~42 minutes)
+- **Latency:** ~11–12 minutes after the nominal cycle hour (from NOMADS last-modified times for all 24 operational cycles on 2026-12-10; the t00z file posted at 00:13). The September parallel showed ~10–11 minutes, with one outlier at ~42 minutes.
 
 ---
 
@@ -55,12 +55,11 @@ Hourly 3D in-flight icing diagnosis on 60 altitude levels (all three fields at e
 - **Is the data free?** Yes
 - **License:** Public domain (U.S. government work; CC0-equivalent). NOAA requests attribution and prohibits implying NOAA endorsement.
 - **Is the data downloadable?** Yes
-- **Data formats:** GRIB2, JPEG2000 packing (Data Representation Template 5.40). One file per cycle, no `.idx` sidecar (a request for `.grib2.idx` returns 404), so byte-range subsetting requires building your own inventory. Observed file sizes 38–48 MB per cycle in late September 2026; SCN 26-87 gives ~60 MB/cycle, varying through the year.
-- **Official download location:**
-  - During the 30-day parallel: https://nomads.ncep.noaa.gov/pub/data/nccf/com/cip/para/
-  - After implementation: https://nomads.ncep.noaa.gov/pub/data/nccf/com/cip/prod/ (returns 403 as of 2026-09-23; not yet populated)
+- **Data formats:** GRIB2, JPEG2000 packing (Data Representation Template 5.40). One file per cycle, no `.idx` sidecar (a request for `.grib2.idx` returns 404), so byte-range subsetting requires building your own inventory (still no `.idx` in operations, December 2026). Observed file sizes: 38–48 MB per cycle in the late-September parallel, 45–53 MB per cycle on 2026-12-10; SCN 26-87 gives ~60 MB/cycle, varying through the year.
+- **Official download location:** https://nomads.ncep.noaa.gov/pub/data/nccf/com/cip/prod/ — the same cycles are also served under a version-tagged path, https://nomads.ncep.noaa.gov/pub/data/nccf/com/cip/v2.0/. The `para/` directory was removed after implementation. Use `prod/` for scripts, since the version path will change at the next major upgrade.
 - **File naming:** `cip.YYYYMMDD/cip.tHHz.3km.grib2`, where `HH` is the cycle hour (00–23)
-- **Access route notes:** NOMADS is the only open channel for the 3 km product; no AWS Open Data mirror has been announced. The parallel directory held two date directories (`cip.20260922/`, `cip.20260923/`) on 2026-09-23; whether that reflects a two-day rolling retention or just the start of the parallel is TBD.
+- **Retention:** Two-day rolling window — `prod/` holds the current and previous date directories only (verified 2026-12-11).
+- **Access route notes:** NOMADS is the only open channel for the 3 km product; there is no AWS Open Data mirror and no long-term public archive (TBD whether one is planned).
 
 ---
 
@@ -70,19 +69,19 @@ Hourly 3D in-flight icing diagnosis on 60 altitude levels (all three fields at e
   - **[HRRR](../../../nwp_models/regional/usa/hrrr.md):** NWP background for CIP2 (RAP for CIP1).
   - **[DAFS](../../../nwp_models/regional/usa/dafs.md):** Carries the forecast-side icing guidance (IFI v2.0, F001–F018) on the same 3 km HRRR grid with the same three quantities. CIP is the current-conditions counterpart. Both upgrades made the same LWC-for-TWC change. DAFS NOMADS files use Complex3 packing with `.idx` sidecars; CIP2 NOMADS files use JPEG2000 with no sidecar.
   - **[GTGN](./gtgn.md):** The turbulence analogue — a 3 km HRRR-based aviation-hazard nowcast from the same AWC/NCAR lineage.
-- **First appearance on NOMADS.** CIP1 was never distributed on NOMADS. Its gridded output went out over the SBN/NOAAPort and NWS TGFTP (`sn.*.bin` under `SL.us008001/DC.avspt/DS.cip20/PT.grid_DF.gr2/`), alongside AWC web imagery. SCN 26-87 describes the 3 km NOMADS files as newly added. The CIP1 TGFTP paths are removed at CIP2 implementation.
+- **First appearance on NOMADS.** CIP1 was never distributed on NOMADS. Its gridded output went out over the SBN/NOAAPort and NWS TGFTP (`sn.*.bin` under `SL.us008001/DC.avspt/DS.cip20/PT.grid_DF.gr2/`), alongside AWC web imagery. SCN 26-87 describes the 3 km NOMADS files as newly added. The CIP1 TGFTP feed stopped at implementation: the last `sn.*.bin` files in `DS.cip20/PT.grid_DF.gr2/` are dated 22 October 2026, 13:15 UTC, and the directory has not been updated since (checked 2026-12-11).
 - **13 km CIP2 on SBN only.** A 13 km CIP2 grid replaces CIP1 on the SBN, with the WMO header site ID changing from KWBC to KWBB, Complex3 packing with no bitmap, and icing severity renumbered from parameter 234 to 37 (the "heavy" category becomes "severe"). This entry covers the 3 km NOMADS product. Whether the 13 km CIP2 grid will also appear on TGFTP is not stated (TBD).
 - **Bitmap is a below-terrain mask, not a land mask.** The SCN says "bitmap over land mask." The decoded file shows the lowest 25 levels (500–12,500 ft MSL) carry a bitmap that masks points below HRRR terrain: ~69% of the grid is masked at 500 ft, but ocean points stay valid, and only ~100 points are masked at 12,000–12,500 ft. Levels from 13,000 ft upward carry no bitmap.
 - **Decoder quirk.** ecCodes 2.49.0 decodes `SIPD` by name but reports `ICPRB` (19/233) and `ICESEV` (19/37) as `unknown`. The file declares GRIB2 master tables version 2 (local tables version 1), which likely predates Code Table 4.228 being defined. Consumers should key on category/parameter numbers rather than short names.
 - **GRIB2 identification (observed):** centre KWBC, subcentre 3, generatingProcessIdentifier 191, Product Definition Template 4.0.
-- **Size discrepancy.** The SCN states ~60 MB/cycle; the parallel files observed on 2026-09-22/23 were 38–48 MB. The SCN notes that size varies through the year, and icing coverage is seasonally low in September.
+- **Size discrepancy.** The SCN states ~60 MB/cycle; the parallel files observed on 2026-09-22/23 were 38–48 MB, and operational files in December 45–53 MB. The SCN notes that size varies through the year (JPEG2000 compresses better when there is less icing).
 
 ---
 
 ## Recent version history
 
-### CIP2 — planned operational October 22, 2026, 1200 UTC (SCN 26-87)
-30-day parallel on NOMADS `com/cip/para/` from ~September 22, 2026. Implementation slips to the next eligible weekday if October 22 is declared a Critical Weather Day or Enhanced Caution Event. Changes from CIP1:
+### CIP2 — operational October 22, 2026, 1200 UTC (SCN 26-87)
+Implemented on the scheduled date: the CIP1 TGFTP feed ends on 22 October 2026, and NOMADS `prod/` and `v2.0/` carry CIP2. No amended SCN was issued. A 30-day parallel ran on NOMADS `com/cip/para/` from ~September 22, 2026. Changes from CIP1:
 - 3 km HRRR replaces 13 km RAP as the NWP background.
 - Adds GOES-19 ABI bands 5 (snow/ice) and 6 (cloud particle size).
 - HRRR Liquid Water Content replaces Total Water Content.
@@ -96,7 +95,7 @@ Hourly 3D in-flight icing diagnosis on 60 altitude levels (all three fields at e
 
 ## Official documentation
 - NWS Service Change Notice 26-87 (CIP2 upgrade): https://www.weather.gov/media/notification/pdf_2026/scb26-87_Upgrade_Current_Icing_Product.pdf
-- NOMADS CIP parallel directory: https://nomads.ncep.noaa.gov/pub/data/nccf/com/cip/para/
+- NOMADS CIP operational directory: https://nomads.ncep.noaa.gov/pub/data/nccf/com/cip/prod/
 - NCAR/RAL — Icing Products (CIP/FIP): https://ral.ucar.edu/solutions/products/icing-products-cipfip-operational
 - NCAR/RAL — Aviation icing research: https://ral.ucar.edu/aviation/icing
 - Bernstein et al. (2005), *Current Icing Potential (CIP): Algorithm Description and Comparison with Aircraft Observations*, J. Appl. Meteor., 44, 969–986: https://doi.org/10.1175/JAM2246.1

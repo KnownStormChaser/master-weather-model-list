@@ -120,7 +120,7 @@ Beyond the standard surface and upper-air set, GLOB025 carries a strong aviation
   curl -s "https://meteofrance-pe.s3.rbx.io.cloud.ovh.net/?list-type=2&prefix=prod/data/arpege/glob025/202608091200/&max-keys=1000"
   ```
 
-- **Retention (live-verified): approximately 36 hours — six cycles.** On 2026-08-09 at ~23:00 UTC the bucket held exactly six runs, from `202608081200` to `202608091800`. This is **an order of magnitude shorter than the 15-day window** on the deterministic `meteofrance-pnt` bucket, and shorter than the 5-day rolling window the API portal offers for the same system. Anyone wanting a PE-ARPEGE archive must pull within roughly a day and a half.
+- **Retention (live-verified): about 2¼ days — nine cycles — as of December 2026.** On 2026-12-11 at ~04:40 UTC the bucket held nine runs, from `202612090000` to `202612110000`, with every older run complete (103 files). In August 2026 it held only six runs (~36 hours: `202608081200` to `202608091800` on 2026-08-09 at ~23:00 UTC), so retention was extended at some undated point in between. No announcement was found, so treat the window as subject to change. It is still far shorter than the 15-day window on the deterministic `meteofrance-pnt` bucket, and shorter than the 5-day rolling window the API portal offers for the same system. Anyone wanting a PE-ARPEGE archive must pull within about two days.
 
 - **Publication latency (live-verified)**, measured across five complete cycles from object `Last-Modified` timestamps:
 
@@ -132,7 +132,7 @@ Beyond the standard surface and upper-air set, GLOB025 carries a strong aviation
   | 2026-08-09 06 UTC | T+4 h 08 m | T+5 h 53 m |
   | 2026-08-09 12 UTC | T+2 h 56 m | T+4 h 42 m |
 
-  As with the deterministic products, the 00/12 UTC cycles run ahead of 06/18 UTC. Completion is T+4 h 42 m to T+5 h 53 m. Given the ~36-hour retention, the usable window between a cycle completing and its deletion is roughly 30 hours.
+  As with the deterministic products, the 00/12 UTC cycles run ahead of 06/18 UTC. Completion is T+4 h 42 m to T+5 h 53 m. With the current ~2¼-day retention, the usable window between a cycle completing and its deletion is roughly 2 days (about 30 hours under the August retention).
 
 - **Volume (live-verified): ~213 GB per cycle, ~851 GB/day.** This is by a wide margin the largest single product in the catalogue — roughly five times the daily output of ARPEGE Global and nearly five times AROME's. Files range from ~80 MB (minimal tier) to ~4.1 GB (full tier). Bandwidth planning matters here: pulling one complete run takes longer than the retention window allows for casual retries.
 
@@ -140,7 +140,7 @@ Beyond the standard surface and upper-air set, GLOB025 carries a strong aviation
 
 Météo-France also exposes PE-ARPEGE through its developer portal via a targeted OGC WCS service ("API Ciblée PE Modèles"), returning one 2-D field per request (1 model / 1 member / 1 run / 1 step / 1 level / 1 parameter, no aggregation), with a 5-day rolling retention. Free registration and an API key required: https://portail-api.meteofrance.fr
 
-This entry does not document the API routes. But note the trade-off is real here in a way it is not for the deterministic products: **the API's 5-day retention is longer than the object storage's ~36 hours**, and single-field requests avoid multi-gigabyte downloads. For anyone needing a handful of fields rather than whole members, the API is the better fit despite the key requirement.
+This entry does not document the API routes. But note the trade-off is real here in a way it is not for the deterministic products: **the API's 5-day retention is longer than the object storage's ~2¼ days**, and single-field requests avoid multi-gigabyte downloads. For anyone needing a handful of fields rather than whole members, the API is the better fit despite the key requirement.
 
 ---
 
@@ -186,14 +186,16 @@ Still unresolved (**TBD**): **0/6/2** (surface, instantaneous — convective clo
 - **Regional distribution of this ensemble:** [PE-ARPEGE Europe (EURAT01)](../../regional/france/pe-arpege-europe.md) — same 35 members at 0.1° over Europe/Atlantic, ~103 GB per cycle against GLOB025's ~213 GB. EURAT01 publishes its full parameter set at every hourly step below 48 h, where GLOB025 alternates; GLOB025 carries the near-surface thermodynamic profile that EURAT01 omits.
 - **Regional sibling ensembles:** the convection-permitting AROME ensembles, coupled to PE-ARPEGE for their lateral boundary conditions via PEARP. Only the overseas New Caledonia domain is on open data — see [PE-AROME New Caledonia](../../regional/france/pe-arome-ncaled.md); the metropolitan PEAROME and the four other overseas domains are API-only.
 - **Stretched grid:** As with ARPEGE, the published 0.25° grid interpolates a model running at finer native resolution over Western Europe; the regridded resolution does not reflect where the integration is actually finest.
-- **Also in this bucket:** `prod/data/arome/ncaled0025/` — the New Caledonia PEAROME-OM ensemble, 16 members, documented in [PE-AROME New Caledonia](../../regional/france/pe-arome-ncaled.md). It is the only AROME ensemble published to object storage, and gets ~3.5 days of retention against PE-ARPEGE's ~36 hours in the same bucket.
+- **Also in this bucket:** `prod/data/arome/ncaled0025/` — the New Caledonia PEAROME-OM ensemble, 16 members, documented in [PE-AROME New Caledonia](../../regional/france/pe-arome-ncaled.md). It is the only AROME ensemble published to object storage, and is kept longer than PE-ARPEGE in the same bucket (see that entry for its window).
 
-### Forthcoming
-- **cy49t1_op1** (e-suite from May 2025, operational switch targeted for autumn 2026): singular vectors to be removed, with initial-condition perturbations of the near-surface and oceanic state (2 m temperature, 2 m humidity, and the whole ocean water column) drawn from ARPEGE-EDA instead; ARPEGE-EDA itself moving to random parameter perturbation on ~30 model parameters; uncycled ARPEGE-EPS forecasts to run in single precision. Subject to confirmation.
+### Forthcoming / status of the next suite
+- **Status unclear (December 2026).** On 19 March 2026 Météo-France announced that it had deployed a new version of its operational forecasting chain (ARPEGE, AROME and their ensembles). The announcement does not name the code cycle, and no autumn-2026 switch has been found. Météo-France's 2024 planning put the cy49t1 operational implementation in mid-2026, and a June 2026 Météo-France presentation describes ARPEGE experiments "on a 49t1 operational configuration". Together these suggest the March 2026 chain is cy49t1 — TBD. Whether the PE-ARPEGE changes below shipped with it is also TBD. The live files show no visible change: the December 2026 GLOB025 files still declare `numberOfForecastsInEnsemble = 35`, with the same centre, `generatingProcessIdentifier` (211) and packaging as in August.
+- **cy49t1_op1 as described in 2025 planning** (e-suite from May 2025, operational switch then targeted for autumn 2026): singular vectors to be removed, with initial-condition perturbations of the near-surface and oceanic state (2 m temperature, 2 m humidity, and the whole ocean water column) drawn from ARPEGE-EDA instead; ARPEGE-EDA itself moving to random parameter perturbation on ~30 model parameters; uncycled ARPEGE-EPS forecasts to run in single precision. Subject to confirmation.
 
 ---
 
 ## Recent version history
+- **March 2026 — new operational chain** (Météo-France announcement of 19 March 2026): new version of the ARPEGE/AROME forecasting chain, including the ensemble systems. Météo-France states lead-time gains of 2–5 hours for ARPEGE depending on the parameter. The code cycle (likely cy49t1) and the specific PE-ARPEGE changes are not stated — TBD (see *Forthcoming / status of the next suite*).
 - **2022 upgrade (chaîne 2021-01, 29 June 2022):** Resolution aligned with ARPEGE (7.5 → 5 km over Europe); ARPEGE became the PE-ARPEGE control member; model-error representation revised (perturbed physics parameters + addition of the PCMT convection scheme); new GLOB025 global grid introduced for 3-D fields; all four cycles unified to 102 h.
 
 ---
@@ -207,7 +209,8 @@ Still unresolved (**TBD**): **0/6/2** (surface, instantaneous — convective clo
 - ARPEGE/AROME parameter glossary (PDF): `description-parametres-modeles-arpege-arome-v2-185.pdf`, linked from the deterministic ARPEGE and AROME dataset pages
 - Météo-France API portal (registration required): https://portail-api.meteofrance.fr
 - Etalab Open Licence v2.0: https://www.etalab.gouv.fr/licence-ouverte-open-licence
+- Météo-France press release, new forecasting chain (19 March 2026): https://meteofrance.com/presse/des-modeles-meteorologiques-plus-performants
 
 ---
 
-*Live verification performed 2026-08-09 against the 2026-08-09 12:00 UTC cycle (full 103-file inventory; steps 01, 03 and 97 decoded in full — 2,625, 4,725 and 105 GRIB messages respectively — with ecCodes 2.48.0), with supporting checks on the 2026-08-08 12/18 UTC and 2026-08-09 00/06/18 UTC cycles for retention, publication timing and volume.*
+*Live verification performed 2026-08-09 against the 2026-08-09 12:00 UTC cycle (full 103-file inventory; steps 01, 03 and 97 decoded in full — 2,625, 4,725 and 105 GRIB messages respectively — with ecCodes 2.48.0), with supporting checks on the 2026-08-08 12/18 UTC and 2026-08-09 00/06/18 UTC cycles for retention, publication timing and volume. Retention and GRIB header re-checked 2026-12-11 (2026-12-10 00 UTC cycle, ecCodes 2.50.0).*
