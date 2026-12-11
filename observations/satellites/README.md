@@ -45,7 +45,7 @@ For users wanting the most frictionless access, the following constellations dis
 | [GEO-KOMPSAT-2A](./geostationary/korea/gk2a.md) | KMA (distributed by NOAA) | `s3://noaa-gk2a-pds/` | Asia-Pacific geostationary |
 | [GOES-R Series](./geostationary/usa/goes-r-series.md) | NOAA | `s3://noaa-goes16/`, `s3://noaa-goes17/`, `s3://noaa-goes18/`, `s3://noaa-goes19/` | Western Hemisphere geostationary |
 | [Himawari-8/9](./geostationary/japan/himawari.md) | JMA (distributed by NOAA) | `s3://noaa-himawari8/`, `s3://noaa-himawari9/` | Western Pacific geostationary |
-| [JPSS](./polar_orbiting/usa/jpss.md) | NOAA | `s3://noaa-nesdis-n21-pds/`, `s3://noaa-nesdis-n20-pds/`, `s3://noaa-nesdis-snpp-pds/` | Polar orbiting, twice-daily global |
+| [JPSS](./polar_orbiting/usa/jpss.md) | NOAA | `s3://noaa-nesdis-n21-pds/`, `s3://noaa-nesdis-n20-pds/`, `s3://noaa-nesdis-snpp-pds/` (Suomi NPP archive, ended November 2026) | Polar orbiting, twice-daily global |
 
 All AWS buckets are in the `us-east-1` region. Each constellation also publishes SNS topics for new-data notifications (Lambda/SQS protocols only).
 

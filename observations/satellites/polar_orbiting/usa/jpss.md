@@ -1,9 +1,9 @@
 # JPSS (Joint Polar Satellite System)
 
 ## What this is
-The Joint Polar Satellite System (JPSS) is NOAA's series of polar-orbiting weather satellites in the early-afternoon sun-synchronous orbit, providing twice-daily global coverage of atmospheric, oceanic, and terrestrial conditions. The constellation currently consists of three operational satellites — NOAA-21 (primary), NOAA-20 (secondary), and Suomi NPP (tertiary) — flying in a coordinated formation that delivers VIIRS imagery for most of the globe at least six times per day, with mid- and high-latitude locations sensed substantially more often through swath overlap.
+The Joint Polar Satellite System (JPSS) is NOAA's series of polar-orbiting weather satellites in the early-afternoon sun-synchronous orbit, providing twice-daily global coverage of atmospheric, oceanic, and terrestrial conditions. The constellation now consists of two operational satellites — NOAA-21 (primary) and NOAA-20 (secondary) — flying in the same orbit and delivering VIIRS imagery for most of the globe at least four times per day, with mid- and high-latitude locations sensed substantially more often through swath overlap. The former tertiary satellite, Suomi NPP, was retired: NOAA stopped delivering its data on 2 November 2026 (15:40 UTC) and began lowering its orbit on 1 December 2026 for a controlled reentry over the South Pacific, planned through about 12 December 2026.
 
-JPSS observations are foundational inputs to numerical weather prediction worldwide. ATMS microwave soundings and CrIS hyperspectral infrared soundings provide the bulk of the satellite data assimilated into operational global NWP models including GFS, IFS, GEM, and others; VIIRS imagery supports nowcasting, fire detection, and aerosol monitoring. The constellation is planned to provide continuous polar coverage through 2038, with JPSS-3 and JPSS-4 (the latter to become NOAA-22 in orbit) as follow-on spacecraft.
+JPSS observations are foundational inputs to numerical weather prediction worldwide. ATMS microwave soundings and CrIS hyperspectral infrared soundings provide the bulk of the satellite data assimilated into operational global NWP models including GFS, IFS, GEM, and others; VIIRS imagery supports nowcasting, fire detection, and aerosol monitoring. JPSS-4 (to become NOAA-22 in orbit) is the next follow-on spacecraft, with JPSS-3 held in storage for a later launch.
 
 NOAA distributes JPSS data openly via AWS through per-satellite S3 buckets, plus a separate development bucket. This is the most data-intensive of the AWS-hosted weather satellite feeds — the constellation generates several terabytes per day across all four instruments.
 
@@ -21,19 +21,19 @@ NOAA distributes JPSS data openly via AWS through per-satellite S3 buckets, plus
 
 | Satellite | Role | Launched | Notes |
 |---|---|---|---|
-| NOAA-21 | Primary | November 10, 2022 | Promoted to primary in early 2024; quarter orbit ahead of Suomi NPP |
-| NOAA-20 | Secondary | November 18, 2017 | Quarter orbit behind Suomi NPP; formerly JPSS-1 |
-| Suomi NPP | Tertiary | October 28, 2011 | Originally a NASA/NOAA technology pathfinder; primary 2014–2018; 14+ years on orbit |
-| JPSS-3 | Upcoming | Planned | To become NOAA-22-class follow-on |
-| JPSS-4 | Upcoming | Planned 2027 | To be renamed NOAA-22 in orbit; will add the Libera energy-budget instrument |
+| NOAA-21 | Primary | November 10, 2022 | Promoted to primary in early 2024; formerly JPSS-2 |
+| NOAA-20 | Secondary | November 18, 2017 | Formerly JPSS-1 |
+| Suomi NPP | Retired | October 28, 2011 | Originally a NASA/NOAA technology pathfinder; primary 2014–2018. CrIS ended operational use 23 December 2025; all data delivery ceased 2 November 2026; deorbit from 1 December 2026 (reentry planned about 12 December 2026) |
+| JPSS-4 | Upcoming | Planned September 1, 2027 | Next to launch; to be renamed NOAA-22 in orbit; will add the Libera energy-budget instrument |
+| JPSS-3 | Upcoming | Planned late 2032 | In long-term storage after construction |
 
-All three operational satellites fly in the same sun-synchronous orbit at ~824 km altitude, crossing the equator at 13:30 local solar time (ascending node). The 50-minute orbital spacing between satellites — quarter-orbit phasing — gives users six VIIRS overpasses globally per day, with substantially more frequent observation at mid- and high latitudes due to swath overlap. Parts of Alaska are sensed 16–20 times per day.
+NOAA-21 and NOAA-20 fly in the same sun-synchronous orbit at ~824 km altitude, crossing the equator at 13:30 local solar time (ascending node), separated in phase so that their overpasses are staggered. Two satellites give users at least four VIIRS overpasses globally per day, with substantially more frequent observation at mid- and high latitudes due to swath overlap. (The six-per-day figure and "16–20 times per day over parts of Alaska" quoted for the three-satellite constellation no longer apply; current figures TBD.)
 
 ---
 
 ## Instruments (per spacecraft)
 
-All three operational satellites carry the same core four instruments. NOAA-21 omits the energy-budget instrument that flew on Suomi NPP and NOAA-20.
+Both operational satellites carry the same core four instruments (as did the retired Suomi NPP). NOAA-21 omits the CERES energy-budget instrument that flies on NOAA-20 (and flew on Suomi NPP).
 
 ### VIIRS (Visible Infrared Imaging Radiometer Suite)
 - **Type:** Multispectral imager
@@ -59,12 +59,12 @@ All three operational satellites carry the same core four instruments. NOAA-21 o
 
 ### OMPS (Ozone Mapping and Profiler Suite)
 - **Type:** UV/visible spectrometer suite
-- **Components:** Nadir Mapper, Nadir Profiler, Limb Profiler (Suomi NPP and NOAA-21 only)
+- **Components:** Nadir Mapper, Nadir Profiler, Limb Profiler (NOAA-21 only among the operational satellites; also flew on Suomi NPP)
 - **Spectral range:** 250–380 nm
 - **Use:** Total column ozone, ozone profiles, sulfur dioxide, volcanic ash detection
 
 ### CERES (Clouds and Earth's Radiant Energy System)
-- **On:** Suomi NPP and NOAA-20 only (not NOAA-21)
+- **On:** NOAA-20 (not NOAA-21); also flew on the retired Suomi NPP
 - **Type:** Broadband scanning radiometer
 - **Use:** Earth radiation budget — reflected shortwave and emitted longwave fluxes
 
@@ -95,13 +95,13 @@ All three operational satellites carry the same core four instruments. NOAA-21 o
 - **Primary access (AWS Open Data, all in `us-east-1`):**
   - NOAA-21: `s3://noaa-nesdis-n21-pds/` — https://noaa-nesdis-n21-pds.s3.amazonaws.com/index.html
   - NOAA-20: `s3://noaa-nesdis-n20-pds/` — https://noaa-nesdis-n20-pds.s3.amazonaws.com/index.html
-  - Suomi NPP: `s3://noaa-nesdis-snpp-pds/` — https://noaa-nesdis-snpp-pds.s3.amazonaws.com/index.html
+  - Suomi NPP (archive only): `s3://noaa-nesdis-snpp-pds/` — https://noaa-nesdis-snpp-pds.s3.amazonaws.com/index.html. No new data since 2 November 2026 (last VIIRS granule 15:34 UTC); CrIS-FS-SDR ends 23 December 2025. The bucket has no NUCAPS products. Verified by bucket listing, December 2026.
   - JPSS Development bucket: `s3://noaa-jpss/` — https://noaa-jpss.s3.amazonaws.com/index.html
   - CLI example: `aws s3 ls --no-sign-request s3://noaa-nesdis-n21-pds/`
 - **New-data notifications (SNS, Lambda/SQS only):**
   - `arn:aws:sns:us-east-1:709902155096:NewNOAA21Object`
   - `arn:aws:sns:us-east-1:709902155096:NewNOAA20Object`
-  - `arn:aws:sns:us-east-1:709902155096:NewSNPPObject`
+  - `arn:aws:sns:us-east-1:709902155096:NewSNPPObject` (no new objects since Suomi NPP data delivery ended)
   - `arn:aws:sns:us-east-1:709902155096:NewJPSSObject`
 - **Full-archive search:** NOAA CLASS — https://www.aev.class.noaa.gov/
 - **Direct-broadcast data:** Locally received via X-band antennas; processing tools available through the Community Satellite Processing Package (CSPP) at SSEC/Wisconsin
@@ -110,7 +110,7 @@ All three operational satellites carry the same core four instruments. NOAA-21 o
 ---
 
 ## Successor
-JPSS-3 and JPSS-4 are in development as direct continuations of the constellation. JPSS-4 is targeted for launch readiness in 2027 and will be renamed NOAA-22 in orbit; it will add the Libera energy-budget instrument alongside the four standard JPSS instruments. JPSS-3 follows in a similar configuration. Together, JPSS-3 and JPSS-4 are intended to extend operational continuity of the afternoon polar orbit through 2038.
+JPSS-4 and JPSS-3 are direct continuations of the constellation. JPSS-4 launches next, with a planned launch date of 1 September 2027 (per NESDIS, May 2026). It will be renamed NOAA-22 in orbit and adds the Libera energy-budget instrument alongside the four standard JPSS instruments. JPSS-3 has been built in a similar configuration but is in long-term storage, with launch planned for late 2032.
 
 The longer-term successor architecture beyond JPSS-4 has not been finalized publicly.
 
@@ -118,8 +118,8 @@ The longer-term successor architecture beyond JPSS-4 has not been finalized publ
 
 ## Notes
 - **Operational role rotation matters.** The primary satellite gets first-priority data processing and spacecraft maneuver scheduling. Pre-2024 operational data is in the Suomi NPP and NOAA-20 buckets; post-2024 primary data is in NOAA-21. Long-term studies should be aware that "operational primary" has shifted across all three buckets over time.
-- **Sub-orbit coordination.** The quarter-orbit phasing (NOAA-21 ahead of Suomi NPP, NOAA-20 behind) is a deliberate operational design — it minimizes observation gaps and provides redundancy if any single satellite has an outage.
-- **Suomi NPP longevity.** Originally designed for a 5-year mission, Suomi NPP has been operating successfully for 14+ years. JPSS-3 and JPSS-4 launch timing assumes Suomi NPP may not be available indefinitely, but as of 2026 it remains a contributing tertiary satellite.
+- **Sub-orbit coordination.** Phasing the satellites along the shared orbit is a deliberate operational design: it minimizes observation gaps and provides redundancy if one satellite has an outage. With Suomi NPP gone, only NOAA-21 and NOAA-20 share this until JPSS-4 launches.
+- **Suomi NPP retirement.** Designed for a 5-year mission, Suomi NPP served for 15 years. NOAA announced on 3 August 2026 that data delivery would end; the cutoff slipped from 1 November to 2 November 2026 (a weekday) and to 15:40 UTC. Its CrIS had already ended operational use on 23 December 2025. The historical archive remains on AWS and through NOAA CLASS / NASA Earthdata. NOAA and NASA direct former Suomi NPP users to the equivalent NOAA-21 and NOAA-20 products.
 - **VIIRS vs MODIS.** VIIRS is the operational successor to NASA's MODIS (Aqua/Terra), with broadly similar spectral coverage but improved spatial resolution, near-constant ground sampling across the swath, and a unique Day-Night Band. The two instruments are sometimes treated as a continuous record for climate applications.
 - **For decoded imagery:** RAMMB/CIRA SLIDER, NASA Worldview, and the JPSS Data Explorer (https://coliveir-aer.github.io/jpss-data-explorer/) provide quicklook visualization. The NASA SPoRT VIIRS product page is particularly useful for fire and convection applications.
 - **Python tooling:** The JPSS NODD GitHub organization (https://github.com/jpss-nodd) provides scripts and notebooks for downloading and working with JPSS data on AWS.
