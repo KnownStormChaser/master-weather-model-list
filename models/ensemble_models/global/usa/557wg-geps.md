@@ -9,7 +9,7 @@ This system is the operational distribution form of the multi-center ensemble kn
 
 > **What is distributed is a single self-contained GRIB2 file per step** — no member data, no per-center breakdown, and no supplementary directories. Everything below describes the contents of that one file family.
 
-**Verification basis:** all structural, grid, step, and encoding claims below were verified live on **2026-08-01** against `557ww.20260731` (00Z and 12Z cycles), with GRIB2 headers decoded using ecCodes 2.48.0 and inventories cross-read from the distributed `.idx` sidecars. They were re-checked on **2026-11-05** against `557ww.20261104` (12Z cycle, f000/f006/f012/f024) with ecCodes 2.50.0; everything matched except the f000 inventory (see *Inventory ramps with lead time*). Claims about member composition come from NOAA's product description and are **not independently verifiable from the data** — see *Member composition is unverifiable*.
+**Verification basis:** all structural, grid, step, and encoding claims below were verified live on **2026-08-01** against `557ww.20260731` (00Z and 12Z cycles), with GRIB2 headers decoded using ecCodes 2.48.0 and inventories cross-read from the distributed `.idx` sidecars. They were re-checked on **2026-11-05** against `557ww.20261104` (12Z cycle, f000/f006/f012/f024) with ecCodes 2.50.0; everything matched except the f000 inventory (see *Inventory ramps with lead time*). A third check on **2026-12-11** (ecCodes 2.50.0) enumerated all four cycles of `557ww.20261210` and `557ww.20261211`, decoded f000 and f024 of 2026-12-11 00Z in full, and read the f000 `.idx` of every cycle; differences from the earlier checks are flagged inline. Claims about member composition come from NOAA's product description and are **not independently verifiable from the data** — see *Member composition is unverifiable*.
 
 ---
 
@@ -46,8 +46,8 @@ Three static geolocation fields are carried as data in every file: `GEOLAT`, `GE
 - **Forecast length (verified):** **384 hours (16 days)**
 - **Update frequency / cycles (verified):** 2× daily — 00 and 12 UTC
 - **Temporal output resolution (verified):** **6-hourly throughout, 65 steps, f000–f384**, with no cadence change at any lead time
-- **Publication latency (observed, 2026-07-31):** both cycles complete at **T+7h27m** — the 00Z run finished writing at 07:27 UTC, the 12Z run at 19:27 UTC. The 2026-11-04 12Z run, the first after an outage (see *Data availability*), began writing at 19:16 UTC and finished at **19:46 UTC (T+7h46m)**; most steps were written by 19:34 UTC, and f078 and f240 arrived last
-- **File sizes:** 50 MB at f000, 55–58 MB thereafter; `.idx` sidecars 14–20 KB
+- **Publication latency (observed, 2026-07-31):** both cycles complete at **T+7h27m** — the 00Z run finished writing at 07:27 UTC, the 12Z run at 19:27 UTC. The 2026-11-04 12Z run, the first after an outage (see *Data availability*), began writing at 19:16 UTC and finished at **19:46 UTC (T+7h46m)**; most steps were written by 19:34 UTC, and f078 and f240 arrived last. In December 2026 the normal finish was **T+7h32m–7h34m** (2026-12-10 00Z and 12Z, 2026-12-11 12Z); the 2026-12-11 00Z run started on time but straggled to **08:47 UTC (T+8h47m)**
+- **File sizes:** 50 MB at f000, 55–58 MB thereafter (August 2026); **54 MB at f000 and 62–65 MB thereafter in December 2026**, with the f000 message count unchanged. Simple packing makes file size depend on each field's value range, so seasonal growth is plausible, but the cause is not confirmed (**TBD**). `.idx` sidecars 14–21 KB
 - **Retention on NOMADS (observed):** 2 days
 
 > ⚠️ **The forecast length is 384 hours, not 240.** The same NOAA product description quoted above gives 240 hours (10 days). Both the 00Z and 12Z cycles of 2026-07-31 carry a complete, gap-free 6-hourly series through **f384**, verified by full directory enumeration (65 steps × 2 cycles × 2 files = 260 files, no missing steps). The published description understates the product's range by six days.
@@ -75,21 +75,25 @@ Two further reasons to treat the 21-per-center figure with care:
 
 ## What it provides
 
-Each file contains a mixture of five GRIB2 product definition templates. Counts below are for the steady-state inventory (f024 onward, 264 messages):
+Each file contains a mixture of five GRIB2 product definition templates. Counts below are for the steady-state inventory (f024 onward, **265 messages** as of 2026-12-11; 264 in August and November 2026):
 
 | PDT | Meaning | Count | Notes |
 |---|---|---|---|
 | 4.2 | Derived forecast from all members | 101 | 52 mean (`derivedForecast = 0`), 49 std dev (`derivedForecast = 2`) |
 | 4.5 | Probability forecast at a point in time | 85 | 
-| 4.9 | Probability forecast over a time interval | 22 | accumulation-based thresholds |
+| 4.9 | Probability forecast over a time interval | 23 | APCP and ASNOW accumulation thresholds, plus total cloud cover over the last 6 h (was 22 — see below) |
 | 4.0 | Analysis or forecast at a point in time | 54 | **carries no ensemble semantics** — see below |
-| 4.8 | Statistically processed over an interval | 2 | 
+| 4.8 | Statistically processed over an interval | 2 | 6-h APCP and ASNOW with no threshold |
 
-`probabilityType` is **1** (above upper limit) on 92 messages and **0** (below lower limit) on 15.
+`probabilityType` is **1** (above upper limit) on 93 messages and **0** (below lower limit) on 15.
+
+> ⚠️ **One probability field was added between November and December 2026, without notice.** The extra message is a PDT 4.9 "above upper limit" probability, and every step from f006 onward gained exactly one message. The best candidate is **TCDC > 50 %** over the preceding 6 h: it is present now, while earlier versions of this entry recorded only the < 20 % and > 80 % cloud-cover thresholds. Without an archived pre-change `.idx` this can't be confirmed (**TBD**).
 
 ### Mean and standard deviation fields
 
-Both statistics cover the same variable set: `gh`, `t`, `u`, `v`, `r` (relative humidity), and `ws` (wind speed) on **seven pressure levels** (1000, 925, 850, 700, 500, 250, 200 hPa), plus `prmsl`, `sp`, `2t`, `2r`, `10u`, `10v`, and `10si`. This matches NOAA's description ("means/standard deviations of temperature, wind, pressure, height, and relative humidity") exactly.
+The standard deviation covers `gh`, `t`, `u`, `v`, `r` (relative humidity), and `ws` (wind speed) on **seven pressure levels** (1000, 925, 850, 700, 500, 250, 200 hPa), plus `prmsl`, `sp`, `2t`, `2r`, `10u`, `10v`, and `10si` (49 fields). This matches NOAA's description ("means/standard deviations of temperature, wind, pressure, height, and relative humidity").
+
+The mean carries the same 49 fields plus **three local-table convective parameters** (`0/7/193`, `0/7/194`, `0/7/195`; with the `centre = 7` override these decode as NCEP's best 4-layer lifted index, Richardson number and Convective Weather Detection Index), giving 52. The NCEP meanings are an assumption — the 557th WW does not publish its local table (**TBD**).
 
 **There is no dewpoint and no precipitation mean or spread.** Precipitation and snowfall appear only as threshold probabilities.
 
@@ -110,7 +114,7 @@ Thresholds span a wide operational range, with a military-aviation emphasis unus
 
 ### ⚠️ Fifty-four messages carry no ensemble metadata at all
 
-The 54 **PDT 4.0** messages duplicate the same variable and level combinations as the ensemble-mean fields — `gh`, `t`, `u`, `v`, `r` on the seven pressure levels, plus `2t`, `2r`, `10u`, `10v`, `prmsl`, `ceil`, orography and the two geolocation grids. In the `.idx` sidecar these lines have an **empty statistic field**, so `HGT:500 mb:24 hour fcst:` appears alongside `HGT:500 mb:24 hour fcst:mean all members` and `…:std dev (cluster mean)`.
+Most of the 54 **PDT 4.0** messages duplicate variable and level combinations of the ensemble-mean fields — `gh`, `t`, `u`, `v`, `r` on the seven pressure levels, plus `2t`, `2r`, `10u`, `10v` and `prmsl`. The rest have no mean counterpart: **cloud cover (`tcc`) on the same seven pressure levels**, two surface `cape` fields, surface `cin`, `ceil`, orography and the two geolocation grids. In the `.idx` sidecar these lines have an **empty statistic field**, so `HGT:500 mb:24 hour fcst:` appears alongside `HGT:500 mb:24 hour fcst:mean all members` and `…:std dev (cluster mean)`.
 
 PDT 4.0 means "analysis or forecast at a point in time" — a *deterministic* product definition. What these fields actually contain is undocumented: they could be the ensemble mean re-encoded without ensemble semantics, a control member, or a deterministic run passed through. **TBD.** Any pipeline keying on variable and level alone will silently pick up whichever of the three copies it encounters first.
 
@@ -120,25 +124,25 @@ The standard deviation fields use `derivedForecast = 2` — GRIB2 Code Table 4.7
 
 ### Inventory ramps with lead time
 
-Message counts are **not constant across steps**: 231 at f000, 256 at f006, 260 at f012, and 264 from f024 onward. The growth is accumulation-driven — the 12–24 h and 0–24 h precipitation and snowfall probability windows cannot exist until enough lead time has elapsed. At f000 all steps are `anl` and the PDT mix is 4.2 (101), 4.5 (76), 4.0 (54), with no interval products at all. Any code assuming a fixed message count or a fixed message ordering across steps will break at short leads.
+Message counts are **not constant across steps**: 223 at f000, 257 at f006, 261 at f012, and 265 from f024 onward (2026-12-11). The growth is accumulation-driven — the 12–24 h and 0–24 h precipitation and snowfall probability windows cannot exist until enough lead time has elapsed. At f000 all steps are `anl` and the PDT mix is 4.2 (99), 4.5 (70), 4.0 (54), with no interval products at all. Any code assuming a fixed message count or a fixed message ordering across steps will break at short leads.
 
-f000 now carries every field in f006 except the accumulation and interval products and a short list of point-in-time probabilities: CEIL below 500/1000/3000 ft, TCDC below 20% and above 80%, VIS below 1/3/5, and three local-table parameters (`0/17/192`, `0/19/241`, `0/19/242`). Mean and spread are present at f000 for all 101 fields that f006 carries.
+f000 carries every field in f006 except the accumulation and interval products and these point-in-time items: CEIL below 500/1000/3000 ft; TCDC below 20 % and above 50 % and 80 %; VIS below 1/3/5; HAIL above 0.75 and 2; the local-table probabilities `0/1/221`, `0/1/225`, `0/1/227`, `0/17/192`, `0/19/241` and `0/19/242`; and the means of `0/7/193` and `0/7/194`. So mean and spread are present at f000 for 99 of the 101 fields that f006 carries.
 
-> ⚠️ **The f000 inventory changed without notice.** On 2026-08-01, f000 held **223** messages (4.2: 99, 4.5: 70, 4.0: 54). By 2026-11-04 12Z it held **231** (4.2: 101, 4.5: 76, 4.0: 54): one more mean/spread pair and six more probabilities. f006 through f384 are unchanged. No Service Change Notice covers this. Because files are kept for only two days, it can't be determined when between those dates the change happened, or exactly which eight fields were added (**TBD**; diffing an archived August f000 `.idx` against a current one would settle it).
+> ⚠️ **The f000 inventory has changed twice without notice.** On 2026-08-01 (00Z and 12Z), f000 held **223** messages (4.2: 99, 4.5: 70, 4.0: 54). On 2026-11-04 12Z it held **231** (4.2: 101, 4.5: 76, 4.0: 54). On 2026-12-10 and 2026-12-11 all four cycles were back to **223**, with the August PDT mix. The later steps changed separately: f006 onward gained one probability field between November and December (see the PDT table above). No Service Change Notice covers any of this. Because files are kept for only two days, it can't be determined whether the 231-message state was brief or lasted weeks (**TBD**). Treat the f000 inventory as unstable.
 
 ---
 
 ## Decoding hazard: centre 57 breaks parameter resolution
 
-**ecCodes cannot resolve shortNames for 48 of 264 messages** (18%) in the file as distributed, including entirely standard WMO parameters. The cause is the originating centre, not the parameters themselves:
+**ecCodes cannot resolve shortNames for 49 of 265 messages** (18%) in the f024 file as distributed (48 of 264 before the December 2026 addition), including entirely standard WMO parameters. The cause is the originating centre, not the parameters themselves:
 
-| Decode configuration | Unresolved messages |
+| Decode configuration | Unresolved messages (Dec 2026) |
 |---|---|
-| As distributed (`centre = 57`) | 48 |
+| As distributed (`centre = 57`) | 49 |
 | `centre` overridden to 7 (`kwbc`) | 19 |
-| `tablesVersion` overridden to 32, centre untouched | 48 (no change) |
+| `tablesVersion` overridden to 32, centre untouched | 48–49 (no change; tested Aug/Nov 2026) |
 
-Overriding `centre` to 7 immediately resolves total precipitation (`0/1/8` → `tp`) and 28 other messages. Bumping `tablesVersion` alone changes nothing. ecCodes ships no local parameter table directory for centre 57, and the fallback path fails even for parameters defined in the WMO master tables.
+Overriding `centre` to 7 immediately resolves total precipitation (`0/1/8` → `tp`), cloud cover and 28 other messages. Bumping `tablesVersion` alone changes nothing. ecCodes ships no local parameter table directory for centre 57, and the fallback path fails even for parameters defined in the WMO master tables.
 
 **Workaround:** clone each message and set `centre = 7` before reading `shortName` or `name`.
 
@@ -150,9 +154,17 @@ Nineteen messages remain unresolved even after the override, all with NCEP-local
 | `0/19/221` | 2 | — |
 | `0/19/241`, `0/19/242`, `0/19/235`, `0/1/227` | 1 each | — |
 
-The distributed `.idx` sidecars label all of these correctly, because wgrib2 applies NCEP parameter tables regardless of the declared centre. **For this product the `.idx` is the more reliable parameter inventory than an ecCodes decode** — an inversion of the usual relationship, and worth knowing before trusting a cfgrib or xarray load of these files.
+The distributed `.idx` sidecars do **not** fill the gap completely. Read against the 2026-12-11 f024 file, the coverage splits three ways:
 
-Files also declare `tablesVersion = 1` and `packingType = grid_simple` throughout. Simple packing (rather than complex packing with spatial differencing, used by all NCEP ensemble products) is why a 264-message 0.5° file runs to 57 MB where the comparable NAEFS 0.5° file with 49 messages is 10 MB.
+| Parameter group | `.idx` label | ecCodes with `centre = 7` |
+|---|---|---|
+| `0/1/29` (13 messages) | `ASNOW` | unresolved |
+| `0/7/193`, `0/7/194`, `0/7/195`, `0/19/193`, `0/19/194`, `0/17/192`, `0/1/221`, `0/1/225` (8) | raw `var discipline=0 center=57 local_table=1 …` | resolved via NCEP's local table |
+| `0/19/221` ×2, `0/19/235`, `0/19/241`, `0/19/242`, `0/1/227` (6) | raw | unresolved |
+
+The `.idx` therefore names only snowfall, and the `centre = 7` decode names eight more, but those names come from **NCEP's** local table and need not match the 557th WW's meaning. Some are implausible as probabilities — `0/19/193` decodes as "snow free albedo" — so the override's labels for local-table parameters should not be trusted (**TBD**). Use the `.idx` for `ASNOW`, the overridden ecCodes decode for standard WMO parameters, and treat everything else as unidentified. Check both before trusting a cfgrib or xarray load of these files.
+
+Files also declare `tablesVersion = 1` and `packingType = grid_simple` throughout. Simple packing (rather than complex packing with spatial differencing, used by all NCEP ensemble products) is why a 265-message 0.5° file runs to 62–65 MB where the comparable NAEFS 0.5° file with 49–51 messages is 10–12 MB.
 
 ---
 
@@ -200,7 +212,7 @@ https://nomads.ncep.noaa.gov/pub/data/nccf/com/557ww/prod/
 
 Both cycles of a day live in the same dated directory, distinguished only by the `CC` field embedded in the filename — not by a cycle subdirectory, unlike every other NOMADS ensemble tree in this catalog. Retention observed 2026-08-01: two days (`557ww.20260730`, `557ww.20260731`).
 
-The cleanup works by date directory, not by elapsed time. On 2026-11-05 the tree held only `557ww.20261030/` (emptied at 19:23 UTC on 2026-11-04, when the new day's first files arrived) and `557ww.20261104/`. An empty directory can remain listed, so the presence of a directory does not mean data is available.
+The cleanup works by date directory, not by elapsed time. On 2026-11-05 the tree held only `557ww.20261030/` (emptied at 19:23 UTC on 2026-11-04, when the new day's first files arrived) and `557ww.20261104/`. An empty directory can remain listed, so the presence of a directory does not mean data is available. On 2026-12-11 retention was again two days (`557ww.20261210`, `557ww.20261211`), with all four cycles complete at 65 steps each.
 
 > ⚠️ **Unannounced outage, 2026-10-30 to 2026-11-04.** No cycles were published after 2026-10-30 until the **2026-11-04 12Z** run; 2026-11-04 00Z is also missing. No Service Change Notice, NCO status message, or 557th WW statement explaining the outage could be found. The resumed output was structurally identical to the pre-outage product apart from the f000 change noted above, which may predate the outage. NOMADS does not backfill and no mirror is known, so these cycles are missing from the public record. Users should expect that this product can stop for days without warning.
 
@@ -208,7 +220,7 @@ No cloud mirror is documented for this product; if none exists, the two-day NOMA
 
 ### Access notes
 
-- The `.idx` sidecars are the practical entry point. At ~57 MB per file and 130 files per day, byte-range subsetting via the index is close to mandatory for any operational use, and the `.idx` also carries better parameter labels than an ecCodes decode (see *Decoding hazard*).
+- The `.idx` sidecars are the practical entry point. At 62–65 MB per file and 130 files per day, byte-range subsetting via the index is close to mandatory for any operational use, and the `.idx` is the only source that labels snowfall (see *Decoding hazard*).
 - NOMADS directory listings on this host can return HTTP 502 while file requests succeed; appending a sort query string (`?C=N&O=A`) reliably returns the listing. Absent directories return 403, missing files 404.
 - NOMADS rate-limits concurrent requests and the failure mode is a spurious 404. Serialize enumerations or they will record archive gaps that do not exist.
 
@@ -224,7 +236,7 @@ No cloud mirror is documented for this product; if none exists, the two-day NOMA
 
 - **The threshold set is built for military mission planning**, not general forecasting — ceiling below 500/1000/3000 ft, icing intensity at flight levels, gust and hail thresholds. This is a materially different product from the NAEFS percentile suite despite the two systems' shared lineage, and the two are complements rather than substitutes.
 
-- **Although operated by the U.S. military**, the product is publicly distributed through NOMADS with no access controls. That does not bring NCEP's usual change notifications with it: both the f000 inventory change and the October–November 2026 outage went unannounced (see *Inventory ramps with lead time* and *Data availability*).
+- **Although operated by the U.S. military**, the product is publicly distributed through NOMADS with no access controls. That does not bring NCEP's usual change notifications with it: the two f000 inventory changes, the December 2026 probability-field addition and the October–November 2026 outage all went unannounced (see *Inventory ramps with lead time* and *Data availability*).
 
 - **The multi-center NUOPC framework** has been operational since the mid-2010s and is documented as showing consistent skill improvement over any single contributing ensemble, particularly for surface variables. This claim is carried over from the previous version of this entry and has **not been independently verified**.
 

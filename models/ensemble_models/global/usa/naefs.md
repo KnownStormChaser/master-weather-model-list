@@ -5,11 +5,11 @@ The North American Ensemble Forecast System (NAEFS) is a **global, multi-center 
 
 NAEFS is not a forecast model in the usual sense — it runs no atmospheric integrations. It ingests ensemble members produced by the contributing centers, applies statistical bias correction against analyses, and derives combined probabilistic products. The operational rationale is that combining two independent, well-calibrated single-center ensembles produces probabilistic forecasts skill-superior to either parent alone, particularly in the medium range.
 
-NAEFS was officially launched in November 2004 and is the longest-running operational multi-center ensemble in international NWP. The current operational version is **v7.0**, implemented 5 December 2023, which expanded the GEFS contribution from a 21-member subset to all 31 GEFS bias-corrected members.
+NAEFS was officially launched in November 2004 and is the longest-running operational multi-center ensemble in international NWP. The current operational version is **v7.0**, implemented 5 December 2023, which expanded the GEFS contribution from a 21-member subset to all 31 GEFS bias-corrected members. The production code is now at patch release **v7.0.3** (see *Version history*).
 
 > **What is actually distributed is narrower than the name suggests.** The `naefs.YYYYMMDD/` tree on NOMADS contains **no ensemble members** — only six derived statistics on two output grids, at **two cycles per day**, not four. The 52 bias-corrected members exist, but under the sibling `gefs.*` and `cmce.*` trees, and a user wanting member-level data must assemble them from those. See *What it provides* and *Reconstructing the 52-member ensemble*.
 
-**Verification basis:** all structural, grid, step, and encoding claims below were verified live on **2026-08-01** against run `naefs.20260731` (00Z and 12Z), with cross-checks against `naefs.20260730`. GRIB2 headers were decoded with ecCodes 2.48.0. Claims not so grounded are labelled.
+**Verification basis:** all structural, grid, step, and encoding claims below were verified live on **2026-08-01** against run `naefs.20260731` (00Z and 12Z), with cross-checks against `naefs.20260730`. GRIB2 headers were decoded with ecCodes 2.48.0. They were re-checked on **2026-12-11** against `naefs.20261210` 12Z (directory structure, file counts, and full decodes at f003, f006, f024 and f384) with ecCodes 2.50.0; differences are flagged inline. Claims not so grounded are labelled.
 
 ---
 
@@ -54,7 +54,7 @@ Although NAEFS is technically global — both parents are global ensembles — i
 - **Forecast length:** 384 hours (16 days)
 - **Update frequency / cycles (verified):** **2× daily — 00 and 12 UTC.** The 06 and 18 UTC cycle directories exist and contain only the `dvrtma` analysis files; no NAEFS forecast product is produced at those cycles.
 - **Temporal output resolution (verified):** 96 steps — **3-hourly f003–f192, then 6-hourly f198–f384. There is no f000 step** in any NAEFS-derived product.
-- **Publication latency (observed, 12Z run of 2026-07-31):** `pgrb2ap5_*` complete by 18:40 UTC (T+6h40m); `ndgd_gb2` complete by 18:52 UTC (T+6h52m)
+- **Publication latency (observed, 12Z run of 2026-07-31):** `pgrb2ap5_*` complete by 18:40 UTC (T+6h40m); `ndgd_gb2` complete by 18:52 UTC (T+6h52m). The 12Z run of 2026-12-10 was similar: `pgrb2ap5_*` by 18:36 UTC (T+6h36m), `ndgd_gb2` by 18:50 UTC (T+6h50m)
 - **Retention on NOMADS (observed):** 2 days
 
 > ⚠️ **The "4× daily" figure is wrong for the gridded products, and it comes from NOAA's own product description.** The NOMADS NAEFS description states the system "is run four times a day: 00Z, 06Z, 12Z, and 18Z. Each run produces forecast files every 3 hours from initial time out to 192 hours, and then every 6 hours out to 384 hours." Live enumeration of both 2026-07-30 and 2026-07-31 contradicts this on two counts: the 06 and 18 cycles carry no forecast files at all, and the 3-hourly sequence begins at f003, not at initial time. Whether NAEFS is *computed* four times daily and only published twice is unconfirmed (**TBD** — a question for NCO).
@@ -91,7 +91,7 @@ Six files per step, 96 steps, no `.idx` sidecars:
 naefs_{ge10pt,ge50pt,ge90pt,geavg,gemode,gespr}.tCCz.pgrb2a.0p50_bcfFFF
 ```
 
-Each carries **49 GRIB2 messages**: `gh`, `t`, `u`, `v` on 10 pressure levels (1000, 925, 850, 700, 500, 250, 200, 100, 50, 10 hPa), plus `sp`, `prmsl`, `2t`, `2d`, `2r`, `10u`, `10v`, `10si`, and `w` at 850 hPa. Packing is `grid_complex_spatial_differencing`, `tablesVersion = 2`, `centre = kwbc`, `subCentre = 2`.
+Each carries **49 GRIB2 messages at the 3-hourly-only steps (f003, f009, …) and 51 at the 6-hourly steps**: `gh`, `t`, `u`, `v` on 10 pressure levels (1000, 925, 850, 700, 500, 250, 200, 100, 50, 10 hPa), plus `sp`, `prmsl`, `2t`, `2d`, `2r`, `10u`, `10v`, `10si`, and `w` at 850 hPa. At every 6-hourly step two more messages are added: **`tmax` and `tmin` over the preceding 6 hours**, encoded as PDT 4.12 (derived forecast over a time interval) rather than 4.2. Earlier versions of this entry gave a flat 49, which holds only at f003, f009, f015 and so on. Packing is `grid_complex_spatial_differencing`, `tablesVersion = 2`, `centre = kwbc`, `subCentre = 2`.
 
 > **There is no precipitation field in this stream.** Bias-corrected precipitation lives under the sibling `gefs.YYYYMMDD/CC/prcp_bc_gb2/` and `ndgd_prcp_gb2/` directories, not under `naefs.*`.
 
@@ -101,8 +101,8 @@ Only three file families, 96 steps each:
 
 | File | Messages | Fields |
 |---|---|---|
-| `naefs_geavg.tCCz.pgrb2a.0p50_anfFFF` | 18 | `gh` @1000/700/500/250, `u`/`v`/`t` @850/500/250, `prmsl`, `10u`, `10v`, `2t`, `10si` |
-| `naefs_geavg.tCCz.pgrb2a.0p50_anvfFFF` | 18 | same field set, different `derivedForecast` code |
+| `naefs_geavg.tCCz.pgrb2a.0p50_anfFFF` | 18 (20 at 6-hourly steps) | `gh` @1000/700/500/250, `u`/`v`/`t` @850/500/250, `prmsl`, `10u`, `10v`, `2t`, `10si`; plus 6-h `tmax`/`tmin` at 6-hourly steps |
+| `naefs_geavg.tCCz.pgrb2a.0p50_anvfFFF` | 18 (20 at 6-hourly steps) | same field set, different `derivedForecast` code |
 | `naefs_geefi.tCCz.pgrb2a.0p50_bcfFFF` | 3 | `prmsl`, `2t`, `10si` (Extreme Forecast Index) |
 
 > **Filing quirk:** the EFI file carries a `_bcf` suffix but sits in the `_an` directory. Anyone globbing `*_bcf*` across the cycle will pick it up alongside the `pgrb2ap5_bc` files despite it being a different product class.
@@ -121,7 +121,7 @@ Eight surface fields each: `sp`, `2t`, `2d`, `2r`, `10u`, `10v`, `10si`, `10wdir
 
 ### Ensemble statistic encoding (verified)
 
-All derived products use **PDT 4.2** (derived forecast from all ensemble members) and distinguish the statistic by the `derivedForecast` key. Most of the values used are **local-use codes outside GRIB2 Code Table 4.7**:
+All derived products use **PDT 4.2** (derived forecast from all ensemble members), or **PDT 4.12** for the 6-hour `tmax`/`tmin` fields, and distinguish the statistic by the `derivedForecast` key. Most of the values used are **local-use codes outside GRIB2 Code Table 4.7**:
 
 | `derivedForecast` | Product | File prefix | Standard? |
 |---|---|---|---|
@@ -148,6 +148,7 @@ The member-level data lives in sibling directories under the same `naefs/prod` r
 | Tree | Contents | Naming | Steps |
 |---|---|---|---|
 | `gefs.YYYYMMDD/CC/pgrb2ap5_bc/` | 31 bias-corrected GEFS members | `ge{c00,p01…p30}.tCCz.pgrb2a.0p50_bcfFFF` (+ `.idx`) | 97: **f000**–f192 3-hourly, f198–f384 6-hourly |
+| `gefs.YYYYMMDD/CC/pgrb2ap5_bc/` (same directory) | GEFS-only statistics (`geavg`, `gespr`, `gemode`, `ge10pt`, `ge50pt`, `ge90pt`) and `gegfs` (presumably the bias-corrected deterministic GFS, **TBD**) | `ge{avg,spr,mode,10pt,50pt,90pt,gfs}.tCCz.pgrb2a.0p50_bcfFFF` (+ `.idx`) | — |
 | `cmce.YYYYMMDD/CC/pgrb2ap5_bc/` | 21 bias-corrected Canadian members | `YYYYMMDDCC_CMC_naefsbc_hr_latlon0p5x0p5_P{step:03d}_{member:03d}.grib2` | 97, same cadence |
 | `cmce.YYYYMMDD/CC/pgrb2ap5/` | Raw Canadian ensemble | `cmc_ge{c00,p01…,avg}.tCCz.pgrb2a.0p50.fFFF` (+ `.idx`) | — |
 | `fens.YYYYMMDD/CC/pgrb2ap5/`, `pgrb2a/` | FNMOC ensemble (raw only, no `_bc`) | — | — |
@@ -156,7 +157,7 @@ Three practical hazards:
 
 1. **The two member sets use unrelated naming schemes.** GEFS follows the NCEP `geXNN.tCCz.…` convention; the Canadian files follow ECCC's `YYYYMMDDCC_CMC_naefsbc_…_P{step}_{member}` convention, with step and member both zero-padded to three digits in a single filename. Sorting lexically will not interleave them.
 
-2. **The member sets carry different fields.** GEFS bias-corrected members hold 49 messages; Canadian members hold **45**. The four GEFS-only fields are **`10si`, `2d`, `2r`, and `w` @850 hPa**. Any statistic computed for these four fields cannot have drawn on the Canadian membership.
+2. **The member sets carry different fields.** At 3-hourly-only steps GEFS bias-corrected members hold 49 messages and Canadian members hold **45**; the four GEFS-only fields are **`10si`, `2d`, `2r`, and `w` @850 hPa**. At 6-hourly steps both sides add 6-h `tmax` and `tmin` (Canadian 47), and GEFS also adds **top-of-atmosphere and surface upward longwave flux (`ULWRF`) and total cloud cover (`TCDC`)**, for 54. Those three extra GEFS fields do not appear in the combined `naefs.*` products. Any NAEFS statistic for `10si`, `2d`, `2r` or `w` cannot have drawn on the Canadian membership.
 
 3. **Member files include f000; the derived products do not.** Reconstruction and comparison against the published statistics must drop step 0.
 
@@ -166,7 +167,9 @@ Per-member GRIB2 headers differ by center: Canadian members are `centre = cwao`,
 
 Every NAEFS-derived message declares **`numberOfForecastsInEnsemble = 50`**, not the 52 members that demonstrably exist as files (31 + 21). The value plausibly reflects perturbed members only (30 + 20), but this is not stated anywhere and the controls are certainly present in the member directories (**TBD**).
 
-The one exception is more revealing: within `naefs_geavg.tCCz.pgrb2a.0p50_bcfFFF`, **48 of the 49 messages declare 50 while `w` @850 hPa alone declares 30** — matching the GEFS perturbed count and consistent with vertical velocity being unavailable from the Canadian side. But `10si`, `2d`, and `2r` are equally absent from the Canadian members and still declare 50. The header is therefore internally inconsistent: it is honest about the member count for one GEFS-only field and wrong about it for three others. **Do not use `numberOfForecastsInEnsemble` from this dataset to determine how many members contributed to any given field.**
+The one exception is more revealing: within `naefs_geavg.tCCz.pgrb2a.0p50_bcfFFF`, **48 of the 49 messages declare 50 while `w` @850 hPa alone declares 30** — matching the GEFS perturbed count and consistent with vertical velocity being unavailable from the Canadian side. But `10si`, `2d`, and `2r` are equally absent from the Canadian members and still declare 50. The header is therefore internally inconsistent: it is honest about the member count for one GEFS-only field and wrong about it for three others. The 6-hour `tmax`/`tmin` fields declare 50, which is at least consistent with both member sets carrying them.
+
+The downscaled NDGD files add a second pattern. In `naefs.tCCz.geavg.fFFF.conus_ext_2p5.grib2` (checked 2026-12-10 12Z, f024), the four wind fields — `10u`, `10v`, `10si` and `10wdir` — declare **30**, while `sp`, `2t`, `2d` and `2r` declare 50. The Canadian members do carry 10 m winds, so this suggests that the downscaled winds are built from GEFS alone, but nothing documents it (**TBD**). **Do not use `numberOfForecastsInEnsemble` from this dataset to determine how many members contributed to any given field.**
 
 ---
 
@@ -206,7 +209,7 @@ https://nomads.ncep.noaa.gov/pub/data/nccf/com/naefs/prod/
   fens.YYYYMMDD/CC/{pgrb2a,pgrb2ap5}/
 ```
 
-Retention observed 2026-08-01: `naefs.*` and `cmce.*`/`fens.*` two days each, `gefs.*` two days. There is **no cloud mirror** — NAEFS is not on NODD's AWS, Azure, or GCS buckets, so the two-day NOMADS window is the entire public archive.
+Retention observed 2026-08-01: `naefs.*` and `cmce.*`/`fens.*` two days each, `gefs.*` two days; unchanged on 2026-12-11. There is **no cloud mirror** — NAEFS is not on NODD's AWS, Azure, or GCS buckets, so the two-day NOMADS window is the entire public archive.
 
 ### Secondary channels
 
@@ -249,7 +252,12 @@ This is ECCC's **only** NAEFS data distribution — the readme lists no GRIB cha
 
 ## Version history
 
-### 5 December 2023 — NAEFS v7.0 (current)
+### v7.0.1 – v7.0.3 — patch releases (dates not published)
+- NCO's production code directory holds **`naefs.v7.0.3`** as of December 2026, while EMC's verification page still names v7.0.2 as the operational version
+- No Service Change Notice was issued for any v7.0.x patch, and no dates or change lists have been located (**TBD**)
+- The product layout checked on 2026-12-11 matches the v7.0 description apart from the documentation corrections noted elsewhere in this entry
+
+### 5 December 2023 — NAEFS v7.0 (current science version)
 - Expanded the GEFS contribution from 21 to all 31 bias-corrected members (v6.1 used a 21-member subset)
 - Probabilistic forecast skill extended by approximately 3–4 forecast hours
 - Overall improvement in calibrated precipitation forecasts
@@ -261,7 +269,7 @@ This is ECCC's **only** NAEFS data distribution — the readme lists no GRIB cha
 - **v6.1 and earlier:** 21-member GEFS subset alongside the Canadian contribution
 - **November 2004:** NAEFS launched as a joint MSC / NWS / NMSM project
 
-NAEFS upgrades generally track upgrades to the parent ensembles; each major GEFS or Canadian GEPS revision typically prompts a NAEFS revision to fold the parent improvements into the bias correction.
+NAEFS upgrades generally track upgrades to the parent ensembles; each major GEFS or Canadian GEPS revision typically prompts a NAEFS revision to fold the parent improvements into the bias correction. Smaller parent changes do not: the Canadian GEPS moved to v8.1.0 for ECCC's new HPC on 14 April 2026, and GEFS has had several v12.3.x bugfix releases in 2026, none with an accompanying NAEFS change.
 
 ---
 
@@ -285,6 +293,8 @@ NAEFS upgrades generally track upgrades to the parent ensembles; each major GEFS
 
 ## Official documentation
 - NCEP/EMC NAEFS v7.0 page: https://www.emc.ncep.noaa.gov/users/meg/naefsv7/
+- EMC NAEFS verification (states current version): https://emc.ncep.noaa.gov/users/verification/global/naefs/prod/main.php
+- NCO production code (naefs.v7.0.3): https://www.nco.ncep.noaa.gov/pmb/codes/nwprod/naefs.v7.0.3/
 - NWS Service Change Notice 23-104 (NAEFS v7.0): https://www.weather.gov/media/notification/pdf_2023_24/scn23-104_naefs_v7.0.pdf
 - ECCC NAEFS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_naefs/readme_naefs_en/
 - ECCC NAEFS Datamart XML page: https://eccc-msc.github.io/open-data/msc-data/nwp_naefs/readme_naefs-datamartxml_en/
