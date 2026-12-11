@@ -180,7 +180,7 @@ Conversely, `wet_bulb_potential_temperature_on_pressure_levels` carries only **3
 Delivery-side change, not a science upgrade. Weather DataHub added timesteps for a small number of Atmospheric parameters, starting with the MOGREPS-G 06Z run. The Met Office said MOGREPS-G availability would move by about 15 minutes within its existing window. **The AWS open-data parameter and timestep set is unchanged** (verified 25–30 October 2026). Only the completion time has moved: about 15 minutes later on most cycles.
 
 ### Upcoming: OS48 — expected late February / early March 2027
-The Met Office expects to implement Operational Suite 48 in late February or early March 2027, with science changes not yet detailed. An initial overview is scheduled for the Data User Forum on 11 November 2026. **TBD** what changes for MOGREPS-G.
+The Met Office expects to implement Operational Suite 48 in late February or early March 2027, with science changes not yet detailed. An initial overview was given at the Data User Forum on 11 November 2026, but no details have been published (Weather DataHub changes page checked 11 December 2026). Parallel Suite 48 (PS48) test data is due through December 2026. **TBD** what changes for MOGREPS-G.
 
 ### OS47 / PS47 / GC5 — operational 21 January 2026 (current)
 First major science upgrade in over three years, deployed on the Met Office's new Microsoft Azure supercomputer. Highlights for MOGREPS-G:

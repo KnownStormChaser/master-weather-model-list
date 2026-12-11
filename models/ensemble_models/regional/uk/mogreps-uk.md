@@ -186,7 +186,7 @@ Convection-permitting and probabilistic-relevant highlights:
 ## Recent version history
 
 ### Upcoming: OS48 — expected late February / early March 2027
-The Met Office expects to implement Operational Suite 48 in late February or early March 2027, with the exact date to be confirmed nearer the time. OS48 will bring science updates that have not yet been detailed. An initial overview is scheduled for the Met Office Data User Forum on 11 November 2026, with more information to follow on the Weather DataHub changes page as testing progresses. **TBD** what changes for MOGREPS-UK and its open-data products.
+The Met Office expects to implement Operational Suite 48 in late February or early March 2027, with the exact date to be confirmed nearer the time. OS48 will bring science updates that have not yet been detailed. An initial overview was given at the Met Office Data User Forum on 11 November 2026, but nothing from it has been published: as of 11 December 2026 the Weather DataHub changes page still lists no model, parameter or timestep changes. Parallel Suite 48 (PS48) test data is due through December 2026, and more information is to follow on the changes page as testing progresses. **TBD** what changes for MOGREPS-UK and its open-data products.
 
 ### 27 October 2026 — Weather DataHub additional timesteps (OS47 follow-on)
 Delivery-side change, not a science upgrade. Weather DataHub added timesteps for a small number of Atmospheric parameters, starting with the MOGREPS-UK 07Z run. **The AWS open data is unchanged** in files, timesteps and delivery times (verified 26–30 October 2026); see Data availability.
