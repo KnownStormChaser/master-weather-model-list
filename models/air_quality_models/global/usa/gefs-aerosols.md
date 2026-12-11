@@ -84,7 +84,7 @@ All fields below verified from the live GRIB2 inventory (17 Jul 2026, 12z).
 ---
 
 ## Notes
-- **Naming.** Official NOAA name: **GEFS-Aerosols**; the coupled application is **GFS-CHEM** (GFS v15 + GSDCHEM), and data are distributed under the `chem` product group (`gefs.chem.*`) — hence "GEFS-Chem." GSDCHEM is the NUOPC chemistry component that replaced NGAC. This entry documents the aerosol/composition component only, not the 21-member meteorological ensemble.
+- **Naming.** Official NOAA name: **GEFS-Aerosols**; the coupled application is **GFS-CHEM** (GFS v15 + GSDCHEM), and data are distributed under the `chem` product group (`gefs.chem.*`) — hence "GEFS-Chem." GSDCHEM is the NUOPC chemistry component that replaced NGAC. This entry documents the aerosol/composition component only, not the 31-member meteorological ensemble ([GEFS](../../../ensemble_models/global/usa/gefs.md)).
 - **Species count.** The model carries ~20 GOCART-simple species internally (including sulfur gas-phase precursors); the public **3D product distributes the 15 aerosol dry-mass tracers**. Don't read the "20 species" figure as the number of distributed 3D fields.
 - **Single aerosol stream.** Unlike the meteorological GEFS, the aerosol output is a single forecast with no per-member files (verified), extending to 120 h rather than the atmosphere's 384 h.
 - **Not a full-chemistry model.** GOCART-simple forecasts aerosols and their optics but no prognostic gas-phase pollutants (O3, NOx, CO). For gridded O3/PM AQI over the U.S., see AQM; GEFS-Aerosols is the global aerosol/PM and AOD product.
@@ -93,11 +93,15 @@ All fields below verified from the live GRIB2 inventory (17 Jul 2026, 12z).
 ---
 
 ## Recent version history
+- **Upcoming — replacement by GCAFS v1.0 (proposed):** PNS 26-07 (28 January 2026) proposed retiring this product in favour of the Global Chemistry and Aerosol Forecast System. GCAFS would have JEDI-based aerosol data assimilation (GCDAS), 00/12 UTC runs only (5-day, 3-hourly), and 3-D mixing ratios on 23 pressure levels instead of 64 hybrid levels. No SCN has been issued, and a June 2026 NOAA presentation lists GCAFS among FY2028 updates, so timing is TBD.
+- **9 December 2026 — GEFS v12.3.25 (SCN 26-107):** updated `rdrag.dat` fix files to improve dust emissions over Asia, which were generally under-produced. Changes the total and dust values of `PMTC`, `PMTF`, `AOTK`, `ASYSFK`, `COLMD`, `SCTAOTK` and `SSALBK` in both the `a2d_0p25` and `a3d_0p50` files; no naming or timing changes. Dust/AOD time series have a discontinuity at this date.
 - GSDCHEM/GEFS-Aerosols replaced the earlier NEMS GFS Aerosol Component (NGAC, 1×1°) and became operational with the **GEFSv12** upgrade (September 2020). (Confirm exact date/version against the EMC change log.)
 
 ---
 
 ## Official documentation
 - AWS Open Data registry: https://registry.opendata.aws/noaa-gefs/
+- SCN 26-107 (GEFS v12.3.25, dust fix): https://www.weather.gov/media/notification/pdf_2026/scn26-107_GEFS_12.3.25.pdf
+- PNS 26-07 (proposed GCAFS v1.0): https://www.weather.gov/media/notification/pdf_2026/pns26-07_GCAFSv1.pdf
 - NOAA GEFS (EMC) page: https://www.emc.ncep.noaa.gov/emc/pages/numerical_forecast_systems/gefs.php
 - AWS open-data docs (bucket layout): https://github.com/awslabs/open-data-docs/tree/main/docs/noaa/noaa-gefs-pds

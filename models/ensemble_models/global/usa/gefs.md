@@ -79,9 +79,9 @@ Live-verified against `gefs.20260731/` on 2026-07-31. "Extended" = 00 UTC (840 h
 | Directory | Grid | Files | Records/step | Steps | Size/step |
 |---|---|---|---|---|---|
 | `pgrb2ap25` | 0.25° | `gefs.chem.tCCz.a2d_0p25.fFFF.grib2` | 32 | 41, 3-hourly to **+120 h** | 23.3 MB |
-| `pgrb2ap5` | 0.5° | `gefs.chem.tCCz.a3d_0p25.fFFF.grib2` | — | 41, 3-hourly to +120 h | 179.8 MB |
+| `pgrb2ap5` | 0.5° | `gefs.chem.tCCz.a3d_0p50.fFFF.grib2` | 960 | 41, 3-hourly to +120 h | ~189 MB |
 
-`chem/` is **not** a 32nd ensemble member in any usable sense — it is a single deterministic aerosol run with no member dimension, its own file-naming scheme, a 5-day cap, and a different directory. Note the naming inconsistency: the file in `pgrb2ap5/` is named `a3d_0p25` despite sitting in the 0.5° directory.
+`chem/` is **not** a 32nd ensemble member in any usable sense — it is a single deterministic aerosol run with no member dimension, its own file-naming scheme, a 5-day cap, and a different directory. The 0.5° file is `a3d_0p50` (720 × 361 grid; fine and coarse dust/aerosol mass `PMTF`/`PMTC` for the 15 species on 64 hybrid levels — 960 records per step, verified from the 2026-12-10 00 UTC `.idx` and GRIB header). This name has been used throughout the AWS archive (checked back to January 2024); an earlier version of this entry gave it wrongly as `a3d_0p25`. The aerosol run is documented in its own entry, [GEFS-Aerosols](../../../air_quality_models/global/usa/gefs-aerosols.md).
 
 **`wave/`** — `gridded/` and `station/`, documented in [GEFS-Wave](../../../wave_models/global/usa/gefs-wave.md).
 
@@ -230,7 +230,17 @@ All three serve **anonymous HTTP 206 byte-range requests** with `GRIB` magic at 
 - GEFS-Aerosols introduced as a separate GOCART-coupled run
 - Accompanied by the 30-year GEFSv12 reforecast dataset
 
-The current operational code tag is **`gefs.v12.3.23`** (NCO operational code listing, checked 2026-11-03).
+The current operational code tag is **`gefs.v12.3.25`** (NCO operational code listing, checked 2026-12-11).
+
+**2026 GEFSv12.3 patch releases** (no changes to resolution, membership, cycles or file naming):
+- **v12.3.25 — 9 December 2026 (SCN 26-107):** updated `rdrag.dat` fix files for the GEFS-Aerosols (`chem/`) run, to correct under-produced dust emissions over Asia. Changes the values of the total and dust aerosol fields in both chem products (`PMTC`, `PMTF`, `AOTK`, `ASYSFK`, `COLMD`, `SCTAOTK`, `SSALBK`) — a discontinuity for anyone building dust/AOD climatologies across the date. No timing, naming or dissemination changes. The notice gives the start as 1500 UTC on 9 December; which model cycle that corresponds to is TBD.
+- **v12.3.24 — ~early November 2026 (no public notice found):** NCO update replacing the CO₂ fix files with 2027 values, with no code changes (per the EMC GEFS repository's sync issue #200, opened 9 November 2026).
+- **v12.3.20 — 15 June 2026, 12 UTC (SCN 26-57):** Unified Post Processor bug fix. Short-wave radiation values are stored in GRIB2 with six significant digits instead of three, to stop errant negative values in `DSWRF` (surface), `USWRF` (surface) and `USWRF` (top of atmosphere), in the `pgrb2ap5`, `pgrb2bp5` and `pgrb2sp25` products. Delivery timing unchanged. Anyone filtering negative short-wave values in archived GEFS data before this date was working around this bug.
+- **v12.3.18 — 24 February 2026, 12 UTC (SCN 26-15):** fixed missing spread and probability statistics in the wave station products (see [GEFS-Wave](../../../wave_models/global/usa/gefs-wave.md)).
+- Intermediate tags (v12.3.19, v12.3.21–23) had no public notices found; their contents are TBD.
+
+### Upcoming — GCAFS replaces the GEFS aerosol run (proposed)
+PNS 26-07 (28 January 2026; comments closed 28 February 2026) proposed replacing the GEFS-Aerosols `chem/` products with the **Global Chemistry and Aerosol Forecast System (GCAFS) v1.0**. GCAFS would come with its own JEDI-based aerosol data assimilation (GCDAS) and run twice daily (00/12 UTC, 5-day, 3-hourly) instead of four times. It keeps `pgrb2ap25`/`pgrb2ap5`-style products, but with the 3-D mixing ratios on 23 pressure levels instead of 64 hybrid levels. No SCN has been issued, and a June 2026 NOAA presentation lists GCAFS among FY2028 updates, so timing is TBD. See [GEFS-Aerosols](../../../air_quality_models/global/usa/gefs-aerosols.md).
 
 ### Upcoming — GEFSv13
 Under development as the ensemble counterpart to [GFSv17](../../../nwp_models/global/usa/gfs.md#upcoming-changes). GFSv17 itself moved from October 2026 to **late 2027** in the PNS 26-29 update of October 28, 2026, which ties it to the move of NWS supercomputing to the commercial cloud.
@@ -246,6 +256,10 @@ Under development as the ensemble counterpart to [GFSv17](../../../nwp_models/gl
 - NCEI archive: https://www.ncei.noaa.gov/products/weather-climate-models/global-ensemble-forecast
 - AWS Open Data registry: https://registry.opendata.aws/noaa-gefs/
 - AWS reforecast registry: https://registry.opendata.aws/noaa-gefs-reforecast/
+- SCN 26-107 (v12.3.25): https://www.weather.gov/media/notification/pdf_2026/scn26-107_GEFS_12.3.25.pdf
+- SCN 26-57 (v12.3.20, short-wave radiation fix): https://www.weather.gov/media/notification/pdf_2026/scn26-57_GEFS_Shortwave_radiation_fix.pdf
+- SCN 26-15 (v12.3.18): https://www.weather.gov/media/notification/pdf_2026/scn26-15_GEFS_12.3.18.pdf
+- PNS 26-07 (proposed GCAFS v1.0): https://www.weather.gov/media/notification/pdf_2026/pns26-07_GCAFSv1.pdf
 - Azure / AIforEarthDataSets: https://microsoft.github.io/AIforEarthDataSets/data/noaa-gefs.html
 - Google Cloud Marketplace: https://console.cloud.google.com/marketplace/product/noaa-public/gfs-ensemble-forecast-system
 - Zhou et al. (2022), *The Development of the NCEP Global Ensemble Forecast System Version 12*, Wea. Forecasting: https://doi.org/10.1175/WAF-D-21-0112.1

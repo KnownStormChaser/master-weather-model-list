@@ -209,6 +209,12 @@ The Global Flood Awareness System moved from v4.5 to v5.0 with the 00 UTC run of
 - **Authority:** ECMWF Confluence, [Latest operational GloFAS release](https://confluence.ecmwf.int/display/CEMS/Latest+operational+GloFAS+release) (v5.0 "launched on 09 December 2026 00z"); EWDS dataset messages of December 10, 2026
 - **Verification note:** Verified live on December 10, 2026 by decoding GRIB2 retrieved from all three datasets with an account key. v5.0 files carry `generatingProcessIdentifier` **42**, and v4.0 files carry **41** — the only version marker in the headers, since the v4.0 archive was re-encoded to the new scheme as well. The medium-range ensemble and the sub-seasonal ensemble are bit-for-bit identical for days 1–15.
 
+### GEFS v12.3.25 — GEFS-Aerosols dust fix, December 9, 2026
+NCEP updated the `rdrag.dat` fix files of the GEFS aerosol (`chem/`) run to correct under-produced dust emissions over Asia. The total and dust values of `PMTC`, `PMTF`, `AOTK`, `ASYSFK`, `COLMD`, `SCTAOTK` and `SSALBK` change in both the `a2d_0p25` and `a3d_0p50` products. File names, timing and dissemination are unchanged, and the meteorological ensemble is not affected.
+- **Entries:** [GEFS-Aerosols](./models/air_quality_models/global/usa/gefs-aerosols.md) · [GEFS](./models/ensemble_models/global/usa/gefs.md)
+- **Authority:** [NWS SCN 26-107](https://www.weather.gov/media/notification/pdf_2026/scn26-107_GEFS_12.3.25.pdf) (December 9, 2026)
+- **Data impact:** Dust and AOD time series have a discontinuity at this date.
+
 ### HARMONIE-AROME Cy43 → Cy46 (KNMI / UWC-West) — postponed to mid-January 2027
 UWC-West's shared HARMONIE-AROME configuration moves from Cycle 43 to Cycle 46. **KNMI
 postponed the transition from November 2026 to "a date from mid-January 2027"**, citing

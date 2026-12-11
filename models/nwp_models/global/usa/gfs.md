@@ -308,7 +308,9 @@ The current operational version. Headline changes from v15:
 - Enhanced data assimilation including LETKF model-space localization, 4D-IAU initialization, and semi-coupled land analysis forced by observed precipitation
 - **Coupled with WAVEWATCH III** wave model, extending wave forecasts from 10 to 16 days and consolidating atmospheric and wave forecast distribution
 
-Subsequent v16 minor releases (v16.1, v16.2, v16.3) introduced additional data assimilation refinements, the WAFS (World Area Forecast System) v7.0.1 separation, and various administrative updates including geographic name conventions. The current operational tag is **`gfs.v16.3.34`** (NCO operational code listing, checked 2026-11-03).
+Subsequent v16 minor releases (v16.1, v16.2, v16.3) introduced additional data assimilation refinements, the WAFS (World Area Forecast System) v7.0.1 separation, and various administrative updates including geographic name conventions. The current operational tag is **`gfs.v16.3.36`** (NCO operational code listing, checked 2026-12-11; it was `gfs.v16.3.34` on 2026-11-03). No public notice was found for v16.3.35 or v16.3.36, so their contents are TBD.
+
+**Observation processing (ObsProc) — 26 October 2026, 12 UTC (SCN 26-94):** with ObsProc v1.3.0 (bufr_dump v1.3.3, prepobs v1.2.0), NCEP stopped generating and distributing the **zero-size BUFR dump files for retired observation types** `1bhrs4`, `airsev`, `avcspm`, `eshrs3`, `geoimr`, `omi` and `osbuv8` for GFS and GDAS. These files were empty placeholders, so GFS/GDAS assimilation and model output are unaffected. The change only touches the NOMADS observation tree `com/obsproc/prod/{gfs,gdas}.YYYYMMDD/`, which is laid out flat (no `CC/atmos/` subdirectories, despite the paths in the notice); none of the seven types appear there as of 2026-12-10. Current-era dumps are not in the AWS GFS bucket, so its contents are unchanged. The notice was issued a day after its effective date and said NWS would review feedback before deciding whether to proceed. The current NCO tag is `obsproc.v1.3.2` (checked 2026-12-11); no notice was found for v1.3.1/v1.3.2.
 
 The v16 transition is also visible in the archive layout: cycle directories before 22 March 2021 hold their files **directly under `gfs.YYYYMMDD/CC/`** with no `atmos/` or `wave/` subdirectory, and additionally carry raw BUFR observation dumps, WAFS blended products, and GTG turbulence files. From v16 onward the tree splits into `atmos/` and `wave/`. Anyone scripting across the 2021 boundary must handle both layouts. (Live-verified on AWS: `gfs.20210101/00/` flat, `gfs.20210401/00/` split.)
 
@@ -332,6 +334,7 @@ GFS has a continuous operational lineage at NCEP dating back to the late 1980s, 
 - SCN 25-82 (FTPPRD termination): https://www.weather.gov/media/notification/pdf_2025/scn25-82_FTPPRD_end_ftp.pdf
 - PNS 26-29 AAA (GFSv17 science; updated October 28, 2026, moving the target to late 2027): https://www.weather.gov/media/notification/pdf_2026/pns26-29_Updated_Science_for_GFSv17_aaa.pdf
 - PNS 26-29 (original, April 15, 2026): https://www.weather.gov/media/notification/pdf_2026/pns26-29_Science_for_GFSv17.pdf
+- SCN 26-94 (ObsProc v1.3.0, zero-size BUFR dumps removed): https://www.weather.gov/media/notification/pdf_2026/scn26-94_Obsproc.v1.3.0.pdf
 - PNS 26-30 (GFSv17 product removals, April 16, 2026): https://www.weather.gov/media/notification/pdf_2026/pns26-30_CommentsGFSv17_ProductRemoval.pdf
 - GFSv17 project plan and charter: https://vlab.noaa.gov/documents/36902936/36930565/GFSv17+Project+Plan+and+Charter.pdf
 - Global Workflow source repository: https://github.com/NOAA-EMC/global-workflow
