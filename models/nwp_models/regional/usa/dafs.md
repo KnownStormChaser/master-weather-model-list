@@ -71,7 +71,7 @@ HRRR-derived aviation-hazard guidance:
 - **Data formats:** GRIB2, each file accompanied by a `.idx` index sidecar (enabling byte-range subsetting). 3 km NOMADS files use Complex3 packing with bitmap.
 - **Official download location:**
   - NOMADS (HTTPS): https://nomads.ncep.noaa.gov/pub/data/nccf/com/dafs/prod/
-  - FTP: ftp://ftp.ncep.noaa.gov/data/nccf/com/dafs/prod/
+  - No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
 - **File naming:**
   - `dafs.tCCz.gtg.3km.conus.fFFF.grib2` (GTG, CONUS)
   - `dafs.tCCz.ifi.3km.conus.fFFF.grib2` (IFI, CONUS)

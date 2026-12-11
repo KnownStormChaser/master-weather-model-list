@@ -166,8 +166,9 @@ Each hourly file contains **exactly one message**. Per-cycle whole-run files are
 **NOMADS (operational, 24/7 supported):**
 ```
 https://nomads.ncep.noaa.gov/pub/data/nccf/com/stofs/prod/stofs_3d_atl.YYYYMMDD/
-ftp://ftp.ncep.noaa.gov/data/nccf/com/stofs/prod/stofs_3d_atl.YYYYMMDD/
 ```
+No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
+
 The `stofs/prod` directory holds all operational STOFS components side by side (`stofs_2d_glo.YYYYMMDD/`, `stofs_3d_atl.YYYYMMDD/` and `stofs_3d_pac.YYYYMMDD/`), with roughly two days of retention.
 
 **AWS Open Data (NODD) — the long-term archive:**

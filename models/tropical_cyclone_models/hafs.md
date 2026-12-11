@@ -184,7 +184,7 @@ Forecast variables include: tropical cyclone track; maximum sustained winds and 
 **1. NOMADS (NCEP operational distribution):**
 - Production: https://nomads.ncep.noaa.gov/pub/data/nccf/com/hafs/prod/
 - Parallel feed: https://nomads.ncep.noaa.gov/pub/data/nccf/com/hafs/para/ — used for pre-implementation testing only. **Closed since the v2.2 cutover:** `para/`, `para/hfsa/` and `para/hfsb/` all return HTTP 403 (checked 2026-10-21), while `prod/` returns 200. Expect it to reopen only for the next upgrade's parallel run.
-- FTP equivalent: ftp://ftp.ncep.noaa.gov/data/nccf/com/hafs/prod/
+- No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
 - Directory layout: `hfsa.YYYYMMDD/{00,06,12,18}/…` and `hfsb.YYYYMMDD/{00,06,12,18}/…`. Storm ID is a filename prefix within the cycle folder — **there are no per-storm subdirectories.** Input storm-message files are under `inphfsa/` and `inphfsb/`.
 
 **2. AWS Open Data (NOAA Open Data Dissemination):**

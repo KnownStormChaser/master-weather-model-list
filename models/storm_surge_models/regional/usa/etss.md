@@ -169,8 +169,9 @@ Note that ETSS publishes no `meta.txt`; [P-ETSS](petss.md) does.
 **NOMADS (operational, 24/7 supported):**
 ```
 https://nomads.ncep.noaa.gov/pub/data/nccf/com/petss/prod/etss.YYYYMMDD/
-ftp://ftp.ncep.noaa.gov/data/nccf/com/petss/prod/etss.YYYYMMDD/
 ```
+No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
+
 Note the directory is **`petss/prod`**, not `etss/prod` — a consequence of the 2023 package merge. ETSS and [P-ETSS](petss.md) share it, as `etss.YYYYMMDD/` and `petss.YYYYMMDD/`. Retention is approximately **two days**.
 
 File naming: `etss.tCCz.PRODUCT.GRID.grib2` for grids, `etss.tCCz.PRODUCT.RGN.txt` for stations, where `CC` is the cycle (00, 06, 12, 18). Note the maximum-envelope product is `max.stormtide` with a **dot**, not an underscore.

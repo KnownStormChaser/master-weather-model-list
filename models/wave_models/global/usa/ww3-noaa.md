@@ -74,8 +74,7 @@ Gridded GRIB2 wave forecasts, each file with a `.idx` sidecar. Live-verified fie
 - **Official download locations:**
   - **NOMADS** (real-time, ~10-day rolling window):
     https://nomads.ncep.noaa.gov/pub/data/nccf/com/gfs/prod/
-  - **NCEP production FTP** (ftpprd):
-    https://ftpprd.ncep.noaa.gov/data/nccf/com/gfs/prod/
+  - No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
   - **AWS Open Data** — bucket `noaa-gfs-bdp-pds` (live-verified; wave subtree archived from 2021-01-01 to present):
     https://registry.opendata.aws/noaa-gfs-bdp-pds/
     e.g. `https://noaa-gfs-bdp-pds.s3.amazonaws.com/gfs.YYYYMMDD/CC/wave/gridded/`

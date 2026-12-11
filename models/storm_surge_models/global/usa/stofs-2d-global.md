@@ -162,8 +162,9 @@ Lambert parameters: LaD 25.0°N, LoV 265.0°E, Latin1 = Latin2 = 25.0°. Alaska 
 **NOMADS (operational, 24/7 supported):**
 ```
 https://nomads.ncep.noaa.gov/pub/data/nccf/com/stofs/prod/
-ftp://ftp.ncep.noaa.gov/data/nccf/com/stofs/prod/
 ```
+No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
+
 Note the path is `stofs/prod`, **not** `estofs/prod` — the directory was renamed with the ESTOFS→STOFS transition. All three components share this directory (`stofs_2d_glo.YYYYMMDD/`, `stofs_3d_atl.YYYYMMDD/` and `stofs_3d_pac.YYYYMMDD/`), and retention is approximately **two days**. NOMADS carries the GRIB2, the SHEF bulletins, the `cwl`/`htp`/`swl` field and point files, both maxele files, `fields.cwl.maxvel.nc` and the two `noanomaly` field/point files. It does **not** carry the velocity files (`fields.cwl.vel.nc`, `points.cwl.vel.nc`), `fields.cwl.maxwvel.nc`, `points.autoval.cwl.nc` or the forcing files; those are S3 only.
 
 **AWS Open Data (NODD) — the long-term archive:**

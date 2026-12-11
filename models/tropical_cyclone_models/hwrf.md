@@ -98,7 +98,7 @@ Per storm, per cycle, the public NOMADS tree distributes (live-verified 2026-07-
 - **Data formats:** GRIB2 (atmosphere, satellite, swath, waves; each with `.idx`), ATCF and other track text files (`trak.hwrf.*`), HTCF tracker, plain-text ASCII summaries, and TAR bundles (wave bulletins/spectra)
 - **Official download location (NOMADS only — no AWS Open Data mirror):**
   - https://nomads.ncep.noaa.gov/pub/data/nccf/com/hwrf/prod/
-  - FTP equivalent: ftp://ftp.ncep.noaa.gov/data/nccf/com/hwrf/prod/
+  - No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
   - Layout: `hwrf.YYYYMMDD/{00,06,12,18}/…`, with the storm ID as a filename prefix (no per-storm subdirectories). Real-time retention on NOMADS is short (roughly the two most recent days). The `inphwrf/` staging directory is present but currently empty.
 
 ---

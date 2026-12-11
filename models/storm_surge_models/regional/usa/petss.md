@@ -201,8 +201,9 @@ Lambert parameters: LaD 25.0°N, LoV 265.0°E. Alaska polar stereographic: LaD 6
 **NOMADS (operational, 24/7 supported):**
 ```
 https://nomads.ncep.noaa.gov/pub/data/nccf/com/petss/prod/petss.YYYYMMDD/
-ftp://ftp.ncep.noaa.gov/data/nccf/com/petss/prod/petss.YYYYMMDD/
 ```
+No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
+
 Shared with [ETSS](etss.md) as `etss.YYYYMMDD/`. Retention is approximately **two days**.
 
 > **No AWS mirror and no long-term archive.** P-ETSS is not part of NOAA Open Data Dissemination; no `noaa-*-petss-pds` bucket exists. Together with the two-day NOMADS retention this means **there is no public archive** — a time series must be harvested on a rolling basis.

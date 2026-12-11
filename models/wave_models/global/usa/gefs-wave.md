@@ -83,8 +83,7 @@ All fields on the global 0.25° grid, GRIB2. Live-verified inventories (12 UTC r
 - **Official download locations:**
   - **NOMADS** (real-time, ~4-day rolling window for GEFS):
     https://nomads.ncep.noaa.gov/pub/data/nccf/com/gens/prod/
-  - **NCEP production FTP** (ftpprd):
-    https://ftpprd.ncep.noaa.gov/data/nccf/com/gens/prod/
+  - No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
   - **AWS Open Data** — bucket `noaa-gefs-pds` (live-verified; wave subtree archived from 2017-01-01 to present):
     https://registry.opendata.aws/noaa-gefs/
     e.g. `https://noaa-gefs-pds.s3.amazonaws.com/gefs.YYYYMMDD/CC/wave/gridded/`

@@ -67,7 +67,7 @@ The native NetCDF output (`glwu.glwu`, `glwu.glwu_lc`) carries the corresponding
 - **Official download location:**
   - **NOMADS** (real-time; ~2-day rolling window):
     https://nomads.ncep.noaa.gov/pub/data/nccf/com/glwu/prod/
-  - NCEP production FTP (ftpprd) mirrors the same production tree.
+  - No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
 - **Not on cloud mirrors:** GLWU is **not** carried by the NODD AWS/Azure/GCP mirrors (live-verified: AWS/Azure paths 404, no GLWU S3 bucket). This is a genuine NOMADS-only system, unlike [GFS-Wave](../../global/usa/ww3-noaa.md) and [GEFS-Wave](../../global/usa/gefs-wave.md).
 
 ---

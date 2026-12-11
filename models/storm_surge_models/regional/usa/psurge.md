@@ -186,8 +186,9 @@ That gives **86 GRIB2 files per cycle**. The 60/70/80 exceedance levels exist on
 
 ```
 https://nomads.ncep.noaa.gov/pub/data/nccf/com/psurge/prod/psurge.YYYYMMDD/
-ftp://ftp.ncep.noaa.gov/data/nccf/com/psurge/prod/psurge.YYYYMMDD/
 ```
+No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
+
 
 P-Surge has its own directory, unlike [ETSS](etss.md) and [P-ETSS](petss.md) which share `petss/prod`.
 

@@ -84,7 +84,7 @@ HMON is the leanest of NOAA's three storm-following hurricane systems in terms o
 - **Data formats:** GRIB2 (three domains, each with `.idx`), ATCF track text (`trak.hmon.atcfunix`), AFOS bulletin, plain-text ASCII summaries, and diagnostic stats
 - **Official download location (NOMADS only — no AWS Open Data mirror):**
   - https://nomads.ncep.noaa.gov/pub/data/nccf/com/hmon/prod/
-  - FTP equivalent: ftp://ftp.ncep.noaa.gov/data/nccf/com/hmon/prod/
+  - No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
   - Layout: `hmon.YYYYMMDD/{00,06,12,18}/…`, with the storm ID as a filename prefix (no per-storm subdirectories). Real-time retention on NOMADS is short (roughly the two most recent days); there is no separate input-staging directory in `prod`.
 
 ---

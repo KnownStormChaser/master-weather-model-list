@@ -172,7 +172,7 @@ Global RTOFS data is publicly available through two channels, but **they do not 
 **1. NOMADS (NCEP operational distribution) — complete product set:**
 - Production: https://nomads.ncep.noaa.gov/pub/data/nccf/com/rtofs/prod/
 - Parallel feed: https://nomads.ncep.noaa.gov/pub/data/nccf/com/rtofs/para/
-- FTP equivalent: ftp://ftp.ncep.noaa.gov/data/nccf/com/rtofs/prod/
+- No FTP mirror: NCEP's FTPPRD service (`ftp.ncep.noaa.gov` / `ftpprd.ncep.noaa.gov`) was terminated on 23 February 2026 under SCN 25-82; NOMADS HTTPS is the only NCEP route.
 - Daily directories named `rtofs.YYYYMMDD/`; carries GRIB2, all NetCDF families, HYCOM binary archives, and compressed daily bundles.
 
 **2. AWS Open Data (NOAA Open Data Dissemination) — partial mirror:**
@@ -189,7 +189,7 @@ The AWS bucket is **not** a full mirror:
 - **On AWS:** `2ds` `diag` and `ice` NetCDF; `3dz` regional `6hrly_hvr` NetCDF (`US_east`, `US_west`, `alaska`); HYCOM binary archives (`*.archs.a.tgz`/`.b`, `*.archv.a.tgz`/`.b`) and restart files.
 - **NOMADS only (absent from AWS):** all **GRIB2** files; the `2ds` `prog` NetCDF; the global daily `3dz` `3z{s,t,u,v}io` NetCDF; the `sst`/`uv` daily bundles and hindcast `tar.gz`; the raw `forcing.*.a` and `cice.*.r` fields.
 
-**Practical consequence:** users who need GRIB2, surface temperature/salinity (`prog`), or the global 3D z-level fields must use NOMADS/FTPPRD — these cannot be obtained from AWS.
+**Practical consequence:** users who need GRIB2, surface temperature/salinity (`prog`), or the global 3D z-level fields must use NOMADS — these cannot be obtained from AWS.
 
 ### Data details
 - **Is the data free?** Yes
@@ -245,7 +245,7 @@ NOAA/NWS issued Public Notice **PNS 26-17** on March 12, 2026, proposing a major
 Both replacements align RTOFS with the broader NOAA **Unified Forecast System (UFS)** component stack, matching the ocean and ice model choices used in other NOAA coupled systems.
 
 ### Product changes
-- Continued GRIB2 and NetCDF distribution on NOMADS and FTPPRD
+- Continued GRIB2 and NetCDF distribution on NOMADS (FTPPRD, also named in the upgrade notice, was terminated on 23 February 2026 under SCN 25-82)
 - **Discontinued formats:** legacy HYCOM binary archives (`*.a`, `*.b`, `*.B`), compressed bundles (`*.tgz`, `*.tar.gz`, `*.gz`)
 - CICE6 will ingest GDAS/GFS forcing fields directly from NetCDF rather than from the binary format used by CICE4
 
