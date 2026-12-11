@@ -5,7 +5,7 @@ The Air Quality Model (AQM) is the primary atmospheric chemistry component of NO
 
 AQM is one of three component prediction systems making up NAQFC — alongside [RAP](../../../nwp_models/regional/usa/rap.md) (operational smoke forecasts) and [HYSPLIT-Dust](./hysplit-dust.md) (operational dust forecasts).
 
-The current operational version is **AQMv7**, which became operational on 14 May 2024. AQMv7 is a major architectural shift from earlier versions: it transitioned from an offline-coupled GFS-CMAQ chain to a fully online-coupled UFS-based atmosphere-chemistry system embedding CMAQ v5.2.1 within the UFS framework. The earlier offline-coupled architecture (NAM-CMAQ in v5, GFS-CMAQ in v6) is no longer in operational use.
+The current operational version is **AQMv7.0.8** (operational 1 October 2024), a wildfire-emissions and bias-correction update to AQMv7, which first became operational on 14 May 2024. No newer version has been announced for operations as of December 2026; AQMv8 is in development (see *Version history*). AQMv7 is a major architectural shift from earlier versions: it transitioned from an offline-coupled GFS-CMAQ chain to a fully online-coupled UFS-based atmosphere-chemistry system embedding CMAQ v5.2.1 within the UFS framework. The earlier offline-coupled architecture (NAM-CMAQ in v5, GFS-CMAQ in v6) is no longer in operational use.
 
 ---
 
@@ -64,7 +64,7 @@ The transition from offline GFS-CMAQ to online UFS-CMAQ in AQMv7 is the single b
 ## Chemistry and aerosols
 - **Chemistry model:** CMAQ (Community Multiscale Air Quality) v5.2.1 embedded within UFS
 - **Gas-phase mechanism:** CB05 (Carbon Bond 05)
-- **Aerosol scheme:** aero6 (sectional, 155 species including size distribution Aitken/accumulation/coarse modes)
+- **Aerosol scheme:** aero6 (modal — Aitken, accumulation and coarse modes)
 - **Heterogeneous chemistry:** Including N2O5 hydrolysis with temperature and humidity dependence
 - **Inorganic partitioning:** ISORROPIA
 
@@ -109,14 +109,14 @@ For wildfire smoke and dust, AQM does not produce these as primary forecasts —
 - **Is the data downloadable?** Yes
 - **License:** Public domain (U.S. government work; CC0-equivalent)
 - **Data format:** GRIB2
-- **NOMADS (real-time, rolling window):** https://nomads.ncep.noaa.gov/pub/data/nccf/com/aqm/prod/
+- **NOMADS (real-time, rolling window of about two days):** https://nomads.ncep.noaa.gov/pub/data/nccf/com/aqm/prod/ — the same cycles are also served under a version-tagged path, https://nomads.ncep.noaa.gov/pub/data/nccf/com/aqm/v7.0/ (verified December 2026). Use `prod/` for scripts, since the version path will change at the next major upgrade.
 - **AWS Open Data / NOAA Open Data Dissemination (NODD) — real-time + archive, via S3 bucket:**
   - Bucket: `noaa-nws-naqfc-pds` (shared with HYSPLIT and RAP-Smoke products under the NAQFC umbrella)
   - Region: `us-east-1`
   - Browse: https://noaa-nws-naqfc-pds.s3.amazonaws.com/index.html
   - CLI: `aws s3 ls --no-sign-request s3://noaa-nws-naqfc-pds/`
 - **File organization & domain grids:** Products are distributed on three domain grids — Grid 227 (CONUS), Grid 198 (Alaska), Grid 196 (Hawaii). The channels lay this out differently: NOMADS keeps all three domains in one cycle directory (`aqm.YYYYMMDD/CC/aqm.tCCz.<product>.<grid>.grib2`, date only in the directory name), while AWS splits them into `CS/`, `AK/`, `HI/` folders with the date in each filename (`AQMv7/CS/YYYYMMDD/CC/aqm.tCCz.<product>.YYYYMMDD.227.grib2`). Content is identical between the two.
-- **Historical archive:** Available from 1 January 2020 onward (spans AQMv5, AQMv6, and AQMv7 — users should be aware that model physics and resolution differ across this time span; see version history)
+- **Historical archive:** Available from 1 January 2020 onward, in per-version folders — `AQMv5/` (from 1 January 2020), `AQMv6/`, `AQMv7/` (from 14 May 2024; still updating twice daily as of December 2026). Users should be aware that model physics and resolution differ across this time span; see version history.
 - **Supplemental native model output (`AQMv7_suppl/`):** Beyond the operational AQI GRIB2 products above, NOAA distributes the raw native UFS-CMAQ output as NetCDF on the same bucket — hourly 3D dynamics (`dyn.fNNN.nc`) and physics/chemistry (`phy.fNNN.nc`) history files on the native 13 km North American domain (f000–f072), plus the model's emissions inputs (NEXUS, point-source `PT`, and regridded hourly emissions). Same 06/12 UTC cadence; this archive begins 31 March 2025 (shorter than the GRIB2 record). Path: `s3://noaa-nws-naqfc-pds/AQMv7_suppl/YYYYMMDD/CC/`
 - **New-data notifications:** AWS SNS topic `arn:aws:sns:us-east-1:709902155096:NewNWSAirQualityObject` (Lambda and SQS protocols)
 - **Operational forecast viewer:** https://airquality.weather.gov/
@@ -124,6 +124,9 @@ For wildfire smoke and dust, AQM does not produce these as primary forecasts —
 ---
 
 ## Version history
+
+### Upcoming — AQMv8 (planned, no date)
+- **UFS-AQM v8** is the next planned operational upgrade. A community release of UFS-AQM v8 in the UFS Short-Range Weather App contains most of the planned features. No Public Information Statement or SCN has been issued as of December 2026, so content and timing are TBD.
 
 ### AQMv7.0.8 — operational 1 October 2024
 - RAVE (wildfire emissions) input data updated from v1.3 to v2.0 (incorporating NOAA-21 satellite observations)
@@ -182,4 +185,7 @@ NAQFC's operational history dates to 2004, initially with a Northeast U.S. forec
 - NOAA OSTI Air Quality program page: https://vlab.noaa.gov/web/osti-modeling/air-quality
 - NWS Air Quality Forecast Guidance viewer: https://airquality.weather.gov/
 - NCEP AQM Products website: https://www.emc.ncep.noaa.gov/mmb/aq/
+- SCN 24-94 (AQMv7.0.8): https://weather.gov/media/notification/pdf_2023_24/scn24-94_aqm_v7.0.8.pdf
+- Campbell et al. (2025), Geosci. Model Dev.: https://doi.org/10.5194/gmd-18-1635-2025 — updates and evaluation of the online-coupled AQMv7 within UFS
+- UFS-AQM community version (AQMv8 features): https://epic.noaa.gov/ufs-aqm-capability-announcement/
 - Campbell et al. (2022), Geosci. Model Dev.: https://doi.org/10.5194/gmd-15-3281-2022 — development and evaluation of NAQFC using GFS v16 (the AQMv6 / NACC-CMAQ system)
