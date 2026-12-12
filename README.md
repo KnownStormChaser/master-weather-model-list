@@ -108,6 +108,7 @@ In addition to the directory structure, several index files make specific slices
 - [`COPERNICUS.md`](./COPERNICUS.md) — index of all products distributed through the Copernicus programme, spanning the Marine Service, Atmosphere Monitoring Service, Climate Change Service, and Emergency Management Service, organized by operator and coverage
 - [`UFS.md`](./UFS.md) — index of all NOAA models that are part of, being consolidated into, or being retired by the Unified Forecast System, with the full programme context and rollout sequencing
 - [`RUN_YOUR_OWN_MODEL.md`](./RUN_YOUR_OWN_MODEL.md) — companion list of actively maintained, freely downloadable weather, ocean, wave, climate and AI model code you can run yourself, from a single PC to a supercomputer, with licence, hardware and starting-data notes for each
+- [`models/long_range_models/README.md`](./models/long_range_models/README.md) — index of sub-seasonal, seasonal and interannual systems, including the sub-seasonal runs of medium-range ensembles (GEFS, GEPS) documented in other folders
 - [`observations/satellites/README.md`](./observations/satellites/README.md) — index of operational weather satellites with openly downloadable raw data, with quick-reference tables for access tiers
 - [`observations/radar/README.md`](./observations/radar/README.md) — index of operational weather-radar networks and composites with openly downloadable gridded data, with quick-reference tables for access tiers and endpoints
 

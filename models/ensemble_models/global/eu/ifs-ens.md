@@ -217,7 +217,7 @@ The `ecmwf-opendata` Python client supports individual member selection and hand
 - The current IFS cycle is **50r1** (operational since 12 May 2026).
 
 ### Sub-seasonal (extended-range) ensemble — separate system
-ECMWF also runs a separate **101-member sub-seasonal ensemble** at 36 km (TCo319) horizontal resolution out to 46 days, run daily at 00 UTC. This was restructured in IFS Cycle 48r1 (June 2023) from a 51-member system running twice weekly as an extension of the medium-range ensemble. It is now a fully independent forecast system rather than a continuation of the medium-range run, with its own re-forecast configuration. It is open-licensed (since July 2024 for data ≥0.4° resolution) but is **not** part of the medium-range ENS described above and does not appear in the `0p25/enfo` Open Data tree.
+ECMWF also runs a separate **101-member sub-seasonal ensemble** at 36 km (TCo319) horizontal resolution out to 46 days, run daily at 00 UTC. This was restructured in IFS Cycle 48r1 (June 2023) from a 51-member system running twice weekly as an extension of the medium-range ensemble. It is now a fully independent forecast system rather than a continuation of the medium-range run, with its own re-forecast configuration. It is open-licensed (since July 2024 for data ≥0.4° resolution) but is **not** part of the medium-range ENS described above and does not appear in the `0p25/enfo` Open Data tree. It has no entry of its own. Its only free route found is the [S2S](../../../long_range_models/global/multi-national/s2s.md) database: all 101 members to 46 days, regridded to 1.5° with a reduced parameter set and a 48-hour delay (CC BY 4.0). See also the [long-range models README](../../../long_range_models/README.md#the-ifs-sub-seasonal-ensemble).
 
 ---
 

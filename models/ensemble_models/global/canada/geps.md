@@ -373,6 +373,7 @@ The fifth forecast week added in v8.0.0 and the new Monday cycle together expand
 ---
 
 ## Notes
+- The Monday and Thursday 39-day runs are listed with the catalog's other sub-seasonal sources in the [long-range models README](../../../long_range_models/README.md#sub-seasonal-output-from-entries-in-other-folders). GEPS8 is also a core member of the weekly [SubC](../../../long_range_models/global/multi-national/subc.md) multi-model ensemble, and ECCC's contribution to the [S2S](../../../long_range_models/global/multi-national/s2s.md) database (Monday and Thursday runs to 39 days at 1.5°, with on-the-fly reforecasts).
 - GEPS is part of ECCC's Innovation Cycle 4 (IC-4) prediction suite. The June 11, 2024 implementation upgraded GEPS, GDPS, and RDPS together, with the 25 km GEPS LETKF ensemble providing the shared analysis backbone for all three deterministic-ensemble pairs.
 - The April 14, 2026 upgrade to v8.1.0 was an infrastructure port to ECCC's new supercomputing platform, with no documented scientific change. The same migration produced GEWPS 1.4.0 and RESPS 1.8.0 on the same date. **The technical specifications and fact sheet PDFs have not been reissued for 8.1.0** — the documents linked as "current" both describe 8.0.0 and are dated 11 June 2024.
 - Open data licensing is genuinely open — no registration required, direct file access via the Datamart. Same as GDPS, RDPS, HRDPS, GIOPS, and RIOPS.

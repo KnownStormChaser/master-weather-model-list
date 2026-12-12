@@ -205,6 +205,7 @@ All three serve **anonymous HTTP 206 byte-range requests** with `GRIB` magic at 
 - **Raw output only.** Anomalies and probabilities are user- or CPC-derived against the reforecast climatology; the CPC seasonal outlook maps are viewer-only and out of scope.
 - **No hourly product is distributed**, despite the AWS registry description's claim of "hourly data." The three distributed cadences are 6-hourly (fields and time series), monthly, and diurnally-stratified monthly.
 - **Two independent traps around output cadence and length.** The `.daily.` filename token on 6-hourly time-series files, and the `6hrly_grib_01` directory covering only ~6 months of a ~10-month run. Both are silent failure modes: code will read what it finds and produce a plausible-looking but truncated or mis-labelled result.
+- **Sub-seasonal copies elsewhere.** CFSv2 is NCEP's contribution to the [S2S](../multi-national/s2s.md) database (16 members a day to 44 days at 1.5°, with fixed 1999–2010 reforecasts) and a core member of [SubC](../multi-national/subc.md).
 - **Operational since March 2011**, succeeding CFSv1.
 
 ---
