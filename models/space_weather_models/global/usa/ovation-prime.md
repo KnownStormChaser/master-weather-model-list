@@ -108,7 +108,7 @@ OVATION (Oval Variation, Assessment, Tracking, Intensity, and Online Nowcasting)
 
 - **Rendered products are out of scope.** SWPC also publishes northern and southern hemisphere images (`latest.jpg`), 24-hour image loops listed in `products/animations/ovation_north_24h.json`, and the "viewline" maps for tonight and tomorrow night, which drive OVATION with the 3-day Kp forecast. All of these are images only.
 
-- **Relationship to other entries.** [WAM-IPE](./wam-ipe.md) uses northern and southern hemispheric power as inputs in its driver file. OVATION's hemispheric power table is a separate output stream, and the two are not formally linked as model and driver (TBD).
+- **Relationship to other entries.** [Geospace](./geospace.md) is SWPC's other short-lead forecast driven by L1 solar wind, with a similar lead time; the two are separate models. [WAM-IPE](./wam-ipe.md) uses northern and southern hemispheric power as inputs in its driver file. OVATION's hemispheric power table is a separate output stream, and the two are not formally linked as model and driver (TBD).
 
 - **AI relationship.** None identified.
 
