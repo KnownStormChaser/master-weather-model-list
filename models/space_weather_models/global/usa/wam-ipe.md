@@ -133,7 +133,7 @@ Four output streams per cycle, plus the driver file.
 
 - **Non-operational disclaimer on the cloud channel.** The AWS registry states the bucket's files are provided strictly on a non-operational basis, with no guarantee of timely delivery or availability, and that temporal gaps may exist. NOMADS carries the operational feed.
 
-- **Relationship to other systems.** WAM is a descendant of GFS and shares its spectral core; the GFS entry is the relevant cross-link for the dynamical core lineage. Within the space weather domain, WAM-IPE is currently the only system in this catalogue publishing gridded forecast output on open terms — the SWPC geoelectric and SECS products, GloTEC and D-RAP are all zero-lead specifications, and Ovation Prime's global grid is distributed as JSON rather than NetCDF.
+- **Relationship to other systems.** WAM is a descendant of GFS and shares its spectral core; the GFS entry is the relevant cross-link for the dynamical core lineage. Within the space weather domain, WAM-IPE is the only system in this catalogue publishing gridded forecast output in NetCDF with a lead time of more than about an hour. [OVATION Prime](./ovation-prime.md) publishes an open gridded aurora forecast as JSON, with a lead of about one hour. The SWPC geoelectric and SECS products, GloTEC and D-RAP are all zero-lead specifications. WAM-IPE's driver file carries northern and southern hemispheric power, the same quantity OVATION reports alongside its grid; whether the two are formally linked is not documented.
 
 - **AI relationship.** None identified.
 
