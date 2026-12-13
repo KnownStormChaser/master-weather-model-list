@@ -45,7 +45,7 @@ The current configuration dates from **6 October 2026**, when DWD increased the 
 - **Temporal output resolution:** varies by cycle, parameter and download tree — see below
 
 ### Output step structure
-The v1 feed is considerably denser than the legacy tree for the 00/12 UTC cycles. Verified from listings of the 2026-10-18 runs (member 01):
+The v1 feed is considerably denser than the former legacy tree was for the 00/12 UTC cycles. Verified from listings of the 2026-10-18 runs (member 01):
 
 | Cycle / field | v1 feed | Legacy tree |
 |---|---|---|
@@ -91,7 +91,7 @@ The same LETKF ensemble supplies the flow-dependent component of the background-
 
 ## What it provides
 
-**The Open Data parameter set is a small subset of the model's output** — 22 parameter directories, against 104 for deterministic [ICON Global](../../../nwp_models/global/germany/icon-global.md). Identical in the v1 and legacy trees and across all four published cycles (verified 2026-10-18):
+**The Open Data parameter set is a small subset of the model's output** — 22 parameter directories, against 104 for deterministic [ICON Global](../../../nwp_models/global/germany/icon-global.md). Identical in the v1 and former legacy trees and across all four published cycles (verified 2026-10-18; count re-checked 2026-12-13):
 
 | Level type | Parameters |
 |---|---|
@@ -101,7 +101,7 @@ The same LETKF ensemble supplies the flow-dependent component of the background-
 
 **There are no pressure-level fields, no 3D temperature, wind, or humidity, and no `PMSL`.** The public feed is oriented toward surface and near-surface probabilistic products.
 
-**`HHL` is reduced in the v1 feed:** only half-levels **99–121** (the lowest 23) are published, per member. The legacy tree carried all 121 half-levels in a single file, which is how the 75 km model top and the October grid change were confirmed; that full-column file ends with the legacy tree after 30 November 2026.
+**`HHL` is reduced in the v1 feed:** only half-levels **99–121** (the lowest 23) are published, per member. The former legacy tree carried all 121 half-levels in a single file, which is how the 75 km model top and the October grid change were confirmed; that full-column file ended with the legacy tree after 30 November 2026.
 
 Time-integration conventions, verified by decoding `stepType`/`stepRange`:
 
@@ -137,17 +137,18 @@ Member directories are zero-padded (`01`–`40`) and match `perturbationNumber`.
 
 - **Server manifest:** https://opendata.dwd.de/weather/nwp/content.log.bz2 — pipe-delimited `path|bytes|mtime` for the whole `/weather/nwp/` tree, v1 included.
 - **Retention:** each run has its own directory; ~24 h rolling window (four runs).
-- **Volume (v1):** **~103 GB and 66,520 files per 00/12 UTC run**; **~36 GB and 25,720 files per 06/18 UTC run** — about 280 GB/day (2026-10-18). The jump from the legacy tree's ~1,000 files per run is the per-member split; the jump in bytes is the denser 00/12 step schedule plus the finer grid.
+- **Volume (v1):** **~103 GB and 66,520 files per 00/12 UTC run**; **~36 GB and 25,720 files per 06/18 UTC run** — about 280 GB/day (2026-10-18). The jump from the former legacy tree's ~1,000 files per run is the per-member split; the jump in bytes is the denser 00/12 step schedule plus the finer grid.
+- **Bulk downloading:** DWD's example tool for fetching large numbers of v1 files, written with the per-member ensemble layout in mind (published 25 November 2026): https://gitlab.opencode.de/dwd/open-data/download-inventory-example
 - **Publication latency (v1):** first files ~2 h 38–43 min after cycle time; run completes ~3 h 15–21 min after. Measured 2026-10-18: 06 UTC 08:43:25 → 09:17:33; 12 UTC 14:40:59 → 15:21:34; 18 UTC 20:40:29 → 21:14:28 UTC.
 
 ### Member packaging and encoding (v1)
-- **Packaging:** **one GRIB message per file, one member per file.** The legacy tree concatenated all 40 members into one file per parameter-step; the v1 feed splits them under `e/{member}/`.
+- **Packaging:** **one GRIB message per file, one member per file.** The former legacy tree concatenated all 40 members into one file per parameter-step; the v1 feed splits them under `e/{member}/`.
 - **Member indexing:** `perturbationNumber` runs **1 to 40**. There is no member 0 and no separate control forecast.
 - **GRIB2 encoding:** `productDefinitionTemplateNumber = 1` for instantaneous fields and `11` for time-processed fields; `typeOfEnsembleForecast = 192` (DWD local code); `numberOfForecastsInEnsemble = 40`; `typeOfProcessedData = cp`; `generatingProcessIdentifier = 1` (the same as deterministic ICON — use `typeOfProcessedData` to tell them apart); `centre = edzw`; `tablesVersion = 19`, `localTablesVersion = 1`; `missingValue = 9999`, no bitmap.
 - **Packing:** `grid_ccsds` (CCSDS/AEC lossless), `bitsPerValue = 16`. A GRIB library without libaec/CCSDS support cannot decode these files.
 
-### Legacy tree — discontinued after 30 November 2026
-The old layout at https://opendata.dwd.de/weather/nwp/icon-eps/grib/ stops after **30 November 2026** (DWD Open Data newsletter, 2 September 2026). It moved to the new grid #39 on 6 October along with the v1 feed, so until the shutdown the two trees carry the same data on the same grid, with these differences:
+### Former legacy tree (ended 30 November 2026)
+The old layout at `https://opendata.dwd.de/weather/nwp/icon-eps/grib/` was discontinued after **30 November 2026** (DWD Open Data newsletters of 2 September, 3 November and 25 November 2026) and returned HTTP 404 when checked on 2026-12-13. It had moved to grid #39 on 6 October along with the v1 feed. Kept here for anyone working with archived files:
 
 - Layout: `/<cycle>/<parameter>/icon-eps_global_icosahedral_<leveltype>_<YYYYMMDDHH>_<step>[_<level>]_<param>.grib2.bz2`
 - All 40 members in one bzip2-wrapped file per parameter-step (the wrapper compresses little since the June 2026 CCSDS switch)
@@ -156,9 +157,9 @@ The old layout at https://opendata.dwd.de/weather/nwp/icon-eps/grib/ stops after
 - ~65 GB / 1,087 files per 00/12 run and ~28 GB / 521 files per 06/18 run on the new grid (up from ~37 GB and ~16–18 GB on the old 26 km grid)
 
 ### Grid files and regridding
-- **Grid definition files:** https://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M). Look up grid number **39** for the current mesh (36 for data before 6 October 2026).
+- **Grid definition files:** http://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M): `icon_grid_0039_R02B07_G.nc` for the current mesh (confirmed in the grid list, 2026-12-13), `icon_grid_0036_R03B06_G.nc` for data before 6 October 2026. Use the plain `http://` address, which is the one DWD gives; the `https://` form reset the connection when tested on 2026-12-13.
 - **Regridding guide:** https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid (cdo-based; generates the weights file as a by-product).
-- **`/weather/lib/cdo/` is deleted after 30 November 2026.** It never held a grid #39 file, and its prebuilt global weights (`ICON_GLOBAL2WORLD_*_EASY`) were built for the deterministic R3B07 mesh, not the ensemble.
+- **`/weather/lib/cdo/` was deleted after 30 November 2026** (gone when checked 2026-12-13). It never held a grid #39 file, and its prebuilt global weights (`ICON_GLOBAL2WORLD_*_EASY`) were built for the deterministic R3B07 mesh, not the ensemble.
 
 ---
 
@@ -189,15 +190,18 @@ ICON-EPS is part of the ICON framework, jointly developed with the Max Planck In
 
 Since January 2024, ICON-EPS changes have generally been announced through the main ICON change notices rather than a separate ICON-EPS series — the notices state that changes apply to all global ICON configurations including the EU nests and the ensemble systems. The ensemble-relevant items are listed here; see the [ICON Global entry](../../../nwp_models/global/germany/icon-global.md#recent-version-history) for the full sequence.
 
-> Model-change notices are covered through 6 October 2026. The September and November entries come from DWD's Open Data newsletters and live data.
+> Model-change notices are covered through 11 November 2026 (DWD's ICON and ICON-EPS change-notice lists, checked 2026-12-13). The 11 November Meteosat-12 AMV notice concerns the global data assimilation and does not name the ensemble; see [ICON Global](../../../nwp_models/global/germany/icon-global.md#recent-version-history).
 
-### 30 November 2026 (scheduled) — legacy tree and `lib/cdo` withdrawn
-Per DWD's 2 September 2026 newsletter: delivery under `/weather/nwp/icon-eps/` stops after 30 November; `/weather/lib/cdo/` is deleted on the same date.
+### After 30 November 2026 — legacy tree and `lib/cdo` withdrawn
+As announced in DWD's 2 September 2026 newsletter and repeated on 3 and 25 November: delivery under `/weather/nwp/icon-eps/` ended after 30 November, and `/weather/lib/cdo/` was deleted. Both were gone when checked on 2026-12-13.
 
 ### 6 October 2026 — resolution increase and nest enlargement (effective 06 UTC run)
 Per DWD's change notice of 6 October 2026: ICON-EPS refined from 26 km to 20 km globally and from 13 km to 10 km in the European nest; vertical resolution unchanged; deterministic ICON and ICON-EU resolution unchanged. The ICON-EU nest domain was enlarged at the same time, mostly to the south, with a few grid rows added in the west and north so Iceland and Norway are fully covered. DWD reports **CRPS reductions of typically 1–3% at the surface and in the lower troposphere and about 1% from the mid-troposphere upward**, against both SYNOP and radiosonde observations, attributed mainly to better-resolved orography. The domain enlargement itself had no measurable effect on forecast quality. ICON-ART mineral-dust forecasts received the same resolution increase.
 
 Global ensemble mesh changed from R3B06 (grid #36, 737,280 cells, ~26 km) to an R2B07 mesh (grid #39, 1,310,720 cells, ~20 km); European nest from grid #37 (164,984 cells, ~13 km) to grid #63 (342,428 cells, ~10 km) with a larger domain. Announced in DWD's 28 July 2026 Open Data newsletter, which gave 26 → 20 km and 1.78× the grid points for the global ensemble and 13 → 10 km and 2.08× for the nest, warned that `CLAT`/`CLON`/`ELAT`/`ELON` change with the grid, and offered test data for the 2026-07-15 00 UTC run under `/test/weather/nwp/icon-eps/`. Applies to both download trees. Vertical structure unchanged (120 levels, 75 km top). The deterministic ICON Global grid (#26) was not changed.
+
+### 2 September 2026 — 2D prognostic aerosol, Metop-SG MWS radiances (effective 12 UTC run)
+DWD's change notice of this date applies to all global ICON configurations, explicitly including the ensemble systems and EU nests: a simplified 2D prognostic aerosol scheme replaces the Tegen climatology for sea salt, sulfate, black carbon and organic aerosol (mineral dust unchanged), and MWS temperature-sounding radiances from Metop-SG-A1 enter the assimilation. DWD notes a slight improvement in ensemble-mean global radiation over Central Europe. Details in [ICON Global](../../../nwp_models/global/germany/icon-global.md#recent-version-history).
 
 ### 2 September 2026 — v1 URL scheme
 ICON-EPS published additionally under `/weather/nwp/v1/m/icon-eps/`: one member per file, plain CCSDS GRIB2, ISO 8601 run/step tokens. Undocumented differences from the legacy tree: hourly-to-75 h / 3-hourly-to-180 h output in the 00/12 UTC runs, hourly `VMAX_10M` in all cycles, and `HHL` reduced to half-levels 99–121.
@@ -244,11 +248,12 @@ Developed as part of DWD's transition from the legacy GME global model and COSMO
 - DWD ICON-EPS resolution upgrade notice (6 October 2026, `pdf_icon_eps_06_10_2026.pdf`): on the ICON-EPS change-notices page above
 - DWD ICON-EPS resolution upgrade notice (November 2022): https://www.dwd.de/DE/fachnutzer/forschung_lehre/numerische_wettervorhersage/nwv_aenderungen/_functions/DownloadBox_modellaenderungen/icon_eps/pdf_2022/pdf_icon_eps_23_11_2022.pdf
 - DWD Open Data newsletter, 2 September 2026 (v1 URL scheme, legacy shutdown, lib/cdo): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html
+- DWD Open Data newsletter, 25 November 2026 (bulk-download script for the ensembles; legacy-tree and lib/cdo reminders): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_november2026_4.html
 - DWD Open Data newsletter, 28 July 2026 (6 October resolution and domain change): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_juli2026_2.html
 - DWD Open Data v1 tree: https://opendata.dwd.de/weather/nwp/v1/m/icon-eps/
 - DWD Open Data root and terms: https://opendata.dwd.de/README.txt
 - DWD legal notice / licensing (CC BY 4.0, HVD): https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html
-- ICON grid definition files (MPI-M): https://icon-downloads.mpimet.mpg.de/dwd_grids.xml
+- ICON grid definition files (MPI-M): http://icon-downloads.mpimet.mpg.de/dwd_grids.xml
 - DWD regridding guide for native ICON grids: https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid
 
 ### Key references
@@ -258,4 +263,4 @@ Developed as part of DWD's transition from the legacy GME global model and COSMO
 
 ---
 
-*Live verification performed 2026-10-18 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-eps/` (parameter and step census of the 12 and 18 UTC runs, member 01; 06 UTC spot checks), the legacy `https://opendata.dwd.de/weather/nwp/icon-eps/grib/` tree, and the `/weather/nwp/content.log.bz2` manifest. GRIB2 headers decoded with ecCodes 2.50.0.*
+*Live verification performed 2026-10-18 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-eps/` (parameter and step census of the 12 and 18 UTC runs, member 01; 06 UTC spot checks), the legacy `https://opendata.dwd.de/weather/nwp/icon-eps/grib/` tree, and the `/weather/nwp/content.log.bz2` manifest. GRIB2 headers decoded with ecCodes 2.50.0. Re-checked 2026-12-13: legacy tree and `/weather/lib/cdo/` gone (HTTP 404), 22 parameter directories, grid #39 identity unchanged on the 2026-12-12 12 UTC run, grid file name confirmed in MPI-M's `dwd_grids.xml`.*

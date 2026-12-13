@@ -37,7 +37,7 @@ ICON-D2-EPS replaced the earlier COSMO-D2-EPS on 10 February 2021, when DWD migr
   - **15-minutely, 0–48 h (193 steps):** `TOT_PREC`, `VMAX_10M`, `LPI`, `SDI_2`, `DBZ_850`, `DBZ_CMAX`
   - **Hourly, 0–48 h (49 steps):** everything else
 
-> **Correction — temporal resolution.** Earlier versions gave the output as uniformly hourly. The six fields above have always had 15-minute output, but the legacy tree packed four quarter-hour steps into each hourly file — verified on a legacy `tot_prec` file, which holds 80 messages: 20 members × steps 12:00, 12:15, 12:30 and 12:45. The v1 feed publishes each quarter-hour step as its own file.
+> **Correction — temporal resolution.** Earlier versions gave the output as uniformly hourly. The six fields above have always had 15-minute output, but the former legacy tree packed four quarter-hour steps into each hourly file — verified on a legacy `tot_prec` file, which holds 80 messages: 20 members × steps 12:00, 12:15, 12:30 and 12:45. The v1 feed publishes each quarter-hour step as its own file.
 
 Apart from those six fields, the structure is still unusually regular: every cycle has the same parameter set and the same steps, with no reduced off-cycles.
 
@@ -75,7 +75,7 @@ Because ICON-D2 is convection-allowing, it resolves deep convective features tha
 
 ## What it provides
 
-**92 parameter directories** in the v1 tree — the legacy tree's 93 minus `VIS`, which DWD did not carry over (see below). By far the richest of DWD's 3-hourly ensembles (against 22 for [ICON-EPS](../../global/germany/icon-eps.md) and 28 for [ICON-EU-EPS](./icon-eu-eps.md)). Verified live 2026-10-18:
+**92 parameter directories** in the v1 tree — the former legacy tree's 93 minus `VIS`, which DWD did not carry over (see below). By far the richest of DWD's 3-hourly ensembles (against 22 for [ICON-EPS](../../global/germany/icon-eps.md) and 29 for [ICON-EU-EPS](./icon-eu-eps.md)). Verified live 2026-10-18; count re-checked 2026-12-13 (unchanged):
 
 | Level type (v1 `lvt1`) | Levels | Parameters |
 |---|---|---|
@@ -89,11 +89,11 @@ Because ICON-D2 is convection-allowing, it resolves deep convective features tha
 
 > **Correction.** Earlier versions listed the model-level set as "`t`, `u`, `v`, `w`, `qv`, `relhum`, `tke`-family". There is no `W`, `RELHUM` or `TKE` on model levels in either download tree; `RELHUM` exists only on pressure levels.
 
-**`HHL` is reduced in the v1 feed:** only half-levels **56–66** are published, per member. The legacy tree carried all 66 half-levels, which is where the 22 km model top above comes from; those files end with the legacy tree after 30 November 2026.
+**`HHL` is reduced in the v1 feed:** only half-levels **56–66** are published, per member. The former legacy tree carried all 66 half-levels, which is where the 22 km model top above comes from; those full-column files ended with the legacy tree after 30 November 2026.
 
 Convection-allowing and severe-weather diagnostics are the distinguishing content: **`LPI` / `LPI_MAX`** (Lightning Potential Index), **`UH_MAX`** (updraught helicity), **`VORW_CTMAX`**, **`W_CTMAX`**, **`DBZ_850` / `DBZ_CMAX` / `DBZ_CTMAX`** (simulated radar reflectivity), **`ECHOTOP`**, **`CEILING`**, **`SDI_2`** (supercell detection index), **`TCOND_MAX` / `TCOND10_MX`**, **`CAPE_ML` / `CIN_ML`**, **`HBAS_SC` / `HTOP_SC`**, and **`GRAU_GSP`** (graupel).
 
-**`VIS` (near-surface visibility) is not in the v1 tree** and disappears entirely after 30 November 2026. DWD's aviation weather service judged the ICON visibility field unsuitable for forecasting visibility under visual flight rules, and does not use it in its own aviation products. `CEILING` remains.
+**`VIS` (near-surface visibility) is no longer published.** DWD did not carry it into the v1 tree, so it ended with the legacy tree after 30 November 2026. DWD's aviation weather service judged the ICON visibility field unsuitable for forecasting visibility under visual flight rules, and does not use it in its own aviation products. `CEILING` remains.
 
 Time-integration conventions, verified by decoding `stepType`/`stepRange`:
 
@@ -133,11 +133,11 @@ Member directories are zero-padded (`01`–`20`) and match `perturbationNumber`.
 
 - **Server manifest:** https://opendata.dwd.de/weather/nwp/content.log.bz2 — covers the v1 tree.
 - **Retention:** each run has its own directory; ~24 h rolling window across the eight cycles.
-- **Volume (v1):** **~118 GB and 193,120 files per run**, essentially constant across all eight cycles — about **945 GB/day**. The legacy tree carried the same content in ~100 GB and 8,752 files per run; the per-member and per-quarter-hour split multiplies the file count by 22.
-- **Publication latency (v1):** first files ~44 min after cycle time; run completes ~1 h 40–41 min after. Measured 2026-10-18, e.g. 00 UTC 00:43:56 → 01:40:53, 12 UTC 12:43:55 → 13:40:57 UTC. That is **about 28 minutes earlier** than the legacy tree, which still starts at ~1 h 31 min and finishes at ~2 h 09 min.
+- **Volume (v1):** **~118 GB and 193,120 files per run**, essentially constant across all eight cycles — about **945 GB/day**. The former legacy tree carried the same content in ~100 GB and 8,752 files per run; the per-member and per-quarter-hour split multiplies the file count by 22. DWD's bulk-download example (published 25 November 2026) is aimed at exactly this situation: https://gitlab.opencode.de/dwd/open-data/download-inventory-example
+- **Publication latency (v1):** first files ~44 min after cycle time; run completes ~1 h 40–41 min after. Measured 2026-10-18, e.g. 00 UTC 00:43:56 → 01:40:53, 12 UTC 12:43:55 → 13:40:57 UTC. That was **about 28 minutes earlier** than the legacy tree, which started at ~1 h 31 min and finished at ~2 h 09 min.
 
 ### Member packaging and encoding (v1)
-- **Packaging:** **one GRIB message per file, one member per file**, under `e/{member}/`. The legacy tree concatenated all 20 members (and, for the 15-minute fields, four quarter-hour steps) into one file.
+- **Packaging:** **one GRIB message per file, one member per file**, under `e/{member}/`. The former legacy tree concatenated all 20 members (and, for the 15-minute fields, four quarter-hour steps) into one file.
 - **Member indexing:** `perturbationNumber` runs **1 to 20**. There is no member 0 and no separate control forecast.
 - **GRIB2 encoding:** `productDefinitionTemplateNumber = 1` for instantaneous fields and `11` for time-processed fields; `typeOfEnsembleForecast = 192` (DWD local code); `numberOfForecastsInEnsemble = 20`; `typeOfProcessedData = cp`; `generatingProcessIdentifier = 11` (the same as deterministic ICON-D2); `centre = edzw`; `tablesVersion = 19`, `localTablesVersion = 1`; `missingValue = 9999`.
 - **Packing:** `grid_ccsds` (CCSDS/AEC lossless), `bitsPerValue = 16`. A GRIB library built without libaec/CCSDS support cannot decode these files.
@@ -148,8 +148,8 @@ ICON-D2-EPS messages are **bitmapped**: `bitmapPresent = 1`, **16,968 of 542,040
 - **Readers that ignore `bitmapPresent` will read 9999 as a physical value.** A 9999 K 2 m temperature or 9999 mm of precipitation around the domain rim is the signature.
 - **Coordinate arrays and value arrays are different lengths in effect.** Zipping `CLAT`/`CLON` against values without applying the bitmap silently misaligns 3% of the domain.
 
-### Legacy tree — discontinued after 30 November 2026
-The old layout at https://opendata.dwd.de/weather/nwp/icon-d2-eps/grib/ stops after **30 November 2026** (DWD Open Data newsletter, 2 September 2026). Until then:
+### Former legacy tree (ended 30 November 2026)
+The old layout at `https://opendata.dwd.de/weather/nwp/icon-d2-eps/grib/` was discontinued after **30 November 2026** (DWD Open Data newsletters of 2 September, 3 November and 25 November 2026) and returned HTTP 404 when checked on 2026-12-13. Kept here for anyone working with archived files:
 
 - Layout: `/<cycle>/<parameter>/icon-d2-eps_germany_icosahedral_<leveltype>_<YYYYMMDDHH>_<step>_<level|2d>_<param>.grib2.bz2` (single-level files carry the literal token `2d` in the level position)
 - All 20 members in one bzip2-wrapped file per parameter, level and step; 15-minute fields bundled in hourly files
@@ -157,16 +157,16 @@ The old layout at https://opendata.dwd.de/weather/nwp/icon-d2-eps/grib/ stops af
 - ~100 GB / 8,752 files per run
 
 ### No regular lat–lon output
-Neither download tree has ever carried a lat–lon rendering of ICON-D2-EPS; DWD's product description says it is provided on the native triangular grid. After 30 November 2026 the deterministic [ICON-D2](../../../nwp_models/regional/germany/icon-d2.md) loses its lat–lon product too, so the whole D2 family will be native-grid only.
+Neither download tree ever carried a lat–lon rendering of ICON-D2-EPS; DWD's product description says it is provided on the native triangular grid. Since the deterministic [ICON-D2](../../../nwp_models/regional/germany/icon-d2.md) lost its lat–lon product after 30 November 2026, the whole D2 family is native-grid only.
 
-- **Grid definition file:** `icon_grid_0047_R19B07_L.nc`, from https://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M)
+- **Grid definition file:** `icon_grid_0047_R19B07_L.nc`, from http://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M). Use the plain `http://` address, which is the one DWD gives; the `https://` form reset the connection when tested on 2026-12-13.
 - **Regridding guide:** https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid (cdo-based; generates the weights file as a by-product)
-- **`/weather/lib/cdo/` is deleted after 30 November 2026**, including `icon_grid_0047_R19B07_L.nc.bz2` and the prebuilt `ICON_D2_002_EASY.tar.bz2` 0.02° weights.
+- **`/weather/lib/cdo/` was deleted after 30 November 2026** (gone when checked 2026-12-13), including `icon_grid_0047_R19B07_L.nc.bz2` and the prebuilt `ICON_D2_002_EASY.tar.bz2` 0.02° weights.
 
 ---
 
 ## Relationship to other models
-- **[ICON-D2](../../../nwp_models/regional/germany/icon-d2.md):** deterministic counterpart, sharing model core, domain, resolution, vertical structure, and cycle schedule. Its 0.02° lat–lon product ends after 30 November 2026.
+- **[ICON-D2](../../../nwp_models/regional/germany/icon-d2.md):** deterministic counterpart, sharing model core, domain, resolution, vertical structure, and cycle schedule. Its 0.02° lat–lon product ended after 30 November 2026.
 - **[ICON-EPS](../../global/germany/icon-eps.md) / [ICON-EU-EPS](./icon-eu-eps.md):** the global and European ensembles supplying lateral boundary conditions. ICON-D2-EPS has 20 members against their 40 — member *n* of ICON-D2-EPS is not the downscaled member *n* of the global ensemble, because KENDA supplies independent initial conditions.
 - **[ICON-D2-RUC-EPS](./icon-d2-ruc-eps.md):** the hourly-updating sibling, running to +27 h with 5-minute precipitation output and two-moment microphysics. The two run in parallel and serve complementary forecast windows.
 - **[ICON-CH1-EPS / ICON-CH2-EPS](../../../nwp_models/regional/switzerland/icon-ch-eps.md)** (MeteoSwiss): the closest international peers, also ICON-based limited-area ensembles with KENDA-family assimilation, at 1 km / 11 members and 2.1 km / 21 members respectively. MeteoSwiss distributes via a STAC API rather than a directory tree and does publish a control member.
@@ -177,7 +177,7 @@ Neither download tree has ever carried a lat–lon rendering of ICON-D2-EPS; DWD
 - ICON-D2-EPS is the ensemble counterpart of the deterministic ICON-D2 — see that entry for the shared model core and operational details.
 - **All eight cycles are published.** This is the only 3-hourly DWD ICON ensemble whose full cycle schedule reaches Open Data; the global and European ensembles publish four of eight.
 - **No control member.** `perturbationNumber` starts at 1 and every member is perturbed. Products expecting a control/perturbed split (common when ingesting ECMWF ENS or GEFS) need adapting.
-- **File count is now the binding constraint.** ~193,000 files per run and ~1.5 million per day in the v1 feed, against ~70,000 per day in the legacy tree.
+- **File count is now the binding constraint.** ~193,000 files per run and ~1.5 million per day in the v1 feed, against ~70,000 per day in the former legacy tree.
 - The system was renamed from COSMO-D2-EPS to ICON-D2-EPS on 10 February 2021 as part of DWD's migration from the COSMO model family to the ICON family. Older references and some DWD documentation pages still use the COSMO-D2-EPS name.
 - At 2.2 km with 20 members and radar-volume assimilation, ICON-D2-EPS is among the higher-resolution operational convection-allowing ensembles in production internationally. Comparable systems include MeteoSwiss ICON-CH1-EPS (1 km, 11 members) and Météo-France AROME-EPS.
 - **DWD's English ensemble-prediction page is stale.** Its ICON-D2-EPS section still describes COSMO-D2-EPS throughout. Prefer the ICON Database Reference and the change notices.
@@ -188,10 +188,10 @@ Neither download tree has ever carried a lat–lon rendering of ICON-D2-EPS; DWD
 
 ICON-D2-EPS is upgraded partly through its own ICON-D2 change-notice series (which explicitly covers "ICON-D2 (-EPS)") and partly through the all-configuration ICON notices. Both are reflected below; see the [ICON Global entry](../../../nwp_models/global/germany/icon-global.md#recent-version-history) for the full ICON sequence.
 
-> Model-change notices are covered through 18 February 2026. Later entries are Open Data distribution changes; DWD's ICON-D2 change notices since February have not yet been reviewed for this entry.
+> Model-change notices are covered through 11 November 2026 (DWD's ICON and ICON-D2 change-notice lists, checked 2026-12-13). The notices since February that name ICON-D2-EPS are the 16 June CCSDS switch; the 17 June lead-time extension applies only to the RUC ensemble, and the 22 July DACE update names ICON-D2 and ICON-RUC.
 
-### 30 November 2026 (scheduled) — legacy tree, `VIS` and `lib/cdo` withdrawn
-Per DWD's 2 September 2026 newsletter: delivery under `/weather/nwp/icon-d2-eps/` stops after 30 November; `VIS` is withdrawn from all ICON Open Data; `/weather/lib/cdo/` is deleted.
+### After 30 November 2026 — legacy tree, `VIS` and `lib/cdo` withdrawn
+As announced in DWD's 2 September 2026 newsletter and repeated on 3 and 25 November: delivery under `/weather/nwp/icon-d2-eps/` ended after 30 November, `VIS` was withdrawn from all ICON Open Data, and `/weather/lib/cdo/` was deleted. All were gone when checked on 2026-12-13.
 
 ### 2 September 2026 — v1 URL scheme
 Published additionally under `/weather/nwp/v1/m/icon-d2-eps/` (directory created 24 August 2026): one member and one quarter-hour step per file, plain CCSDS GRIB2, ISO 8601 run/step tokens. `VIS` not carried over; `HHL` reduced to half-levels 56–66. Runs complete about half an hour earlier than in the legacy tree.
@@ -232,10 +232,11 @@ The lineage runs COSMO-DE-EPS (pre-operational December 2010, 2.8 km, boundaries
 - DWD ICON change notices (all-configuration changes): https://www.dwd.de/DE/fachnutzer/forschung_lehre/numerische_wettervorhersage/nwv_aenderungen/_functions/DownloadBox_modellaenderungen/nwv_aenderungen_icon_gesamt.html
 - DWD ICON Database Reference Manual: https://www.dwd.de/DWD/forschung/nwv/fepub/icon_database_main.pdf
 - DWD Open Data newsletter, 2 September 2026 (v1 URL scheme, legacy shutdown, VIS, lib/cdo): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html
+- DWD Open Data newsletter, 25 November 2026 (bulk-download script for the ensembles; legacy-tree, VIS and lib/cdo reminders): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_november2026_4.html
 - DWD Open Data v1 tree: https://opendata.dwd.de/weather/nwp/v1/m/icon-d2-eps/
 - DWD Open Data root and terms: https://opendata.dwd.de/README.txt
 - DWD legal notice / licensing (CC BY 4.0, HVD): https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html
-- ICON grid definition files (MPI-M): https://icon-downloads.mpimet.mpg.de/dwd_grids.xml
+- ICON grid definition files (MPI-M): http://icon-downloads.mpimet.mpg.de/dwd_grids.xml
 - DWD regridding guide for native ICON grids: https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid
 
 ### Key references
@@ -246,4 +247,4 @@ The lineage runs COSMO-DE-EPS (pre-operational December 2010, 2.8 km, boundaries
 
 ---
 
-*Live verification performed 2026-10-18 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-d2-eps/` (parameter and step census of the 18 UTC run, member 01; all eight cycles in the manifest), the legacy `https://opendata.dwd.de/weather/nwp/icon-d2-eps/grib/` tree, and the `/weather/nwp/content.log.bz2` manifest. GRIB2 headers decoded with ecCodes 2.50.0.*
+*Live verification performed 2026-10-18 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-d2-eps/` (parameter and step census of the 18 UTC run, member 01; all eight cycles in the manifest), the legacy `https://opendata.dwd.de/weather/nwp/icon-d2-eps/grib/` tree, and the `/weather/nwp/content.log.bz2` manifest. GRIB2 headers decoded with ecCodes 2.50.0. Re-checked 2026-12-13: legacy tree and `/weather/lib/cdo/` gone (HTTP 404), 92 parameter directories, grid #47 identity unchanged.*

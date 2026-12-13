@@ -17,7 +17,7 @@ At 2.2 km horizontal resolution it resolves deep convection explicitly, making i
 - **Coverage:** Central Europe — Germany, Switzerland, Austria, the Benelux countries, and parts of neighbouring countries
 - **Native mesh extent:** 4.16°W – 20.54°E, 43.04°N – 58.17°N
 - **Topography range:** −51.93 m to 4,080.44 m (`HHL` half-level 66, excluding masked cells)
-- **Legacy lat–lon product extent (until 30 November 2026):** 3.94°W – 20.34°E, 43.18°N – 58.08°N
+- **Former lat–lon product extent (discontinued after 30 November 2026):** 3.94°W – 20.34°E, 43.18°N – 58.08°N
 
 ---
 
@@ -28,7 +28,7 @@ At 2.2 km horizontal resolution it resolves deep convection explicitly, making i
 - **Convection-allowing:** Yes (2.2 km; deep convection resolved explicitly)
 - **Horizontal resolution:** 2.2 km — R19B07 limited-area triangular grid, **542,040 cells**
   - Verified from live GRIB2 headers (v1 feed, 2026-10-18 18 UTC run): `gridType = unstructured_grid`, `numberOfDataPoints = 542040`, `numberOfGridUsed = 47`, `uuidOfHGrid = c6b12daa91ad64045b26c1b6452a2a20`. Matching grid file: `icon_grid_0047_R19B07_L.nc`. Identical grid identity to [ICON-D2-EPS](../../../ensemble_models/regional/germany/icon-d2-eps.md), [ICON-D2-RUC](./icon-d2-ruc.md), and [ICON-D2-RUC-EPS](../../../ensemble_models/regional/germany/icon-d2-ruc-eps.md).
-- **Public output grid:** **native triangular grid.** The additional regular 0.02° lat–lon product **ends after 30 November 2026** — see *Data availability*.
+- **Public output grid:** **native triangular grid only.** The additional regular 0.02° lat–lon product **ended after 30 November 2026** with the legacy tree — see *Data availability*.
 - **Vertical levels:** **65 full levels** (66 `HHL` half-levels), all published
 - **Model top:** **22,000 m** exactly — `HHL` half-level 1, spatially constant (`bitsPerValue = 0`)
 - **Forecast length:** **48 hours, all eight cycles**
@@ -38,7 +38,7 @@ At 2.2 km horizontal resolution it resolves deep convection explicitly, making i
   - **Hourly, 0–48 h (49 steps)** for everything else
 - **Cloud microphysics:** Single-moment bulk scheme. The rapid-update sibling [ICON-D2-RUC](./icon-d2-ruc.md) uses the two-moment Seifert–Beheng scheme. The published field set shows the difference directly: ICON-D2 distributes `QC`, `QI`, `QR`, `QS`, `QG` and a `Q_SEDIM` diagnostic, but **no `QH` (hail)** and no `TQH` — those exist only in the two-moment configurations.
 
-> **Correction — temporal resolution.** Earlier versions gave ICON-D2's output as hourly only. According to DWD's 2 September 2026 newsletter, the legacy tree packed quarter-hour steps into hourly files (DWD's "1h windows", with `TOT_PREC` as the named example); legacy `tot_prec` file sizes are consistent with four steps per file. The v1 feed publishes each quarter-hour step as its own file, which is what makes the 15-minute cadence visible in a directory listing.
+> **Correction — temporal resolution.** Earlier versions gave ICON-D2's output as hourly only. According to DWD's 2 September 2026 newsletter, the former legacy tree packed quarter-hour steps into hourly files (DWD's "1h windows", with `TOT_PREC` as the named example); legacy `tot_prec` file sizes are consistent with four steps per file. The v1 feed publishes each quarter-hour step as its own file, which is what makes the 15-minute cadence visible in a directory listing.
 
 > **Resolution wording.** 2.2 km is DWD's official figure for grid 47 (R19B07, 542,040 cells). A ~2.1 km average-spacing figure appears in development-era COSMO General Meeting material; it describes the same grid, not a different configuration.
 
@@ -61,7 +61,7 @@ The rapid-update [ICON-D2-RUC](./icon-d2-ruc.md) tightens this to an hourly cycl
 
 ## What it provides
 
-**131 parameter directories** in the v1 tree. Against the legacy tree: `VIS` is gone and `FRZ_RAIN` is new; the count happens to be unchanged. Verified live 2026-10-18.
+**131 parameter directories** in the v1 tree. Against the former legacy tree: `VIS` is gone and `FRZ_RAIN` is new; the count happens to be unchanged. Verified live 2026-10-18; re-checked 2026-12-13 (still 131, unchanged).
 
 | Level type (v1 `lvt1`) | Levels | Parameters |
 |---|---|---|
@@ -77,9 +77,9 @@ The rapid-update [ICON-D2-RUC](./icon-d2-ruc.md) tightens this to an hourly cycl
 Content includes temperature, wind, precipitation by type, humidity, pressure, cloud and hydrometeor fields; convection-allowing severe-weather diagnostics (`LPI`/`LPI_MAX`, `UH_MAX`/`UH_MAX_LOW`/`UH_MAX_MED`, `SDI_2`, `DBZ_850`/`DBZ_CMAX`/`DBZ_CTMAX`, `ECHOTOP`, `TCOND_MAX`/`TCOND10_MX`, `W_CTMAX`, `VORW_CTMAX`, `CAPE_ML`/`CIN_ML`); aviation-relevant fields (`CEILING`, `HZEROCL`, `SNOWLMT`); lake (FLake) variables; and **synthetic Meteosat brightness temperatures** (`SYNMSG_BT_CL_IR10.8`, `SYNMSG_BT_CL_WV6.2`).
 
 ### Field changes in 2026
-- **`MH` — mixed layer depth (`mld`, metres)** — is now published on the native mesh (`/v1/m/icon-d2/p/MH/`, 49 steps). Until the v1 delivery it existed only in the lat–lon rendering; that version ends with the legacy tree.
-- **`VIS` (near-surface visibility)** is not carried into the v1 tree and disappears entirely after 30 November 2026. DWD's aviation weather service judged the ICON visibility field unsuitable for forecasting visibility under visual flight rules, and does not use it in any of its own aviation products. `CEILING` remains.
-- **`FRZ_RAIN` — accumulated freezing rain water equivalent** (`fzrawe`, `paramId = 231001`, kg m⁻², accumulated from run start, 49 steps). New in the v1 tree; its directory was created on 9 September 2026. It is not mentioned in DWD's 2 September newsletter and has no counterpart in the legacy tree.
+- **`MH` — mixed layer depth (`mld`, metres)** — is now published on the native mesh (`/v1/m/icon-d2/p/MH/`, 49 steps). Until the v1 delivery it existed only in the lat–lon rendering; that version ended with the legacy tree.
+- **`VIS` (near-surface visibility)** was not carried into the v1 tree, so it ended with the legacy tree after 30 November 2026. DWD's aviation weather service judged the ICON visibility field unsuitable for forecasting visibility under visual flight rules, and does not use it in any of its own aviation products. `CEILING` remains.
+- **`FRZ_RAIN` — accumulated freezing rain water equivalent** (`fzrawe`, `paramId = 231001`, kg m⁻², accumulated from run start, 49 steps). New in the v1 tree; its directory was created on 9 September 2026. It is not mentioned in DWD's 2 September newsletter and had no counterpart in the legacy tree.
 
 Time-integration conventions, verified by decoding `stepType`/`stepRange` (v1, 2026-10-18 18 UTC run):
 
@@ -117,47 +117,51 @@ Pressure levels are given in Pa, soil depths in metres, `ECHOTOP` by dBZ thresho
 
 - **Server manifest:** https://opendata.dwd.de/weather/nwp/content.log.bz2 (covers the v1 tree)
 - **Retention:** each run has its own directory; ~24 h rolling window across the eight cycles.
-- **Volume (v1):** **~27.3 GB and 58,641 files per run**, near-constant across cycles — roughly **218 GB/day**. More files than the legacy icosahedral set (54,272) because the 15-minute steps are no longer bundled; about half the legacy tree's combined daily volume, since the lat–lon copy is gone.
+- **Volume (v1):** **~27.3 GB and 58,641 files per run**, near-constant across cycles — roughly **218 GB/day**. More files than the former legacy icosahedral set (54,272) because the 15-minute steps are no longer bundled; about half the legacy tree's combined daily volume, since there is no lat–lon copy.
+- **Bulk downloading:** DWD's example tool for fetching large numbers of v1 files (published 25 November 2026): https://gitlab.opencode.de/dwd/open-data/download-inventory-example
 - **Publication latency (v1):** first files ~43 min 50 s after cycle time; run completes ~1 h 15–17 min after. Measured 2026-10-18 00 UTC: 00:43:51 → 01:16:05 UTC.
 
-### Legacy tree — discontinued after 30 November 2026
-The old layout at https://opendata.dwd.de/weather/nwp/icon-d2/grib/ (and `icon-d2-eps/`) stops after **30 November 2026** (DWD Open Data newsletter, 2 September 2026). With it goes the only regular lat–lon rendering in the D2 family.
+### Former legacy tree (ended 30 November 2026)
+The old layout at `https://opendata.dwd.de/weather/nwp/icon-d2/grib/` (and `icon-d2-eps/`) was discontinued after **30 November 2026** (DWD Open Data newsletters of 2 September, 3 November and 25 November 2026) and returned HTTP 404 when checked on 2026-12-13. It carried the only regular lat–lon rendering in the D2 family, and DWD has no replacement. Kept here for anyone working with archived files:
 
 - Layout: `/<cycle>/<parameter>/icon-d2_germany_<grid>_<leveltype>_<YYYYMMDDHH>_<step>_<level|2d>_<param>.grib2.bz2`, with `<grid>` either `icosahedral` or `regular-lat-lon`
-- **Lat–lon grid:** plain regular 0.02° (`gridType = regular_ll`, 1215 × 746 = 906,390 points, not rotated), still `grid_simple`-packed, 16.7% of points masked
+- **Lat–lon grid:** plain regular 0.02° (`gridType = regular_ll`, 1215 × 746 = 906,390 points, not rotated), `grid_simple`-packed, 16.7% of points masked
 - 15-minute fields bundled four steps per hourly file
 - `VIS` present; no `FRZ_RAIN`; `MH` on the lat–lon grid only
 - ~22.9 GB / 54,272 files icosahedral plus ~31.7 GB / 54,317 files lat–lon per run; the lat–lon half finished ~2 h 00 min after cycle time
 
 ### Grid files and regridding
-- **Grid definition file:** `icon_grid_0047_R19B07_L.nc`, from https://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M).
-- **Regridding guide:** https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid (cdo-based; produces the weights file as a by-product).
-- **`/weather/lib/cdo/` is deleted after 30 November 2026**, including `icon_grid_0047_R19B07_L.nc.bz2` and the prebuilt `ICON_D2_002_EASY.tar.bz2` weights for a 0.02° target grid. Users of the lat–lon product who want to keep that grid will need to generate their own weights.
+- **Grid definition file:** `icon_grid_0047_R19B07_L.nc`, from http://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M). Use the plain `http://` address, which is the one DWD gives; the `https://` form reset the connection when tested on 2026-12-13.
+- **Regridding guide:** https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid (cdo-based, nearest-neighbour; produces the weights file as a by-product). DWD's 3 and 25 November 2026 newsletters state that this script **reproduces the former 0.02° ICON-D2 lat–lon data** — unlike ICON-EU, where the old product used other interpolation methods for some fields.
+- **`/weather/lib/cdo/` was deleted after 30 November 2026** (gone when checked 2026-12-13), including `icon_grid_0047_R19B07_L.nc.bz2` and the prebuilt `ICON_D2_002_EASY.tar.bz2` weights for a 0.02° target grid. Users who want to keep that grid now generate their own weights (see the guide above).
 
 ---
 
 ## Notes
 - ICON-D2 is the convection-permitting limited-area member of DWD's ICON suite, driven by [ICON-EU](./icon-eu.md) boundaries. Its rapid-update sibling is [ICON-D2-RUC](./icon-d2-ruc.md) — same core, same domain, same grid, same 65 levels and 22 km model top, but **hourly cycling, a +27 h range, 5-minute precipitation output, and two-moment microphysics**.
 - Ensemble counterparts: [ICON-D2-EPS](../../../ensemble_models/regional/germany/icon-d2-eps.md) (3-hourly, +48 h, 20 members) and [ICON-D2-RUC-EPS](../../../ensemble_models/regional/germany/icon-d2-ruc-eps.md) (hourly, +27 h, 20 members).
-- **After 30 November 2026 the whole D2 family is native-grid only**, and all four systems share the same v1 path scheme. Workflows built on the ICON-D2 lat–lon rendering need regridding from that date.
+- **Since the legacy trees ended after 30 November 2026, the whole D2 family is native-grid only**, and all four systems share the same v1 path scheme. Workflows built on the ICON-D2 lat–lon rendering need regridding. Open-Meteo, for one, says its `dwd_icon_d2` API model switched to the native grid on 30 November 2026.
 - **The 48-hour range applies to all eight cycles.** The predecessor COSMO-D2 ran 27 h with 45 h at 03 UTC only; that asymmetry no longer exists.
 - The ICON model code has been open source under a permissive licence since January 2024 (repository: https://gitlab.dkrz.de/icon/icon-model).
-- **ICON-D05** — a ~500 m configuration operational since 27 February 2025 per DWD's ICON Database Reference, initialized from an interpolated ICON-D2 analysis rather than its own data assimilation, with 3-hourly cycling and a 48 h range. It does not appear anywhere under `/weather/nwp/` (re-checked 2026-10-18, including `v1/m/`). Not catalogued; worth re-checking for an Open Data release.
+- **ICON-D05** — a ~500 m configuration operational since 27 February 2025 per DWD's ICON Database Reference, initialized from an interpolated ICON-D2 analysis rather than its own data assimilation, with 3-hourly cycling and a 48 h range. It does not appear anywhere under `/weather/nwp/` (re-checked 2026-12-13, including `v1/m/`). Not catalogued; worth re-checking for an Open Data release.
 
 ---
 
 ## Recent version history
 
-> Model-change notices are covered through 18 February 2026. Entries dated after that are Open Data distribution changes; DWD's ICON-D2 change notices since then have not yet been reviewed for this entry.
+> Model-change notices are covered through 11 November 2026 (DWD's ICON and ICON-D2 change-notice lists, checked 2026-12-13). The global-only notices since July (2 September aerosol/MWS, 11 November Meteosat-12 AMVs) do not name ICON-D2 and are not listed here.
 
-### 30 November 2026 (scheduled) — lat–lon product, legacy tree, `VIS` and `lib/cdo` withdrawn
-Per DWD's 2 September 2026 newsletter: delivery under `/weather/nwp/icon-d2/` and `/weather/nwp/icon-d2-eps/` stops after 30 November, ending the regular lat–lon product. `VIS` is withdrawn from all ICON Open Data deliveries. `/weather/lib/cdo/` is deleted.
+### After 30 November 2026 — lat–lon product, legacy tree, `VIS` and `lib/cdo` withdrawn
+As announced in DWD's 2 September 2026 newsletter and repeated on 3 and 25 November: delivery under `/weather/nwp/icon-d2/` and `/weather/nwp/icon-d2-eps/` ended after 30 November, ending the regular lat–lon product. `VIS` was withdrawn from all ICON Open Data deliveries, and `/weather/lib/cdo/` was deleted. All were gone when checked on 2026-12-13.
 
 ### 9 September 2026 — `FRZ_RAIN` appears in the v1 tree
 Accumulated freezing rain water equivalent added as a new ICON-D2 parameter (directory date). Not covered by the 2 September newsletter.
 
 ### 2 September 2026 — v1 URL scheme
 ICON-D2 and ICON-D2-EPS published under `/weather/nwp/v1/m/`: native grid only, plain CCSDS-packed GRIB2, quarter-hour steps and ensemble members split into separate files, ISO 8601 run/step tokens. `MH` available on the native grid for the first time.
+
+### 22 July 2026 — DACE 2.28 (effective 09 UTC assimilation / 12 UTC forecast)
+DWD's data-assimilation code was updated to version 2.28 for ICON, ICON-D2 and ICON-RUC. For the regional systems the notice lists only small technical fixes and preparations for future observations; the radiosonde-profile bugfix and the switch to Meteosat-12 FCI radiances in the same notice apply to the global system.
 
 ### 16 June 2026 — CCSDS compression (effective 09 UTC run)
 All ICON, ICON-EPS, ICON-D2, and ICON-D2-EPS GRIB2 output switched to lossless CCSDS packing. In the legacy tree this applied to the icosahedral files only; the lat–lon rendering stayed `grid_simple`.
@@ -166,6 +170,9 @@ All ICON, ICON-EPS, ICON-D2, and ICON-D2-EPS GRIB2 output switched to lossless C
 - **Revised ceiling diagnostic:** now uses a cloud-overlap assumption consistent with the layer-wise cloud cover fractions (`CLCL`, `CLCM`, …), diagnosing ceiling as the lowest layer where upward-integrated cloud fraction exceeds 50%. Fill value for grid points with too little cloud changed to **16 km above ground**, matching observation reports, rather than the height above sea level of the uppermost model level.
 - **Revised visibility diagnostic:** the humidity contribution (relevant absent fog and precipitation) was reworked.
 - **ICON-D2-specific:** additional output field for SSO-corrected 10 m winds; adaptive surface friction restricted to grid points with small SSO standard deviation.
+
+### 20 January 2026 — weather-interpretation (`WW`) neighbourhood bugfix (effective 09 UTC run)
+Introduced `WW` for ICON-D05 and fixed a bug in the nearest-neighbour search used to smooth `LPI_MAX` and cloud cover inside the `WW` calculation. DWD expects no change in `WW` quality for ICON-D2 and ICON-D2-RUC, because the bug only affected deeper search iterations than these grids need.
 
 ### 23 July 2025 — model version `icon-2025.04-dwd-1.0` (effective 06 UTC, all ICON configurations)
 Dissipative heating parameterization based on grid-scale kinetic energy loss (reduces the boundary-layer winter cold bias); ocean warm-layer parameterization introducing a diurnal SST cycle; bug fix for rime deposition on snow-free ground; retuning of interception storage and ozone–tropopause coupling.
@@ -217,10 +224,12 @@ ICON-D2 replaced COSMO-D2 as part of DWD's migration from the COSMO model family
 - DWD ICON change notices (all-configuration changes): https://www.dwd.de/DE/fachnutzer/forschung_lehre/numerische_wettervorhersage/nwv_aenderungen/_functions/DownloadBox_modellaenderungen/nwv_aenderungen_icon_gesamt.html
 - DWD ICON Database Reference Manual: https://www.dwd.de/DWD/forschung/nwv/fepub/icon_database_main.pdf
 - DWD Open Data newsletter, 2 September 2026 (v1 URL scheme, lat–lon shutdown, MH, VIS, lib/cdo): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html
+- DWD Open Data newsletter, 25 November 2026 (bulk-download script; legacy-tree, VIS and lib/cdo reminders; regridding notes): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_november2026_4.html
+- DWD bulk-download example: https://gitlab.opencode.de/dwd/open-data/download-inventory-example
 - DWD Open Data root and terms: https://opendata.dwd.de/README.txt
 - DWD legal notice / licensing (CC BY 4.0, HVD): https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html
 - DWD Open Data v1 tree: https://opendata.dwd.de/weather/nwp/v1/m/icon-d2/
-- ICON grid definition files (MPI-M): https://icon-downloads.mpimet.mpg.de/dwd_grids.xml
+- ICON grid definition files (MPI-M): http://icon-downloads.mpimet.mpg.de/dwd_grids.xml
 - DWD regridding guide for native ICON grids: https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid
 - ICON open source repository: https://gitlab.dkrz.de/icon/icon-model
 
@@ -231,4 +240,4 @@ ICON-D2 replaced COSMO-D2 as part of DWD's migration from the COSMO model family
 
 ---
 
-*Live verification performed 2026-10-18 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-d2/` (full parameter and step census of the 18 UTC run; all eight cycles in the manifest), the legacy `https://opendata.dwd.de/weather/nwp/icon-d2/grib/` tree, and the `/weather/nwp/content.log.bz2` manifest. GRIB2 headers decoded with ecCodes 2.50.0.*
+*Live verification performed 2026-10-18 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-d2/` (full parameter and step census of the 18 UTC run; all eight cycles in the manifest), the legacy `https://opendata.dwd.de/weather/nwp/icon-d2/grib/` tree, and the `/weather/nwp/content.log.bz2` manifest. GRIB2 headers decoded with ecCodes 2.50.0. Re-checked 2026-12-13: legacy tree and `/weather/lib/cdo/` gone (HTTP 404), parameter list unchanged (131), grid #47 identity unchanged on the 2026-12-12 12 UTC run.*

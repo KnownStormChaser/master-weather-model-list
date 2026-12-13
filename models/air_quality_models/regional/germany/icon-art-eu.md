@@ -68,7 +68,7 @@ The forecasts have been on the DWD Open Data Server since **April 2025**, under 
 ---
 
 ## What it provides
-**132 parameter folders** (131 after `VIS` is removed after 30 November 2026): a meteorological set plus **28 ART mineral-dust parameters**.
+**131 parameter folders** (re-checked 2026-12-13; 132 until `VIS` was removed after 30 November 2026): a meteorological set plus **28 ART mineral-dust parameters**.
 
 ### ART dust parameters
 - **`TAOD_DUST`** — total-atmosphere optical depth due to mineral dust (dimensionless); the "dust optical depth" downstream sites typically use. GRIB `productDefinitionTemplateNumber = 48`.
@@ -102,7 +102,7 @@ Screen-level and 10 m fields, MSLP and surface pressure, cloud cover by layer an
 | 89 | Hourly to +72 h, then 3-hourly to +120 h | `TAOD_DUST` |
 | 77 | Hourly to +72 h, then 12-hourly to +120 h | `DUSTA/B/C`, `DUSTA0/B0/C0` |
 | 75 | Hourly to +51 h, then 3-hourly to +120 h | 19 fields: `T_2M`, `T_2M_L`, `TD_2M`, `TD_2M_L`, `U_10M`, `V_10M`, `PMSL`, `TOT_PREC`, `RAIN_CON`, `RAIN_GSP`, `SNOW_CON`, `SNOW_GSP`, `CLCL`, `CLCT`, `ASOB_S`, `ASWDIR_S`, `ASWDIFD_S`, `LPI_CON_MAX`, `W_SNOW` |
-| 64 | Hourly to +51 h, +54 h, then 6-hourly to +120 h | 60 fields, incl. `VMAX_10M`, `VIS`, `CEILING`, `CAPE_ML`, `CAPE_MU`, `CLCH`, `CLCM`, `PS`, `RELHUM_2M`, `TMAX_2M`, `TMIN_2M`, column water, model-level `T/U/V/P/Q*`, `W`, soil, lake, snow and ice fields |
+| 64 | Hourly to +51 h, +54 h, then 6-hourly to +120 h | 59 fields (60 before `VIS` was removed), incl. `VMAX_10M`, `CEILING`, `CAPE_ML`, `CAPE_MU`, `CLCH`, `CLCM`, `PS`, `RELHUM_2M`, `TMAX_2M`, `TMIN_2M`, column water, model-level `T/U/V/P/Q*`, `W`, soil, lake, snow and ice fields |
 | 41 | 3-hourly, 0–120 h | All 15 accumulated budget terms, `DUST_TOTAL_MC`, `DUST_TOTAL_MC_VI`, `DUST_MAX_TOTAL_MC_LAYER`, `USTAR`, `USTAR_THRES` |
 | 15 | 6-hourly to +48 h, then 12-hourly to +120 h | `AER_DUST`, `CEIL_BSC_DUST`, `SAT_BSC_DUST`, `DEN` |
 | 1 | Step 0 only | `CLAT`, `CLON`, `ELAT`, `ELON`, `HHL`, `HSURF`, `FR_LAND`, `FR_LAKE`, `DEPTH_LK`, `SOILTYP`, `SSO_STDH`, `Z0`, `LAI`, `PLCOV`, `ROOTDP`, `EVAP_PL`, `ALB_SEAICE`, `HSNOW_MAX`, `SNOAG`, `SMI` |
@@ -128,14 +128,14 @@ Note that `VMAX_10M` here is not hourly beyond +51 h, unlike the global ICON-ART
 
 ### Grid files and regridding
 - **Lightest route:** the `CLAT`/`CLON` and `ELAT`/`ELON` folders give cell-centre and vertex coordinates as GRIB fields at step 0. They changed with the grid on 6 October 2026.
-- **Grid definition files:** https://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M) — grid number **61** for current data, **51** for data before 6 October 2026.
+- **Grid definition files:** http://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M) — `icon_grid_0061_R02B08_N02.nc` (grid #61) for current data, `icon_grid_0051_R03B07_N02.nc` (grid #51) for data before 6 October 2026. Use the plain `http://` address, which is the one DWD gives; the `https://` form reset the connection when tested on 2026-12-13.
 - **Regridding guide:** https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid (cdo-based).
-- `/weather/lib/cdo/` never held a file for either ART regional grid, and it is deleted after 30 November 2026.
+- `/weather/lib/cdo/` never held a file for either ART regional grid, and it was deleted after 30 November 2026.
 
 ---
 
 ## Notes
-- **`VIS` is removed from this feed after 30 November 2026.** DWD's 2 September 2026 newsletter names `https://opendata.dwd.de/weather/nwp/v1/m/icon-art-eu/p/VIS/` explicitly, following the assessment of DWD's aviation weather service. Visibility is withdrawn from all ICON open data on that date. Until then `VIS` is published on the 64-step schedule.
+- **`VIS` was removed from this feed after 30 November 2026.** DWD's 2 September 2026 newsletter named `https://opendata.dwd.de/weather/nwp/v1/m/icon-art-eu/p/VIS/` explicitly, following the assessment of DWD's aviation weather service, and the directory was gone when checked on 2026-12-13. Until then `VIS` was published on the 64-step schedule.
 - **The 6 October 2026 grid change splits any archive.** Grid #51 (13 km, 571,088 cells) before, grid #61 (10 km, 1,013,404 cells) after. Check `numberOfGridUsed` before stacking data across that date.
 - **Pollen product (separate entry):** DWD runs ICON-ART in limited-area mode for a European pollen forecast — hazel, alder, birch, grasses, ragweed — operational since September 2021 and co-developed with GeoSphere Austria, MeteoSwiss and KIT. The Germany subset is openly distributed as daily-mean NetCDF at `https://opendata.dwd.de/climate_environment/health/forecasts/pollen/`. It is catalogued as [ICON-ART Pollen](./icon-art-pollen.md).
 - **Not "dust only" in file terms:** the feed carries a full near-surface meteorological set in addition to dust.
@@ -154,7 +154,10 @@ Note that `VMAX_10M` here is not hourly beyond +51 h, unlike the global ICON-ART
 ## Recent version history
 
 ### After 30 November 2026 — `VIS` removed, `/weather/lib/cdo/` deleted
-Announced in DWD's Open Data newsletter of 2 September 2026. ICON-ART-EU is already on the v1 URL scheme, so the shutdown of the legacy ICON trees on that date does not otherwise affect it.
+Announced in DWD's Open Data newsletter of 2 September 2026 and repeated on 3 and 25 November; both had happened when checked on 2026-12-13 (131 parameter folders). ICON-ART-EU was already on the v1 URL scheme, so the shutdown of the legacy ICON trees did not otherwise affect it.
+
+### 2 September 2026 — 2D prognostic aerosol in the host model (effective 12 UTC run)
+DWD's ICON change notice of this date applies to all global ICON configurations and names the ICON-ART mineral-dust forecasts explicitly. The ART dust scheme itself is unchanged; what changes is the treatment of the *other* aerosol types, which ICON-ART had taken from the Tegen et al. (1997) climatology like plain ICON. Sea salt, sulfate, black carbon and organic aerosol now come from a simplified 2D prognostic scheme (meteorology-dependent sea salt, EDGAR anthropogenic and GFAS-climatology wildfire emissions, horizontal transport of the column load). MWS radiances from Metop-SG-A1 were added to the assimilation on the same date. Details in [ICON Global](../../../nwp_models/global/germany/icon-global.md#recent-version-history).
 
 ### 6 October 2026 — resolution increase (effective 06 UTC run)
 Per DWD's change notice of 6 October 2026 and the 28 July 2026 newsletter: the ICON-ART-EU-NA² nest refined from 13 km to 10 km (grid #51 → grid #61, 1.78× the grid points), with the global ICON-ART domain going from 26 km to 20 km. Vertical resolution unchanged. The domain is unchanged; the ICON-EU enlargement made on the same day did not apply to ICON-ART. `CLAT`/`CLON`/`ELAT`/`ELON` changed with the grid. Test data for the 2026-07-15 00 UTC run were offered beforehand under `https://opendata.dwd.de/test/weather/nwp/v1/m/icon-art-eu/`.
@@ -176,7 +179,7 @@ DWD published the ICON-ART system (global ICON-ART and regional ICON-ART-EU, plu
 - DWD ICON-ART / COSMO-ART overview: https://www.dwd.de/EN/research/weatherforecasting/num_modelling/03_environmental_forecasts/icon_art_cosmo_art_en.html
 - ICON model / ART parameter documentation: https://docs.icon-model.org/atmosphere/art/art.html
 - KIT ICON-ART: https://www.icon-art.kit.edu/
-- DWD ICON grids at MPI-M: https://icon-downloads.mpimet.mpg.de/dwd_grids.xml
+- DWD ICON grids at MPI-M: http://icon-downloads.mpimet.mpg.de/dwd_grids.xml
 - Regridding guide: https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid
 - DWD legal notice / licensing (CC BY 4.0, HVD): https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html
 

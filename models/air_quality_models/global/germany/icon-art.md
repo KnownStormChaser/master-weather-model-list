@@ -127,9 +127,9 @@ ART-specific processes — dust emission, sedimentation, wet and dry deposition 
 
 ### Grid files and regridding
 - **Lightest route:** the `CLAT`/`CLON` (cell centres) and `ELAT`/`ELON` (cell vertices) folders on this feed give coordinates as GRIB fields at step 0. They changed with the grid on 6 October 2026, so re-download them for grid #39.
-- **Grid definition files:** https://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M) — grid number **39** for current data, **36** for data before 6 October 2026.
+- **Grid definition files:** http://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M) — `icon_grid_0039_R02B07_G.nc` (grid #39) for current data, grid #36 for data before 6 October 2026. Use the plain `http://` address, which is the one DWD gives; the `https://` form reset the connection when tested on 2026-12-13.
 - **Regridding guide:** https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid (cdo-based).
-- **`/weather/lib/cdo/` is deleted after 30 November 2026** (DWD Open Data newsletter, 2 September 2026). It never held a grid #39 file.
+- **`/weather/lib/cdo/` was deleted after 30 November 2026** (announced in DWD's 2 September 2026 newsletter; gone when checked 2026-12-13). It never held a grid #39 file.
 
 ---
 
@@ -167,7 +167,10 @@ The ART module is developed primarily by KIT, with contributions from DWD, Meteo
 ## Recent version history
 
 ### After 30 November 2026 — `/weather/lib/cdo/` removed
-Announced in DWD's Open Data newsletter of 2 September 2026. The ICON-ART feed itself is not otherwise affected: it has been on the v1 scheme since launch, and the shutdown of the legacy `/weather/nwp/icon*/grib/` trees on the same date does not apply to it. Visibility (`VIS`), which is withdrawn from all ICON open data at that date, was never published in this global feed.
+Announced in DWD's Open Data newsletter of 2 September 2026 and deleted on schedule (gone when checked 2026-12-13). The ICON-ART feed itself was not otherwise affected: it has been on the v1 scheme since launch, so the shutdown of the legacy `/weather/nwp/icon*/grib/` trees did not apply to it. Visibility (`VIS`), withdrawn from all ICON open data at the same time, was never published in this global feed. Parameter list unchanged at 139 (re-checked 2026-12-13).
+
+### 2 September 2026 — 2D prognostic aerosol in the host model (effective 12 UTC run)
+DWD's ICON change notice of this date applies to all global ICON configurations and names the ICON-ART mineral-dust forecasts explicitly. The ART dust scheme itself is unchanged; what changes is the treatment of the *other* aerosol types, which ICON-ART had taken from the Tegen et al. (1997) climatology like plain ICON. Sea salt, sulfate, black carbon and organic aerosol now come from a simplified 2D prognostic scheme (meteorology-dependent sea salt, EDGAR anthropogenic and GFAS-climatology wildfire emissions, horizontal transport of the column load). MWS radiances from Metop-SG-A1 were added to the assimilation on the same date. Details in [ICON Global](../../../nwp_models/global/germany/icon-global.md#recent-version-history).
 
 ### 6 October 2026 — resolution increase (effective 06 UTC run)
 Per DWD's change notice of 6 October 2026 and the 28 July 2026 Open Data newsletter: the ICON-ART global domain refined from 26 km to 20 km (grid #36 → grid #39, 1.78× the grid points), and the ICON-ART-EU-NA² nest from 13 km to 10 km (grid #51 → grid #61). Vertical resolution unchanged. The same change was applied to ICON-EPS; the deterministic ICON and ICON-EU resolutions were not changed. `CLAT`/`CLON`/`ELAT`/`ELON` changed with the grid. Test data for the 2026-07-15 00 UTC run were offered beforehand under `https://opendata.dwd.de/test/weather/nwp/v1/m/icon-art/`. DWD's verification figures in the notice are for ICON-EPS (CRPS reductions of typically 1–3% at the surface and in the lower troposphere); no separate dust-forecast scores were given.
@@ -192,7 +195,7 @@ Mineral dust forecasting with ICON-ART became technically operational, after sev
 - DWD Open Data newsletter, October resolution change (28 July 2026): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_juli2026_2.html
 - DWD Open Data newsletter, new URL scheme / VIS / lib/cdo (2 September 2026): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html
 - DWD ICON-EPS / ICON-ART resolution upgrade notice (6 October 2026, `pdf_icon_eps_06_10_2026.pdf`): on DWD's ICON-EPS model-change notices page
-- DWD ICON grids at MPI-M: https://icon-downloads.mpimet.mpg.de/dwd_grids.xml
+- DWD ICON grids at MPI-M: http://icon-downloads.mpimet.mpg.de/dwd_grids.xml
 - Regridding guide: https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid
 - DWD legal notice / licensing (CC BY 4.0, HVD): https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html
 
@@ -203,4 +206,4 @@ Mineral dust forecasting with ICON-ART became technically operational, after sev
 
 ---
 
-*Live verification performed 2026-10-18/19 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-art/` (2026-10-18 06/12/18 UTC and 2026-10-19 00 UTC runs): all 139 parameter folders enumerated, step schedules and level sets taken from the server manifest (`content.log.bz2`), GRIB2 headers decoded with ecCodes.*
+*Live verification performed 2026-10-18/19 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-art/` (2026-10-18 06/12/18 UTC and 2026-10-19 00 UTC runs): all 139 parameter folders enumerated, step schedules and level sets taken from the server manifest (`content.log.bz2`), GRIB2 headers decoded with ecCodes. Re-checked 2026-12-13: 139 parameter folders, grid #39 identity unchanged, `/weather/lib/cdo/` gone.*

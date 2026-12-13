@@ -32,14 +32,12 @@ ICON-D2-RUC-EPS is the operational descendant of work carried out within DWD's S
   - Verified from live GRIB2 headers (re-checked on the 2026-10-18 20 UTC run): `gridType = unstructured_grid`, `numberOfDataPoints = 542040`, `numberOfGridUsed = 47`, `uuidOfHGrid = c6b12daa91ad64045b26c1b6452a2a20`. Matching grid file: `icon_grid_0047_R19B07_L.nc` (see *No regular lat–lon output*).
 - **Vertical levels:** 65 full levels in the model; **only the lowest 10 (56–65) are published**, plus 11 `HHL` half-levels (56–66)
 - **Cloud microphysics:** Two-moment bulk scheme (Seifert and Beheng), inherited from the deterministic ICON-D2-RUC — the distinguishing physics choice against ICON-D2-EPS
-- **Forecast length:** **27 hours**, every run
+- **Forecast length:** **27 hours**, every run, since the 07 UTC run of 17 June 2026; **14 hours** before that (DWD change notice of 17 June 2026)
 - **Update frequency / cycles:** **Hourly, 24× daily.** All 24 cycles are published.
 - **Temporal output resolution:** three cadences — see below
 - **Operational lineage:** developed within the SINFONY project as SINFONY-RUC-EPS; deployed alongside ICON-D2-RUC's operational implementation in mid-2024
 
-> **Correction to earlier versions of this entry.** This entry previously gave the forecast length as **+14 hours**, "matching the deterministic ICON-D2-RUC". Live enumeration shows **27 hours** for every run — verified across ten consecutive cycles on 2026-08-05/06, each reaching `PT027H00M`. The deterministic ICON-D2-RUC also runs to 27 h, so the cross-reference was wrong in both halves.
->
-> The 14-hour figure is not arbitrary, though: **+14 h is exactly where the high-cadence nowcasting window ends** for the sub-hourly upper-air fields (see below). It appears to be the SINFONY nowcasting horizon mistaken for the forecast length. The deterministic [ICON-D2-RUC entry](../../../nwp_models/regional/germany/icon-d2-ruc.md) carried the same claim and has been corrected.
+> **Correction to the August 2026 correction.** An August 2026 update of this entry changed the forecast length from +14 h to +27 h and called the old figure a mistake (the end of the sub-hourly upper-air window, mistaken for the forecast length). That explanation was wrong. **ICON-D2-RUC-EPS really did run to +14 h until 17 June 2026**, as did the deterministic [ICON-D2-RUC](../../../nwp_models/regional/germany/icon-d2-ruc.md). DWD's change notice of that date extended both by 13 hours from the 07 UTC run onward. The +27 h verified on 2026-08-05/06 is the post-June range.
 
 ### Output cadence
 Three distinct schedules, reflecting the nowcasting orientation. Verified from the 2026-08-06 00 UTC run; re-checked across every parameter of the 2026-10-18 20 UTC run (member 01: 4 fields at 325 steps, 45 at 109, 19 at 28, 13 time-invariant), unchanged.
@@ -47,10 +45,10 @@ Three distinct schedules, reflecting the nowcasting orientation. Verified from t
 | Cadence | Steps per member | Fields |
 |---|---|---|
 | **5-minutely**, 0–27 h | 325 | `TOT_PREC`, `TOT_PR`, `PREC_GSP`, `PR_GSP` — instantaneous and accumulated precipitation |
-| **15-minutely**, 0–27 h | 109 | The convective/severe-weather set: `DBZ_850`/`DBZ_CMAX`/`DBZ_CTMAX`, `DBZLMX_LOW`, `ECHOTOP`, `ECHOTOPinM`, `LPI`/`LPI_MAX`, `CAPE_ML`/`CIN_ML`, `UH_MAX`/`UH_MAX_LOW`/`UH_MAX_MED`, `SDI_2`, `MCONV`, `TCOND_MAX`/`TCOND10_MX`, `W_CTMAX`, `VORW_CTMAX`, hail fields (`HAIL_GSP`, `KE_HAIL_S`, `KEF_HAIL_MAX_S`, `DEMAX_HAIL_S`, `DEMAX_HAIL_TMAX_S`), `GRAU_GSP`, `RAIN_GSP`, `SNOW_GSP`, the `PR*_GSP` rate family, column-integrated `TQ*`, `VIS` (withdrawn after 30 November 2026), `CEILING`, `ASOB_S`/`ASWDIR_S`/`ASWDIFD_S` |
+| **15-minutely**, 0–27 h | 109 | The convective/severe-weather set: `DBZ_850`/`DBZ_CMAX`/`DBZ_CTMAX`, `DBZLMX_LOW`, `ECHOTOP`, `ECHOTOPinM`, `LPI`/`LPI_MAX`, `CAPE_ML`/`CIN_ML`, `UH_MAX`/`UH_MAX_LOW`/`UH_MAX_MED`, `SDI_2`, `MCONV`, `TCOND_MAX`/`TCOND10_MX`, `W_CTMAX`, `VORW_CTMAX`, hail fields (`HAIL_GSP`, `KE_HAIL_S`, `KEF_HAIL_MAX_S`, `DEMAX_HAIL_S`, `DEMAX_HAIL_TMAX_S`), `GRAU_GSP`, `RAIN_GSP`, `SNOW_GSP`, the `PR*_GSP` rate family, column-integrated `TQ*`, `CEILING`, `ASOB_S`/`ASWDIR_S`/`ASWDIFD_S` |
 | **Hourly**, 0–27 h | 28 | Standard surface and upper-air: `T_2M`, `TD_2M`, `RELHUM_2M`, `QV_2M`, `U_10M`/`V_10M`, `VMAX_10M`, `PMSL`, `PS`, `T_G`, `CLCT`/`CLCH`/`CLCM`/`CLCL`, `CAPE_MU`/`CIN_MU`, `LAPSE_RATE`, `H_SNOW`, `TOT_PREC_D`, and the model-level and pressure-level fields |
 
-**Three specific levels break the pattern.** `QV` on model level **63**, and `W` and `RELHUM` at **500 and 700 hPa**, are published **15-minutely from 0 to 14 h and hourly from 15 to 27 h** (70 steps rather than 28) — while every other level of those same parameters is hourly throughout. This is a deliberate nowcasting subset for mid-level moisture and vertical motion, and it is the origin of the mistaken "+14 hours" forecast length. Code that assumes a uniform step list per parameter will find extra files at these three levels.
+**Three specific levels break the pattern.** `QV` on model level **63**, and `W` and `RELHUM` at **500 and 700 hPa**, are published **15-minutely from 0 to 14 h and hourly from 15 to 27 h** (70 steps rather than 28) — while every other level of those same parameters is hourly throughout. This is a deliberate nowcasting subset for mid-level moisture and vertical motion; its sub-hourly window ends at the pre-June forecast length of +14 h, although DWD's 17 June 2026 notice says output frequencies were not reduced in the extension (re-checked for `QV` level 63 on the 2026-12-13 04 UTC run: still 70 steps). Code that assumes a uniform step list per parameter will find extra files at these three levels.
 
 Time-invariant fields (`CLAT`, `CLON`, `ELAT`, `ELON`, `HSURF`, `FR_LAND`, `FR_LAKE`, `FR_ICE`, `DEPTH_LK`, `SOILTYP`, `PLCOV`, `LAI`, `ROOTDP`) carry one file per run; `HHL` carries 11 (one per published half-level).
 
@@ -86,7 +84,7 @@ Because the system is convection-allowing at 2.2 km and runs hourly, error growt
 
 ## What it provides
 
-**99 parameter directories** (re-checked 2026-10-18), the largest published set of any DWD ensemble — dropping to **98 after 30 November 2026**, when `VIS` is removed. Level structure verified live 2026-08-06, re-checked 2026-10-18:
+**98 parameter directories** (re-checked 2026-12-13), down from 99 on 2026-10-18 after `VIS` was removed following 30 November 2026 — the largest set of DWD's purely meteorological ensembles (the dust-carrying [ICON-ART-EU-EPS](../../../air_quality_models/regional/germany/icon-art-eu-eps.md) has 102). Level structure verified live 2026-08-06, re-checked 2026-10-18:
 
 | Level type (`lvt1`) | Meaning | Levels | Parameters |
 |---|---|---|---|
@@ -110,7 +108,7 @@ Time-integration conventions, verified by decoding at +12 h:
 
 Probability, percentile, mean, and spread products are **not** distributed — raw member fields only.
 
-**`VIS` (near-surface visibility) is removed from this feed after 30 November 2026.** DWD's 2 September 2026 Open Data newsletter withdraws `VIS` from all ICON products, ICON-D2-RUC-EPS included, because its aviation weather service judged the field unsuitable for forecasting visibility under visual flight rules. `CEILING` stays.
+**`VIS` (near-surface visibility) was removed from this feed after 30 November 2026** (gone when checked on 2026-12-13). DWD's 2 September 2026 Open Data newsletter withdrew `VIS` from all ICON products, ICON-D2-RUC-EPS included, because its aviation weather service judged the field unsuitable for forecasting visibility under visual flight rules. `CEILING` stays.
 
 ---
 
@@ -155,9 +153,9 @@ Files are served as plain `.grib2` with no bzip2 wrapper. Compressing one extern
 
 ### No regular lat–lon output
 The `/weather/nwp/v1/m/icon-d2-ruc-eps/` tree contains a single `p/` branch, and every file decodes as `unstructured_grid` on the R19B07 limited-area mesh. Users needing lat–lon must interpolate:
-- **Grid definition file:** `icon_grid_0047_R19B07_L.nc`, from https://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M)
+- **Grid definition file:** `icon_grid_0047_R19B07_L.nc`, from http://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M). Use the plain `http://` address, which is the one DWD gives; the `https://` form reset the connection when tested on 2026-12-13.
 - **Regridding guide:** https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid — DWD's cdo instructions, which produce the weights file as a by-product
-- **`/weather/lib/cdo/` is deleted after 30 November 2026.** It still holds `icon_grid_0047_R19B07_L.nc.bz2` and the prebuilt `ICON_D2_002_EASY.tar.bz2` 0.02° weights until then; DWD has stopped maintaining both.
+- **`/weather/lib/cdo/` was deleted after 30 November 2026** (gone when checked 2026-12-13), including `icon_grid_0047_R19B07_L.nc.bz2` and the prebuilt `ICON_D2_002_EASY.tar.bz2` 0.02° weights.
 
 ---
 
@@ -170,7 +168,7 @@ The `/weather/nwp/v1/m/icon-d2-ruc-eps/` tree contains a single `p/` branch, and
 ---
 
 ## Notes
-- **Distribution tier.** ICON-D2-RUC-EPS was among the first products on `/weather/nwp/v1/m/`, with [ICON-D2-RUC](../../../nwp_models/regional/germany/icon-d2-ruc.md), [AICON-Global](../../../nwp_models/global/germany/aicon-global.md), and the ICON-ART family. Since 2 September 2026 the other DWD ensembles use the same scheme, and their older flat trees close after 30 November 2026. ICON-D2-RUC-EPS itself is unaffected by that shutdown except for losing `VIS`.
+- **Distribution tier.** ICON-D2-RUC-EPS was among the first products on `/weather/nwp/v1/m/`, with [ICON-D2-RUC](../../../nwp_models/regional/germany/icon-d2-ruc.md), [AICON-Global](../../../nwp_models/global/germany/aicon-global.md), and the ICON-ART family. The other DWD ensembles have used the same scheme since 2 September 2026, and only that scheme since their older flat trees closed after 30 November 2026. ICON-D2-RUC-EPS itself was unaffected by that shutdown except for losing `VIS`. For bulk fetching of per-member files, DWD published an example tool on 25 November 2026: https://gitlab.opencode.de/dwd/open-data/download-inventory-example
 - **All 24 cycles are published**, with no reduced off-cycles — the same completeness as ICON-D2-EPS.
 - **No control member.** `perturbationNumber` starts at 1 and every member is perturbed.
 - **Only the lowest 10 model levels are published** (56–65 of 65). Combined with six pressure levels and three shear layers, upper-air coverage is deliberately shallow — this is a boundary-layer and convective-storm product, not a synoptic one.
@@ -182,10 +180,16 @@ The `/weather/nwp/v1/m/icon-d2-ruc-eps/` tree contains a single `p/` branch, and
 
 ## Recent version history
 
-> Model-change notices are covered through 18 February 2026. The 30 November 2026 entry is an Open Data distribution change; DWD's ICON-D2/ICON-RUC change notices since February have not yet been reviewed for this entry.
+> Model-change notices are covered through 11 November 2026 (DWD's ICON and ICON-D2 change-notice lists, checked 2026-12-13).
 
-### 30 November 2026 (scheduled) — `VIS` withdrawn
-Per DWD's 2 September 2026 Open Data newsletter, `VIS` is removed from the existing v1 delivery of ICON-D2-RUC and ICON-D2-RUC-EPS after 30 November, at the same time as it disappears from the rest of the ICON family. The same date deletes `/weather/lib/cdo/`.
+### After 30 November 2026 — `VIS` withdrawn
+As announced in DWD's 2 September 2026 Open Data newsletter and repeated on 3 and 25 November, `VIS` was removed from the v1 delivery of ICON-D2-RUC and ICON-D2-RUC-EPS, at the same time as it disappeared from the rest of the ICON family, and `/weather/lib/cdo/` was deleted. Both were gone when checked on 2026-12-13.
+
+### 22 July 2026 — DACE 2.28 (effective 09 UTC assimilation / 12 UTC forecast)
+DWD's data-assimilation code was updated to version 2.28 for ICON, ICON-D2 and ICON-RUC; for the regional systems the notice lists only small technical fixes and preparations for future observations.
+
+### 17 June 2026 — forecast range extended from +14 h to +27 h (effective 07 UTC run)
+Deterministic and ensemble RUC forecasts extended by 13 hours, so that nowcasting and RUC output can be combined into products reaching 24 hours ahead (flood forecasting is DWD's example). The notice says output frequencies were not reduced; the sub-hourly `QV`/`W`/`RELHUM` level subsets nonetheless stay sub-hourly only to +14 h (see *Output cadence*).
 
 ### 18 February 2026 — model version `icon-2025.04-dwd-4.0` (effective 09 UTC run)
 Revised ceiling diagnostic (cloud-overlap assumption; fill value now 16 km above ground, matching observation reports) and revised visibility diagnostic (reworked humidity contribution). Applies to all configurations producing these fields.
@@ -212,9 +216,11 @@ First assimilation of volumetric reflectivity and radial wind from 9 French rada
 - DWD ICON Database Reference Manual: https://www.dwd.de/DWD/forschung/nwv/fepub/icon_database_main.pdf
 - DWD SINFONY project page: https://www.dwd.de/EN/research/researchprogramme/sinfony/sinfony_node.html
 - DWD Open Data newsletter, 2 September 2026 (v1 migration, VIS withdrawal, lib/cdo deletion): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html
+- DWD Open Data newsletter, 25 November 2026 (bulk-download script; VIS and lib/cdo reminders): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_november2026_4.html
+- DWD ICON-D2-RUC/-EPS change notice, 17 June 2026 (lead time 14 → 27 h): https://www.dwd.de/DE/fachnutzer/forschung_lehre/numerische_wettervorhersage/nwv_aenderungen/_functions/DownloadBox_modellaenderungen/icon_d2/pdf_2026/pdf_icon_d2_ruc_17_06_2026.pdf?__blob=publicationFile
 - DWD Open Data root and terms: https://opendata.dwd.de/README.txt
 - DWD legal notice / licensing (CC BY 4.0, HVD): https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html
-- ICON grid definition files (MPI-M): https://icon-downloads.mpimet.mpg.de/dwd_grids.xml
+- ICON grid definition files (MPI-M): http://icon-downloads.mpimet.mpg.de/dwd_grids.xml
 - DWD regridding guide for native ICON grids: https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid
 
 ### Key references
@@ -224,4 +230,4 @@ First assimilation of volumetric reflectivity and radial wind from 9 French rada
 
 ---
 
-*Live verification performed 2026-08-06 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-d2-ruc-eps/` (25 hourly cycles, 2026-08-05 02 UTC through 2026-08-06 02 UTC) and the `/weather/nwp/content.log.bz2` manifest, GRIB2 headers decoded with ecCodes 2.48.0. Re-checked 2026-10-18/19: parameter list, full step census of the 20 UTC run (member 01), grid header (ecCodes 2.50.0), and retention/volume/latency for all runs in the manifest.*
+*Live verification performed 2026-08-06 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-d2-ruc-eps/` (25 hourly cycles, 2026-08-05 02 UTC through 2026-08-06 02 UTC) and the `/weather/nwp/content.log.bz2` manifest, GRIB2 headers decoded with ecCodes 2.48.0. Re-checked 2026-10-18/19: parameter list, full step census of the 20 UTC run (member 01), grid header (ecCodes 2.50.0), and retention/volume/latency for all runs in the manifest. Re-checked 2026-12-13: 98 parameter directories (`VIS` gone), `/weather/lib/cdo/` gone, grid #47 identity unchanged; change notices of 17 June and 22 July 2026 read from DWD's notice list.*

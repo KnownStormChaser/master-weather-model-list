@@ -21,7 +21,7 @@ The system was developed jointly by the German, Austrian, and Swiss national wea
 ## What area it covers
 - **Coverage (distributed):** Germany — **47.2°–56.2°N, 5.6°–15.1°E**
 - **Coverage (model run):** Europe (ICON-ART limited-area mode), so long-range transport into Germany is represented — e.g. birch pollen advected from Scandinavia, ragweed from Hungary, Serbia, the Rhône valley, or the Po plain
-- **Domain details:** Distributed on a **regular lat/lon grid, 153 × 145 points at 0.0625°** (verified from file). Native model grid is R3B08 (~6.5 km); 0.0625° is DWD's standard ICON-EU output grid spacing (~7 km at these latitudes in the meridional direction, ~4.3 km zonal at 51.7°N).
+- **Domain details:** Distributed on a **regular lat/lon grid, 153 × 145 points at 0.0625°** (verified from file). Native model grid is R3B08 (~6.5 km); 0.0625° was the spacing of DWD's former regular-grid ICON-EU product (~7 km at these latitudes in the meridional direction, ~4.3 km zonal at 51.7°N). That ICON-EU product ended after 30 November 2026; the pollen files are a separate product, and whether they keep this grid will only show when the season restarts (see *Notes*).
 
 ---
 
@@ -39,7 +39,7 @@ The system was developed jointly by the German, Austrian, and Swiss national wea
 ## Meteorological driver
 - **Driving NWP model:** Self — ICON-ART; meteorology and pollen evolve within a single ICON run
 - **Coupling:** Online (ART is integrated in ICON, sharing the dynamical core, grid, and transport operators)
-- **Companion meteorology:** No meteorological fields are bundled in the pollen files. DWD directs users to the **ICON-EU 00 UTC run** for matching meteorology: https://opendata.dwd.de/weather/nwp/icon-eu/grib/00/
+- **Companion meteorology:** No meteorological fields are bundled in the pollen files. DWD's dataset description directs users to the **ICON-EU 00 UTC run** for matching meteorology, at `https://opendata.dwd.de/weather/nwp/icon-eu/grib/00/`. **That address no longer exists** — DWD's old ICON-EU tree ended after 30 November 2026. The 00 UTC ICON-EU run is now under https://opendata.dwd.de/weather/nwp/v1/m/icon-eu/, on the native triangular grid only, so matching it to the 0.0625° pollen grid needs regridding (see [ICON-EU](../../../nwp_models/regional/germany/icon-eu.md#grid-files-and-regridding)).
 
 ---
 
@@ -100,6 +100,7 @@ No derived index, no health category, and no meteorological fields are included 
 ---
 
 ## Notes
+- **Off-season check, 2026-12-13:** the directory held only the two description PDFs (both still dated as listed above) and no forecast files, as expected between the end of the grass season (1 November) and the start of the hazel/alder season (1 January). The pollen product's own format after the ICON-EU lat–lon shutdown could therefore not be checked; re-verify in January.
 - **Verified 2026-07:** Header, grid, time axis, and value ranges confirmed by direct inspection of a live file (`POAC`, 2026-07-21 run). Grid is exactly 153 × 153-uniform-spacing lat/lon as documented; 6 daily-mean steps with `time_bnds` covering full UTC calendar days; values 0–98.5 grains m⁻³ with no missing data.
 - **Distinct from [ICON-ART-EU](./icon-art-eu.md) (dust):** shared ART lineage, but a separate configuration and a separate distribution channel. The dust feed is GRIB2 on the native unstructured grid under `/weather/nwp/v1/m/`, 4× daily, hourly-to-3-hourly, Europe-wide, continuous. The pollen product is NetCDF on a regular lat/lon grid under `/climate_environment/health/`, 1× daily, daily means, Germany-only, seasonal. Keep both entries.
 - **Resolution wording:** DWD's public pollen page cites "7 km"; the dataset description cites "~6.5 km (R3B08)". These refer to the ICON-EU-class output grid (0.0625°) and the native triangular grid respectively — not a contradiction.

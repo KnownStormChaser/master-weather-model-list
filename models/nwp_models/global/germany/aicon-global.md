@@ -98,7 +98,7 @@ Verification against SYNOP observations shows good near-surface skill in the sho
 - **Is the data free?** Yes — anonymous HTTPS, no registration
 - **License:** **CC BY 4.0**, attribution required. DWD's legal notice states that all open spatial data and spatial data services of DWD, as well as all DWD services designated as **EU High Value Datasets (HVD)**, may be re-used under CC BY 4.0 with source acknowledgement.
 - **Is the data downloadable?** Yes
-- **Data formats:** GRIB2, one message per file, **uncompressed** — plain `.grib2`, unlike the bzip2-wrapped `.grib2.bz2` of the `/weather/nwp/icon/` tree
+- **Data formats:** GRIB2, one message per file, **uncompressed** — plain `.grib2`, as in all of DWD's v1 NWP trees (the former `/weather/nwp/icon/` tree, discontinued after 30 November 2026, used bzip2-wrapped `.grib2.bz2`)
 - **GRIB2 packing:** `grid_ccsds` (CCSDS/AEC lossless), `bitsPerValue = 16`, `missingValue = 9999`. A GRIB library built without libaec/CCSDS support will not decode these files.
 - **GRIB2 tables:** `tablesVersion = 33`, `localTablesVersion = 1`, `centre = edzw`. Note this is a **later master-table version than ICON Global's 19** — the two DWD products in the same catalog do not share a tables version.
 - **Official download location:**
@@ -116,13 +116,13 @@ Two layouts, depending on whether the parameter is multi-level. This is a common
 
 Example: `https://opendata.dwd.de/weather/nwp/v1/m/aicon/p/T/lvt1/150/lv1/13/r/2026-08-05T00%3A00/s/PT024H00M.grib2`
 
-This is the same `p/…/r/…/s/…` scheme used by the other `/weather/nwp/v1/m/` products (ICON-ART, ICON-D2-RUC), and differs entirely from the flat `/weather/nwp/icon/grib/<cycle>/<param>/` layout of the older tree.
+This is the same `p/…/r/…/s/…` scheme used by the other `/weather/nwp/v1/m/` products (ICON-ART, ICON-D2-RUC), and since the legacy trees ended after 30 November 2026 it is the only layout DWD uses for NWP data. The flat `/weather/nwp/icon/grib/<cycle>/<param>/` layout of the old ICON tree no longer exists.
 
 ### Retention, volume, and timing
-- **Retention:** four runs, a ~24 h rolling window. The `content.log` manifest captured at 2026-08-05 20:44 UTC held `2026-08-04T18:00` alongside `2026-08-05T00:00`, `06:00`, and `12:00`; the incoming 18 UTC run displaced the oldest shortly after. Because the run timestamp is a directory segment rather than a filename token, runs do not collide during upload — the mixed-run hazard documented for [ICON Global](./icon-global.md) does not apply here.
+- **Retention:** four runs, a ~24 h rolling window. The `content.log` manifest captured at 2026-08-05 20:44 UTC held `2026-08-04T18:00` alongside `2026-08-05T00:00`, `06:00`, and `12:00`; the incoming 18 UTC run displaced the oldest shortly after. Because the run timestamp is a directory segment rather than a filename token, runs do not collide during upload — the mixed-run hazard that affected the former legacy [ICON Global](./icon-global.md) tree never applied here.
 - **File count:** 4,390 files per 180 h run (5 single-level × 61 steps + 2 × 60 steps + 5 params × 13 levels × 61 steps); 2,950 per 120 h run.
-- **Volume:** ~14.3 GB per 180 h run, ~9.5 GB per 120 h run. About **24× smaller than the ICON Global feed** at ~341 GB per 180 h run — a consequence of 12 parameters on 13 levels at 3-hourly steps versus 102 parameters on up to 121 levels at hourly steps.
-- **Publication timing:** the run appears ~2 h 53 min after cycle time and uploads in 1.5–3.5 minutes. Measured 2026-08-05: 00 UTC run 02:53:19 → 02:55:56 UTC; 06 UTC 08:54:55 → 08:56:18; 12 UTC 14:53:44 → 14:57:23. The whole product is therefore complete roughly **48 minutes before ICON Global finishes uploading** (T+2h57 vs T+3h45), despite starting later — inference is near-instant and the upload is small. The ~2 h 50 min floor is set by the upstream ICON analysis, not by AICON.
+- **Volume:** ~14.3 GB per 180 h run, ~9.5 GB per 120 h run. About **27× smaller than the ICON Global v1 feed** at ~385 GB per 180 h run — a consequence of 12 parameters on 13 levels at 3-hourly steps versus 104 parameters on up to 121 levels at hourly steps. (Against the former legacy ICON tree, ~341 GB per run, the ratio was ~24×.)
+- **Publication timing:** the run appears ~2 h 53 min after cycle time and uploads in 1.5–3.5 minutes. Measured 2026-08-05: 00 UTC run 02:53:19 → 02:55:56 UTC; 06 UTC 08:54:55 → 08:56:18; 12 UTC 14:53:44 → 14:57:23. The whole product is therefore complete before ICON Global finishes uploading, despite starting later — inference is near-instant and the upload is small. Re-measured 2026-12-12/13 against the v1 ICON Global feed: AICON complete at T+2h50–3h07, ICON Global's `T_2M` at T+3h09–3h21, so the lead is now about 13–25 minutes. (The 48-minute lead measured in August was against the slower former legacy tree, which finished around T+3h45.) The ~2 h 50 min floor is set by the upstream ICON analysis, not by AICON.
 
 ### Regular lat–lon output is produced but not published
 DWD's introduction notices for both AICON-Global and AICON-EU state that output on a regular lat–lon grid is "provided as well", and the Database Description lists a second output variant, `r3b7_cells_remapped` ("ICON R3B07 remapped to latlon grid", with grid number and UUID marked `NA`), interpolated using weights from the YAC Coupling Library. DWD's internal SKY database exposes it under the `acrgl` suite (`r` = regular/rotated lat–lon) alongside the native-grid `acogl`.
@@ -188,4 +188,4 @@ DWD's first global AI-based forecast model. Cycled every 3 hours in step with de
 
 ---
 
-*Live verification performed 2026-08-05 against `https://opendata.dwd.de/weather/nwp/v1/m/aicon/` (00, 06, 12, 18 UTC cycles of 2026-08-05) and the `/weather/nwp/content.log.bz2` manifest. GRIB2 headers decoded with ecCodes 2.48.0.*
+*Live verification performed 2026-08-05 against `https://opendata.dwd.de/weather/nwp/v1/m/aicon/` (00, 06, 12, 18 UTC cycles of 2026-08-05) and the `/weather/nwp/content.log.bz2` manifest. GRIB2 headers decoded with ecCodes 2.48.0. Re-checked 2026-12-13: 12 parameter folders, grid #26 identity unchanged, upload timing of the 2026-12-12 12/18 UTC and 2026-12-13 00 UTC runs.*

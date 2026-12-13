@@ -3,7 +3,7 @@
 ## What this model is
 ICON-D2-RUC is DWD's **rapid-update-cycle, convection-permitting** regional NWP configuration of ICON, designed for very short-range nowcasting-to-forecasting of rapidly evolving severe weather such as thunderstorms, supercells, squall lines, hail events, and flash floods.
 
-It runs the same ICON limited-area model core as the standard [ICON-D2](./icon-d2.md) over the same domain and at the same 2.2 km horizontal resolution, but with three key operational differences: **hourly initialisation** (24× per day), a **shorter +27 hour forecast range**, and **sub-hourly output** for the fields that matter most to nowcasting. DWD describes ICON-D2-RUC as a "fraternal twin" of ICON-D2 — same model, different operational use case. Each forecast is complete roughly 40 minutes after model start, allowing forecasters and aviation users to react to new observations almost in real time.
+It runs the same ICON limited-area model core as the standard [ICON-D2](./icon-d2.md) over the same domain and at the same 2.2 km horizontal resolution, but with three key operational differences: **hourly initialisation** (24× per day), a **shorter +27 hour forecast range** (+14 h until June 2026), and **sub-hourly output** for the fields that matter most to nowcasting. DWD describes ICON-D2-RUC as a "fraternal twin" of ICON-D2 — same model, different operational use case. Each forecast is complete roughly 40 minutes after model start, allowing forecasters and aviation users to react to new observations almost in real time.
 
 ICON-D2-RUC also uses the more advanced two-moment bulk microphysics scheme of Seifert and Beheng, which produces more realistic radar reflectivities than the single-moment scheme used in standard ICON-D2 — particularly at strong convective cores. The system grew out of DWD's SINFONY (Seamless INtegrated FOrecastiNg sYstem) project, which developed a seamless prediction framework integrating nowcasting techniques with NWP at the convective scale.
 
@@ -29,19 +29,17 @@ ICON-D2-RUC also uses the more advanced two-moment bulk microphysics scheme of S
 - **Convection-allowing:** Yes (2.2 km; deep convection resolved explicitly)
 - **Horizontal resolution:** 2.2 km — R19B07 limited-area triangular grid, **542,040 cells**
   - Verified from live GRIB2 headers (re-checked on the 2026-10-18 21 UTC run): `gridType = unstructured_grid`, `numberOfDataPoints = 542040`, `numberOfGridUsed = 47`, `uuidOfHGrid = c6b12daa91ad64045b26c1b6452a2a20`. Identical grid identity to [ICON-D2](./icon-d2.md), [ICON-D2-EPS](../../../ensemble_models/regional/germany/icon-d2-eps.md) and [ICON-D2-RUC-EPS](../../../ensemble_models/regional/germany/icon-d2-ruc-eps.md). Matching grid file: `icon_grid_0047_R19B07_L.nc`.
-- **Public output grid:** Native triangular grid only — no regular lat–lon variant. (Standard ICON-D2 also published a 0.02° lat–lon rendering, but that ends after 30 November 2026.)
+- **Public output grid:** Native triangular grid only — no regular lat–lon variant. (Standard ICON-D2 also published a 0.02° lat–lon rendering, but that ended after 30 November 2026.)
 - **Vertical levels:** **65 full levels** (66 `HHL` half-levels), all published
 - **Model top:** **22,000 m** exactly — `HHL` half-level 1, spatially constant (`bitsPerValue = 0`)
-- **Forecast length:** **+27 hours**
+- **Forecast length:** **+27 hours** since the 07 UTC run of 17 June 2026; **+14 hours** before that (DWD change notice of 17 June 2026)
 - **Update frequency / cycles:** Hourly (24× daily), all published
 - **Temporal output resolution:** three cadences — see below
 - **Availability latency:** run complete ~41–43 minutes after cycle time (measured 2026-10-18: e.g. 00 UTC 00:31:42 → 00:42:54 UTC; 21 UTC 21:30:20 → 21:41:12 UTC), matching DWD's "~40 minutes" figure
 - **Cloud microphysics:** Two-moment bulk scheme (Seifert and Beheng), more advanced than the single-moment scheme used in standard ICON-D2. The published field set corroborates this: `QG` (graupel), `QH` (hail), `QR`, `QS`, `QI`, `QC` are all distributed as prognostic hydrometeor mixing ratios on all 65 model levels, and `TQH` (column-integrated hail) exists only in the two-moment configurations.
 - **Operational since:** 12 July 2024. DWD's ICON-D2 change notice of 9 July 2024 refers to the "upcoming ICON-RUC" and tunes radar observation errors specifically because they "were found to be beneficial for the ICON-RUC system," which is consistent with a launch days later.
 
-> **Correction to earlier versions of this entry.** This entry previously gave the forecast length as **+14 hours**. Live enumeration shows **27 hours** — verified across ten consecutive cycles on 2026-08-05/06, each reaching `PT027H00M`.
->
-> The 14-hour figure is not arbitrary: **+14 h is exactly where the high-cadence nowcasting window ends** for `T`, `U`, `V` at 500 and 700 hPa and for `QV` on model level 63, which switch from 15-minutely to hourly at that point (see below). The nowcasting horizon appears to have been recorded as the forecast length. The same error propagated to [ICON-D2-RUC-EPS](../../../ensemble_models/regional/germany/icon-d2-ruc-eps.md) (also 27 h) and to the sibling reference in [ICON-D2](./icon-d2.md), which describes RUC as "+14 h range" in two places.
+> **Correction to the August 2026 correction.** An August 2026 update of this entry changed the forecast length from +14 h to +27 h and called the old figure a mistake, explaining it as the end of the sub-hourly upper-air window. That explanation was wrong. **ICON-D2-RUC really did run to +14 h until 17 June 2026.** DWD's change notice of that date extended the deterministic and ensemble forecasts by 13 hours, from the 07 UTC run onward, so that nowcasting and RUC can be combined into products reaching 24 hours (flood forecasting is the example given). The +27 h figure verified on 2026-08-05/06 is the post-June range. The same wrong explanation appeared in [ICON-D2-RUC-EPS](../../../ensemble_models/regional/germany/icon-d2-ruc-eps.md) and has been corrected there too.
 
 ### Output cadence
 Three schedules, reflecting the nowcasting orientation. Verified from the 2026-08-06 00 UTC run; step counts re-checked across all parameters of the 2026-10-18 18 UTC run (4 fields at 325 steps, 48 at 109, 24 at 28, `WW` at 27, 13 time-invariant).
@@ -49,10 +47,12 @@ Three schedules, reflecting the nowcasting orientation. Verified from the 2026-0
 | Cadence | Steps | Fields |
 |---|---|---|
 | **5-minutely**, 0–27 h | 325 | `TOT_PREC`, `TOT_PR`, `PREC_GSP`, `PR_GSP` |
-| **15-minutely**, 0–27 h | 109 | Convective and severe-weather set: `DBZ_850`/`DBZ_CMAX`/`DBZ_CTMAX`, `DBZLMX_LOW`, `ECHOTOP`, `ECHOTOPinM`, `LPI`/`LPI_MAX`, `CAPE_ML`/`CIN_ML`, `UH_MAX`/`UH_MAX_LOW`/`UH_MAX_MED`, `SDI_2`, `TCOND_MAX`/`TCOND10_MX`, `W_CTMAX`, `VORW_CTMAX`, hail fields (`HAIL_GSP`, `KE_HAIL_S`, `KEF_HAIL_MAX_S`, `DEMAX_HAIL_S`, `DEMAX_HAIL_TMAX_S`), `GRAU_GSP`, `RAIN_GSP`, `SNOW_GSP`, the `PR*_GSP` rate family, column-integrated `TQ*`, `VIS` (withdrawn after 30 November 2026), `CEILING`, `HZEROCL`, `SNOWLMT`, `SYNMSG_BT_CL_IR10.8`, `SYNMSG_BT_CL_WV6.2`, `ASOB_S`/`ASWDIR_S`/`ASWDIFD_S` |
+| **15-minutely**, 0–27 h | 109 | Convective and severe-weather set: `DBZ_850`/`DBZ_CMAX`/`DBZ_CTMAX`, `DBZLMX_LOW`, `ECHOTOP`, `ECHOTOPinM`, `LPI`/`LPI_MAX`, `CAPE_ML`/`CIN_ML`, `UH_MAX`/`UH_MAX_LOW`/`UH_MAX_MED`, `SDI_2`, `TCOND_MAX`/`TCOND10_MX`, `W_CTMAX`, `VORW_CTMAX`, hail fields (`HAIL_GSP`, `KE_HAIL_S`, `KEF_HAIL_MAX_S`, `DEMAX_HAIL_S`, `DEMAX_HAIL_TMAX_S`), `GRAU_GSP`, `RAIN_GSP`, `SNOW_GSP`, the `PR*_GSP` rate family, column-integrated `TQ*`, `CEILING`, `HZEROCL`, `SNOWLMT`, `SYNMSG_BT_CL_IR10.8`, `SYNMSG_BT_CL_WV6.2`, `ASOB_S`/`ASWDIR_S`/`ASWDIFD_S` |
 | **Hourly**, 0–27 h | 28 | Standard surface fields and the bulk of the model- and pressure-level output |
 
-**Four level-specific exceptions.** `T`, `U`, `V` at **500 and 700 hPa** and `QV` on **model level 63** run 15-minutely from 0 to 14 h and hourly from 15 to 27 h (70 steps). `W` and `RELHUM` are published **only** at 500 and 700 hPa, and run 15-minutely across the full 27 h (109 steps). Every other level of those same parameters is hourly. This is a deliberate nowcasting subset for mid-level moisture and vertical motion, and it is the origin of the mistaken "+14 hours."
+**Four level-specific exceptions.** `T`, `U`, `V` at **500 and 700 hPa** and `QV` on **model level 63** run 15-minutely from 0 to 14 h and hourly from 15 to 27 h (70 steps; re-checked on the 2026-12-13 04 UTC run). `W` and `RELHUM` are published **only** at 500 and 700 hPa, and run 15-minutely across the full 27 h (109 steps). Every other level of those same parameters is hourly. This is a deliberate nowcasting subset for mid-level moisture and vertical motion.
+
+> **Discrepancy with DWD's notice.** The 17 June 2026 notice says the output pattern of the first 14 hours was extended to the new range with no reduction in output frequency. That holds for the 5-minute and 15-minute surface and column fields, but not for these four level-specific subsets, which stop being sub-hourly at +14 h — the old forecast length.
 
 `WW` (weather interpretation) has 27 steps rather than 28 — no step 000. Time-invariant fields carry one file per run; `HHL` carries 66.
 
@@ -82,7 +82,7 @@ The combination of hourly DA, two-moment microphysics, and rapid-update cycling 
 
 ## What it provides
 
-**114 parameter directories** as of 2026-10-18, dropping to **113 after 30 November 2026** when `VIS` is removed. Substantially richer than its own ensemble counterpart (99). (The 2026-08-06 check recorded 115; which directory went missing in between has not been identified.) Level structure verified live 2026-08-06, `lvt1` types re-checked 2026-10-18:
+**113 parameter directories** (re-checked 2026-12-13), down from 114 on 2026-10-18 after `VIS` was removed following 30 November 2026. Substantially richer than its own ensemble counterpart (98). (The 2026-08-06 check recorded 115; which directory went missing between August and October has not been identified.) Level structure verified live 2026-08-06, `lvt1` types re-checked 2026-10-18:
 
 | Level type (`lvt1`) | Meaning | Levels | Parameters |
 |---|---|---|---|
@@ -97,7 +97,7 @@ The `lvt1/25` level type is unusual: `ECHOTOP` and `ECHOTOPinM` are indexed by *
 
 Distinctive content: the complete two-moment hydrometeor set (`QG`, `QH`, `QR`, `QS` alongside `QC`/`QI`), hail diagnostics (`HAIL_GSP`, `KE_HAIL_S` kinetic energy, `KEF_HAIL_MAX_S`, `DEMAX_HAIL_S`, `DEMAX_HAIL_TMAX_S`), **synthetic Meteosat brightness temperatures** (`SYNMSG_BT_CL_IR10.8`, `SYNMSG_BT_CL_WV6.2`, GRIB2 PDT 32) for direct satellite-image comparison, storm-relative helicity and shear on three layers, `WW` (WMO weather interpretation), `LPI`/`LPI_MAX`, `SDI_2`, `SNOWLMT`, `HZEROCL`, `CEILING`, and `TKE` on all 66 half-levels. Also present but not otherwise described here: `CAPE_MU`/`CIN_MU`, `LAPSE_RATE`, `TOT_PREC_D`, `QV_2M`.
 
-**`VIS` (near-surface visibility) is removed from the RUC delivery after 30 November 2026.** DWD's 2 September 2026 newsletter withdraws `VIS` from all ICON Open Data products, because its aviation weather service judged the field unsuitable for forecasting visibility under visual flight rules. `CEILING` stays.
+**`VIS` (near-surface visibility) was removed from the RUC delivery after 30 November 2026** (the `/p/VIS/` directory was gone when checked on 2026-12-13). DWD's 2 September 2026 newsletter withdrew `VIS` from all ICON Open Data products, because its aviation weather service judged the field unsuitable for forecasting visibility under visual flight rules. `CEILING` stays.
 
 Time-integration conventions, verified by decoding at +12 h:
 
@@ -146,18 +146,18 @@ Messages are bitmapped: `bitmapPresent = 1` with **16,968 of 542,040 cells maske
 - **Publication latency:** first files ~30 minutes after cycle time, complete ~41–43 minutes after.
 
 ### No regular lat–lon output
-The `/weather/nwp/v1/m/icon-d2-ruc/` tree contains a single `p/` branch, and every file decodes as `unstructured_grid` on the R19B07 limited-area mesh. After 30 November 2026 this is true of the whole D2 family: standard [ICON-D2](./icon-d2.md) loses its 0.02° regular lat–lon rendering when its legacy tree shuts down.
+The `/weather/nwp/v1/m/icon-d2-ruc/` tree contains a single `p/` branch, and every file decodes as `unstructured_grid` on the R19B07 limited-area mesh. Since 30 November 2026 this is true of the whole D2 family: standard [ICON-D2](./icon-d2.md) lost its 0.02° regular lat–lon rendering when its legacy tree shut down.
 
 Users needing lat–lon must interpolate:
-- **Grid definition file:** `icon_grid_0047_R19B07_L.nc`, from https://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M)
+- **Grid definition file:** `icon_grid_0047_R19B07_L.nc`, from http://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M). Use the plain `http://` address, which is the one DWD gives; the `https://` form reset the connection when tested on 2026-12-13.
 - **Regridding guide:** https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid — DWD's cdo instructions, which produce the weights file as a by-product
-- **`/weather/lib/cdo/` is deleted after 30 November 2026.** It currently still holds `icon_grid_0047_R19B07_L.nc.bz2` and the prebuilt `ICON_D2_002_EASY.tar.bz2` 0.02° weights; DWD has stopped maintaining both.
+- **`/weather/lib/cdo/` was deleted after 30 November 2026** (gone when checked 2026-12-13), including `icon_grid_0047_R19B07_L.nc.bz2` and the prebuilt `ICON_D2_002_EASY.tar.bz2` 0.02° weights.
 
 ---
 
 ## Notes
 - ICON-D2-RUC is the rapid-update sibling of the standard [ICON-D2](./icon-d2.md) — same model core, same domain, same 2.2 km grid, same 65 levels and 22 km model top, but hourly cycling, a 27 h range, sub-hourly output, and two-moment microphysics. The two systems run in parallel, complementing rather than replacing each other.
-- **Distribution tier.** ICON-D2-RUC was one of the first systems distributed under `/weather/nwp/v1/m/`, alongside [ICON-D2-RUC-EPS](../../../ensemble_models/regional/germany/icon-d2-ruc-eps.md), [AICON-Global](../../global/germany/aicon-global.md), and the ICON-ART family. Since 2 September 2026 ICON, ICON-EU, ICON-D2 and their ensembles use the same scheme, and their older flat trees close after 30 November 2026. ICON-D2-RUC itself is unaffected by that shutdown except for the loss of `VIS`.
+- **Distribution tier.** ICON-D2-RUC was one of the first systems distributed under `/weather/nwp/v1/m/`, alongside [ICON-D2-RUC-EPS](../../../ensemble_models/regional/germany/icon-d2-ruc-eps.md), [AICON-Global](../../global/germany/aicon-global.md), and the ICON-ART family. ICON, ICON-EU, ICON-D2 and their ensembles have used the same scheme since 2 September 2026, and only that scheme since their older flat trees closed after 30 November 2026. ICON-D2-RUC itself is unaffected by that shutdown except for the loss of `VIS`.
 - The hourly update cadence is operationally rare. Internationally, only a small number of weather services run convection-permitting models in true rapid-update mode — peers include NOAA's HRRR (also hourly, 18–48 h depending on cycle) and experimental MeteoSwiss rapid-update configurations. DWD's combination of hourly DA, two-moment microphysics, 5-minute precipitation output, and ~40-minute availability sits in a thin field globally.
 - The two-moment microphysics scheme is a meaningful difference from standard ICON-D2 for radar-related applications. Users comparing simulated reflectivity between the two systems should expect ICON-D2-RUC to show more realistic values at strong convective cores. The distributed field set makes this checkable: `QG`, `QH`, and `TQH` exist only here and in the RUC ensemble.
 - **The 27-hour range is longer than the SINFONY framing suggests.** SINFONY targeted the 0–12 h nowcasting-to-NWP transition, and the sub-hourly output concentrates there, but the model itself runs to 27 h — the same range as the RUC ensemble, and long enough to cover the following day from any cycle.
@@ -170,13 +170,28 @@ Users needing lat–lon must interpolate:
 
 > **Note on sourcing.** Earlier versions of this entry carried a "5 February 2025 — model version icon-2024.10-dwd-2.1" block listing TERRA_URB urban canopy activation, assimilation of ICOS tower data, and a retuned visibility diagnostic. The DWD ICON-D2 notice actually dated 5 February 2025 covers **only** a change of the GRIB2 `uuidOfVGrid` parameter caused by new compiler options, and explicitly states that model level heights do not change for ICON-D2 or ICON-RUC. TERRA_URB and ICOS do not appear in any ICON or ICON-D2 change notice from 2024–2026 checked here. The block below is rebuilt from primary notices; the TERRA_URB/ICOS items are **TBD** pending a locatable source.
 
-> Model-change notices are covered through 18 February 2026. The 30 November 2026 entry is an Open Data distribution change; DWD's ICON-D2/ICON-RUC change notices since February have not yet been reviewed for this entry.
+> Model-change notices are covered through 11 November 2026 (DWD's ICON and ICON-D2 change-notice lists, checked 2026-12-13).
 
-### 30 November 2026 (scheduled) — `VIS` withdrawn
-Per DWD's 2 September 2026 Open Data newsletter, `VIS` is removed from the existing v1 delivery of ICON-D2-RUC and ICON-D2-RUC-EPS (and ICON-ART-EU) after 30 November, at the same time as it disappears from ICON-EU and ICON-D2. The same date also deletes `/weather/lib/cdo/`.
+### After 30 November 2026 — `VIS` withdrawn
+As announced in DWD's 2 September 2026 Open Data newsletter and repeated on 3 and 25 November, `VIS` was removed from the v1 delivery of ICON-D2-RUC and ICON-D2-RUC-EPS (and ICON-ART-EU), at the same time as it disappeared from ICON-EU and ICON-D2. `/weather/lib/cdo/` was deleted at the same time. Both were gone when checked on 2026-12-13.
+
+### 22 July 2026 — DACE 2.28 (effective 09 UTC assimilation / 12 UTC forecast)
+DWD's data-assimilation code was updated to version 2.28 for ICON, ICON-D2 and ICON-RUC. For the regional systems the notice lists only small technical fixes and preparations for future observations.
+
+### 17 June 2026 — forecast range extended from +14 h to +27 h (effective 07 UTC run)
+Deterministic and ensemble RUC forecasts extended by 13 hours, so that nowcasting and RUC output can be combined into products reaching 24 hours ahead — DWD names flood forecasting as an example. The notice says the existing output pattern was carried over without reducing output frequency; the sub-hourly upper-air subsets nonetheless stop at +14 h (see *Output cadence*).
+
+### 16 June 2026 — CCSDS compression
+ICON-D2-RUC output was already CCSDS-compressed; DWD's notice of this date extended CCSDS packing to the rest of the ICON family (ICON, ICON-EPS, ICON-D2, ICON-D2-EPS).
 
 ### 18 February 2026 — model version `icon-2025.04-dwd-4.0` (effective 09 UTC ICON-D2 run)
 Revised ceiling diagnostic (cloud-overlap assumption consistent with the layer-wise cloud cover fractions; fill value now 16 km above ground, matching observation reports) and revised visibility diagnostic (reworked humidity contribution). Applies to all configurations producing these fields. ICON-D2-specific: additional SSO-corrected 10 m wind output; adaptive surface friction restricted to grid points with small SSO standard deviation.
+
+### 20 January 2026 — weather-interpretation (`WW`) neighbourhood bugfix (effective 09 UTC run)
+Fixed a bug in the nearest-neighbour search used to smooth `LPI_MAX` and cloud cover inside the `WW` calculation (introduced together with `WW` for ICON-D05). DWD expects no change in `WW` quality for ICON-D2 and ICON-D2-RUC.
+
+### 6 January 2026 — additional deterministic output (effective 09 UTC run)
+Ten fields added to the hourly ICON-D2-RUC output at customers' request: `TKE`, `QV_S`, `TCM`, `TCH`, `Z0`, and the mixing ratios `QI`, `QR`, `QS`, `QG` and `QH` (hail, from the two-moment microphysics). Deterministic only.
 
 ### 23 July 2025 — model version `icon-2025.04-dwd-1.0` (effective 06 UTC, all ICON configurations)
 Dissipative heating parameterization based on grid-scale kinetic energy loss; ocean warm-layer parameterization introducing a diurnal SST cycle; bug fix for rime deposition on snow-free ground; retuning of interception storage and ozone–tropopause coupling. The notice explicitly covers ICON-D2-RUC.
@@ -215,10 +230,12 @@ Immediately preceding the RUC launch and explicitly preparing for it:
 - DWD ICON Database Reference: https://www.dwd.de/DWD/forschung/nwv/fepub/icon_database_main.pdf
 - DWD SINFONY project page: https://www.dwd.de/EN/research/researchprogramme/sinfony/sinfony_node.html
 - DWD Open Data newsletter, 2 September 2026 (v1 migration, VIS withdrawal, lib/cdo deletion): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html
+- DWD Open Data newsletter, 25 November 2026 (bulk-download script; VIS and lib/cdo reminders): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_november2026_4.html
+- DWD ICON-D2-RUC/-EPS change notice, 17 June 2026 (lead time 14 → 27 h): https://www.dwd.de/DE/fachnutzer/forschung_lehre/numerische_wettervorhersage/nwv_aenderungen/_functions/DownloadBox_modellaenderungen/icon_d2/pdf_2026/pdf_icon_d2_ruc_17_06_2026.pdf?__blob=publicationFile
 - DWD Open Data Server v1/m subtree: https://opendata.dwd.de/weather/nwp/v1/m/
 - DWD Open Data root and terms: https://opendata.dwd.de/README.txt
 - DWD legal notice / licensing (CC BY 4.0, HVD): https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html
-- ICON grid definition files (MPI-M): https://icon-downloads.mpimet.mpg.de/dwd_grids.xml
+- ICON grid definition files (MPI-M): http://icon-downloads.mpimet.mpg.de/dwd_grids.xml
 - DWD regridding guide for native ICON grids: https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid
 
 ### Key references
@@ -228,4 +245,4 @@ Immediately preceding the RUC launch and explicitly preparing for it:
 
 ---
 
-*Live verification performed 2026-08-06 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-d2-ruc/` (24 hourly cycles, 2026-08-05 03 UTC through 2026-08-06 02 UTC) and the `/weather/nwp/content.log.bz2` manifest, GRIB2 headers decoded with ecCodes 2.48.0. Re-checked 2026-10-18: parameter list, full step census of the 18 UTC run, grid header of the 21 UTC run (ecCodes 2.50.0), and retention/volume/latency for all 24 runs from the manifest.*
+*Live verification performed 2026-08-06 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-d2-ruc/` (24 hourly cycles, 2026-08-05 03 UTC through 2026-08-06 02 UTC) and the `/weather/nwp/content.log.bz2` manifest, GRIB2 headers decoded with ecCodes 2.48.0. Re-checked 2026-10-18: parameter list, full step census of the 18 UTC run, grid header of the 21 UTC run (ecCodes 2.50.0), and retention/volume/latency for all 24 runs from the manifest. Re-checked 2026-12-13: 113 parameter directories (`VIS` gone), `/weather/lib/cdo/` gone, grid #47 identity unchanged, and the 70-step upper-air subsets confirmed on the 04 UTC run. Change notices of 6 January, 20 January, 17 June and 22 July 2026 read from DWD's notice list.*

@@ -16,8 +16,8 @@ It is not a separately initialized limited-area model but the **two-way coupled 
 ## What area it covers
 - **Coverage:** Europe (regional nest of the global ICON integration)
 - **Native mesh extent (since 6 October 2026):** cell centres span **25.45°W – 63.98°E, 24.86°N – 71.64°N**, decoded from the v1 `CLAT`/`CLON` fields. The nest boundary is not a rectangle, so these are bounding values.
-- **Topography range:** −414.00 m to 3,921.75 m (`HHL` half-level 75, i.e. the surface, on the native mesh). The legacy lat–lon rendering peaked at 3,793.38 m — interpolation flattened the highest Alpine cells.
-- **Legacy lat–lon extent (until 30 November 2026):** 23.5°W – 62.5°E, 29.5°N – 70.5°N at 0.0625°
+- **Topography range:** −414.00 m to 3,921.75 m (`HHL` half-level 75, i.e. the surface, on the native mesh). The former lat–lon rendering peaked at 3,793.38 m — interpolation flattened the highest Alpine cells.
+- **Former lat–lon extent (discontinued after 30 November 2026):** 23.5°W – 62.5°E, 29.5°N – 70.5°N at 0.0625°
 
 ---
 
@@ -29,8 +29,8 @@ It is not a separately initialized limited-area model but the **two-way coupled 
 - **Native horizontal grid:** R3B08 nest grid, **768,608 cells**, ~6.5 km
   - Verified from live GRIB2 headers (v1 feed, 2026-10-18 18 UTC run): `gridType = unstructured_grid`, `numberOfDataPoints = 768608`, `numberOfGridUsed = 62`, `uuidOfHGrid = 832c1507fbc73eb384139890094d2c60`. DWD's 2 September 2026 newsletter names the matching grid file `icon_grid_0062_R03B08_N02.nc`, which settles the R3B08 identity this entry previously could not confirm.
   - Grid #62 replaced grid #27 on **6 October 2026**, when the nest domain was enlarged. DWD's 28 July 2026 Open Data newsletter describes it as an extended EU-nest domain with 1.15 times the grid points; the resolution itself did not change. Data on the two grids cannot be concatenated cell-by-cell.
-  - The same newsletter states that the legacy 0.0625° lat–lon product kept its grid through the change.
-- **Public output grid:** **native triangular grid** in the v1 feed. The regular 0.0625° lat–lon product (1377 × 657 = 904,689 points) **ends after 30 November 2026** — see *Data availability*.
+  - The same newsletter stated that the former 0.0625° lat–lon product kept its grid through the change.
+- **Public output grid:** **native triangular grid only** (v1 feed). The regular 0.0625° lat–lon product (1377 × 657 = 904,689 points) **ended after 30 November 2026** with the legacy tree, and DWD offers no replacement — see *Data availability*.
 - **Vertical levels:** **74 full levels** (75 `HHL` half-levels), all published
 - **Model top:** **22,770.33 m** — `HHL` half-level 1, spatially constant (`bitsPerValue = 0`). Unchanged by the grid switch. Identical to [ICON-EU-EPS](../../../ensemble_models/regional/germany/icon-eu-eps.md), as expected for the same vertical grid.
 - **Forecast length:**
@@ -41,7 +41,7 @@ It is not a separately initialized limited-area model but the **two-way coupled 
   - **Main cycles:** hourly to +78 h, then 3-hourly to +120 h (79 + 14 = 93 steps) — **except `U_10M`, `V_10M`, `VMAX_10M`, `ASWDIR_S` and `ASWDIFD_S`, which are hourly to +120 h (121 steps)**
   - **Intermediate cycles:** hourly to +51 h (52 steps) for every field except `MH`, which stops at +30 h (31 steps)
 
-> **Undocumented step changes in the v1 feed.** DWD's 2 September 2026 newsletter states that parameter set, forecast range and time resolution are unchanged by the migration apart from `VIS`, `DEN` and `SMI`. A full step census on 2026-10-18 against the legacy tree shows otherwise for ICON-EU:
+> **Undocumented step changes in the v1 feed.** DWD's 2 September 2026 newsletter states that parameter set, forecast range and time resolution are unchanged by the migration apart from `VIS`, `DEN` and `SMI`. A full step census on 2026-10-18 against the then-running legacy tree showed otherwise for ICON-EU:
 >
 > | Field / cycle | Legacy lat–lon tree | v1 native tree |
 > |---|---|---|
@@ -70,7 +70,7 @@ ICON-EU does not run an independent analysis. As the two-way European nest of th
 
 ## What it provides
 
-**97 parameter directories** in the v1 tree, identical across cycles. Against the legacy tree's 96: `VIS`, `RLAT` and `RLON` are gone; the native mesh coordinates `CLAT`, `CLON`, `ELAT` and `ELON` are added. Verified live 2026-10-18.
+**97 parameter directories** in the v1 tree, identical across cycles. Against the former legacy tree's 96: `VIS`, `RLAT` and `RLON` are gone; the native mesh coordinates `CLAT`, `CLON`, `ELAT` and `ELON` are added. Verified live 2026-10-18; re-checked 2026-12-13 (still 97, unchanged).
 
 | Level type (v1 `lvt1`) | Levels | Parameters |
 |---|---|---|
@@ -86,9 +86,9 @@ Note the pressure-level set is **20 levels, not the 18 of ICON Global** — ICON
 
 Content includes temperature, wind, precipitation by type, humidity, pressure, cloud and hydrometeor fields, radiation and surface flux components, lake (FLake) variables, soil state, `WW` (WMO weather interpretation), `CEILING`, `HZEROCL`, `SNOWLMT`, `CAPE_ML`/`CAPE_CON`/`CIN_ML`, **`LPI_CON_MAX`** (convective Lightning Potential Index maximum), and **synthetic Meteosat brightness temperatures** (`SYNMSG_BT_CL_IR10.8`, `SYNMSG_BT_CL_WV6.2`).
 
-**`MH` — mixed layer depth (`mld`, metres)** — is now available on the native mesh for the first time (`/v1/m/icon-eu/p/MH/`). It was previously lat–lon only, and the lat–lon version ends with the legacy tree.
+**`MH` — mixed layer depth (`mld`, metres)** — is available on the native mesh (`/v1/m/icon-eu/p/MH/`). It used to be lat–lon only; that version ended with the legacy tree.
 
-**`VIS` (near-surface visibility) is not carried into the v1 tree** and disappears entirely after 30 November 2026. DWD's aviation weather service judged the ICON visibility field unsuitable for forecasting visibility under visual flight rules, and does not use it in any of its own aviation products.
+**`VIS` (near-surface visibility) is no longer published.** DWD did not carry it into the v1 tree, so it ended with the legacy tree after 30 November 2026. DWD's aviation weather service judged the ICON visibility field unsuitable for forecasting visibility under visual flight rules, and does not use it in any of its own aviation products.
 
 Time-integration conventions, verified by decoding `stepType`/`stepRange` (v1, 2026-10-18 18 UTC run):
 
@@ -126,25 +126,26 @@ Pressure levels are given in Pa (`lv1/85000`), soil depths in metres (`lv1/0.005
 
 - **Server manifest:** https://opendata.dwd.de/weather/nwp/content.log.bz2 (covers the v1 tree)
 - **Retention:** each run has its own directory; ~24 h rolling window (8–9 runs visible, the oldest removed lazily).
-- **Volume (v1):** **~64.8 GB and 90,902 files per main run**; **~35.7 GB and 50,766 files per intermediate run**. Daily total roughly **402 GB across ~567,000 files**. Intermediate runs are larger than in the legacy tree (24.9 GB) because they now run hourly to +51 h.
+- **Volume (v1):** **~64.8 GB and 90,902 files per main run**; **~35.7 GB and 50,766 files per intermediate run**. Daily total roughly **402 GB across ~567,000 files**. Intermediate runs are larger than in the former legacy tree (24.9 GB) because they run hourly to +51 h.
+- **Bulk downloading:** DWD's example tool for fetching large numbers of v1 files (published 25 November 2026): https://gitlab.opencode.de/dwd/open-data/download-inventory-example
 - **Publication latency (v1):** main cycles start ~2 h 37–42 min after cycle time and complete ~3 h 31–37 min after (00 UTC run 2026-10-18: 02:37:23 → 03:31:23 UTC). Intermediate cycles start ~2 h 38 min after and complete ~2 h 55–58 min after (03 UTC: 05:38:23 → 05:55:23). Essentially in lockstep with [ICON Global](../../global/germany/icon-global.md), as expected for two products of the same integration.
 
-### Legacy lat–lon tree — discontinued after 30 November 2026
-The old layout at https://opendata.dwd.de/weather/nwp/icon-eu/grib/ stops after **30 November 2026** (DWD Open Data newsletter, 2 September 2026). It is the last place ICON-EU exists on a regular grid; DWD does not plan a replacement lat–lon product. Until then it runs in parallel:
+### Former legacy lat–lon tree (ended 30 November 2026)
+The old layout at `https://opendata.dwd.de/weather/nwp/icon-eu/grib/` was discontinued after **30 November 2026** (DWD Open Data newsletters of 2 September, 3 November and 25 November 2026) and returned HTTP 404 when checked on 2026-12-13. It was the last place ICON-EU existed on a regular grid; DWD has no replacement lat–lon product. Kept here for anyone working with archived files:
 
 - Layout: `/<cycle>/<parameter>/icon-eu_europe_regular-lat-lon_<leveltype>_<YYYYMMDDHH>_<step>[_<level>]_<PARAM>.grib2.bz2`
 - 0.0625° regular grid, 1377 × 657 points, `gridType = regular_ll`, CCSDS-packed, no bitmap
 - `VIS`, `RLAT`, `RLON` present; no native mesh coordinates
 - ~68.7 GB / 90,825 files per main run; ~24.9 GB / 33,372 files per intermediate run
-- The bzip2 wrapper adds nothing since the June 2026 CCSDS switch (ratio ~1.002)
 - Thinner time steps than v1 for several fields (see the table under *Basic details*)
 
-> **Correction — "the native grid is not distributed" no longer holds.** Until August 2026 ICON-EU was published only on the interpolated lat–lon grid, unlike every other member of DWD's ICON family. The v1 directory `/v1/m/icon-eu/` appeared in late August 2026 (directory created 21 August per dynamical.org) and was announced on 2 September. After 30 November ICON-EU, like the rest of the family, will be native-grid only.
+> **Correction — "the native grid is not distributed" no longer holds.** Until August 2026 ICON-EU was published only on the interpolated lat–lon grid, unlike every other member of DWD's ICON family. The v1 directory `/v1/m/icon-eu/` appeared in late August 2026 (directory created 21 August per dynamical.org) and was announced on 2 September. Since the legacy tree ended, ICON-EU, like the rest of the family, is native-grid only.
 
 ### Grid files and regridding
-- **Grid definition file:** `icon_grid_0062_R03B08_N02.nc`, from https://icon-downloads.mpimet.mpg.de/dwd_grids.xml (MPI-M). DWD's `/weather/lib/cdo/` folder never held an ICON-EU nest grid file and is deleted after 30 November 2026.
-- **Regridding guide:** https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid. DWD's 2 September newsletter gives a worked cdo example for exactly this grid: `cdo selname,cell_area icon_grid_0062_R03B08_N02.nc cell-areas.nc`, then `cdo gennn,<target_grid> -setgrid,cell-areas.nc PT000H00M.grib2 weights.nc`.
-- Anyone who relied on the lat–lon product will need to regrid themselves after 30 November. Some downstream services are already doing so — Open-Meteo, for example, is moving its `dwd_icon_eu` API model onto the native grid.
+- **Grid definition file:** `icon_grid_0062_R03B08_N02.nc` (confirmed in MPI-M's grid list, 2026-12-13), from http://icon-downloads.mpimet.mpg.de/dwd_grids.xml. Use the plain `http://` address, which is the one DWD gives; the `https://` form reset the connection when tested on 2026-12-13. DWD's `/weather/lib/cdo/` folder never held an ICON-EU nest grid file and was deleted after 30 November 2026.
+- **Regridding guide:** https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid. DWD's newsletters give a worked cdo example for exactly this grid: `cdo selname,cell_area icon_grid_0062_R03B08_N02.nc cell-areas.nc`, then `cdo gennn,<target_grid> -setgrid,cell-areas.nc PT000H00M.grib2 weights.nc`.
+- **The guide does not exactly reproduce the old lat–lon product.** DWD's 3 and 25 November 2026 newsletters say the script reproduces the former ICON-D2 regular grid, but for ICON-EU the results may differ, because the old ICON-EU product did not use nearest-neighbour interpolation for every field. The method used per field is listed in the "Available Output Fields" tables of the ICON Database Reference Manual. Where it is not nearest-neighbour, DWD offers no ready-made solution because cdo does not support it, and suggests Python's `scipy.interpolate` instead.
+- Anyone who relied on the lat–lon product now has to regrid themselves. Some downstream services already do — Open-Meteo's DWD API page says its `dwd_icon_eu` (and `dwd_icon_d2`) models switched from the regular lat–lon grids to the native ICON grids on 30 November 2026.
 
 ---
 
@@ -152,7 +153,8 @@ The old layout at https://opendata.dwd.de/weather/nwp/icon-eu/grib/ stops after 
 - ICON-EU and the global [ICON](../../global/germany/icon-global.md) are not separate models — ICON-EU is the higher-resolution European nest of a single tightly coupled two-way integration. This is structurally different from regional models elsewhere (e.g., ARPEGE/AROME at Météo-France) where the limited-area model runs as a separate process driven by one-way lateral boundary conditions.
 - The EU nest caps at **120 h even for the 00 and 12 cycles**, whereas the global ICON integration runs those to 180 h. Guidance beyond +120 h over Europe has to come from the coarser global product.
 - The ensemble counterpart is [ICON-EU-EPS](../../../ensemble_models/regional/germany/icon-eu-eps.md), distributed as the European-nest portion of [ICON-EPS](../../../ensemble_models/global/germany/icon-eps.md). It also changed resolution and domain on 6 October 2026; see its entry. Both carry 74 levels and the same 22,770.33 m model top.
-- **ICON-ART-EU** (`/weather/nwp/v1/m/icon-art-eu/`) is **not** ICON-EU with ART added. It is the ICON-ART system's own, much larger Europe / North Africa / North Atlantic nest (DWD's "ICON-ART-EU-NA²", grid #61, ~10 km since 6 October 2026), and the ICON-EU domain enlargement did not affect it. It loses its `VIS` field after 30 November 2026 as well. See [ICON-ART-EU](../../../air_quality_models/regional/germany/icon-art-eu.md).
+- **ICON-ART-EU** (`/weather/nwp/v1/m/icon-art-eu/`) is **not** ICON-EU with ART added. It is the ICON-ART system's own, much larger Europe / North Africa / North Atlantic nest (DWD's "ICON-ART-EU-NA²", grid #61, ~10 km since 6 October 2026), and the ICON-EU domain enlargement did not affect it. It lost its `VIS` field after 30 November 2026 as well. See [ICON-ART-EU](../../../air_quality_models/regional/germany/icon-art-eu.md).
+- **ICON-ART pollen forecasts:** DWD's [pollen product](../../../air_quality_models/regional/germany/icon-art-pollen.md) documentation still names the old `/weather/nwp/icon-eu/grib/00/` tree as the source of matching meteorology. That path is gone; the matching meteorology is now the 00 UTC run under `/weather/nwp/v1/m/icon-eu/`, on the native grid.
 - **Reanalysis counterpart:** [ICON-DREAM](../../../../reanalyses/atmosphere/global/germany/icon-dream.md)'s European nest reruns the March 2024 ICON-EU setup at 6.5 km from 2010 onward. It stays on the pre-October 2026 nest grid (#27).
 - The ICON model code has been open source under a permissive licence since January 2024 (repository: https://gitlab.dkrz.de/icon/icon-model).
 - **DWD's English model-description page** describes the global analysis as "a 3D variational assimilation method"; the operational system has been hybrid LETKF + EnVar since 2015. See the [ICON Global entry](../../global/germany/icon-global.md#data-assimilation) for the discrepancy note.
@@ -168,15 +170,21 @@ The old layout at https://opendata.dwd.de/weather/nwp/icon-eu/grib/ stops after 
 
 ICON-EU has no independent change-notice series — it is upgraded as part of the global ICON system, and DWD's notices state that changes apply to all global ICON configurations including the EU nests. The nest-relevant items are listed here; see the [ICON Global entry](../../global/germany/icon-global.md#recent-version-history) for the full sequence.
 
-> Model-change notices are covered through 5 August 2026, plus the 6 October 2026 domain change. Other ICON change notices since August have not yet been reviewed for this entry.
+> Model-change notices are covered through 11 November 2026 (DWD's ICON change-notice list, checked 2026-12-13).
 
-### 30 November 2026 (scheduled) — lat–lon product, legacy tree, `VIS` and `lib/cdo` withdrawn
-Per DWD's 2 September 2026 newsletter: delivery under `/weather/nwp/icon-eu/` and `/weather/nwp/icon-eu-eps/` stops after 30 November. ICON-EU is no longer available on a regular lat–lon grid from DWD. `VIS` ends with it. `/weather/lib/cdo/` is deleted.
+### After 30 November 2026 — lat–lon product, legacy tree, `VIS` and `lib/cdo` withdrawn
+As announced in DWD's 2 September 2026 newsletter and repeated on 3 and 25 November: delivery under `/weather/nwp/icon-eu/` and `/weather/nwp/icon-eu-eps/` ended after 30 November, so ICON-EU is no longer available from DWD on a regular lat–lon grid. `VIS` ended with it, and `/weather/lib/cdo/` was deleted. All three were gone when checked on 2026-12-13.
+
+### 11 November 2026 — Meteosat-12 AMVs (effective 09 UTC assimilation run)
+The global data assimilation that initializes the nest switched from Meteosat-10 to Meteosat-12 atmospheric motion vectors. See [ICON Global](../../global/germany/icon-global.md#recent-version-history).
 
 ### 6 October 2026 — enlarged nest domain, native grid #27 → #62 (effective 06 UTC run)
 Per DWD's change notice of 6 October 2026, the ICON-EU domain was "slightly expanded" at the request of customers and consortium partners: mostly to the south, with just a few grid rows added in the west and north so that Iceland and Norway are fully included. Resolution (6.5 km) and vertical levels unchanged. DWD found no measurable impact on forecast quality.
 
 The European nest domain was expanded, moving the native mesh from grid #27 to grid #62 (`icon_grid_0062_R03B08_N02`, 768,608 cells, 1.15 times the previous count). Announced in DWD's 28 July 2026 Open Data newsletter, which also noted that the regular lat–lon product would keep its grid. Applies to the v1 delivery. ICON-EU-EPS (→ 10 km, grid #63) and ICON-ART-EU (→ 10 km, grid #61) changed on the same date.
+
+### 2 September 2026 — 2D prognostic aerosol, Metop-SG MWS radiances (effective 12 UTC run)
+Applies to all global ICON configurations including the EU nests: a simplified 2D prognostic aerosol scheme replaces the Tegen climatology for sea salt, sulfate, black carbon and organic aerosol (mineral dust unchanged), and MWS temperature-sounding radiances from Metop-SG-A1 are assimilated. DWD's verification for Central Europe (May to mid-July 2025) shows clearly higher global radiation and slightly higher diffuse radiation from the lower aerosol load, with smaller RMS errors for diffuse radiation. Details in [ICON Global](../../global/germany/icon-global.md#recent-version-history).
 
 ### 2 September 2026 — native-grid v1 delivery
 ICON-EU published on its native triangular grid for the first time, under `/weather/nwp/v1/m/icon-eu/`: plain CCSDS-packed GRIB2, ISO 8601 run/step tokens, `MH` on the native grid. DWD describes the parameter set and time resolution as otherwise unchanged; live checks found several step-pattern differences (see *Basic details*).
@@ -226,10 +234,12 @@ ICON-EU introduced as the European nest of the ICON system, replacing the legacy
 - DWD ICON change notices (carry all ICON-EU changes): https://www.dwd.de/DE/fachnutzer/forschung_lehre/numerische_wettervorhersage/nwv_aenderungen/_functions/DownloadBox_modellaenderungen/nwv_aenderungen_icon_gesamt.html
 - DWD Open Data newsletter, 2 September 2026 (v1 URL scheme, lat–lon shutdown, MH, VIS, lib/cdo): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_september2026_1.html
 - DWD Open Data newsletter, 28 July 2026 (6 October grid change): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_juli2026_2.html
+- DWD Open Data newsletter, 25 November 2026 (bulk-download script; legacy-tree, VIS and lib/cdo reminders; regridding caveat for ICON-EU): https://www.dwd.de/DE/leistungen/opendata/neuigkeiten/opendata_november2026_4.html
+- DWD bulk-download example: https://gitlab.opencode.de/dwd/open-data/download-inventory-example
 - DWD Open Data root and terms: https://opendata.dwd.de/README.txt
 - DWD legal notice / licensing (CC BY 4.0, HVD): https://www.dwd.de/EN/service/legal_notice/legal_notice_node.html
 - DWD Open Data v1 tree: https://opendata.dwd.de/weather/nwp/v1/m/icon-eu/
-- ICON grid definition files (MPI-M): https://icon-downloads.mpimet.mpg.de/dwd_grids.xml
+- ICON grid definition files (MPI-M): http://icon-downloads.mpimet.mpg.de/dwd_grids.xml
 - DWD regridding guide for native ICON grids: https://gitlab.opencode.de/dwd/open-data/regrid-native-icon-grid
 - DWD ICON open source repository: https://gitlab.dkrz.de/icon/icon-model
 
@@ -239,4 +249,4 @@ ICON-EU introduced as the European nest of the ICON system, replacing the legacy
 
 ---
 
-*Live verification performed 2026-10-18 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-eu/` (full parameter and step census of the 18 UTC main run and 15 UTC intermediate run; `U_10M` across all eight cycles), the legacy `https://opendata.dwd.de/weather/nwp/icon-eu/grib/` tree, and the `/weather/nwp/content.log.bz2` manifest. GRIB2 headers decoded with ecCodes 2.50.0.*
+*Live verification performed 2026-10-18 against `https://opendata.dwd.de/weather/nwp/v1/m/icon-eu/` (full parameter and step census of the 18 UTC main run and 15 UTC intermediate run; `U_10M` across all eight cycles), the legacy `https://opendata.dwd.de/weather/nwp/icon-eu/grib/` tree, and the `/weather/nwp/content.log.bz2` manifest. GRIB2 headers decoded with ecCodes 2.50.0. Re-checked 2026-12-13: legacy tree and `/weather/lib/cdo/` gone (HTTP 404), parameter list unchanged (97), grid #62 identity unchanged on the 2026-12-12 12 UTC run, grid file name confirmed in MPI-M's `dwd_grids.xml`.*
