@@ -37,7 +37,7 @@ GWAM provides global sea-state guidance and supplies lateral boundary conditions
 
 ## Forcing and nesting
 - **Wind forcing:** [ICON Global](../../../nwp_models/global/germany/icon-global.md) 10 m winds (~13 km), analyzed and forecast
-- **Ice forcing:** Not documented by DWD. The GRIB bitmap is **identical at 000 h and 174 h**, confirming it is a static land–sea mask rather than a time-varying ice mask — so any ice treatment happens inside the model rather than in the distributed mask (**TBD**)
+- **Ice forcing:** **Sea ice is applied, but not through the mask.** The GRIB bitmap is a static land–sea mask (identical at 000 h and 174 h, and the same 686,000 sea points in July and December). Ice-covered sea points instead carry **SWH = exactly 0 m**. On the 2026-12-13 00 UTC run, 82,119 of 108,852 sea points north of 60°N and 30,917 of 68,178 south of 60°S were exactly zero (99% of sea points north of 82°N), against none between 30°S and 30°N. The smallest non-zero SWH anywhere was 0.02 m. The zero area stays almost fixed through a forecast (114,021 points at 000 h, 114,029 at 174 h) but changes from day to day (2,139 points differed between the 12 and 13 December analyses), which points to a daily ice analysis held constant over the forecast. DWD doesn't document the ice source (**TBD**).
 - **Current forcing:** None documented for GWAM. (Current and water-level coupling has been developed at the coastal end of the chain, in CWAM.)
 - **Parent for:** [EWAM](../../regional/germany/ewam-dwd.md) — GWAM supplies boundary conditions to the European domain, which in turn feeds [CWAM](../../regional/germany/cwam-dwd.md)
 - **Nested inside:** N/A (global parent)
@@ -80,7 +80,7 @@ Thirteen integral parameters, one GRIB2 file per parameter per time step. Field 
 - **Is the data free?** Yes — no registration, no API key, direct HTTPS
 - **License:** DWD Open Data terms under **GeoNutzV** (Germany's federal geodata usage ordinance) — effectively CC BY 4.0. Commercial use permitted; **attribution to DWD is mandatory** ("Source: Deutscher Wetterdienst"). Note that DWD logs client IP addresses for up to 7 days for server operations.
 - **Is the data downloadable?** Yes
-- **Data formats:** GRIB2, **bzip2-compressed** (`.grib2.bz2`), `grid_simple` packing, 11 bits per value
+- **Data formats:** GRIB2, **bzip2-compressed** (`.grib2.bz2`), `grid_simple` packing; bits per value vary by field (see *Notes*). GRIB2 tables version 19, product definition template 0. Unlike DWD's ICON trees, the wave models were not moved to the `/weather/nwp/v1/` scheme or to CCSDS packing, and their path did not change when the old ICON trees closed after 30 November 2026.
 - **Official download location:**
   https://opendata.dwd.de/weather/maritime/wave_models/gwam/grib/
   - **Path template:** `/weather/maritime/wave_models/gwam/grib/{HH}/{param}/` — `{HH}` = cycle (`00` / `12`), `{param}` = lowercase parameter folder (`swh`, `tm10`, `mwd`, `shww`, `mpww`, `ppww`, `mdww`, `shts`, `mpts`, `ppts`, `mdts`, `sp_10m`, `dd_10m`)
@@ -89,19 +89,23 @@ Thirteen integral parameters, one GRIB2 file per parameter per time step. Field 
     - `{YYYYMMDDHH}` — run initialization time (hour is `00` or `12`)
     - `{VVV}` — forecast lead time in hours, `000`, `003`, … `174`
   - **Example:** `.../gwam/grib/00/swh/GWAM_SWH_2026072800_024.grib2.bz2`
-- **File size:** ~300 KB compressed / ~1.0 MB uncompressed per SWH field; ~150 KB–1.1 MB compressed depending on parameter. **~7.2 MB per time step** across all 13 parameters, **~425 MB per full run**.
+- **File size:** ~300 KB compressed / ~1.0 MB uncompressed per SWH field; ~150 KB–1.1 MB compressed depending on parameter. **~425 MB per full run** (767 files) in July 2026 and **~446 MB** on the 2026-12-13 00 UTC run. Sizes rise somewhat in winter, when rougher seas compress less well.
+- **Publication timing:** the 00 UTC run appeared 03:38–04:07 UTC and the 12 UTC run 15:42–16:10 UTC on 2026-12-13 (about T+3h40 to T+4h10).
 - **Retention:** short rolling window — **two runs per cycle directory** (~48 h) at check time. No archive is offered on the open-data server; users needing history must self-archive.
 - **New-data notifications:** none. Poll the directory tree, or watch `content.log.bz2` at `/weather/maritime/`, which lists recent file additions.
 
 ---
 
 ## Notes
-- **Verified 2026-07-28.** Directory structure, file naming, step list, grid geometry, parameter encoding, and bitmap behaviour confirmed by direct inspection of live GRIB files from the 00 UTC run.
+- **Verified 2026-07-28; re-checked 2026-12-13.** Directory structure, file naming, step list, grid geometry, parameter encoding, and bitmap behaviour confirmed by direct inspection of live GRIB files. The December check (00 and 12 UTC runs of 2026-12-13) found the layout, 13 parameters, 59 steps, grid, sea-point count, `generatingProcessIdentifier` and two-run retention all unchanged. It also corrected this entry on sea ice and packing precision.
+- **Precision varies by field and step.** Packing is `grid_simple`, but DWD sets the bits per value per message, not per model: on the 2026-12-13 00 UTC run, SWH used 11 bits, TM10 11, SP_10M 12 and MDTS 16. The direction field checked (`MDTS`) used 16 bits. Earlier versions of this entry gave a single fixed figure (11 bits), which came from one SWH file.
+- **Ice-covered points read as calm sea, not as missing data.** Because the mask is static, a zero SWH in the Arctic, Antarctic, Hudson Bay, etc. usually means ice, not a flat sea. Code that averages wave height over high-latitude areas, or treats 0 m as a valid observation-like value, will be biased low in winter. Elsewhere SWH never reaches exactly zero.
 - **Download path changed.** This entry previously listed `https://opendata.dwd.de/weather/marine/wave/`. That path now returns **404**, as does its parent `/weather/marine/`. The wave models live under `/weather/maritime/wave_models/`.
 - **The core model is WAM, not WAVEWATCH III.** The "WAM" in GWAM, EWAM, and CWAM is the model name itself. DWD has run WAM operationally since 1992; the model is maintained at Helmholtz-Zentrum Hereon and is the same lineage used by ECMWF's ECWAM and in Copernicus Marine wave production. Earlier revisions of this entry incorrectly attributed GWAM to WAVEWATCH III.
 - **`TM10` is not a plain mean period, despite what the GRIB header says.** eccodes decodes it as `mwp` / "Mean wave period" (10/0/15), but DWD defines `TM10` as the **energy period T<sub>m−1,0</sub>**, computed from the −1st and 0th spectral moments and used in wave power calculations. The genuine mean period T<sub>m01</sub> is distributed separately, per partition, as `MPWW` and `MPTS`. Treating `TM10` as T<sub>m01</sub> will bias period-dependent calculations. This is a documentation-vs-metadata gap: the GRIB code table entry is generic, and DWD's definition is only in the legend PDF.
 - **Meteorological direction convention throughout.** All directions — wind *and* wave — are counted clockwise from north and follow the "coming from" convention. Wave direction conventions vary between operators, so this is worth checking when comparing GWAM against models that report "going to".
 - **Wave-model winds are not identical to ICON winds.** DWD notes that `SP_10M` and `DD_10M` are interpolated onto the wave model grid and may differ slightly from the native ICON fields. Use ICON output directly if exact wind consistency matters.
+- **DWD's wave legend dates from December 2017.** Both language editions of the legend PDF were created on 27 December 2017 and have not been revised since; they still describe the setup at the time of the ICON switch. They remain correct for GWAM's grid, forcing and range.
 - **GWAM is the only 3-hourly member of the chain.** EWAM and CWAM both output hourly. Users blending the three domains need to account for the mismatched time axes.
 - **Grid excludes the poles.** Coverage stops at 89.25°N and 85.25°S; there is no wave output for the innermost polar caps.
 - **Related DWD systems:** [EWAM](../../regional/germany/ewam-dwd.md) (European seas, 0.05° × 0.10°, ICON-EU forced, T+78 h hourly) and [CWAM](../../regional/germany/cwam-dwd.md) (German coasts, ~900 m, ICON-EU forced, T+48 h hourly). Atmospheric forcing comes from [ICON Global](../../../nwp_models/global/germany/icon-global.md).
