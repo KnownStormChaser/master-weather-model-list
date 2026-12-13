@@ -84,11 +84,6 @@ Confirmed fields include zonal and meridional wind (UVEL, VVEL), absolute temper
 
 ---
 
-## Sources of predictability (optional)
-TBD — as a coupled seasonal-to-interannual system, skill is expected to derive substantially from ocean initial state (e.g., ENSO), but this is not documented in the public feed.
-
----
-
 ## Notes
 - **Unusually frequent initialization:** Each daily 00 UTC run launches a full ~13-month coupled forecast. This is a notably high cadence for an interannual-range coupled system (most seasonal systems initialize monthly); flag for confirmation of whether this reflects a continuously cycled or experimental configuration.
 - **`ETA` / `NMC` labels:** These are stream codes in CPTEC's GrADS post-processing filenames (`GPOS<stream>...`), **not** the Eta NWP model. The `ETA` stream carries the full 6-hourly forecast set; `NMC` is a smaller set. Their exact roles (e.g., differing initial-condition sources) are TBD.

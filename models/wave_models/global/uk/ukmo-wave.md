@@ -48,11 +48,6 @@ The AWS distribution uses exactly the same file structure, naming, packaging and
 
 ---
 
-## Data assimilation (optional)
-- **Assimilates wave observations:** Not documented — neither the AWS registry nor the file metadata mentions wave data assimilation (TBD)
-
----
-
 ## What it provides
 27 files per validity block, carrying 28 distinct variables. All fields are surface, hourly, instantaneous (`cell_methods = time: point`), on the full 1024 × 684 grid. Live-verified inventory (2026-12-10 runs):
 
@@ -103,7 +98,7 @@ The variable set is identical to the regional [UK Wave](../../regional/uk/uk-wav
 
 ---
 
-## Relationship to other entries (optional)
+## Relationship to other entries
 - **Parent / nest:** Global parent of the Met Office's shelf-seas wave systems on the AMM15 domain:
   - [UK Wave](../../regional/uk/uk-wave-metoffice.md) (`uk_wav_det`, AMM15SL2) — 4× daily to T+60 h, own AWS bucket, same file product family as this entry
   - [AMM15-WW3](../../regional/uk/amm15-ww3-uk.md) — the coupled shelf-seas product, distributed through Copernicus Marine and in the Met Office NWS Ocean AWS bucket
@@ -119,7 +114,7 @@ The variable set is identical to the regional [UK Wave](../../regional/uk/uk-wav
 
 ---
 
-## Recent version history (optional)
+## Recent version history
 Dates are from the file metadata (`mosg__model_suite_version`, `mowv__model_version`) in the AWS archive.
 - **21 January 2026, 12 UTC run — Operational Suite 47:** WAVEWATCH III upgraded from **v4.18b to v7.13** (Met Office local branch). Grid, configuration (`GS512L4EUK`), forecast lengths and file layout unchanged. This is the Met Office OS47 go-live; the 00 and 06 UTC runs of 21 January were still suite 46.
 - **9 April 2025, 12 UTC run — Operational Suite 46:** suite version 45 → 46; WW3 v4.18b, grid and file layout unchanged.

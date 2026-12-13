@@ -36,11 +36,6 @@ WWATCH is CPTEC/INPE's operational global ocean wave forecast system, based on t
 
 ---
 
-## Data assimilation (optional)
-- **Assimilates wave observations:** TBD — no wave data assimilation is documented; the system appears to run as a wind-forced forecast.
-
----
-
 ## What it provides
 A single GrADS binary file per run carries all timesteps with 39 variables:
 
