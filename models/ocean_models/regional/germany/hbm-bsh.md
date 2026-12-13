@@ -29,7 +29,7 @@ HBM is the direct descendant of **BSHcmod**, the circulation model developed at 
 
 All grids are **fully dynamically (two-way) coupled**. Published BSHcmod-era descriptions give the parent domain as 4°W–30.5°E, 48.5°N–60.5°N in the North Sea and to 66°N in the Baltic.
 
-### Distributed windows — all live-verified from GRIB2, 2026-07-31 cycle
+### Distributed windows — all live-verified from GRIB2, 2026-07-31 cycle; re-checked 2026-12-13 (all 16 unchanged)
 Sixteen packages are published. Each is a rectangular window on one of the three model grids; **the distributed grids are the native model grids, not a re-interpolation.** `dlon`/`dlat` are the encoded increments; `water` is the fraction of grid points carrying data (the remainder is land-masked via a GRIB bitmap).
 
 **3 nautical mile grid (5′ × 3′ = 0.083333° × 0.050000°) — the ~5 km parent**
@@ -65,6 +65,7 @@ Sixteen packages are published. Each is a rectangular window on one of the three
 
 - **Sub-areas are bit-exact windows, not separate products.** Live-verified: `idb` sits at integer offset (i = 114, j = 0) in the `db` grid, and over the 5 719 common water points the values are **identical to the bit** with 100% mask agreement. The same integer-offset relationship holds for `nfi`, `ofi`, `kbu`, `mbu`, `rgn`, `blt` and `snd` against `db`/`wb`. Downloading a sub-area *and* its parent retrieves the same numbers twice.
 - **`db` and `wb` are two windows on one 0.5 nm master grid**, sharing identical latitude bounds and offset by exactly 218 columns in longitude; they overlap between 9.201°E and 9.493°E. Likewise `no` and `ba` lie on a single 3 nm lattice (exactly 154 columns and 100 rows apart) and are adjacent rather than overlapping, with a one-cell gap between 8.875°E and 8.958°E.
+- **Grids scan south to north.** Every package encodes its southern row first (`latitudeOfFirstGridPoint` < `latitudeOfLastGridPoint`), unlike DWD's wave grids, which scan north to south.
 - **Land–sea mask is static.** The bitmap is identical across all 96 time steps of a file, so wetting and drying — which HBM performs internally, per BSH documentation — is **not** represented in the distributed mask.
 
 > **Live-verified — several published domain bounds are materially wrong.** BSH's product page and the bundled README give "approx." bounds that in four cases miss by more than a rounding: `db` is stated as reaching **58°N** but ends at **56.446°N**; `ba` is stated as **52°N–68.8°N, 10°–30°E** but is actually **53.625–65.825°N, 8.958–30.208°E**; `no` is stated as reaching **10°E** but ends at **8.875°E**; `kbu` is stated as **53.9–54.75°N** but actually spans **54.304–54.829°N**. Use the table above, not the published bounds.
@@ -82,7 +83,7 @@ Sixteen packages are published. Each is a rectangular window on one of the three
 - **Update frequency:** North Sea / Baltic **4× daily**; Tidal Elbe **2× daily**
 - **Production cycles:** 00, 06, 12, 18 UTC (Elbe: 00 and 12 UTC)
 - **Public product frequency:** **2× daily only.** The GRIB packages are built from the 00 and 12 UTC cycles; the 06 and 18 UTC runs are not published through this channel.
-- **Target delivery time:** documented as approximately **10:00 and 22:00 local time**. Live-verified mtimes on 2026-07-31 were **17:50–17:54 UTC** for the North Sea and Baltic packages and **19:22–19:28 UTC** for the Elbe packages — i.e. the evening publication landed earlier than documented, and Elbe lags the marine areas by roughly 90 minutes.
+- **Target delivery time:** documented as approximately **10:00 and 22:00 local time**. Live-verified mtimes for the evening publication were **17:50–17:54 UTC** for the North Sea and Baltic packages and **19:22–19:28 UTC** for the Elbe packages, both on 2026-07-31 and again on 2026-12-13. The evening publication lands earlier than documented, and Elbe lags the marine areas by roughly 90 minutes. Every file in a directory gets a fresh mtime at each publication, including Elbe files two days old, so mtimes show when a directory was rewritten, not when a file's content was produced.
 - **Temporal output resolution:** **15 minutes**, 96 steps per file, from **00:15 to 24:00 UTC** of the covered day. Live-verified: uniform 900 s spacing with no gaps; the final step is encoded as 00:00 of the following day.
 - **Archive availability:** **None for the North Sea and Baltic** — only the current forecast set is retained. **Three analysis days for the Elbe** (live-verified: 29, 30 and 31 July present on 2026-07-31, 12 files per area). Continuous local capture is required for any time-series use.
 - **Bathymetry source:** TBD — not stated in BSH's public documentation.
@@ -125,8 +126,8 @@ Sixteen packages are published. Each is a rectangular window on one of the three
 ### Publicly distributed fields — the complete list
 | Field | GRIB2 discipline/category/number | GRIB1 table 2 / parameter | Level | Unit |
 |---|---|---|---|---|
-| Eastward current component (u) | 10 / 1 / **2** | 3 / **49** | `depthBelowSea`, level 1 | m s⁻¹ |
-| Northward current component (v) | 10 / 1 / **3** | 3 / **50** | `depthBelowSea`, level 1 | m s⁻¹ |
+| Eastward current component (u) | 10 / 1 / **2** | 3 / **49** | North Sea / Baltic: `depthBelowSea`, level 1 · **Elbe: `isobaricInPa`, level 1** (see *Notes*) | m s⁻¹ |
+| Northward current component (v) | 10 / 1 / **3** | 3 / **50** | as above | m s⁻¹ |
 
 That is the whole product: 2 parameters × 96 time steps = **192 GRIB messages per file**, live-verified across North Sea, Baltic and Elbe files alike.
 
@@ -225,11 +226,13 @@ DMI's revised BSHcmod is accepted by BOOS and HIROMB partners as HBM.
 
 - **ecCodes does not resolve the parameters.** In ecCodes 2.48 both messages report `shortName = unknown`, `name = unknown`, `units = unknown` in GRIB2 and GRIB1 alike. Fall back to the code tables: GRIB2 discipline 10 / category 1 / number **2** and **3** are U- and V-component of current in m s⁻¹; GRIB1 table 2 parameters **49** and **50** are the same. This is the same failure mode noted for FMI's Baltic feed — see [NEMO Baltic (FMI)](../finland/nemo-baltic-fmi.md).
 
-- **The encoded level contradicts the documented one.** Messages encode `typeOfLevel = depthBelowSea`, `level = 1`, `typeOfFirstFixedSurface = 160` with **`typeOfSecondFixedSurface = 255` (missing)** — i.e. a single surface at 1 m depth. BSH documents the values as the **mean over the surface-to-5 m layer** (or to the bottom where shallower). The layer nature is not encoded at all, and the encoded depth is not the layer midpoint. Anyone reading the header alone will interpret these as 1 m point values.
+- **The Elbe files claim to be on a 1 Pa pressure surface.** Live-verified 2026-12-13 on all four Elbe areas: GRIB2 messages encode `typeOfFirstFixedSurface = 100` (*isobaric surface*) with a value of 1, i.e. **1 Pa**. The GRIB1 Elbe files match, with `indicatorOfTypeOfLevel = 210` (`isobaricInPa`), level 1. The North Sea and Baltic files use `depthBelowSea` (GRIB2 type 160, GRIB1 type 160). The data are the same near-surface currents either way, but cfgrib, xarray and most GRIB tools will label the Elbe fields as pressure-level data, and code that selects by `typeOfLevel = depthBelowSea` will silently skip every Elbe file. Earlier versions of this entry listed `depthBelowSea` for all 16 areas; the July check did not record the Elbe level type separately, so whether this has changed since then is unknown.
+
+- **The encoded level contradicts the documented one.** North Sea and Baltic messages encode `typeOfLevel = depthBelowSea`, `level = 1`, `typeOfFirstFixedSurface = 160` with **`typeOfSecondFixedSurface = 255` (missing)** — i.e. a single surface at 1 m depth. BSH documents the values as the **mean over the surface-to-5 m layer** (or to the bottom where shallower). The layer nature is not encoded at all, and the encoded depth is not the layer midpoint. Anyone reading the header alone will interpret these as 1 m point values.
 
 - **Currents are total and Eulerian.** Tidal, wind-driven and density-driven components are combined and **cannot be separated** — no tide-only or residual-only product exists. The values are Eulerian model velocities; **Stokes drift is not included**, which matters for anyone using these for drift or leeway estimation.
 
-- **Two different packings, two different precisions.** North Sea and Baltic files use **JPEG 2000 (`grid_jpeg`) at 12 bits**; Elbe files use **`grid_simple` at 16 bits**, which is why Elbe file sizes are byte-constant across days. Effective granularity is roughly 1 × 10⁻³ m s⁻¹ in both cases — ample for the application. Missing-value sentinel is **9999** with a bitmap present throughout.
+- **Two different packings, two different precisions.** North Sea and Baltic GRIB2 files use **JPEG 2000 (`grid_jpeg`) at 12 bits**; Elbe GRIB2 files use **`grid_simple` at 16 bits**, which is why Elbe file sizes are byte-constant across days. The GRIB1 files use `grid_simple` at 16 bits for both (checked on `snd` and `PagHam`, 2026-12-13). GRIB2 files declare tables version 4. Effective granularity is roughly 1 × 10⁻³ m s⁻¹ in both cases — ample for the application. Missing-value sentinel is **9999** with a bitmap present throughout.
 
 - **`fixname/` is a partial mirror, not a parallel product.** It holds fixed-name copies (`Current_ba_today.grb2`, `..._today_plusone`, `_plustwo`, `_plusthree`) for the Expedition navigation software. Live-verified: `Current_no_today.grb2` is **md5-identical** to `Current_no_2026073100_00.grb2`. But it exists **only under `grib2/`**, not `grib1/`, and covers **only 4 of the 16 areas** (`no`, `db`, `ba`, `wb`) — the README's "the directory fixname … remains unchanged" understates how narrow it is.
 
@@ -237,7 +240,9 @@ DMI's revised BSHcmod is accepted by BOOS and HIROMB partners as HBM.
 
 - **Not registered on GovData.** Live-verified: a GovData CKAN search returns no record for this dataset. The only nearby hit is *"Projekt ImoNav: Strömungsvorhersagen für die Deutsche Bucht und westliche Ostsee"*, a separate project dataset. Given the CC BY 4.0 declaration and Germany's obligations under the EU High-Value Datasets regulation, absence from the national portal is worth raising with BSH.
 
-- **Relationship to sibling systems.** Same code lineage as DMI's [DKSS](../../../storm_surge_models/regional/denmark/dkss.md) — HBM descends from BSH's BSHcmod, which BSH gave DMI in 1999. FMI's Baltic feed retains `producer=hbm` as a compatibility alias pointing at NEMO output, a fossil of the same lineage; see [NEMO Baltic (FMI)](../finland/nemo-baltic-fmi.md). On the German wave side, [CWAM](../../../wave_models/regional/germany/cwam-dwd.md) covers effectively the same coastal domain on a **near-identical 50″ × 30″ lattice** — but BSH encodes truncated increments (0.013889° / 0.008333°) where DWD encodes exact 50″/30″, so encoded corner coordinates diverge by up to ~1 × 10⁻⁴° (≈10 m) across the domain. **Do not assume the two grids are co-registered without checking.**
+- **Relationship to sibling systems.** Same code lineage as DMI's [DKSS](../../../storm_surge_models/regional/denmark/dkss.md) — HBM descends from BSH's BSHcmod, which BSH gave DMI in 1999. FMI's Baltic feed retains `producer=hbm` as a compatibility alias pointing at NEMO output, a fossil of the same lineage; see [NEMO Baltic (FMI)](../finland/nemo-baltic-fmi.md). On the German wave side, [CWAM](../../../wave_models/regional/germany/cwam-dwd.md) covers effectively the same coastal domain on a **near-identical 50″ × 30″ lattice**, and the `db` + `wb` windows together span the same 630 columns × 387 rows. Both producers encode the same rounded increments (13,889 × 8,333 micro-degrees). They differ in the corners. DWD encodes the exact arc-second corners (6°10′25″E, 53°13′45″N), so its last point is not first point + (N − 1) × increment. BSH encodes corners that are consistent with the rounded increment, with the southern row about 95 micro-degrees (~11 m) north of CWAM's and the northern row about 34 micro-degrees (~4 m) south of it. The two grids also scan in opposite directions (BSH south to north, DWD north to south). **Do not assume the two grids are co-registered without checking.**
+
+  > **Correction to earlier versions of this entry.** This note used to say that BSH encodes truncated increments while DWD encodes exact 50″/30″ ones. Decoding both on 2026-12-13 showed identical increments; the offsets come from the corner coordinates, as described above.
 
 - **Operational use cases cited by BSH:** water level and storm surge forecasting, oil drift and pollutant dispersion, search and rescue, water quality studies, and — for this specific product — recreational sailing and regatta navigation software.
 
@@ -246,12 +251,13 @@ DMI's revised BSHcmod is accepted by BOOS and HIROMB partners as HBM.
 ## Open questions for BSH (`opmod@bsh.de`)
 1. Which DWD atmospheric model provides the forcing, and at what resolution?
 2. Is the `VV` index difference between the Elbe and marine directories intentional, and can the README be corrected?
-3. Is the day-0 file regenerated at the evening publication, or retained from the morning cycle?
+3. Is the day-0 file regenerated at the evening publication, or retained from the morning cycle? (File mtimes can't settle this: every file is rewritten at each publication.)
 4. Is the encoded `depthBelowSea = 1 m` intended to represent the 0–5 m layer mean? Could `typeOfSecondFixedSurface` be set to encode the layer?
 5. Could `centre` be set to a BSH identifier rather than 0?
 6. Are the current operational configuration's river runoff and open-boundary forcing sources still E-HYPE / BSHsmod.na?
 7. Is the FileBox share token stable, or should users expect it to change?
 8. Is registration of this dataset on GovData planned?
+9. Is the `isobaricInPa` / 1 Pa level encoding in the Elbe files intentional? Could it match the marine files' `depthBelowSea`?
 
 ---
 
@@ -276,5 +282,7 @@ DMI's revised BSHcmod is accepted by BOOS and HIROMB partners as HBM.
 - Staneva, J., Wahle, K., Koch, W., Behrens, A., Fenoglio-Marc, L., and Stanev, E. V. (2016). *Coupling of wave and circulation models in coastal–ocean predicting systems: a case study for the German Bight.* Ocean Science, 12, 797–806. https://doi.org/10.5194/os-12-797-2016
 
 ---
+
+*Re-checked 2026-12-13 against the evening publication of 2026-12-13: WebDAV walk of the full share (306 files; `LICENSE.txt` and `README_en_de.txt` unchanged since 2026-07-27), GRIB2 header decode for all 16 areas (grids, water fractions, packing, parameter codes unchanged), GRIB1 decode for `snd` and `PagHam`, valid-date check of the `VV` convention (Elbe offset still present), and HTTP checks of the share link (200) and the printed FileBox URL (still 404). BSH's product and model pages show no changes.*
 
 *Live verification performed 2026-07-31 against the 2026-07-31 00/12 UTC cycles: WebDAV enumeration of all four directory trees, GRIB2 header decode for all 16 areas, full-file decode for `no`, `snd`, `PagHam` (three files) and `db`/`idb`, GRIB1 decode for `snd`, md5 comparison of the `fixname` mirror, and HTTP checks of all published access URLs. FTP was not reachable from the verification environment and remains unconfirmed.*
