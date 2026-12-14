@@ -244,9 +244,11 @@ condition, and assimilation of T2m/RH2m plus low-peaking microwave channels.
 
 Test-phase data streams are live on the KNMI Data Platform for **P1** (Netherlands, since
 6 August 2026, `harmonie_arome_cy46_p1`) and for **P3 and P5** (Europe/DINI, published
-11 September 2026, `harmonie_arome_cy46_p3` and `harmonie_arome_cy46_p5`). All three use
+11 September 2026, `harmonie_arome_cy46_p3` and `harmonie_arome_cy46_p5`), and since 10 November 2026 also for
+**L20** (North Sea forcing, native DINI grid, `harmonie_arome_cy46_l20`). All four use
 CC BY 4.0 and the same Open Data API and MQTT access as the operational datasets. **The
-ensemble packages P2 and P4 are not yet available.** No separate entry is catalogued for
+ensemble packages P2 and P4, and the Caribbean BES domains, have no test stream yet**
+(re-checked 14 December 2026). No separate entry is catalogued for
 the test streams; the existing entries will be revised at cutover.
 
 - **Entries:** [HARMONIE-AROME Netherlands (P1)](./models/nwp_models/regional/netherlands/harmonie-arome-netherlands.md) · [HARMONIE-AROME Europe/DINI (P3/P5)](./models/nwp_models/regional/netherlands/harmonie-knmi.md) · [HARMONIE-AROME North Sea Forcing (L20)](./models/nwp_models/regional/netherlands/harmonie-knmi-l20.md) · [HARMONIE-AROME EPS Netherlands (P2a)](./models/ensemble_models/regional/netherlands/harmonie-eps-knmi-nl.md) · [HARMONIE-AROME EPS Europe (P4a)](./models/ensemble_models/regional/netherlands/harmonie-eps-knmi-eu.md) · [HARMONIE DINI and IG (DMI)](./models/nwp_models/regional/denmark/harmonie-dmi.md) (no DMI date announced)
@@ -632,6 +634,10 @@ on 2026-11-04 for P1, P3 and P5**, comparing the 16 UTC run of 4 November from b
 - **Access is unchanged** — Open Data API plus MQTT notification, CC BY 4.0, API key
   required. Note the anonymous key rotates annually (the previous one expired 1 July 2026);
   entries should link the Developer Portal rather than embed a key value.
+- **L20 is the exception to the GRIB2 move** (checked 2026-12-14 against the
+  `harmonie_arome_cy46_l20` test stream). Each step is split into a GRIB2 file (`_G2_`,
+  10 fields) and a GRIB1 file (`_GB_`, the u/v momentum fluxes), and the Cy43 sea/lake
+  flux levels 760 and 770 are dropped. See the [L20 entry](./models/nwp_models/regional/netherlands/harmonie-knmi-l20.md).
 
 ### IFS Cycle 50r2 — postponed to Q2 2027
 ECMWF's migration page now gives **Q2 2027** for Cycle 50r2, which it describes as the move to "full GRIB2 data only". It previously said Q4 2026. The cycle completes ECMWF's migration to GRIB2-native **parameter encoding**. All Open Data files are already GRIB edition 2 with CCSDS packing. The change concerns the six IFS `oper` parameters still described with ECMWF local tables: `tp`, `sf`, `sd`, `tcc`, `ro` and `asn`. **`tp` is among them**, so filters keyed on local-table numbers will break, while `shortName` matching should survive. It affects the 0.25° and 0.1° tiers equally. The IFS wave streams and all AIFS streams already use WMO-standard encoding and are unaffected.

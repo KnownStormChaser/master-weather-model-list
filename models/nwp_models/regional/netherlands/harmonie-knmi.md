@@ -113,7 +113,7 @@ The API key is passed in the `Authorization` HTTP header (no `Bearer` prefix). F
 
 There are three key varieties (anonymous, registered, bulk), all free:
 
-1. **Anonymous key** — published directly in the [Open Data API documentation](https://developer.dataplatform.knmi.nl/open-data-api). Shared across all unregistered users; **50 requests/minute and 3000 requests/hour, both shared globally**. Each key has a fixed expiry (now dated to **1 August**); as of December 2026 the published key is valid until **1 August 2027** (the previous key expired on 1 August 2026). Suitable for one-off downloads and exploration; not recommended for unattended scripts, as it stops working at expiry.
+1. **Anonymous key** — published directly in the [Open Data API documentation](https://developer.dataplatform.knmi.nl/open-data-api). Shared across all unregistered users; **50 requests/minute and 3000 requests/hour, both shared globally**. Each key has a fixed expiry (now dated to **1 August**); as of December 2026 the page lists a single key, valid until **1 August 2027** (the older key it used to list alongside has been removed). Suitable for one-off downloads and exploration; not recommended for unattended scripts, as it stops working at expiry.
 
 2. **Registered key** — obtained by creating a free account on the [KNMI Developer Portal](https://developer.dataplatform.knmi.nl/) and requesting an Open Data API key. Tied to a verified email address, does **not** expire, and provides a private quota of **1000 requests/hour** (200 requests/second rate limit). Recommended for automated or production use.
 

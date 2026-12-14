@@ -46,14 +46,14 @@ The dataset documented here — `harmonie_arome_cy43_p1` — is the **Dutch-doma
 ---
 
 ## Data assimilation
-- **Data assimilation:** Yes — DINI is a self-cycling assimilating production (standard UWC-West configuration; not file-verified here)
-- **Method / cadence:** TBD
+- **Data assimilation:** Yes — DINI is a self-cycling assimilating production
+- **Method / cadence:** 3D-Var with a three-hour assimilation window and a one-hour cut-off, as documented for the shared UWC-West Cy43 DINI production (conventional, aircraft incl. Mode-S, satellite radiances, AMVs, scatterometer, GNSS radio occultation and radar). See the [DMI DINI entry](../denmark/harmonie-dmi.md#data-assimilation) for the full observation list and sources. Not file-verified here.
 
 ---
 
 ## Initial and boundary conditions (for limited-area models)
 - **Initial conditions:** UWC-West DINI cycled analysis
-- **Boundary conditions:** ECMWF IFS (standard UWC-West configuration; update cadence TBD, not file-verified here)
+- **Boundary conditions:** ECMWF IFS. The deterministic DINI run is the control member of the UWC-West DINI-EPS, which takes its boundaries from IFS-HRES (perturbed members use IFS-ENS), per UWC-West/DMI documentation. Update cadence TBD; not file-verified here.
 
 ---
 
@@ -73,7 +73,7 @@ Compared to P3, P1 trades geographic coverage for two practical advantages:
 
 It is convection-permitting and optimised for convective precipitation and thunderstorms, low clouds and fog, local wind effects (including coastal and lake-effect circulations), and frontal precipitation over the Low Countries.
 
-The same model runs are also distributed under several other dataset names emphasising different variable subsets and use cases — including a deterministic aviation-focused product (`uwcw_extra_lv_ha43_nl_2km`) and ensemble products (P2a, P2b) on related grids.
+The same model runs are also distributed under other dataset names emphasising different variable subsets and use cases, including ensemble products (P2a, P2b) on related grids and a NetCDF parameter set for the same Dutch domain (`uwcw-ha-det-nl-s1`; see *Notes*). The older aviation-focused product `uwcw_extra_lv_ha43_nl_2km` is deprecated (see *Notes*).
 
 ---
 
@@ -81,8 +81,8 @@ The same model runs are also distributed under several other dataset names empha
 - **Is the data free?** Yes
 - **License:** Creative Commons Attribution 4.0 (CC BY 4.0); attribution to KNMI required
 - **Is the data downloadable?** Yes
-- **Data formats:** GRIB edition 1 (parameters identified by `indicatorOfParameter`; files delivered as per-timestep GRIB bundled into hourly `.tar` archives, ~825–865 MB per run)
-- **Data retention:** **Files have been retained on the KNMI Data Platform from 8 January 2026 onward** as a continually growing rolling archive (dataset start time: 2026-01-08). Per KNMI's announcement, this archive policy was introduced specifically for P1 due to its popularity and was **not applied retroactively** — runs prior to 8 January 2026 are not available. Other HARMONIE datasets (P3/P5 Europe, BES Caribbean, P2/P4 ensembles) continue to use the standard 72-hour rolling-deletion policy. For older P1 archival data, contact the KNMI licensing office at `licentiebureau@knmi.nl` — this is a paid, personalised product.
+- **Data formats:** GRIB edition 1 (parameters identified by `indicatorOfParameter`; files delivered as per-timestep GRIB bundled into hourly `.tar` archives, ~825–940 MB per run; about 910–940 MB in mid-December 2026)
+- **Data retention:** **Files have been retained on the KNMI Data Platform from 8 January 2026 onward** as a continually growing rolling archive (dataset start time: 2026-01-08). Per KNMI's announcement, this archive policy was introduced specifically for P1 due to its popularity and was **not applied retroactively** — runs prior to 8 January 2026 are not available. Verified 14 December 2026: the API listed 8,169 runs from `HARM43_V1_P1_2026010722.tar` onward, against about 8,182 hourly runs in that span, so only a handful are missing. Other HARMONIE datasets (P3/P5 Europe, BES Caribbean, P2/P4 ensembles) continue to use the standard 72-hour rolling-deletion policy. For older P1 archival data, contact the KNMI licensing office at `licentiebureau@knmi.nl` — this is a paid, personalised product.
 - **Dataset landing page:**
   https://dataplatform.knmi.nl/dataset/harmonie-arome-cy43-p1-1-0
 
@@ -109,7 +109,7 @@ The API key is passed in the `Authorization` HTTP header (no `Bearer` prefix). F
 
 There are three key varieties (anonymous, registered, bulk), all free:
 
-1. **Anonymous key** — published directly in the [Open Data API documentation](https://developer.dataplatform.knmi.nl/open-data-api). Shared across all unregistered users; **50 requests/minute and 3000 requests/hour, both shared globally**. Each key has a fixed expiry (now dated to **1 August**); as of this writing a key valid until **1 August 2027** is published, alongside one valid until 1 August 2026. Suitable for one-off downloads and exploration; not recommended for unattended scripts, as it stops working at expiry.
+1. **Anonymous key** — published directly in the [Open Data API documentation](https://developer.dataplatform.knmi.nl/open-data-api). Shared across all unregistered users; **50 requests/minute and 3000 requests/hour, both shared globally**. Each key has a fixed expiry (now dated to **1 August**); as of December 2026 the page lists a single key, valid until **1 August 2027** (the older key it used to list alongside has been removed). Suitable for one-off downloads and exploration; not recommended for unattended scripts, as it stops working at expiry.
 
 2. **Registered key** — obtained by creating a free account on the [KNMI Developer Portal](https://developer.dataplatform.knmi.nl/) and requesting an Open Data API key. Tied to a verified email address, does **not** expire, and provides a private quota of **1000 requests/hour** (200 requests/second rate limit). Recommended for automated or production use. The growing P1 archive in particular is well-suited to registered or bulk access for research use cases.
 
@@ -125,7 +125,7 @@ dataplatform/file/v1/harmonie_arome_cy43_p1/1.0/#
 ---
 
 ## Upcoming changes: Cy46 from mid-January 2027
-UWC-West is moving HARMONIE-AROME from Cycle 43 to Cycle 46. KNMI postponed the switch from November 2026 to **"a date from mid-January 2027"**, and no exact date has been published. **The Cy43 dataset is phased out one month after the switch**, so both run in parallel for about a month. This entry will be revised at cutover. See the [status tracker](../../../../STATUS.md) for the full item.
+UWC-West is moving HARMONIE-AROME from Cycle 43 to Cycle 46. KNMI postponed the switch from November 2026 to **"a date from mid-January 2027"**, and no exact date has been published (still none as of 14 December 2026). **The Cy43 dataset is phased out one month after the switch**, so both run in parallel for about a month. This entry will be revised at cutover. See the [status tracker](../../../../STATUS.md) for the full item.
 
 A test stream is already live as [`harmonie_arome_cy46_p1`](https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p1-1-0), with the same licence, API and MQTT access. Compared with this dataset (checked 2026-11-04):
 
@@ -138,7 +138,7 @@ A test stream is already live as [`harmonie_arome_cy46_p1`](https://dataplatform
 - **Snow depth drops its 9999 fill value**, and cloud base appears to use 20,000 m for "no cloud". The cloud base change is not yet confirmed.
 - **No sub-hourly output yet**, even though KNMI's Cy46 documentation mentions 15-minute output for a few parameters.
 
-The archive policy is not yet known for Cy46. Whether the new dataset keeps a growing archive like the one this dataset has kept since 8 January 2026 has not been stated.
+The archive policy for Cy46 has not been stated. So far the test stream has not deleted anything: on 14 December 2026 it listed 2,790 runs going back to the first one (`HARM46_V1_P1_2026080607.tar`, 6 August 2026). That is fewer than the ~3,130 hourly runs in that span, so the test stream has gaps. Whether this growing archive carries on after cutover is not confirmed.
 
 ---
 
@@ -147,6 +147,7 @@ The archive policy is not yet known for Cy46. Whether the new dataset keeps a gr
 - The grid in P1 is **regular** lat-lon (verified `regular_ll`), so wind components are aligned with true geographic east/north and no rotation correction is needed when computing wind direction — in contrast to the [P3/P5 European datasets](./harmonie-knmi.md), which are on a rotated grid.
 - GRIB files are encoded in GRIB **edition 1**, with parameters identified by `indicatorOfParameter` (not the GRIB2 category/number scheme). KNMI publishes a parameter code table for P1 at https://english.knmidata.nl/open-data/harmonie.
 - Forecasts are issued **hourly**, reflecting the publication frequency of new forecast files from the operational UWC-West run cycle.
+- **`uwcw-ha-det-nl-s1` — a NetCDF sibling for the same domain.** KNMI's "Atmospheric model HARMONIE Dutch domain set 1 - common near surface model parameters" ([dataset page](https://dataplatform.knmi.nl/dataset/uwcw-ha-det-nl-s1-1-0), published 15 April 2026) carries near-surface parameters from the same UWC-West run on the same bounds (49.0–56.002°N, 0–11.281°E), at 2 km on a regular lat-lon grid, as **one NetCDF file per parameter** (files named `uwcw-ha-det-nl-2km_YYYYMMDDTHH_<parameter>.nc`). It is hourly, 0–60 h, CC BY 4.0, and includes derived fields such as wind chill and an "experimental" wet-bulb globe temperature. KNMI says its parameters may be added or discontinued at any point. It is the named replacement for the deprecated aviation product `uwcw_extra_lv_ha43_nl_2km`, which [KNMI said](https://developer.dataplatform.knmi.nl/deprecation-uwcw_extra_ha43) would stop updating on 30 June 2026; its last files are actually from 19 November 2026.
 - P1's **growing retained archive from 8 January 2026** makes it materially more useful for historical research and verification work than the other KNMI HARMONIE products, which are limited to the most recent 72 hours.
 
 ---
