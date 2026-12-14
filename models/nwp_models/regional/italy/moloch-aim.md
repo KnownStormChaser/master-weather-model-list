@@ -103,7 +103,7 @@ Cycle directories follow the `YYYYMMDDHH/` format (e.g. `2026072112/`). Each cyc
 - **No parameter index file.** Unlike ICON-2I (which ships `ICON_2I_shortname_parameter_index.txt`), the `MOLOCH_AIM/` root has no published shortname/parameter index; the parameter list above was compiled by live GRIB inspection.
 - **Rolling archive with gaps.** The raw archive holds roughly the previous ~6 days of cycles, and not every scheduled cycle is always present (observed gaps in the mid-July 2026 listing). Users needing continuity should download cycles as produced.
 - **Disambiguation from MOLOCH-ISAC.** This is the **AIM** chain (raw open cycle archive under `/nwp/MOLOCH_AIM/`, CC BY 4.0). The separate **BOLAM-MOLOCH-ISAC** suite (CNR-ISAC, distributed via MeteoHub's extraction service under the CKAN dataset `previsioni-meteorologiche-modelli-bolam-moloch-globo-di-isac-cnr`, licensed CC BY-SA) is a different chain with a different domain, resolution, and licence. If MOLOCH-ISAC is later added, keep the entries and filenames distinct.
-- **Ecosystem.** Runs on the same MeteoHub/CINECA infrastructure as [ICON-2I](./icon-2i.md), and shares the server with the `WRF/` (likely the LaMMA chain) and `SEASONAL/` datasets, which are separate candidates.
+- **Ecosystem.** Runs on the same MeteoHub/CINECA infrastructure as [ICON-2I](./icon-2i.md), and shares the server with the [WRF (ItaliaMeteo)](./wrf-italiameteo.md) chain, a 1.5 km WRF run by ItaliaMeteo with CIMA and LaMMA that has the same 72 h range, and with the `SEASONAL/` dataset.
 
 ---
 

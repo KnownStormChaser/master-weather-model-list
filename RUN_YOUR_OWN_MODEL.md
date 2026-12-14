@@ -65,7 +65,7 @@ The most widely used regional weather model, with a very large research and oper
 - **Starting data:** Global model or reanalysis fields, such as GFS, ECMWF open data or ERA5, prepared with the WRF Preprocessing System (WPS)
 - **Documentation:** https://www2.mmm.ucar.edu/wrf/users/
 - **Source:** https://github.com/wrf-model/WRF
-- **In this catalog:** operational WRF configurations such as [WRF (SMN, Argentina)](./models/nwp_models/regional/argentina/wrf-smn.md), [WRF (CPTEC, Brazil)](./models/nwp_models/regional/brazil/wrf-cptec.md), [WRF (IDEAM, Colombia)](./models/nwp_models/regional/colombia/wrf-ideam.md), [WRF (Hungary)](./models/nwp_models/regional/hungary/wrf-hungary.md) and [WRF (TMD, Thailand)](./models/nwp_models/regional/thailand/wrf-tmd.md)
+- **In this catalog:** operational WRF configurations such as [WRF (SMN, Argentina)](./models/nwp_models/regional/argentina/wrf-smn.md), [WRF (CPTEC, Brazil)](./models/nwp_models/regional/brazil/wrf-cptec.md), [WRF (IDEAM, Colombia)](./models/nwp_models/regional/colombia/wrf-ideam.md), [WRF (Hungary)](./models/nwp_models/regional/hungary/wrf-hungary.md), [WRF (ItaliaMeteo, Italy)](./models/nwp_models/regional/italy/wrf-italiameteo.md) and [WRF (TMD, Thailand)](./models/nwp_models/regional/thailand/wrf-tmd.md)
 
 ### Méso-NH
 The French research community's non-hydrostatic mesoscale model, covering scales from synoptic down to large-eddy simulation, with strong cloud, chemistry and atmospheric electricity options. Parts of its physics are shared with Météo-France's operational AROME.
