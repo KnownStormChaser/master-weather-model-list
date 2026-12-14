@@ -51,14 +51,14 @@ Both are packaged from the same UWC-West Cy43 run on an identical rotated lat-lo
 ---
 
 ## Data assimilation
-- **Data assimilation:** Yes — DINI is a self-cycling assimilating production (standard UWC-West configuration; not file-verified here)
-- **Method / cadence:** TBD
+- **Data assimilation:** Yes — DINI is a self-cycling assimilating production
+- **Method / cadence:** 3D-Var with a three-hour assimilation window and a one-hour cut-off, as documented for the shared UWC-West Cy43 DINI production (conventional, aircraft incl. Mode-S, satellite radiances, AMVs, scatterometer, GNSS radio occultation and radar). See the [DMI DINI entry](../denmark/harmonie-dmi.md#data-assimilation) for the full observation list and sources. Not file-verified here.
 
 ---
 
 ## Initial and boundary conditions (for limited-area models)
 - **Initial conditions:** UWC-West DINI cycled analysis
-- **Boundary conditions:** ECMWF IFS (standard UWC-West configuration; update cadence TBD, not file-verified here)
+- **Boundary conditions:** ECMWF IFS. The deterministic DINI run is the control member of the UWC-West DINI-EPS, which takes its boundaries from IFS-HRES (perturbed members use IFS-ENS), per UWC-West/DMI documentation. Update cadence TBD; not file-verified here.
 
 ---
 
@@ -66,7 +66,7 @@ Both are packaged from the same UWC-West Cy43 run on an identical rotated lat-lo
 
 **P3 — near-surface, boundary-layer, and pressure-level subset**
 - Surface and near-surface fields at **0, 2, 10, 50, 100, 200, and 300 m** above ground (temperature, humidity, wind components, precipitation, cloud cover, radiation/flux fields, visibility, and related quantities)
-- A small standard set of **pressure levels — 300, 500, 700, 850, 925 hPa** (geopotential, temperature, u/v wind, relative humidity)
+- A small standard set of **pressure levels — 300, 500, 700, 850, 925, 1000 hPa** (geopotential, temperature, u/v wind, relative humidity)
 - Mean-sea-level and whole-atmosphere fields
 - Suitable for frontal precipitation and convective systems over NW Europe, boundary-layer fields, and regional pressure/temperature patterns
 
@@ -84,7 +84,7 @@ The full operational output (ensemble, renewable-energy-focused, and other varia
 - **License:** Creative Commons Attribution 4.0 (CC BY 4.0); attribution to KNMI required
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB edition 1 (parameters identified by `indicatorOfParameter`; files delivered as per-timestep GRIB bundled into hourly `.tar` archives — one archive per run, ~3.4 GB for P3, ~17 GB for P5)
-- **Data retention:** **Only the most recent 72 hours** are kept on the KNMI Data Platform for both P3 and P5. There is no rolling archive (unlike P1, which began retaining files from 8 January 2026 onward). For historical runs, contact the KNMI licensing office at `licentiebureau@knmi.nl` — this is a paid, personalised product.
+- **Data retention:** KNMI states that **only the most recent 72 hours** are kept on the KNMI Data Platform for P3 and P5. In practice slightly more is listed: on 14 December 2026 the API held 93 runs (about 3.9 days) for both datasets. Don't rely on more than 72 hours. There is no rolling archive (unlike P1, which began retaining files from 8 January 2026 onward). For historical runs, contact the KNMI licensing office at `licentiebureau@knmi.nl` — this is a paid, personalised product.
 - **Dataset landing pages:**
   - P3: https://dataplatform.knmi.nl/dataset/harmonie-arome-cy43-p3-1-0
   - P5: https://dataplatform.knmi.nl/dataset/harmonie-arome-cy43-p5-1-0
@@ -113,7 +113,7 @@ The API key is passed in the `Authorization` HTTP header (no `Bearer` prefix). F
 
 There are three key varieties (anonymous, registered, bulk), all free:
 
-1. **Anonymous key** — published directly in the [Open Data API documentation](https://developer.dataplatform.knmi.nl/open-data-api). Shared across all unregistered users; **50 requests/minute and 3000 requests/hour, both shared globally**. Each key has a fixed expiry (now dated to **1 August**); as of this writing a key valid until **1 August 2027** is published, alongside one valid until 1 August 2026. Suitable for one-off downloads and exploration; not recommended for unattended scripts, as it stops working at expiry.
+1. **Anonymous key** — published directly in the [Open Data API documentation](https://developer.dataplatform.knmi.nl/open-data-api). Shared across all unregistered users; **50 requests/minute and 3000 requests/hour, both shared globally**. Each key has a fixed expiry (now dated to **1 August**); as of December 2026 the published key is valid until **1 August 2027** (the previous key expired on 1 August 2026). Suitable for one-off downloads and exploration; not recommended for unattended scripts, as it stops working at expiry.
 
 2. **Registered key** — obtained by creating a free account on the [KNMI Developer Portal](https://developer.dataplatform.knmi.nl/) and requesting an Open Data API key. Tied to a verified email address, does **not** expire, and provides a private quota of **1000 requests/hour** (200 requests/second rate limit). Recommended for automated or production use.
 
@@ -130,14 +130,14 @@ dataplatform/file/v1/harmonie_arome_cy43_p5/1.0/#
 ---
 
 ## Upcoming changes: Cy46 from mid-January 2027
-UWC-West is moving HARMONIE-AROME from Cycle 43 to Cycle 46. KNMI postponed the switch from November 2026 to **"a date from mid-January 2027"**, and no exact date has been published. **The Cy43 datasets are phased out one month after the switch**, so both run in parallel for about a month. This entry will be revised at cutover. See the [status tracker](../../../../STATUS.md) for the full item.
+UWC-West is moving HARMONIE-AROME from Cycle 43 to Cycle 46. KNMI postponed the switch from November 2026 to **"a date from mid-January 2027"**, and no exact date has been published (still none as of 14 December 2026). **The Cy43 datasets are phased out one month after the switch**, so both run in parallel for about a month. This entry will be revised at cutover. See the [status tracker](../../../../STATUS.md) for the full item.
 
-Test streams are already live as [`harmonie_arome_cy46_p3`](https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p3-1-0) and [`harmonie_arome_cy46_p5`](https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p5-1-0) (published 11 September 2026), with the same licence, API, MQTT access and 72-hour retention. Compared with these datasets (checked 2026-11-04):
+Test streams are already live as [`harmonie_arome_cy46_p3`](https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p3-1-0) and [`harmonie_arome_cy46_p5`](https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p5-1-0) (published 11 September 2026), with the same licence, API, MQTT access and retention. Compared with these datasets (checked 2026-11-04; message counts re-checked 2026-12-14):
 
 - **GRIB2 instead of GRIB1.** Fields decode with standard ecCodes names (`2t`, `10u`, `t`, `q` and so on), so KNMI's local code table is no longer needed. Forecast time is encoded in minutes.
 - **New names.** The datasets are `harmonie_arome_cy46_p3` and `_p5`, the tars are `HARM46_V1_P{3,5}_YYYYMMDDHH.tar`, and the files inside are `HA46_N55_…` (P3) and `HA46_N55ML_…` (P5).
 - **Unchanged:** the 676 × 564 rotated grid at 0.05° with the same pole, the 0–60 h hourly horizon, hourly runs, one tar per run, and about the same tar sizes. Cy46 writes the rotated longitudes as 0–360 (first point 346.5°, pole 352°) rather than −180–180. They describe the same grid.
-- **P3 keeps the same 71 messages per step**, including the five pressure levels.
+- **P3 keeps the same 76 messages per step**, including the six pressure levels (300–1000 hPa). Both streams carry 1000 hPa for geopotential, temperature, u/v wind and relative humidity, matching KNMI's Cy46 P3 documentation.
 - **P5 keeps the same 363 messages per step**: `t`, `u`, `v` and `q` on hybrid levels 1–90, with identical vertical coefficients.
 - **Relative humidity (2 m and pressure levels) and cloud cover change from fractions (0–1) to percent (0–100)** in P3. KNMI has not documented this.
 - **Column-integrated graupel changes** from an instantaneous value to the maximum over the past hour.

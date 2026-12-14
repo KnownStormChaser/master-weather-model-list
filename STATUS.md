@@ -249,13 +249,14 @@ CC BY 4.0 and the same Open Data API and MQTT access as the operational datasets
 ensemble packages P2 and P4 are not yet available.** No separate entry is catalogued for
 the test streams; the existing entries will be revised at cutover.
 
-- **Entries:** [HARMONIE-AROME Netherlands (P1)](./models/nwp_models/regional/netherlands/harmonie-arome-netherlands.md) · [HARMONIE-AROME Europe/DINI (P3/P5)](./models/nwp_models/regional/netherlands/harmonie-knmi.md) · [HARMONIE-AROME North Sea Forcing (L20)](./models/nwp_models/regional/netherlands/harmonie-knmi-l20.md) · [HARMONIE-AROME EPS Netherlands (P2a)](./models/ensemble_models/regional/netherlands/harmonie-eps-knmi-nl.md) · [HARMONIE-AROME EPS Europe (P4a)](./models/ensemble_models/regional/netherlands/harmonie-eps-knmi-eu.md)
+- **Entries:** [HARMONIE-AROME Netherlands (P1)](./models/nwp_models/regional/netherlands/harmonie-arome-netherlands.md) · [HARMONIE-AROME Europe/DINI (P3/P5)](./models/nwp_models/regional/netherlands/harmonie-knmi.md) · [HARMONIE-AROME North Sea Forcing (L20)](./models/nwp_models/regional/netherlands/harmonie-knmi-l20.md) · [HARMONIE-AROME EPS Netherlands (P2a)](./models/ensemble_models/regional/netherlands/harmonie-eps-knmi-nl.md) · [HARMONIE-AROME EPS Europe (P4a)](./models/ensemble_models/regional/netherlands/harmonie-eps-knmi-eu.md) · [HARMONIE DINI and IG (DMI)](./models/nwp_models/regional/denmark/harmonie-dmi.md) (no DMI date announced)
 - **Authority:** KNMI Data Platform news, [Transition to Harmonie 46 in early 2027](https://english.knmidata.nl/latest/news/2026/10/14/transition-to-harmonie-46-in-early-2027) (15 October 2026, current schedule), [Test data available for Harmonie 46](https://english.knmidata.nl/latest/news/2026/04/15/test-data-available-for-harmonie-46) (15 April 2026, superseded schedule) and [Test data stream available for Harmonie 46](https://english.knmidata.nl/latest/news/2026/08/11/test-data-stream-available-for-harmonie-46) (11 August 2026); UWC-West "HARMONIE CY46 Evaluation" verification report and P1/P3 content manifests, https://surfdrive.surf.nl/s/4XGmiN9i68PPjZy; HIRLAM [Harmonie 46h1.1 release notes](https://github.com/Hirlam/Harmonie/wiki/Harmonie-46h1.1-release-notes)
 - **Verification note:** KNMI's revised schedule (15 October 2026) gives testing
   April–December 2026, transition mid-January 2027, and follow-up January–March 2027.
   **No exact date has been published.** "From mid-January" sets the earliest date, not a
   firm one. The schedule has now slipped three times: autumn 2025, then April 2026, then
-  November 2026. Treat mid-January as directional. Whether the KNMI-operated Caribbean
+  November 2026. Treat mid-January as directional. Re-checked 14 December 2026: no newer KNMI notice, and the
+  Cy43 and Cy46 P3/P5 streams are both still publishing hourly. Whether the KNMI-operated Caribbean
   (BES) domains move on the same date is not stated in any published source. The verification report also lists DINI-EPS with
   updated SPP settings and a new, larger IG domain as outstanding tasks, so the EPS entries
   may need geometry changes beyond the encoding switch.
@@ -590,7 +591,7 @@ on 2026-11-04 for P1, P3 and P5**, comparing the 16 UTC run of 4 November from b
     swapped (south 11.281, east 49). The files themselves are correct.
 - **P1 loses exactly three fields**: the ISBA nature-tile soil temperatures (GRIB1
   `indicatorOfParameter` 11 at levels 800/801/802, i.e. 0 cm / −7 cm / −50 cm). 49
-  messages per step becomes 46. P3 keeps 71 messages per step and P5 keeps 363.
+  messages per step becomes 46. P3 keeps 76 messages per step (corrected 2026-12-14 from 71; six pressure levels including 1000 hPa) and P5 keeps 363.
 - **P5 is unchanged in structure.** It still carries `t`, `u`, `v` and `q` on hybrid levels
   1–90, plus surface pressure, geopotential and temperature. The 182 hybrid-level
   coefficients are identical to Cy43's.
