@@ -37,21 +37,22 @@ HARMONIE-AROME EPS Europe is the **convection-permitting regional ensemble predi
 ---
 
 ## Data assimilation
-- **Data assimilation:** Yes — the UWC-West DINI production is self-cycling and assimilating (not file-verified here)
-- **Method / cadence:** TBD
+- **Data assimilation:** Yes — the UWC-West DINI production is self-cycling and assimilating
+- **Method / cadence:** 3D-Var with a three-hour assimilation window and a one-hour cut-off, with an ensemble of data assimilations (EDA) for the members, per UWC-West/DMI documentation. See the [DMI DINI entry](../../../nwp_models/regional/denmark/harmonie-dmi.md#data-assimilation) for the observation list. Not file-verified here.
 
 ---
 
 ## Initial and boundary conditions (for limited-area ensembles)
 - **Initial conditions:** UWC-West DINI cycled analysis (per-member perturbed; scheme not verified)
-- **Boundary conditions:** ECMWF IFS (standard UWC-West configuration; update cadence and whether boundary perturbations are applied not verified) — TBD
+- **Boundary conditions:** ECMWF IFS — the control is coupled to IFS-HRES and the 30 perturbed members to IFS-ENS members 001–030, per UWC-West/DMI documentation. Update cadence TBD; not file-verified here.
 
 ---
 
 ## Perturbations and design
-- **Initial condition perturbations:** TBD (not documented in the dataset metadata or file headers)
-- **Model/physics perturbations:** TBD
-- **Stochastic schemes:** TBD
+- **Initial condition perturbations:** EDA, plus IFS-ENS boundary perturbations (per UWC-West/DMI ACCORD posters; not documented in KNMI's dataset metadata or file headers)
+- **Surface perturbations:** PERTSURF (vegetation, CV, roughness length, albedo, SST and surface temperature), same source
+- **Model/physics perturbations:** stochastically perturbed parametrizations (SPP), same source
+- **Stochastic schemes:** SPP (above)
 - **Time-lagging (verified):** Five perturbed members are produced per hourly cycle, with member numbering advancing on a 6-hour rotation so that members 1–30 are covered every six runs. The control member (`000`) is present in **every** cycle. Verified mapping:
 
   | Run hour (UTC) | H mod 6 | Perturbed members present |
@@ -101,7 +102,7 @@ P4b adds the multi-height wind profile (to 300 m) and radiation that P4a lacks �
 - **License:** Creative Commons Attribution 4.0 (CC BY 4.0); attribution to KNMI required
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB edition 1. Delivered as one `.tar` archive per run (~5.85 GB), containing 366 per-member/per-timestep GRIB files named `harm43_v1_eur_uwcw_meteo_{MMM}_{YYYYMMDDHHMM}_{HHHMM}_GB`, where `{MMM}` is the zero-padded member number (`000` = control).
-- **Data retention:** Only the most recent **72 hours** are kept on the KNMI Data Platform. No rolling archive. For historical runs, contact `licentiebureau@knmi.nl` (paid, personalised product).
+- **Data retention:** KNMI states that only the most recent **72 hours** are kept on the KNMI Data Platform. In practice slightly more is listed: on 14 December 2026 the API held 93–94 runs (about 3.9 days) for both packages. Don't rely on more than 72 hours. No rolling archive. For historical runs, contact `licentiebureau@knmi.nl` (paid, personalised product).
 - **Official download location:**
   https://dataplatform.knmi.nl/dataset/harmonie-arome-cy43-p4a-1-0
 
@@ -134,7 +135,9 @@ dataplatform/file/v1/harmonie_arome_cy43_p4a/1.0/#
 - **Relationship to the Dutch ensemble.** [P2a](./harmonie-eps-knmi-nl.md) is the same ensemble system on the smaller Dutch domain, with the same member count, rotation, forecast length, and variable set. P2a is on a regular grid; P4a is rotated.
 - **Rotated grid caveat.** Wind components are defined relative to the rotated grid axes (rotated south pole at −35.0° lat, −8.0° lon), **not** true north. Software computing geographic wind direction — including any ensemble wind-probability product — must apply the rotation correction.
 - **Public data is a subset of the full operational ensemble output** — only near-surface parameters are distributed.
-- **Time-lagging is easy to miss.** The dataset metadata does not state ensemble size, and a single archive looks like a 6-member ensemble. The 30+1 figure and the rotation table were established by inspecting member IDs across six consecutive live runs.
+- **Member numbers are only in the filenames.** The GRIB1 messages carry no ensemble metadata (no member or perturbation number), so the member ID must be taken from the `{MMM}` field of the filename before files are merged (checked 14 December 2026).
+- **Cy46 status.** KNMI has postponed the UWC-West Cy46 switch to "a date from mid-January 2027" and phases Cy43 out one month later. Unlike P1, P3, P5 and L20, there is **no Cy46 test stream for the ensemble packages** (`harmonie_arome_cy46_p2a`/`p2b`/`p4a`/`p4b` did not exist on 14 December 2026), so their Cy46 format is unknown. See the [status tracker](../../../../STATUS.md).
+- **Time-lagging is easy to miss.** The dataset metadata does not state ensemble size, and a single archive looks like a 6-member ensemble. The 30+1 figure and the rotation table were established by inspecting member IDs across six consecutive live runs (re-checked 14 December 2026: the 13 UTC run holds members 000 and 006–010, 61 steps each, for all four packages).
 
 ---
 
