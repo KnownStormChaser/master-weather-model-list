@@ -73,7 +73,7 @@ Compared to P3, P1 trades geographic coverage for two practical advantages:
 
 It is convection-permitting and optimised for convective precipitation and thunderstorms, low clouds and fog, local wind effects (including coastal and lake-effect circulations), and frontal precipitation over the Low Countries.
 
-The same model runs are also distributed under other dataset names emphasising different variable subsets and use cases, including ensemble products (P2a, P2b) on related grids and a NetCDF parameter set for the same Dutch domain (`uwcw-ha-det-nl-s1`; see *Notes*). The older aviation-focused product `uwcw_extra_lv_ha43_nl_2km` is deprecated (see *Notes*).
+The same model runs are also distributed under other dataset names emphasising different variable subsets and use cases, including ensemble products (P2a, P2b) on related grids and a NetCDF parameter set for the same Dutch domain (`uwcw-ha-det-nl-s1`; see [Also distributed as NetCDF](#also-distributed-as-netcdf-uwcw-ha-det-nl-s1)). The older aviation-focused product `uwcw_extra_lv_ha43_nl_2km` is deprecated (see *Notes*).
 
 ---
 
@@ -122,6 +122,20 @@ A separate **Notification Service** (MQTT over WebSockets at `mqtt.dataplatform.
 dataplatform/file/v1/harmonie_arome_cy43_p1/1.0/#
 ```
 
+### Also distributed as NetCDF: `uwcw-ha-det-nl-s1`
+KNMI also publishes near-surface fields from the same UWC-West run over the same Dutch domain as **"Atmospheric model HARMONIE Dutch domain set 1 - common near surface model parameters"** ([dataset page](https://dataplatform.knmi.nl/dataset/uwcw-ha-det-nl-s1-1-0), published 15 April 2026; first files from the 11 UTC run on 16 April). It is the named replacement for the deprecated aviation product `uwcw_extra_lv_ha43_nl_2km`. Verified against live files on 14 December 2026:
+
+- **Same grid as P1.** 390 × 390 regular lat-lon at 0.029° × 0.018°, 49.0–56.002°N, 0–11.281°E (CF `latitude_longitude` grid mapping, sphere of radius 6,371,229 m).
+- **Format:** NetCDF4 (CF-1.9, zlib-compressed), **one file per parameter per run**, each holding all forecast steps. Files are named `uwcw-ha-det-nl-2km_YYYYMMDDTHH_<parameter>.nc`, so single fields can be downloaded without unpacking a tar. A full run is about 365 MB across 22 files.
+- **Forecast steps:** hourly runs, **+1 to +60 h** (60 time steps). Unlike P1, there is no analysis (+0 h) step.
+- **Parameters (22 files per run):** mean sea-level pressure; 2 m temperature, dew point and relative humidity; effective total cloud fraction; 10 m wind speed, direction and x/y components; 1-hour gust speed and gust components; wind chill; wet-bulb globe temperature (Liljegren method, which KNMI calls "experimental"); and both rate and 1-hour accumulation files for total precipitation, rainfall, snowfall, graupel and solid precipitation. Each file has a single height (checked: 2 m for temperature and relative humidity, 10 m for the wind components).
+- **Units differ from P1:** temperatures are in **°C**, winds in **knots**, precipitation rates in mm h⁻¹, and relative humidity and cloud fraction as fractions (0–1).
+- **The parameter set has already changed once.** Relative humidity was added from the 6 July 2026 runs (first seen in the 11 UTC run); earlier runs have 21 files. KNMI says parameters "may be discontinued or added at any point", so check the file list rather than hard-coding it.
+- **Compared with P1, it lacks** the 50–300 m levels, radiation and flux fields, visibility, low/medium/high cloud cover and soil temperatures. In return it adds the derived fields (wind speed and direction, wind chill, WBGT) and the split precipitation types.
+- **Retention:** KNMI's page doesn't state a policy. In practice nothing has been deleted: on 14 December 2026 the oldest files (16 April 2026) were still listed, and spot checks of runs from May to December found complete sets. This is observed, not a stated policy.
+- **Cy46:** the files carry `model_version = "ha43"`, but the dataset name has no cycle number. KNMI hasn't said whether this dataset switches in place at the Cy46 cutover or is replaced. Re-check it then.
+- **Access:** same Open Data API, keys and licence (CC BY 4.0) as P1; MQTT topic `dataplatform/file/v1/uwcw-ha-det-nl-s1/1.0/#`.
+
 ---
 
 ## Upcoming changes: Cy46 from mid-January 2027
@@ -147,7 +161,7 @@ The archive policy for Cy46 has not been stated. So far the test stream has not 
 - The grid in P1 is **regular** lat-lon (verified `regular_ll`), so wind components are aligned with true geographic east/north and no rotation correction is needed when computing wind direction — in contrast to the [P3/P5 European datasets](./harmonie-knmi.md), which are on a rotated grid.
 - GRIB files are encoded in GRIB **edition 1**, with parameters identified by `indicatorOfParameter` (not the GRIB2 category/number scheme). KNMI publishes a parameter code table for P1 at https://english.knmidata.nl/open-data/harmonie.
 - Forecasts are issued **hourly**, reflecting the publication frequency of new forecast files from the operational UWC-West run cycle.
-- **`uwcw-ha-det-nl-s1` — a NetCDF sibling for the same domain.** KNMI's "Atmospheric model HARMONIE Dutch domain set 1 - common near surface model parameters" ([dataset page](https://dataplatform.knmi.nl/dataset/uwcw-ha-det-nl-s1-1-0), published 15 April 2026) carries near-surface parameters from the same UWC-West run on the same bounds (49.0–56.002°N, 0–11.281°E), at 2 km on a regular lat-lon grid, as **one NetCDF file per parameter** (files named `uwcw-ha-det-nl-2km_YYYYMMDDTHH_<parameter>.nc`). It is hourly, 0–60 h, CC BY 4.0, and includes derived fields such as wind chill and an "experimental" wet-bulb globe temperature. KNMI says its parameters may be added or discontinued at any point. It is the named replacement for the deprecated aviation product `uwcw_extra_lv_ha43_nl_2km`, which [KNMI said](https://developer.dataplatform.knmi.nl/deprecation-uwcw_extra_ha43) would stop updating on 30 June 2026; its last files are actually from 19 November 2026.
+- **Deprecated aviation product.** `uwcw_extra_lv_ha43_nl_2km` (NetCDF, Dutch domain) was deprecated on 27 April 2026. [KNMI's notice](https://developer.dataplatform.knmi.nl/deprecation-uwcw_extra_ha43) said it would stop updating on 30 June 2026, but its last files are from 19 November 2026. Its named replacement is `uwcw-ha-det-nl-s1`; see [Also distributed as NetCDF](#also-distributed-as-netcdf-uwcw-ha-det-nl-s1).
 - P1's **growing retained archive from 8 January 2026** makes it materially more useful for historical research and verification work than the other KNMI HARMONIE products, which are limited to the most recent 72 hours.
 
 ---
@@ -165,6 +179,8 @@ The archive policy for Cy46 has not been stated. So far the test stream has not 
   https://english.knmidata.nl/open-data/harmonie
 - KNMI news, Transition to Harmonie 46 in early 2027 (15 October 2026):
   https://english.knmidata.nl/latest/news/2026/10/14/transition-to-harmonie-46-in-early-2027
+- `uwcw-ha-det-nl-s1` NetCDF dataset page:
+  https://dataplatform.knmi.nl/dataset/uwcw-ha-det-nl-s1-1-0
 - Cy46 P1 test dataset and its technical documentation:
   https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p1-1-0
   https://dataplatform.knmi.nl/dataset/docs/harmonie-arome-cy46-p1-1-0
