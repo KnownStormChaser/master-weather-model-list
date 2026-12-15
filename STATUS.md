@@ -161,6 +161,12 @@ Data values are stated to be identical, but **GRIB keys change**. In ECMWF's sam
 - **Authority:** EWDS dataset notice of November 12, 2026, shown on the dataset page and returned with every API request; ECMWF Confluence, [Upgrade of the Global Wildfire Mars structure](https://confluence.ecmwf.int/spaces/CEMS/pages/738062330/Upgrade+of+the+Global+Wildfire+Mars+structure)
 - **Verification note:** Checked 2026-11-29. The seasonal catalogue was last updated on 2026-11-05 and runs to the 2026-10-01 start, and the historical catalogue was last updated on 2026-11-16 and runs to 2026-11-14. Files retrieved on 2026-11-29 still carry the old keys (`expver` `0001`, `origin` `ecmf_od`).
 
+### Bris (MET Norway) — 12-hourly stream raised from 30 to 50 members, autumn 2026 (unannounced)
+The ten-day stream of MET Norway's AI ensemble now has 50 members instead of 30. The six 850 hPa fields it carried in September are gone, leaving surface fields only. The two radiation fields were also missing from the 13 December 00 UTC to 15 December 00 UTC files and returned with the 15 December 12 UTC run. The 3-hourly 16-member stream is unchanged.
+- **Entry:** [Bris](./models/ensemble_models/regional/norway/bris.md)
+- **Authority:** MET Norway's [Bris wiki page](https://github.com/metno/NWPdocs/wiki/Bris), changed from 30 to 50 members on November 16, 2026. No status notice was posted, and the 850 hPa and radiation changes are not mentioned anywhere.
+- **Verification note:** Checked against the live files on 2026-12-15. The exact switch dates are TBD, because the feed keeps only about three days.
+
 ### GEOS-FP upgraded to GEOS-5.44.6 (NASA GMAO) — operational November 18, 2026 (06 UTC)
 NASA's near-real-time global forecast moved from GEOS-5.43.0 to **GEOS-5.44.6**. GMAO's GEOS System News index lists an item titled "GEOS Forward Processing (GEOS-FP) Upgrade on October 29, 2026", but its text could not be retrieved, and the live cutover came about three weeks after that date. Science changes are TBD.
 - **Entry:** [GEOS-FP](./models/nwp_models/global/usa/geos-fp.md)
@@ -354,6 +360,9 @@ Outside NOAA:
 
 ### [CAPS (ECCC)](./models/nwp_models/regional/canada/caps.md)
 Experimental coupled atmosphere-ocean-sea ice prediction system at ~3 km resolution covering a large pan-Arctic domain (northern Canada, Alaska, Greenland, Iceland, Scandinavia, Baltic countries, eastern Russia). GEM atmospheric component (configuration inherited from the decommissioned HRDPS-North) two-way coupled to NEMO v3.6 ocean and CICE v6.2.0 sea ice via the GOSSIP coupler at 5-minute exchange frequency. Provides forecast guidance to Canadian Storm Prediction Centres, DND, CCG, and DFO. Distributed via the standard MSC datamart but explicitly designated as experimental. Current version 3.0.0 implemented June 18, 2025.
+
+### [Bris (MET Norway)](./models/ensemble_models/regional/norway/bris.md)
+AI ensemble at 2.5 km over the Nordic region: 16 members to 90 hours every 3 hours, and 50 members to 258 hours every 12 hours. MET Norway runs it operationally but labels it experimental. An archive of operational runs and a rerun archive are planned; neither exists yet.
 
 ### [HRDPS-West (ECCC)](./models/nwp_models/regional/canada/hrdps-west.md)
 Experimental kilometric-scale (~1 km) deterministic NWP system covering Southern British Columbia. GEM v5.2.0 atmospheric model piloted by HRDPS national v7.0.0, with surface initial conditions from CaLDAS. Distributed via the MSC alpha datamart (separate from the standard operational MSC datamart). Intended to better resolve mesoscale features in BC's complex topography than the operational 2.5 km HRDPS. Current version 1.5.0 released November 6, 2024.

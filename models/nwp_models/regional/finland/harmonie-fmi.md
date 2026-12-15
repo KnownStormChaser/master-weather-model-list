@@ -27,13 +27,13 @@ The underlying model is the **same MetCoOp production** documented in the [MEPS]
 - **Model system / core:** HARMONIE-AROME (ALADIN-NH non-hydrostatic spectral dynamical core), currently cycle 43h2.2
 - **Dynamical formulation:** Non-hydrostatic, spectral, with two-time-level semi-implicit semi-Lagrangian discretization
 - **Convection-allowing:** Yes (deep convection explicitly resolved at 2.5 km; shallow convection parameterized)
-- **Ensemble size (production):** 30 perturbed members + 1 control (see [MEPS](../norway/meps.md) for the ensemble/time-lagging design). **FMI distributes no ensemble members** — every GRIB message carries `typeOfProcessedData = af` with no `perturbationNumber` or `numberOfForecastsInEnsemble` (live-verified 2026-07-29). The distributed fields are consistent with the control member, but FMI does not label them as such (**TBD**).
+- **Ensemble size (production):** 30 time-lagged members, control runs included (see [MEPS](../norway/meps.md) for the ensemble/time-lagging design). **FMI distributes no ensemble members** — every GRIB message carries `typeOfProcessedData = af` with no `perturbationNumber` or `numberOfForecastsInEnsemble` (live-verified 2026-07-29). The distributed fields are consistent with the control member, but FMI does not label them as such (**TBD**).
 - **Horizontal resolution:** ~2.5 km
 - **Vertical levels:** 65 (production). FMI distributes three vertical subsets via separate producers: **surface** (`levels=0`), **9 isobaric levels** (1000, 925, 850, 700, 600, 500, 400, 300, 250 hPa), and **model/hybrid levels 12–65** on a thinned grid. See "What it provides".
 - **Model top:** 10 hPa (~30 km) in production
-- **Forecast length:** Up to 66 hours (control member); 61 hours for the perturbed ensemble members. See [MEPS](../norway/meps.md) for details.
-- **Update frequency / cycles:** MetCoOp production cycles continuously (hourly); **FMI republishes every third hour** — origin times 00/03/06/09/12/15/18/21 UTC. Live-verified 2026-07-29: 12Z and 15Z returned data; 13Z and 14Z returned empty responses.
-- **Data retention:** Only the **two most recent cycles** are held. At 19:00 UTC on 2026-07-29 the 09Z run and everything older returned zero bytes, and the 18Z run had not yet appeared (latency > 1 h 07 m; exact publication latency **TBD**). There is no archive — for historical MEPS data use the MET Norway [`meps25epsarchive`](../norway/meps.md) THREDDS catalogue.
+- **Forecast length:** 66 hours (re-verified 2026-12-15: data present through +66 h).
+- **Update frequency / cycles:** MetCoOp production cycles continuously (hourly); **FMI republishes every third hour** — origin times 00/03/06/09/12/15/18/21 UTC. Re-verified 2026-12-15: 12Z and 15Z returned data; 13Z and 14Z did not.
+- **Data retention:** Only the **two most recent cycles** are held. At 20:30 UTC on 2026-12-15 only the 12Z and 15Z runs were available, and the 18Z run had not yet appeared, so publication takes **more than 2.5 hours** after the cycle time (exact latency **TBD**). Asking for a run that isn't there returns HTTP 400 with an empty body; the reason is in the `x-download-error` response header. There is no archive — for historical MEPS data use the MET Norway [`meps25epsarchive`](../norway/meps.md) THREDDS catalogue.
 - **Temporal output resolution:** 1 hour (`timestep=60`). Requesting a sub-hourly `timestep` (e.g. 15) **fails silently**: the service returns messages stamped `15m`/`30m`/`45m` filled entirely with the missing value rather than an error.
 
 ---
@@ -65,7 +65,7 @@ FMI distributes three gridded products through three producers. **Only the surfa
 - visibility
 - global / net surface shortwave and longwave radiation (instantaneous and accumulated)
 
-The WFS advertises exactly 22 parameters. The download service additionally serves at least `Precipitation1h`, `SnowDepth`, `FogIntensity`, `WeatherSymbol3`, and `LandSeaMask`, which appear in neither FMI's documentation nor the WFS `observedProperties`. `Cloudiness`, `PrecipitationType`, and `ProbabilityThunderstorm` return empty responses. **`RadiationNetSurfaceLWAccumulation` is advertised but returns the missing value at every step tested, including mid-forecast** — treat it as unavailable.
+The WFS advertises exactly 22 parameters. The download service additionally serves at least `Precipitation1h`, `SnowDepth`, `FogIntensity`, `WeatherSymbol3`, and `LandSeaMask`, which appear in neither FMI's documentation nor the WFS `observedProperties`. `Cloudiness`, `PrecipitationType`, and `ProbabilityThunderstorm` return HTTP 400 with no data. **`RadiationNetSurfaceLWAccumulation` is advertised but returns the missing value at every step tested, including mid-forecast** (still the case on 2026-12-15) — treat it as unavailable.
 
 ### Pressure levels — `harmonie_scandinavia_pressure`
 Nine isobaric levels (1000, 925, 850, 700, 600, 500, 400, 300, 250 hPa) on the full 949 × 1069 / 2.5 km grid. Parameters: temperature (`t`), dew point (`dpt`), relative humidity (`r`), geopotential height (`gh`), wind U/V (`u`, `v`), wind speed (`ws`), wind direction (`mdwi`). The `fmi::forecast::harmonie::pressure::grid` stored query defaults to only six levels (1000, 925, 850, 700, 500, 300); the additional 600, 400, and 250 hPa levels are reachable by querying the producer directly with `levels=`.
@@ -114,6 +114,8 @@ The binary files can also be downloaded **directly** without making the WFS requ
 - View Service: 10,000 requests per day
 - Combined Download + View: 600 requests per 5 minutes
 
+These are FMI's documented limits. The download service's own response headers reported higher ones on 2026-12-15: 50,000 requests per day and 1,000 per 5 minutes. Plan around the documented figures, since the higher ones are not announced.
+
 ### Client libraries
 FMI and the community provide helper libraries for the open data interfaces:
 - Python: https://github.com/pnuu/fmiopendata
@@ -124,14 +126,14 @@ FMI and the community provide helper libraries for the open data interfaces:
 
 ## Notes
 - **Same model as [MEPS](../norway/meps.md), different distribution.** FMI co-produces MetCoOp MEPS (its Vinha HPC runs members 9, 10, 11 of the ensemble, alongside SMHI/MET Norway's Cirrus and Stratus systems) and redistributes the output. The forecast state is identical to the MET Norway MEPS distribution; the differences are the access mechanism (FMI WFS + binary download service vs MET Norway THREDDS/OPeNDAP), the data format (FMI offers GRIB2/GRIB1/NetCDF; MET Norway offers NetCDF/NCML), and the distributed subset (FMI: deterministic fields only, at surface, 9 pressure levels, and thinned model levels; MET Norway: full vertical structure, all ensemble members, cross-sections, and a multi-year archive). This is analogous to how the UWC-West DINI run is repackaged independently by DMI, KNMI, Met Éireann, and the Icelandic Met Office (see [HARMONIE-AROME Ireland](../ireland/harmonie-arome-ireland.md) and [HARMONIE (DMI)](../denmark/harmonie-dmi.md)).
-- **FMI's documentation understates what is served.** The Open Data manual states that "currently only the data near the ground or the sea surface (surface level) is provided" in gridded form. This is **not correct as of 2026-07-29**: pressure-level and model-level producers are live and return valid data. The documentation gap is the single largest discrepancy in this entry's sources.
-- **GRIB encoding quirks (live-verified 2026-07-29).** FMI's SmartMet-based encoder produces several fields that decode misleadingly:
+- **FMI's documentation understates what is served.** The Open Data manual states that "currently only the data near the ground or the sea surface (surface level) is provided" in gridded form. This is **not correct** (first found 2026-07-29, still the case 2026-12-15): pressure-level and model-level producers are live and return valid data. The documentation gap is the single largest discrepancy in this entry's sources.
+- **GRIB encoding quirks (live-verified 2026-07-29; main ones re-checked 2026-12-15).** FMI's SmartMet-based encoder produces several fields that decode misleadingly:
   - `centre = ecmf` — files claim **ECMWF** as originating centre, not FMI. GRIB1 output uses ECMWF local table 128.
   - `Pressure` encodes as `msl` (mean sea level pressure). **Surface pressure is not served** despite the phrasing in FMI's parameter list.
   - `GeopHeight` in the surface producer encodes as `orog` (discipline 0 / category 3 / number 5) — model orography, not a geopotential height field. In the pressure producer it is a true `gh`.
   - `PrecipitationAmount` uses local parameter 192/201/113, which ecCodes renders as `rain_con` ("convective rain"). The field is not convective-only; do not trust the resolved shortName.
   - `WindDirection` uses local parameter 192/140/242 (`mdwi`), a wave-table mean wind direction code.
-  - **Cloud cover units are inconsistent within one file.** `TotalCloudCover` uses the standard 0/6/1 code in **percent**; low, medium, and high cloud cover use local codes 192/128/186–188 in **fraction (0–1)**. Rescale before combining.
+  - **Cloud cover units are inconsistent within one file.** `TotalCloudCover` uses the standard 0/6/1 code in **percent**; low, medium, and high cloud cover use codes 0/6/193, 0/6/194 and 0/6/195 in **fraction (0–1)**. (Codes as decoded on 2026-12-15; this entry earlier recorded 192/128/186–188.) Rescale before combining.
   - **Radiation accumulations are cumulative from forecast start, but `stepRange` encodes a 1-hour window.** Centre-point `ssrd` for the 15Z 2026-07-29 run read 4.35 → 5.61 → 7.61 → 9.86 → 12.10 → 13.80 MJ m⁻² across messages labelled `14-15`, `15-16`, … `19-20`. Take differences between consecutive steps to recover hourly totals. Raising `timestep` does not widen the accumulation window — `timestep=180` still returns 1-hour-labelled messages, just sampled 3-hourly.
   - Missing-value sentinels differ by format: **9999** in GRIB, **32700** (`_FillValue`) in NetCDF.
 - **NetCDF metadata is incomplete.** Global attributes carry unfilled template placeholders (`title = <title>`, `source = <producer>`), and variables receive FMI parameter-ID suffixes (`air_temperature_4`, `eastward_wind_23`, `northward_wind_24`). CF standard names and units are correct; provenance metadata is not.
