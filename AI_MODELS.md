@@ -46,7 +46,7 @@ These approaches reflect genuinely different theories about how AI should enter 
 - **Approach:** Standalone AI (GraphCast-derived), retrained on ERA5 + ECMWF HRES analyses; weights publicly distributed via HuggingFace
 - **Resolution:** 0.25° (~28 km)
 - **Forecast length:** 10 days
-- **Note:** Also serves as the spectral nudging target for the operational [GDPS](./models/nwp_models/global/canada/gem-global.md) (since v10.0.0, May 26, 2026), giving it a dual role as both a standalone product and a component of ECCC's hybrid forecasting system.
+- **Note:** Also serves as the spectral nudging target for the operational [GDPS](./models/nwp_models/global/canada/gdps.md) (since v10.0.0, May 26, 2026), giving it a dual role as both a standalone product and a component of ECCC's hybrid forecasting system.
 
 ### [AICON-Global (DWD)](./models/nwp_models/global/germany/aicon-global.md)
 - **Operator:** Deutscher Wetterdienst (DWD)
@@ -156,7 +156,7 @@ Note that "regional" here describes what is published, not necessarily how the m
 - **Forecast length:** 240 h (10 days), 6-hourly, 4× daily — six days shorter than either parent, for reasons NOAA has not documented
 - **Note:** Statistics-only product — the public feed carries just ensemble mean and spread, with no member files, probabilities, or percentiles. Grid and parameter set are inherited from AIGEFS, not GEFS. Does not replace either parent. The `noaa-hgefs-pds` S3 bucket exists but is empty.
 
-### [GDPS (ECCC)](./models/nwp_models/global/canada/gem-global.md)
+### [GDPS (ECCC)](./models/nwp_models/global/canada/gdps.md)
 - **Operator:** ECCC / Canadian Meteorological Centre
 - **Operational since:** May 26, 2026 (v10.0.0, replacing v9.1.0)
 - **Approach:** GEM physics model spectrally nudged toward GEML at large scales (>2750 km) in the mid-troposphere (250–850 hPa); physics handles everything else

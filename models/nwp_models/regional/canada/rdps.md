@@ -58,7 +58,7 @@ Deterministic short-range forecasts of:
 - Prognostic ozone, total column ozone, and clear-sky / all-sky UV indices
 - Aviation- and public-weather–relevant fields
 
-RDPS provides the primary deterministic NWP guidance for forecast days 1 and 2 in Canada and is operationally part of a tightly integrated suite alongside [GDPS](../../global/canada/gem-global.md), [HRDPS](./hrdps.md), and [REPS](../../../ensemble_models/regional/canada/reps.md).
+RDPS provides the primary deterministic NWP guidance for forecast days 1 and 2 in Canada and is operationally part of a tightly integrated suite alongside [GDPS](../../global/canada/gdps.md), [HRDPS](./hrdps.md), and [REPS](../../../ensemble_models/regional/canada/reps.md).
 
 ---
 
@@ -78,7 +78,7 @@ RDPS provides the primary deterministic NWP guidance for forecast days 1 and 2 i
 
 ## Data availability
 - **Is the data free?** Yes (no registration required for MSC Open Data)
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB2
 - **Distribution channels:**
@@ -89,8 +89,8 @@ RDPS provides the primary deterministic NWP guidance for forecast days 1 and 2 i
   https://dd.weather.gc.ca/today/model_rdps/10km/
   - Available for **all four runs (00, 06, 12, 18 UTC)**, each out to **+84 h** (file-verified 2026-07-13)
   - ISO-8601 filename nomenclature: `{YYYYMMDD}T{HH}Z_MSC_RDPS_{VAR}_{LVLTYPE-LVL}_RLatLon0.09_PT{hhh}H.grib2`
-- **Open data documentation:** https://eccc-msc.github.io/open-data/msc-data/nwp_rdps/readme_rdps-datamart_en/
-- **Storm tracks:** ECCC also publishes RDPS-derived tropical and extratropical cyclone tracks as GeoJSON at `https://dd.weather.gc.ca/today/model_rdps/storm-tracks/{HH}/{hhh}/` (all four runs, to 84 h, RDPS domain only). See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#eccc-gdps-geps-and-rdps-storm-tracks) and the [storm-track documentation](https://eccc-msc.github.io/open-data/msc-data/nwp_rdps/readme_rdps-stormtrack-datamart_en/).
+- **Open data documentation:** https://eccc-msc.github.io/open-data/en/msc-data/nwp_rdps/readme_rdps-datamart/
+- **Storm tracks:** ECCC also publishes RDPS-derived tropical and extratropical cyclone tracks as GeoJSON at `https://dd.weather.gc.ca/today/model_rdps/storm-tracks/{HH}/{hhh}/` (all four runs, to 84 h, RDPS domain only). See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#eccc-gdps-geps-and-rdps-storm-tracks) and the [storm-track documentation](https://eccc-msc.github.io/open-data/en/msc-data/nwp_rdps/readme_rdps-stormtrack-datamart/).
 
 ---
 
@@ -111,7 +111,7 @@ RDPS provides the primary deterministic NWP guidance for forecast days 1 and 2 i
 
 ## Version history
 
-The list runs from the oldest entry in ECCC's RDPS changelog (v2.0.0 improvements, November 2011) to the present, newest first. Small data-assimilation-only updates are grouped under the version that was running. Before v9.0.0, RDPS was a standalone limited-area model. Since v9.0.0 it has been a 10 km component of the GDPS, and its version history is closely tied to GDPS's (see [GDPS](../../global/canada/gem-global.md)).
+The list runs from the oldest entry in ECCC's RDPS changelog (v2.0.0 improvements, November 2011) to the present, newest first. Small data-assimilation-only updates are grouped under the version that was running. Before v9.0.0, RDPS was a standalone limited-area model. Since v9.0.0 it has been a 10 km component of the GDPS, and its version history is closely tied to GDPS's (see [GDPS](../../global/canada/gdps.md)).
 
 ### Distribution change — 2026
 The legacy polar-stereographic distribution (`model_gem_regional`, `CMC_reg_*_ps10km_*` filenames, 935 × 824) has been retired from the MSC Datamart, along with its documentation. RDPS GRIB2 is now published only on the rotated lat-lon grid (`model_rdps`), which carries all four daily runs (00/06/12/18) out to +84 h.
@@ -249,11 +249,11 @@ Data-assimilation-only updates while at v5.1.0 (listed in ECCC's multi-system ch
 ---
 
 ## Official documentation
-- RDPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_rdps/readme_rdps-datamart_en/
-- RDPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_rdps/changelog_rdps_en/
+- RDPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_rdps/readme_rdps-datamart/
+- RDPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_rdps/changelog_rdps/
 - Technical specifications (current): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_RDPS_e.pdf (still the 9.0.0 document as of October 31, 2026)
-- ECCC operational systems changelog: https://eccc-msc.github.io/open-data/msc-data/changelog_multisystems_en/
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- ECCC operational systems changelog: https://eccc-msc.github.io/open-data/en/msc-data/changelog_multisystems/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 
 ### Key references
 - Caron, J.-F., et al. (2015). Implementation of Deterministic Weather Forecasting Systems Based on Ensemble–Variational Data Assimilation at Environment Canada. Part II: The Regional System. *Mon. Wea. Rev.*, 143, 2560–2580. https://doi.org/10.1175/MWR-D-14-00353.1

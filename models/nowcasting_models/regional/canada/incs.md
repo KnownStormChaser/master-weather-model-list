@@ -94,8 +94,8 @@ INCS output also feeds the aTAGS (autoTAF Automatic Guidance System) aviation gu
 ---
 
 ## Official documentation
-- Product page (MSC Open Data): https://eccc-msc.github.io/open-data/msc-data/nwp_nowcasting/readme_nowcasting_en/
-- Datamart data/format documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_nowcasting/readme_nowcasting-datamart_en/
-- Changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_nowcasting/changelog_nowcasting_en/
+- Product page (MSC Open Data): https://eccc-msc.github.io/open-data/en/msc-data/nwp_nowcasting/readme_nowcasting/
+- Datamart data/format documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_nowcasting/readme_nowcasting-datamart/
+- Changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_nowcasting/changelog_nowcasting/
 - Technical Note (INCS v2.3.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_notes/technote_rdps-incs_e.pdf
 - Scientific review (SCRIBE 3.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/lib/e_scribe3.pdf

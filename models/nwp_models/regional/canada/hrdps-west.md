@@ -89,13 +89,13 @@ HRDPS-West provides forecasting guidance to:
 
 ## Data availability
 - **Is the data free?** Yes (no registration required for MSC alpha datamart)
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB2
 - **Distribution channel:** MSC alpha datamart (separate from the standard operational MSC datamart used by HRDPS, RDPS, GDPS, etc.)
 - **Official download location (alpha/experimental):** https://dd.alpha.weather.gc.ca/model_hrdps/west/1km/grib2/
-- **Documentation:** https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/readme_hrdps-datamart-alpha_en/
-- **Changelog:** https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/changelog_hrdps-west_en/
+- **Documentation:** https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps/readme_hrdps-datamart-alpha/
+- **Changelog:** https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps/changelog_hrdps-west/
 
 ---
 
@@ -149,11 +149,11 @@ Headline changes:
 ---
 
 ## Official documentation
-- HRDPS-West alpha datamart README: https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/readme_hrdps-datamart-alpha_en/
-- HRDPS-West changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/changelog_hrdps-west_en/
+- HRDPS-West alpha datamart README: https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps/readme_hrdps-datamart-alpha/
+- HRDPS-West changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps/changelog_hrdps-west/
 - Technical specifications (HRDPS-West 1.5.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_specifications/tech_specifications_HRDPS-WEST_1.5.0_e.pdf
-- ECCC operational systems changelog: https://eccc-msc.github.io/open-data/msc-data/changelog_multisystems_en/
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- ECCC operational systems changelog: https://eccc-msc.github.io/open-data/en/msc-data/changelog_multisystems/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 
 ### Key references
 - Bélair, S., L.-P. Crevier, J. Mailhot, B. Bilodeau, and Y. Delage (2003a). Operational implementation of the ISBA land surface scheme in the Canadian regional weather forecast model. Part I: Warm season results. *J. Hydromet.*, 4, 352–370.

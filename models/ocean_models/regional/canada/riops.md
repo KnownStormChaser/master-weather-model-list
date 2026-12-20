@@ -16,7 +16,7 @@ Unlike GIOPS, RIOPS has **a single, clean version line**: files stamp `Regional 
 - **Country:** Canada
 - **Programme:** MSC Open Data
 - **Operational since:** 3 July 2019 (v2.0.0, when RIOPS moved from experimental to operational)
-- **Role in any larger system:** parent system for [CIOPS](./ciops.md)-East and -West, which take RIOPS forecasts as lateral boundary conditions and spectrally nudge to RIOPS in the deep ocean. RIOPS does not feed back into [GIOPS](../../global/canada/giops.md) or [GDPS](../../../nwp_models/global/canada/gem-global.md).
+- **Role in any larger system:** parent system for [CIOPS](./ciops.md)-East and -West, which take RIOPS forecasts as lateral boundary conditions and spectrally nudge to RIOPS in the deep ocean. RIOPS does not feed back into [GIOPS](../../global/canada/giops.md) or [GDPS](../../../nwp_models/global/canada/gdps.md).
 - **Contact stamped in files:** `production-info@ec.gc.ca`
 
 ---
@@ -169,7 +169,7 @@ None distributed — no bathymetry, land-sea mask, or cell-area files. The domai
 ## Data availability
 
 - **Is the data free?** Yes — no registration, no API key, direct HTTPS
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence, version 2.1 (September 2022) — worldwide, royalty-free, perpetual, non-exclusive, **commercial use permitted**, attribution required. Suggested attribution: "Data Source: Environment and Climate Change Canada." https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence, version 2.1 (September 2022) — worldwide, royalty-free, perpetual, non-exclusive, **commercial use permitted**, attribution required. Suggested attribution: "Data Source: Environment and Climate Change Canada." https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Output geometry:** Gridded only
 - **Data formats:** NetCDF-4 classic model (HDF5 container), `Conventions = CF-1.6`, **zlib level 1 with shuffle**. Chunking: 2D `[1, 805, 885]`, 3D `[1, 19, 403, 443]`. Time encoded as seconds since 1950-01-01 00:00:00, gregorian calendar.
@@ -268,7 +268,7 @@ The list runs from RIOPS's ice-only predecessor, the **Regional Ice Prediction S
 
 - **The deepest depth coordinate is silently masked by CF-aware readers.** The `depth` variable declares `valid_max = 5875.0` m, but the 75th level is at **5902.06 m** — exceeding the declared maximum by 27.06 m. netCDF4-python with auto-masking on, xarray, and anything else honouring `valid_max` will return the bottom depth as masked, turning the depth coordinate into a masked array and breaking naive indexing. The data at level 75 is 100% fill within the RIOPS domain (and level 74 is 99.54% fill), so nothing numerical is lost — but the coordinate defect is real. Read with `set_auto_mask(False)` to recover the value.
 
-- **The Datamart page states the wrong number of vertical levels, and the error propagates into the machine-readable variable list.** The RIOPS Datamart page's *Levels* section reads "The three-dimensional fields are provided on 50 depth levels" and then lists the **GIOPS** depth values verbatim (0.494025 … 5727.92). RIOPS has **75** levels running to 5902.06 m, as both the technical specification and the factsheet correctly state, and as the files confirm. The same "50 depth levels" string appears in `RIOPS_Variables-List_en.csv`. This is a copy-paste of the GIOPS documentation, and it is the single most consequential documentation error in this product.
+- **The Datamart page states the wrong number of vertical levels, and the error propagates into the machine-readable variable list.** The RIOPS Datamart page's *Levels* section reads "The three-dimensional fields are provided on 50 depth levels" and then lists the **GIOPS** depth values verbatim (0.494025 … 5727.92). RIOPS has **75** levels running to 5902.06 m, as both the technical specification and the factsheet correctly state, and as the files confirm. The same "50 depth levels" string appears in `RIOPS_Variables-List.csv`. This is a copy-paste of the GIOPS documentation, and it is the single most consequential documentation error in this product.
 
 - **Two more copy-paste errors on the same page.** It states that visiting the data directory yields "a raw listing of links, each link being a downloadable **GRIB2** file" — the files are NetCDF throughout. And it describes the assimilation as "a **3DVar** ice concentration analysis" while "the large scales of the ocean analysis are constrained by **spectrally nudging** the temperature and salinity fields to those of GIOPS." Both are stale: the ice analysis is **2D-Var on MIDAS**, and spectral nudging was **replaced by independent ocean assimilation in v2.0.0 in July 2019**. The page describes a system that has not existed for seven years.
 
@@ -291,17 +291,17 @@ The list runs from RIOPS's ice-only predecessor, the **Regional Ice Prediction S
 ---
 
 ## Official documentation
-- RIOPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_riops/readme_riops_en/
-- Datamart access and file nomenclature: https://eccc-msc.github.io/open-data/msc-data/nwp_riops/readme_riops-datamart_en/
-- Variable list (CSV, JS-loaded on the page above): https://eccc-msc.github.io/open-data/assets/csv/RIOPS_Variables-List_en.csv
+- RIOPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_riops/readme_riops/
+- Datamart access and file nomenclature: https://eccc-msc.github.io/open-data/en/msc-data/nwp_riops/readme_riops-datamart/
+- Variable list (CSV, JS-loaded on the page above): https://eccc-msc.github.io/open-data/en/assets/csv/RIOPS_Variables-List.csv
 - Technical specifications (serves v2.4.0): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_RIOPS_e.pdf
 - Technical note: https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_notes/technote_riops_e.pdf
 - Factsheet (v2.4.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_riops_e.pdf
-- RIOPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_riops/changelog_riops_en/
-- RIPS changelog (predecessor, 2013–2015): https://eccc-msc.github.io/open-data/msc-data/nwp_rips/changelog_rips_en
-- ECCC multi-system changelog: https://eccc-msc.github.io/open-data/msc-data/changelog_multisystems_en/
+- RIOPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_riops/changelog_riops/
+- RIPS changelog (predecessor, 2013–2015): https://eccc-msc.github.io/open-data/en/msc-data/nwp_rips/changelog_rips/
+- ECCC multi-system changelog: https://eccc-msc.github.io/open-data/en/msc-data/changelog_multisystems/
 - System dependency diagram: https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_RIOPS_en.svg
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 - Discovery metadata: https://open.canada.ca/data/en/dataset/66caa8cc-0e9c-4fdb-ae40-fab9c255b811
 
 ### Key references

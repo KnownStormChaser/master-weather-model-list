@@ -75,7 +75,7 @@ Probabilistic Great Lakes wave forecasts (surface, GRIB2, all 21 members per fil
   https://dd.weather.gc.ca/today/model_rewps/great-lakes/grib2/
   - **Path template:** `https://dd.weather.gc.ca/today/model_rewps/great-lakes/grib2/{HH}/` — `{HH}` = run (`00`/`06`/`12`/`18`)
   - **Filename convention:** `{YYYYMMDD}T{HH}Z_MSC_REWPS-Great-Lakes_{VAR}_Sfc_LatLon0.022x0.031_PT{hhh}H.grib2` (e.g. `20260724T00Z_MSC_REWPS-Great-Lakes_HTSGW_Sfc_LatLon0.022x0.031_PT066H.grib2`) — members are inside the file, not in the name
-  - Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_rewps/readme_rewps-datamart_en/
+  - Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_rewps/readme_rewps-datamart/
 
 ---
 
@@ -126,13 +126,13 @@ The list runs from the start of operations (April 2018) to the present, newest f
 ---
 
 ## Official documentation
-- REWPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_rewps/readme_rewps_en/
-- REWPS Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_rewps/readme_rewps-datamart_en/
+- REWPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_rewps/readme_rewps/
+- REWPS Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_rewps/readme_rewps-datamart/
 - Technical specifications (current, describes v1.7.0 config): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_REWPS_e.pdf
 - Technical specifications (v1.7.0, version-pinned): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_REWPS_1.7.0_e.pdf
 - Technical note (v1.7.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_notes/technote_rewps-170_e.pdf
 - Factsheet: https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_rewps_e.pdf
 - Diagram of system dependencies: https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_REWPS_en.svg
-- REWPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_rewps/changelog_rewps_en/
+- REWPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_rewps/changelog_rewps/
 - Open Government Portal metadata: https://open.canada.ca/data/en/dataset/a0e5c7a1-03df-413b-9b04-8e9d41099c19
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/

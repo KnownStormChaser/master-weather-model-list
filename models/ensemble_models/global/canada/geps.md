@@ -3,9 +3,9 @@
 ## What this model is
 The Global Ensemble Prediction System (GEPS) is Canada's global ensemble numerical weather prediction system, providing probabilistic medium-range forecasts and quantifying forecast uncertainty from the medium range into the extended range.
 
-GEPS is the ensemble counterpart to the deterministic [GDPS](../../../nwp_models/global/canada/gem-global.md), built on the same Global Environmental Multiscale (GEM) atmospheric model and run as a coupled atmosphere–ocean–sea ice ensemble using NEMO and CICE for the ice-ocean component. It generates 20 perturbed members plus 1 control by combining perturbed initial conditions from a 256-member ensemble data assimilation system with stochastic representations of model uncertainty.
+GEPS is the ensemble counterpart to the deterministic [GDPS](../../../nwp_models/global/canada/gdps.md), built on the same Global Environmental Multiscale (GEM) atmospheric model and run as a coupled atmosphere–ocean–sea ice ensemble using NEMO and CICE for the ice-ocean component. It generates 20 perturbed members plus 1 control by combining perturbed initial conditions from a 256-member ensemble data assimilation system with stochastic representations of model uncertainty.
 
-GEPS plays a central operational role within ECCC's prediction suite: it provides the perturbed background fields used to construct the flow-dependent background-error covariances for the deterministic [GDPS](../../../nwp_models/global/canada/gem-global.md), [RDPS](../../../nwp_models/regional/canada/rdps.md), and [HRDPS](../../../nwp_models/regional/canada/hrdps.md) 4DEnVar analyses, supplies initial and lateral boundary conditions for the regional [REPS](../../regional/canada/reps.md) ensemble, and contributes 21 members (1 control + 20 perturbed) to the multi-center [NAEFS](../usa/naefs.md) and [557th WW GEPS](../usa/557wg-geps.md) products.
+GEPS plays a central operational role within ECCC's prediction suite: it provides the perturbed background fields used to construct the flow-dependent background-error covariances for the deterministic [GDPS](../../../nwp_models/global/canada/gdps.md), [RDPS](../../../nwp_models/regional/canada/rdps.md), and [HRDPS](../../../nwp_models/regional/canada/hrdps.md) 4DEnVar analyses, supplies initial and lateral boundary conditions for the regional [REPS](../../regional/canada/reps.md) ensemble, and contributes 21 members (1 control + 20 perturbed) to the multi-center [NAEFS](../usa/naefs.md) and [557th WW GEPS](../usa/557wg-geps.md) products.
 
 The current operational version is **GEPS 8.1.0**, implemented **14 April 2026** as an infrastructure port to ECCC's new supercomputing platform. The last scientific upgrade was **GEPS 8.0.0** (11 June 2024, 12 UTC run), part of Innovation Cycle 4 (IC-4) alongside GDPS 9.0.0 and RDPS 9.0.0, which raised horizontal resolution from ~39 km to ~25 km, recentered its Local Ensemble Transform Kalman Filter (LETKF) assimilation cycle (introduced in v7.0.0) on a 4DEnVar analysis with a height-dependent coefficient, upgraded the sea ice component to CICE 6.2.0 with Delta-Eddington radiation, and extended the reforecast system from 32 to 39 days with twice-weekly cycles.
 
@@ -334,7 +334,7 @@ The fifth forecast week added in v8.0.0 and the new Monday cycle together expand
 ---
 
 ## Relationship to other models
-- **[GDPS](../../../nwp_models/global/canada/gem-global.md):** Deterministic counterpart, sharing the GEM atmospheric core, the NEMO/CICE ice-ocean components, and the LETKF ensemble at the heart of ECCC's data assimilation system. GDPS uses GEPS's 256-member LETKF backgrounds as its full ensemble-derived B matrix; GEPS in turn uses a 4DEnVar recentering analysis run on the same grid as GDPS
+- **[GDPS](../../../nwp_models/global/canada/gdps.md):** Deterministic counterpart, sharing the GEM atmospheric core, the NEMO/CICE ice-ocean components, and the LETKF ensemble at the heart of ECCC's data assimilation system. GDPS uses GEPS's 256-member LETKF backgrounds as its full ensemble-derived B matrix; GEPS in turn uses a 4DEnVar recentering analysis run on the same grid as GDPS
 - **[RDPS](../../../nwp_models/regional/canada/rdps.md) and [HRDPS](../../../nwp_models/regional/canada/hrdps.md):** Both deterministic regional systems also draw flow-dependent background-error covariances from the same 256-member GEPS LETKF ensemble
 - **[REPS](../../regional/canada/reps.md):** Regional short-range ensemble nest, initialized and laterally driven by the GEPS 06/18 UTC early forecast cycles
 - **[GEWPS](../../../wave_models/global/canada/gewps-canada.md):** Global ensemble wave system, each member forced by the matching GEPS member's 10 m winds and ice concentration
@@ -346,7 +346,7 @@ The fifth forecast week added in v8.0.0 and the new Monday cycle together expand
 
 ## Data availability
 - **Is the data free?** Yes (no registration required for MSC Open Data)
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB2 (JPEG 2000 packing; no `.idx` or byte-range sidecars are published)
 - **Official download location:**
@@ -358,7 +358,7 @@ The fifth forecast week added in v8.0.0 and the new Monday cycle together expand
   - **Dated archive:** `https://dd.weather.gc.ca/{YYYYMMDD}/WXO-DD/ensemble/geps/grib2/…` — note the `WXO-DD/` path component, which is absent from the `/today/` form
 - **Retention:** ~30 days rolling (dated directories from 2026-07-10 present on 2026-08-08). There is no long-term open archive of GEPS on the Datamart.
 - **Push notification:** MSC Datamart AMQP (Sarracenia) feed announces files as they land
-- **Storm tracks:** per-member tropical and extratropical cyclone tracks (all 21 members, GeoJSON) at `https://dd.weather.gc.ca/today/model_geps/storm-tracks/{HH}/{hhh}/` (00/12 UTC runs, to 240 h). See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#eccc-gdps-geps-and-rdps-storm-tracks) and the [storm-track documentation](https://eccc-msc.github.io/open-data/msc-data/nwp_geps/readme_geps-stormtrack-datamart_en/).
+- **Storm tracks:** per-member tropical and extratropical cyclone tracks (all 21 members, GeoJSON) at `https://dd.weather.gc.ca/today/model_geps/storm-tracks/{HH}/{hhh}/` (00/12 UTC runs, to 240 h). See the [tropical cyclone track README](../../../tropical_cyclone_models/README.md#eccc-gdps-geps-and-rdps-storm-tracks) and the [storm-track documentation](https://eccc-msc.github.io/open-data/en/msc-data/nwp_geps/readme_geps-stormtrack-datamart/).
 - **Also available via:** MSC GeoMet WMS/WCS/OGC API (rendered and coverage services — out of scope for this catalog as raw gridded data, but useful for reference)
 - **Per-cycle volume:**
 
@@ -526,18 +526,18 @@ Data-assimilation-only updates while at v4.3.0 (listed in ECCC's multi-system ch
 ---
 
 ## Official documentation
-- GEPS overview: https://eccc-msc.github.io/open-data/msc-data/nwp_geps/readme_geps_en/
-- GEPS on the MSC Datamart (file naming, grid, product list): https://eccc-msc.github.io/open-data/msc-data/nwp_geps/readme_geps-datamart_en/
+- GEPS overview: https://eccc-msc.github.io/open-data/en/msc-data/nwp_geps/readme_geps/
+- GEPS on the MSC Datamart (file naming, grid, product list): https://eccc-msc.github.io/open-data/en/msc-data/nwp_geps/readme_geps-datamart/
 - Technical specifications (linked as current; content is v8.0.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_specifications/tech_specifications_GEPS_e.pdf
 - Technical note: https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_notes/technote_geps_e.pdf
 - Fact sheet (v8.0.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_geps_e.pdf
-- GEPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_geps/changelog_geps_en/
-- CMC operational suite changelog (v8.1.0 HPC migration): https://eccc-msc.github.io/open-data/msc-data/changelog_multisystems_en/
+- GEPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_geps/changelog_geps/
+- CMC operational suite changelog (v8.1.0 HPC migration): https://eccc-msc.github.io/open-data/en/msc-data/changelog_multisystems/
 - ECMWF S2S ECCC model description (GEPS 7.0 / 8.0 details): https://confluence.ecmwf.int/spaces/S2S/pages/222480532/ECCC+model+description
 - System dependency diagram: https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_GEPS_en.svg
 - Variable element list (XML, EN/FR): https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwp_geps/geps_element.xml
 - Discovery metadata: https://open.canada.ca/data/en/dataset/6d9dd2f8-202e-58cb-a110-e2168832aacb
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 
 ### Key references
 - Buehner, M. (2020). Local Ensemble Transform Kalman Filter with Cross Validation. *Mon. Wea. Rev.*, 148, 2265–2282.

@@ -130,7 +130,7 @@ Filenames use **descriptive CamelCase variable tokens** (`SeaIceAreaFraction`, `
 ### Sea ice fields — CIOPS-East only (10 additional variables)
 `SeaIceAreaFraction` (`iiceconc`), `SeaIceVol` (`iicevol`, volume per unit area in m), `SeaIceSnowVol` (`isnowvol`, cm), `SeaIceVelocityX`/`Y` (`itzocrtx`/`itmecrty`), `SeaIceSnowTemp` (`iicesurftemp`), `SeaIceCompressiveStrength` (`iicestrength`), `SeaIceInternalPressure` (`iicepressure`), `SeaIceDivergence` (`iicedivergence`), `SeaIceShear` (`iiceshear`).
 
-> **Neither CIOPS-West nor the Salish Sea distributes any sea ice field.** Both carry exactly 11 variables per step; only CIOPS-East carries 21. The shared `CIOPS_Variables-List_en.csv` lists all ten ice variables without indicating that they are East-only.
+> **Neither CIOPS-West nor the Salish Sea distributes any sea ice field.** Both carry exactly 11 variables per step; only CIOPS-East carries 21. The shared `CIOPS_Variables-List.csv` lists all ten ice variables without indicating that they are East-only.
 
 ### Currents include tides
 All three domains run explicit tidal forcing from WebTide, so `vozocrtx`, `vomecrty` and `sossheig` contain the tidal signal. Hourly output is a necessity rather than a convenience — coarser sampling would alias the semidiurnal constituents. This matches [RIOPS](./riops.md) and contrasts with [GIOPS](../../global/canada/giops.md), which has no tides.
@@ -143,7 +143,7 @@ None distributed in any domain. No bathymetry, land-sea mask, or cell-area files
 ## Data availability
 
 - **Is the data free?** Yes — no registration, no API key, direct HTTPS
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence, version 2.1 (September 2022) — worldwide, royalty-free, perpetual, non-exclusive, **commercial use permitted**, attribution required. Suggested attribution: "Data Source: Environment and Climate Change Canada." https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence, version 2.1 (September 2022) — worldwide, royalty-free, perpetual, non-exclusive, **commercial use permitted**, attribution required. Suggested attribution: "Data Source: Environment and Climate Change Canada." https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Output geometry:** Gridded only
 - **Data formats:** NetCDF-4 (HDF5 container), `Conventions = CF-1.6`, **zlib level 1 with shuffle**. Chunking: East 2D `[1, 490, 667]`, West 2D `[1, 785, 600]` and Salish 2D `[1, 888, 629]` (both whole-field); East 3D `[1, 25, 245, 334]`, West 3D `[1, 23, 262, 200]`, Salish 3D `[1, 13, 296, 210]`. Time encoded as seconds since 1950-01-01 00:00:00, gregorian calendar.
@@ -228,7 +228,7 @@ Both v2.3.0 factsheets state the upgrade was "from version 2.2.0 to 2.3.0", but 
 
 - **The Datamart page is unusually good — and worth trusting over the RIOPS one.** It correctly documents per-domain grid dimensions (`ni`/`nj`/`nk` = 1333/980/99, 600/785/68, 629/888/39), gives the full and correct depth level lists for each domain, and correctly describes the files as NetCDF. All of this is verified accurate against the files. This stands in sharp contrast to the [RIOPS](./riops.md) Datamart page, which states the wrong level count, lists GIOPS's depths, and calls the files GRIB2.
 
-- **The variable list CSV is shared across domains and does not flag the ice-field asymmetry.** `CIOPS_Variables-List_en.csv` lists all ten sea ice variables with no indication that they exist only for CIOPS-East. It does correctly enumerate the three separate level counts (39, 68, 99).
+- **The variable list CSV is shared across domains and does not flag the ice-field asymmetry.** `CIOPS_Variables-List.csv` lists all ten sea ice variables with no indication that they exist only for CIOPS-East. It does correctly enumerate the three separate level counts (39, 68, 99).
 
 - **The Salish Sea product is under-documented relative to its siblings.** No dedicated technical specification, technical note, factsheet, dependency diagram, or changelog entry exists. Everything published about it sits in sections 2 and 3 of the CIOPS-West specification. It nonetheless has its own Open Government metadata record and its own 202 GeoMet layers, so it is treated as a first-class product in distribution but not in documentation.
 
@@ -249,20 +249,20 @@ Both v2.3.0 factsheets state the upgrade was "from version 2.2.0 to 2.3.0", but 
 ---
 
 ## Official documentation
-- CIOPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_ciops/readme_ciops_en/
-- Datamart access, grids and file nomenclature: https://eccc-msc.github.io/open-data/msc-data/nwp_ciops/readme_ciops-datamart_en/
-- GeoMet access: https://eccc-msc.github.io/open-data/msc-data/nwp_ciops/readme_ciops-geomet_en/
-- Variable list (CSV, JS-loaded on the Datamart page): https://eccc-msc.github.io/open-data/assets/csv/CIOPS_Variables-List_en.csv
+- CIOPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_ciops/readme_ciops/
+- Datamart access, grids and file nomenclature: https://eccc-msc.github.io/open-data/en/msc-data/nwp_ciops/readme_ciops-datamart/
+- GeoMet access: https://eccc-msc.github.io/open-data/en/msc-data/nwp_ciops/readme_ciops-geomet/
+- Variable list (CSV, JS-loaded on the Datamart page): https://eccc-msc.github.io/open-data/en/assets/csv/CIOPS_Variables-List.csv
 - CIOPS-East technical specifications (serves v2.3.0): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_CIOPS-EAST_e.pdf
 - CIOPS-East technical note: https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_notes/technote_ciops-east_e.pdf
 - CIOPS-East factsheet: https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_ciops-east_e.pdf
 - CIOPS-West technical specifications (serves v2.3.0; also the only documentation of the Salish Sea domain): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_CIOPS-WEST_e.pdf
 - CIOPS-West technical note: https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_notes/technote_ciops-west_e.pdf
 - CIOPS-West factsheet: https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_ciops-west_e.pdf
-- CIOPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_ciops/changelog_ciops_en/
-- ECCC multi-system changelog: https://eccc-msc.github.io/open-data/msc-data/changelog_multisystems_en/
+- CIOPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_ciops/changelog_ciops/
+- ECCC multi-system changelog: https://eccc-msc.github.io/open-data/en/msc-data/changelog_multisystems/
 - Dependency diagrams: [CIOPS-East](https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_CIOPS-E_en.svg) · [CIOPS-West](https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_CIOPS-W_en.svg)
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 
 ### Key references
 - Madec, G. et al. (2017). NEMO ocean engine (v3.6). *Notes du Pôle de modélisation de l'IPSL*, No. 27. Zenodo. https://doi.org/10.5281/zenodo.1472492

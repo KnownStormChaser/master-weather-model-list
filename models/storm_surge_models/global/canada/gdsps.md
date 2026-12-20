@@ -3,7 +3,7 @@
 ## What this model is
 The **Global Deterministic Storm Surge Prediction System (GDSPS)** is Environment and Climate Change Canada's operational global water level forecast system, run at the Canadian Centre for Meteorological and Environmental Prediction (CCMEP). It produces 240-hour global forecasts of **total water level** and **storm surge elevation** twice daily.
 
-GDSPS is not a conventional 2D barotropic surge model. It is a modified configuration of the **NEMO** ocean model (Wang et al. 2021, 2022) running on the global tripolar ORCA12 grid at 1/12°, with a "light baroclinic" formulation of 9 vertical levels whose 3D temperature and salinity are nudged toward [GIOPS](../../../ocean_models/global/canada/giops.md) and [GDPS](../../../nwp_models/global/canada/gem-global.md) fields. Tides are run explicitly within the model rather than added afterward, and the storm surge field is obtained in post-processing by removing the tidal signal.
+GDSPS is not a conventional 2D barotropic surge model. It is a modified configuration of the **NEMO** ocean model (Wang et al. 2021, 2022) running on the global tripolar ORCA12 grid at 1/12°, with a "light baroclinic" formulation of 9 vertical levels whose 3D temperature and salinity are nudged toward [GIOPS](../../../ocean_models/global/canada/giops.md) and [GDPS](../../../nwp_models/global/canada/gdps.md) fields. Tides are run explicitly within the model rather than added afterward, and the storm surge field is obtained in post-processing by removing the tidal signal.
 
 Both products are distributed as one-file-per-timestep NetCDF-4 on the MSC Datamart:
 - **`SSH`** — total water level (variable `zos`), referenced to model Mean Water Level
@@ -73,7 +73,7 @@ The current operational version is **GDSPS 2.3.0**, implemented at the 12 UTC ru
 ---
 
 ## Forcing and coupling
-- **Meteorological forcing — wind:** 10 m winds (`UU`, `VV`) from [GDPS](../../../nwp_models/global/canada/gem-global.md), hourly. Pseudo-analysis uses the delayed-cutoff **G2** stream; the forecast uses **G1**.
+- **Meteorological forcing — wind:** 10 m winds (`UU`, `VV`) from [GDPS](../../../nwp_models/global/canada/gdps.md), hourly. Pseudo-analysis uses the delayed-cutoff **G2** stream; the forecast uses **G1**.
 - **Meteorological forcing — pressure:** GDPS sea level pressure (`PN`), hourly, with a **constant reference pressure of 101,000 Pa** for the inverse barometer tendency (set constant in v2.1.0 to make runs reproducible).
 - **Driving NWP version:** GDPS **10.0.0** as of GDSPS 2.3.0
 - **Wave contribution:** None. GDSPS is not coupled to a wave model and does not include wave setup. ECCC's wave forecasting is handled separately by GDWPS.
@@ -102,7 +102,7 @@ No currents, no inundation depth, no peak-envelope product, and no station time 
 
 ## Data availability
 - **Is the data free?** Yes (no registration, no API key, direct HTTP)
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence, version 2.1 (September 2022) — worldwide, royalty-free, perpetual, non-exclusive, **commercial use permitted**, attribution required. Suggested attribution: "Data Source: Environment and Climate Change Canada." https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence, version 2.1 (September 2022) — worldwide, royalty-free, perpetual, non-exclusive, **commercial use permitted**, attribution required. Suggested attribution: "Data Source: Environment and Climate Change Canada." https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Output geometry:** Gridded fields only
 - **Data formats:** NetCDF-4 (HDF5 container), `Conventions = CF-1.6`, zlib level 1 with shuffle, one 2D field per file chunked whole
@@ -128,7 +128,7 @@ No currents, no inundation depth, no peak-envelope product, and no station time 
 - **The published factsheet is stale.** It documents version 2.1.0 (dated 11 June 2024) while the operational system is 2.3.0. The technical specification PDF is the current document.
 - **`ETAS` masking is aggressive.** Only ~10% of grid points carry a surge value. Applications outside the Canadian box need to confirm their points of interest fall inside the 100 km coastal band before relying on `etas`.
 - **Relationship to other ECCC systems:**
-  - Meteorological driver: [GDPS](../../../nwp_models/global/canada/gem-global.md) (10 m wind, MSLP, ice, surface currents). Note that GDPS 10.0.0 introduced AI spectral nudging toward GEML, so GDSPS 2.3.0 is indirectly driven by a partly data-driven atmospheric forecast.
+  - Meteorological driver: [GDPS](../../../nwp_models/global/canada/gdps.md) (10 m wind, MSLP, ice, surface currents). Note that GDPS 10.0.0 introduced AI spectral nudging toward GEML, so GDSPS 2.3.0 is indirectly driven by a partly data-driven atmospheric forecast.
   - Ocean state: [GIOPS](../../../ocean_models/global/canada/giops.md) 3.5.0 supplies the temperature and salinity fields the light-baroclinic component is nudged to.
   - Regional ensemble counterpart: **RESPS** (Regional Ensemble Storm Surge Prediction System), covering the Northwest Atlantic. GDSPS and RESPS are the deterministic/ensemble pair in ECCC's surge suite, but they are not the same system at different membership — RESPS is regional where GDSPS is global.
   - Also related: [RIOPS](../../../ocean_models/regional/canada/riops.md) for regional ocean physics, and GDWPS for global waves.
@@ -138,7 +138,7 @@ No currents, no inundation depth, no peak-envelope product, and no station time 
 
 ## Version history
 
-The list runs from the start of operations (December 2021) to the present, newest first. GDSPS went straight into operations with no experimental period in the changelog. Each science upgrade has followed a [GDPS](../../../nwp_models/global/canada/gem-global.md) upgrade. The changelog gives a 12 UTC starting run for every version except the two HPC ports (1.1.0 and 2.2.0), which list none.
+The list runs from the start of operations (December 2021) to the present, newest first. GDSPS went straight into operations with no experimental period in the changelog. Each science upgrade has followed a [GDPS](../../../nwp_models/global/canada/gdps.md) upgrade. The changelog gives a 12 UTC starting run for every version except the two HPC ports (1.1.0 and 2.2.0), which list none.
 
 ### GDSPS 2.3.0 — operational 26 May 2026 (12 UTC run, current)
 - Atmospheric and oceanic forcing moved to **GDPS version 10.0.0**, the hybrid physics–AI GDPS (the only listed change)
@@ -175,8 +175,8 @@ The list runs from the start of operations (December 2021) to the present, newes
 ---
 
 ## Official documentation
-- GDSPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_gdsps/readme_gdsps_en/
-- GDSPS Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_gdsps/readme_gdsps-datamart_en/
+- GDSPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdsps/readme_gdsps/
+- GDSPS Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdsps/readme_gdsps-datamart/
 - Technical specifications (current): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_GDSPS_e.pdf
 - Technical specifications (v2.3.0, version-pinned): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_specifications/tech_specifications_GDSPS_2.3.0_e.pdf
 - Technical specifications (v2.1.0, version-pinned): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_GDSPS_2.1.0_e.pdf
@@ -186,9 +186,9 @@ The list runs from the start of operations (December 2021) to the present, newes
 - Technical note: https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_notes/technote_gdsps_e.pdf
 - Factsheet (v2.1.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_gdsps_e.pdf
 - Diagram of system dependencies: https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_GDSPS_en.svg
-- GDSPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_gdsps/changelog_gdsps_en/
+- GDSPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdsps/changelog_gdsps/
 - Open Government Portal metadata: https://open.canada.ca/data/en/dataset/d244c9fa-776f-446f-9ccf-1d575cc21a5c
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 
 ### Key references
 - Wang, P., N.B. Bernier, K.R. Thompson, and T. Kodaira (2021). Evaluation of a global total water level model in the presence of radiational S2 tide. *Ocean Modelling*, 168, 101893. https://doi.org/10.1016/j.ocemod.2021.101893

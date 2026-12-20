@@ -97,9 +97,9 @@ Skill derives chiefly from the coupled ocean–atmosphere state (ENSO is the dom
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB2 (members and products); CSV (indices)
 - **Official download location:**  
-  - Forecast (members + products), 1°: https://dd.weather.gc.ca/today/model_cansips/100km/forecast/{YYYY}/{MM}/
-  - Hindcast: https://dd.weather.gc.ca/today/model_cansips/100km/hindcast/{YYYY}/{MM}/
-  - Verification, 1°: https://dd.weather.gc.ca/today/model_cansips/100km/verification/{YYYY}/
+  - Forecast (members + products), 1°: https://dd.weather.gc.ca/today/model_cansips/100km/forecast/
+  - Hindcast: https://dd.weather.gc.ca/today/model_cansips/100km/hindcast/
+  - Verification, 1°: https://dd.weather.gc.ca/today/model_cansips/100km/verification/
 - **Access route notes:** Plain HTTPS directory browsing, or automated retrieval via AMQP push as files are published. Also served through MSC GeoMet (WMS/WCS) and the GeoMet OGC-API (members at 250 km); indices via a separate CSV datamart product. File nomenclature, e.g. `{YYYYMM}_MSC_CanSIPS_{Var}_{Level}_LatLon1.0_P{Month}M.grib2` (forecast members) and `{YYYYMM}_MSC_CanSIPS-Hindcast_{Var}_{Level}_LatLon1.0_P{Month}M.grib2` (hindcast).
 
 ---
@@ -160,10 +160,10 @@ The list runs from the start of operations (December 2011) to the present, newes
 ---
 
 ## Official documentation
-- CanSIPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_cansips/changelog_cansips_en/
+- CanSIPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_cansips/changelog_cansips/
 - CanSIPSv2 technical note (Lin et al., 2019): https://iridl.ldeo.columbia.edu/documentation/Models/NMME/CanSIPSv2/technote_cansips-v2_20190703_e.pdf
-- Overview: https://eccc-msc.github.io/open-data/msc-data/nwp_cansips/readme_cansips_en/
-- Datamart (GRIB2) readme: https://eccc-msc.github.io/open-data/msc-data/nwp_cansips/readme_cansips-datamart_en/
+- Overview: https://eccc-msc.github.io/open-data/en/msc-data/nwp_cansips/readme_cansips/
+- Datamart (GRIB2) readme: https://eccc-msc.github.io/open-data/en/msc-data/nwp_cansips/readme_cansips-datamart/
 - Technical specifications (PDF): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_specifications/tech_specifications_CANSIPS_e.pdf
 - Technical note (PDF): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_notes/technote_cansips_e.pdf
 - Fact sheet (PDF): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_cansips_e.pdf

@@ -115,7 +115,7 @@ Forecasts of NO2, O3, and PM2.5 are used to compute the **Air Quality Health Ind
 
 ## Data availability
 - **Is the data free?** Yes
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB2 (JPEG2000-compressed; `grid_jpeg` packing)
 - **Distributed grid:** Rotated lat-lon, 729 × 599 points at 0.09° (~10 km), first grid point 32°S, 39.5°W. This is the cropped distribution grid — smaller than the 772 × 642 full computational grid (see *What area it covers*).
@@ -222,8 +222,8 @@ The list runs from the start of operations (November 2009) to the present, newes
 ---
 
 ## Official documentation
-- RAQDPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_raqdps/changelog_raqdps_en/
-- MSC Open Data RAQDPS readme: https://eccc-msc.github.io/open-data/msc-data/nwp_raqdps/readme_raqdps_en/
+- RAQDPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_raqdps/changelog_raqdps/
+- MSC Open Data RAQDPS readme: https://eccc-msc.github.io/open-data/en/msc-data/nwp_raqdps/readme_raqdps/
 - RAQDPS v25 fact sheet: https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_raqdps-v25_e.pdf
 - RAQDPS v25 technical specifications: https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_specifications/tech_specifications_RAQDPS_025_e.pdf
 - RAQDPS v25 technical note: https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_notes/technote_raqdps-v25_e.pdf

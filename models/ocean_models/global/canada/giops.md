@@ -3,7 +3,7 @@
 ## What this model is
 The **Global Ice-Ocean Prediction System (GIOPS)** is the operational global ocean and sea ice prediction system of **Environment and Climate Change Canada (ECCC)**, run at the **Canadian Centre for Meteorological and Environmental Prediction (CCMEP)**. It produces a daily global ice-ocean analysis and 10-day forecasts of temperature, salinity, currents, sea surface height, and a broad set of sea ice fields, distributed as CF-compliant NetCDF on two grids through the MSC Datamart.
 
-**GIOPS is two systems sharing one name, and the distributed files make this explicit.** The *analysis* component is a SAM2 ocean-ice assimilation system on its own 3.x version line; the *forecast* component is the sea ice-ocean component of the [GDPS](../../../nwp_models/global/canada/gem-global.md) coupled run and is versioned with GDPS. Files from a single run carry both stamps: `Anal000` files declare `Global Ice Ocean Prediction System: version 3.4.0`, while every `P003`–`P240` forecast file declares `version 10.0.0`. The GDPS technical specification confirms the architecture with a section headed *"GDPS version 10.0.0 – Forecast component (sea ice-ocean)"*, whose model initialization line reads "Coming from the global ice-ocean prediction system (GIOPS) version scheme 3.5.0."
+**GIOPS is two systems sharing one name, and the distributed files make this explicit.** The *analysis* component is a SAM2 ocean-ice assimilation system on its own 3.x version line; the *forecast* component is the sea ice-ocean component of the [GDPS](../../../nwp_models/global/canada/gdps.md) coupled run and is versioned with GDPS. Files from a single run carry both stamps: `Anal000` files declare `Global Ice Ocean Prediction System: version 3.4.0`, while every `P003`–`P240` forecast file declares `version 10.0.0`. The GDPS technical specification confirms the architecture with a section headed *"GDPS version 10.0.0 – Forecast component (sea ice-ocean)"*, whose model initialization line reads "Coming from the global ice-ocean prediction system (GIOPS) version scheme 3.5.0."
 
 This matters beyond bookkeeping. Because the GIOPS forecast runs inside GDPS, and **GDPS v10.0.0 (26 May 2026) made the operational atmosphere a hybrid physics-AI system spectrally nudged toward [GEML](../../../nwp_models/global/canada/gdps-geml.md)**, the GIOPS ocean forecast has since been integrated against an AI-influenced atmosphere. The GIOPS changelog page does not mention this — its most recent entry is 14 April 2026 (v3.6.0, HPC migration). See *Notes*.
 
@@ -16,7 +16,7 @@ Among the three major operational global ocean physics forecasts — GIOPS, Merc
 - **Country:** Canada
 - **Programme:** MSC Open Data
 - **Role in any larger system:**
-  - Supplies the ice-ocean initial state for the coupled [GDPS](../../../nwp_models/global/canada/gem-global.md) forecast, and its own forecast component *is* the GDPS sea ice-ocean component
+  - Supplies the ice-ocean initial state for the coupled [GDPS](../../../nwp_models/global/canada/gdps.md) forecast, and its own forecast component *is* the GDPS sea ice-ocean component
   - Initializes [RIOPS](../../regional/canada/riops.md), which in turn drives [CIOPS](../../regional/canada/ciops.md)
   - Per the v3.5.0 factsheet, GIOPS analyses also initialize the Global Ensemble Prediction System (GEPS) and the Canadian Seasonal to Inter-annual Prediction System (CanSIPS)
 - **Contact stamped in files:** `production-info@ec.gc.ca`
@@ -175,7 +175,7 @@ None distributed. No bathymetry, land-sea mask, or grid cell dimension files are
 ## Data availability
 
 - **Is the data free?** Yes — no registration, no API key, direct HTTPS
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence, version 2.1 (September 2022) — worldwide, royalty-free, perpetual, non-exclusive, **commercial use permitted**, attribution required. Suggested attribution: "Data Source: Environment and Climate Change Canada." https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence, version 2.1 (September 2022) — worldwide, royalty-free, perpetual, non-exclusive, **commercial use permitted**, attribution required. Suggested attribution: "Data Source: Environment and Climate Change Canada." https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Output geometry:** Gridded only
 - **Data formats:** NetCDF-4 classic model (HDF5 container), `Conventions = CF-1.6`, **zlib level 1 with shuffle**. Chunking: lat-lon 2D `[1, 425, 900]`, polar stereographic 2D `[1, 805, 885]`, lat-lon 3D `[1, 13, 284, 600]`. Time encoded as seconds since 1950-01-01 00:00:00, gregorian calendar.
@@ -206,7 +206,7 @@ None distributed. No bathymetry, land-sea mask, or grid cell dimension files are
 
 ## Version history
 
-Two version lines run in parallel. This section covers the **analysis** line, which is what ECCC's GIOPS changelog documents. The forecast component is versioned with [GDPS](../../../nwp_models/global/canada/gem-global.md), so its history is the GDPS history. Most GIOPS analysis upgrades have shipped on the same day as a GDPS upgrade; the matching GDPS version is noted in each section. The changelog gives a starting run (12 UTC) only for v3.5.0.
+Two version lines run in parallel. This section covers the **analysis** line, which is what ECCC's GIOPS changelog documents. The forecast component is versioned with [GDPS](../../../nwp_models/global/canada/gdps.md), so its history is the GDPS history. Most GIOPS analysis upgrades have shipped on the same day as a GDPS upgrade; the matching GDPS version is noted in each section. The changelog gives a starting run (12 UTC) only for v3.5.0.
 
 ### GIOPS v3.6.0 — operational April 14, 2026 (current documented version)
 - Port of v3.5.0 to ECCC's new high-performance computing infrastructure, alongside GDPS 9.1.0. No scientific change to formulation, DA or outputs.
@@ -284,7 +284,7 @@ Two version lines run in parallel. This section covers the **analysis** line, wh
 
 - **The published depth range is wrong at the bottom.** The GIOPS 3.5.0 technical specification states "50 levels with depths from 0.5 m to 5500 m." The deepest distributed level is **5727.92 m**, and the shallowest is 0.494025 m. The Datamart page lists the correct 50 values.
 
-- **The Datamart "List of variables" table is JavaScript-loaded and invisible to scrapers.** It is fetched at render time from `https://eccc-msc.github.io/open-data/assets/csv/GIOPS_Variables-List_en.csv`. Fetch the CSV directly. (Same pattern as [RESPS](../../../storm_surge_models/regional/canada/resps.md) and [GDSPS](../../../storm_surge_models/global/canada/gdsps.md).)
+- **The Datamart "List of variables" table is JavaScript-loaded and invisible to scrapers.** It is fetched at render time from `https://eccc-msc.github.io/open-data/en/assets/csv/GIOPS_Variables-List.csv`. Fetch the CSV directly. (Same pattern as [RESPS](../../../storm_surge_models/regional/canada/resps.md) and [GDSPS](../../../storm_surge_models/global/canada/gdsps.md).)
 
 - **The linked "current version" technical specification is stale.** `tech_specifications_GIOPS_e.pdf`, linked from the GIOPS readme as the current specification, still serves the **v3.5.0 analysis** document dated 2024 — it predates v3.6.0 and, by title, only ever covered the analysis component. For the forecast component, the GDPS technical specification is the authoritative document.
 
@@ -299,18 +299,18 @@ Two version lines run in parallel. This section covers the **analysis** line, wh
 ---
 
 ## Official documentation
-- GIOPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_giops/readme_giops_en/
-- Datamart access and file nomenclature: https://eccc-msc.github.io/open-data/msc-data/nwp_giops/readme_giops-datamart_en/
-- Variable list (CSV, JS-loaded on the page above): https://eccc-msc.github.io/open-data/assets/csv/GIOPS_Variables-List_en.csv
+- GIOPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_giops/readme_giops/
+- Datamart access and file nomenclature: https://eccc-msc.github.io/open-data/en/msc-data/nwp_giops/readme_giops-datamart/
+- Variable list (CSV, JS-loaded on the page above): https://eccc-msc.github.io/open-data/en/assets/csv/GIOPS_Variables-List.csv
 - Technical specifications, analysis component (serves v3.5.0): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_GIOPS_e.pdf
 - Technical specifications, GDPS — authoritative for the forecast component: https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_GDPS_e.pdf
 - Technical note: https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_notes/technote_giops_e.pdf
 - v3.5.0 factsheet: https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_giops_e.pdf
-- GIOPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_giops/changelog_giops_en/
-- GDPS changelog (tracks the forecast component): https://eccc-msc.github.io/open-data/msc-data/nwp_gdps/changelog_gdps_en/
-- ECCC multi-system changelog: https://eccc-msc.github.io/open-data/msc-data/changelog_multisystems_en/
+- GIOPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_giops/changelog_giops/
+- GDPS changelog (tracks the forecast component): https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdps/changelog_gdps/
+- ECCC multi-system changelog: https://eccc-msc.github.io/open-data/en/msc-data/changelog_multisystems/
 - System dependency diagram: https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_GIOPS_en.svg
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 - Discovery metadata: https://open.canada.ca/data/en/dataset/dc3a7022-95e8-45a7-bf63-3d45b6cda0dc
 
 ### Key references

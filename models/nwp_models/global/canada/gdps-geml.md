@@ -5,7 +5,7 @@ GEML (Global Environmental eMuLator) is Environment and Climate Change Canada's 
 
 It is a graph neural network derived from Google DeepMind's GraphCast architecture (Lam et al., 2023), with weights retrained and refined by ECCC using ERA5 reanalysis (1979–2016) and ECMWF operational analyses (2016–2021). Like other standalone AI weather models, GEML does not solve the equations of fluid dynamics explicitly; instead, it predicts atmospheric evolution directly from learned patterns in historical weather data, producing forecasts orders of magnitude faster than conventional physics-based NWP.
 
-GEML serves two distinct roles operationally. First, it is distributed as its own forecast product through the MSC datamart — a complete 10-day twice-daily global forecast in its own right. Second, it provides the reference large-scale temperature and wind fields that the operational [GDPS](./gem-global.md) (v10.0.0, operational since May 26, 2026) is spectrally nudged toward, making it the AI component of ECCC's hybrid physics-AI forecasting effort.
+GEML serves two distinct roles operationally. First, it is distributed as its own forecast product through the MSC datamart — a complete 10-day twice-daily global forecast in its own right. Second, it provides the reference large-scale temperature and wind fields that the operational [GDPS](./gdps.md) (v10.0.0, operational since May 26, 2026) is spectrally nudged toward, making it the AI component of ECCC's hybrid physics-AI forecasting effort.
 
 GEML is the AI component of the operational GDPS v10.0.0 (operational since May 26, 2026), and is also distributed as a standalone forecast product on the MSC datamart.
 
@@ -84,7 +84,7 @@ The 13-level pressure grid is identical to the one used by NOAA's GraphCastGFS a
 GEML is unusual in serving as both a standalone forecast product and an internal component of another operational system:
 
 1. **Standalone forecast product:** Distributed at `/today/model_gdps-geml/25km/` on the MSC datamart as a complete 10-day forecast for direct user consumption.
-2. **AI component of the operational hybrid GDPS:** GEML's large-scale temperature and wind fields are used as the nudging target for the operational [GDPS](./gem-global.md) (since v10.0.0, May 26, 2026), which spectrally nudges its physics-based GEM forecast toward GEML at large scales (>2750 km) in the mid-troposphere (250–850 hPa).
+2. **AI component of the operational hybrid GDPS:** GEML's large-scale temperature and wind fields are used as the nudging target for the operational [GDPS](./gdps.md) (since v10.0.0, May 26, 2026), which spectrally nudges its physics-based GEM forecast toward GEML at large scales (>2750 km) in the mid-troposphere (250–850 hPa).
 
 This dual role distinguishes GEML from other operational AI models like AIGFS or AIFS Single, which serve only as standalone products without being directly used as components of physics-based hybrid systems.
 
@@ -102,13 +102,13 @@ The four systems share the same underlying GNN architecture and 13-pressure-leve
 - **FourCastNetGFS** (NOAA, experimental) — NCEP's productionization of NVIDIA's FourCastNet using Spherical Fourier Neural Operators
 
 ### Companion ECCC systems
-- **[Operational GDPS](./gem-global.md):** ECCC's stable physics-based global model. Provides the analysis used to initialize GEML.
+- **[Operational GDPS](./gdps.md):** ECCC's stable physics-based global model. Provides the analysis used to initialize GEML.
 
 ---
 
 ## Data availability
 - **Is the data free?** Yes
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB2 (simple packing; ~1.98 MB per field, ~162 MB per step, ~6.5 GB per run)
 - **Official download location:**  
@@ -116,7 +116,7 @@ The four systems share the same underlying GNN architecture and 13-pressure-leve
   - **Path template:** `https://dd.weather.gc.ca/today/model_gdps-geml/25km/{HH}/{hhh}/` — `{HH}` = run (`00`/`12`), `{hhh}` = 3-digit lead time (`000`–`240`, every 6 h)
   - **Filename convention:** `{YYYYMMDD}T{HH}Z_MSC_GDPS-GEML_{Var}_{LevelType}-{Level}_LatLon0.25_PT{hhh}H.grib2` (e.g. `20260714T00Z_MSC_GDPS-GEML_AirTemp_IsbL-0500_LatLon0.25_PT024H.grib2`)
 - **Documentation:**  
-  https://eccc-msc.github.io/open-data/msc-data/nwp_gdps/readme_gdps-geml-datamart_en/
+  https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdps/readme_gdps-geml-datamart/
 - **HuggingFace repository (model weights and code):**  
   https://huggingface.co/ECCC-ASTD-MRD/geml
 
@@ -144,7 +144,7 @@ The HuggingFace distribution makes GEML one of the few operational AI weather mo
 
 ## Official documentation
 - GEML datamart README:  
-  https://eccc-msc.github.io/open-data/msc-data/nwp_gdps/readme_gdps-geml-datamart_en/
+  https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdps/readme_gdps-geml-datamart/
 - Experimental GDPS (v9.0.9) technical specifications (Environment and Climate Change Canada, June 2025) — describes GEML's role as the spectral nudging target
 - Experimental GDPS (v9.0.9) fact sheet (Environment and Climate Change Canada, June 2025)
 - HuggingFace model repository: https://huggingface.co/ECCC-ASTD-MRD/geml

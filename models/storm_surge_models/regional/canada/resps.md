@@ -130,7 +130,7 @@ No currents, no inundation depth, no peak-envelope product, and no station time 
 
 ## Data availability
 - **Is the data free?** Yes (no registration, no API key, direct HTTPS)
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence, version 2.1 (September 2022) — worldwide, royalty-free, perpetual, non-exclusive, **commercial use permitted**, attribution required. Suggested attribution: "Data Source: Environment and Climate Change Canada." https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence, version 2.1 (September 2022) — worldwide, royalty-free, perpetual, non-exclusive, **commercial use permitted**, attribution required. Suggested attribution: "Data Source: Environment and Climate Change Canada." https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Output geometry:** Gridded fields only
 - **Data formats:** NetCDF-4 (HDF5 container), zlib level 4 with shuffle, chunked `[1, 1, 55, 111]` (one member, one quarter-tile per chunk)
@@ -205,8 +205,8 @@ The list runs from RESPS's experimental period to the present, newest first. ECC
 ---
 
 ## Official documentation
-- RESPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_resps/readme_resps_en/
-- RESPS Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_resps/readme_resps-datamart_en/
+- RESPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_resps/readme_resps/
+- RESPS Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_resps/readme_resps-datamart/
 - Technical specifications (current): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_RESPS_e.pdf
 - Technical specifications (v1.7.0, version-pinned): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_RESPS_1.7.0_e.pdf
 - Technical specifications (v1.5.0, version-pinned): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_specifications/tech_specifications_RESPS_1.5.0_e.pdf
@@ -216,11 +216,11 @@ The list runs from RESPS's experimental period to the present, newest first. ECC
 - Factsheet (current, v1.7.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_resps_e.pdf
 - Factsheet (v1.7.0, version-pinned): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_resps-170_e.pdf
 - Diagram of system dependencies: https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_RESPS_en.svg
-- RESPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_resps/changelog_resps_en/
-- ECCC NWP changelog (lists RDSPS 1.9.0 in December 2021): https://eccc-msc.github.io/open-data/msc-data/changelog_nwp_en/
+- RESPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_resps/changelog_resps/
+- ECCC NWP changelog (lists RDSPS 1.9.0 in December 2021): https://eccc-msc.github.io/open-data/en/msc-data/changelog_nwp/
 - RESPS grid figure: https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwp_resps/grille_resps.png
 - Open Government Portal metadata: https://open.canada.ca/data/en/dataset/2c2cadd7-5248-4764-bf88-5042b73465c3
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 
 ### Key references
 - Bernier, N.B., and K.R. Thompson (2015). Deterministic and ensemble storm surge prediction for Atlantic Canada with lead times of hours to ten days. *Ocean Modelling*, 86, 114–127. https://doi.org/10.1016/j.ocemod.2014.12.002

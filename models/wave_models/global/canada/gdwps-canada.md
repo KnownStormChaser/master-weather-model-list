@@ -3,7 +3,7 @@
 ## What this model is
 The Global Deterministic Wave Prediction System (GDWPS) is Canada's operational global wave forecasting system, producing deterministic forecasts of ocean surface waves worldwide out to 240 hours.
 
-GDWPS is built on the WAVEWATCH III® spectral wave model, forced by 10 m winds and sea-ice concentration from the [Global Deterministic Prediction System (GDPS)](../../../nwp_models/global/canada/gem-global.md). It provides the primary source of global wave guidance for Canadian marine forecasting and supplies boundary conditions for Canada's regional wave system, [RDWPS](../../regional/canada/rdwps-canada.md).
+GDWPS is built on the WAVEWATCH III® spectral wave model, forced by 10 m winds and sea-ice concentration from the [Global Deterministic Prediction System (GDPS)](../../../nwp_models/global/canada/gdps.md). It provides the primary source of global wave guidance for Canadian marine forecasting and supplies boundary conditions for Canada's regional wave system, [RDWPS](../../regional/canada/rdwps-canada.md).
 
 The current operational version is **GDWPS 1.11.0**, implemented at the 12 UTC run on **26 May 2026**.
 
@@ -73,7 +73,7 @@ Deterministic global wave forecasts (surface, GRIB2, one file per variable per t
   https://dd.weather.gc.ca/today/model_gdwps/25km/
   - **Path template:** `https://dd.weather.gc.ca/today/model_gdwps/25km/{HH}/` — `{HH}` = run (`00`/`12`)
   - **Filename convention:** `{YYYYMMDD}T{HH}Z_MSC_GDWPS_{VAR}_Sfc_LatLon0.25_PT{hhh}H.grib2` (e.g. `20260724T00Z_MSC_GDWPS_HTSGW_Sfc_LatLon0.25_PT051H.grib2`)
-  - Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_gdwps/readme_gdwps-datamart_en/
+  - Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdwps/readme_gdwps-datamart/
 
 ---
 
@@ -81,7 +81,7 @@ Deterministic global wave forecasts (surface, GRIB2, one file per variable per t
 - **Distribution grid ≠ model grid.** The public product is a single interpolated global 0.25° lat-lon grid. Users wanting the native 3-grid WW3 mosaic will not find it distributed; only the mosaicked, regridded output is public.
 - **Model physics:** input/dissipation source terms ST4 (Ardhuin et al. 2010); DIA nonlinear interactions; JONSWAP bottom friction; Battjes–Janssen depth-induced breaking; third-order QUICKEST propagation with ULTIMATE TVD limiter. Bathymetry from ETOPO1; coastline from GSHHS. Overall time step 450 s.
 - **Relationship to other ECCC systems:**
-  - Meteorological driver: [GDPS](../../../nwp_models/global/canada/gem-global.md) 10.0.0 (10 m winds, ice concentration). Note that GDPS 10.0.0 introduced AI spectral nudging toward GEML, so GDWPS 1.11.0 is indirectly driven by a partly data-driven atmospheric forecast.
+  - Meteorological driver: [GDPS](../../../nwp_models/global/canada/gdps.md) 10.0.0 (10 m winds, ice concentration). Note that GDPS 10.0.0 introduced AI spectral nudging toward GEML, so GDWPS 1.11.0 is indirectly driven by a partly data-driven atmospheric forecast.
   - Regional deterministic sibling: [RDWPS](../../regional/canada/rdwps-canada.md), which receives GDWPS boundary conditions.
   - Ensemble counterpart: [GEWPS](./gewps-canada.md) (Global Ensemble Wave Prediction System) — the ensemble sibling of this system, driven by the GEPS atmospheric ensemble.
   - Developed in partnership with NCEP/NOAA (GDWPS began as an experimental system in June 2015; declared operational November 2017).
@@ -91,7 +91,7 @@ Deterministic global wave forecasts (surface, GRIB2, one file per variable per t
 
 ## Version history
 
-The list runs from the experimental start (June 2015) to the present, newest first. Unless noted, upgrades start at the 12 UTC run. Most GDWPS upgrades follow a change in its [GDPS](../../../nwp_models/global/canada/gem-global.md) driver.
+The list runs from the experimental start (June 2015) to the present, newest first. Unless noted, upgrades start at the 12 UTC run. Most GDWPS upgrades follow a change in its [GDPS](../../../nwp_models/global/canada/gdps.md) driver.
 
 ### GDWPS 1.11.0 — operational 26 May 2026 (current)
 - Winds and ice now come from **GDPS version 10.0.0**, the hybrid physics–AI GDPS (the only listed change)
@@ -129,16 +129,16 @@ The list runs from the experimental start (June 2015) to the present, newest fir
 ---
 
 ## Official documentation
-- GDWPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_gdwps/readme_gdwps_en/
-- GDWPS Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_gdwps/readme_gdwps-datamart_en/
+- GDWPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdwps/readme_gdwps/
+- GDWPS Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdwps/readme_gdwps-datamart/
 - Technical specifications (current): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_GDWPS_e.pdf
 - Technical specifications (v1.11.0, version-pinned): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_specifications/tech_specifications_GDWPS_1.11.0_e.pdf
 - Technical note (v1.9.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_notes/technote_gdwps-190_e.pdf
 - Factsheet: https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/fact_sheets/factsheet_gdwps_e.pdf
 - Diagram of system dependencies: https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_GDWPS_en.svg
-- GDWPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_gdwps/changelog_gdwps_en/
+- GDWPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gdwps/changelog_gdwps/
 - Open Government Portal metadata: https://open.canada.ca/data/en/dataset/803a6e2a-41ed-44c2-9eeb-1b5306b4048e
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 
 ### Key reference
 - Bernier, N. B., and Coauthors, 2016: Operational wave prediction system at Environment Canada: Going global to improve regional forecast skill. *Weather and Forecasting*, 31, 353–370. https://doi.org/10.1175/WAF-D-15-0087.1

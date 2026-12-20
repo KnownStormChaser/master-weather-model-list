@@ -145,8 +145,8 @@ CaSR is produced as **fixed-period releases**, not extended continuously. v3.2 i
 - Data specifics: https://hpfx.collab.science.gc.ca/~scar700/rcas-casr/dataset_specifics.html
 - Download guide: https://hpfx.collab.science.gc.ca/~scar700/rcas-casr/download.html
 - Quick links and publication dates: https://hpfx.collab.science.gc.ca/~scar700/rcas-casr/quick_links.html
-- MSC Open Data — CaSR: https://eccc-msc.github.io/open-data/msc-data/reanal_casr/readme_casr_en/
-- MSC Datamart — CaSR derived products: https://eccc-msc.github.io/open-data/msc-data/reanal_casr/readme_casr-datamart_en/
-- MSC Datamart — CaSR-Land derived products: https://eccc-msc.github.io/open-data/msc-data/reanal_casr/readme_casr-land-datamart_en/
+- MSC Open Data — CaSR: https://eccc-msc.github.io/open-data/en/msc-data/reanal_casr/readme_casr/
+- MSC Datamart — CaSR derived products: https://eccc-msc.github.io/open-data/en/msc-data/reanal_casr/readme_casr-datamart/
+- MSC Datamart — CaSR-Land derived products: https://eccc-msc.github.io/open-data/en/msc-data/reanal_casr/readme_casr-land-datamart/
 - Gasset, N. et al. (2021). A 10 km North American precipitation and land-surface reanalysis based on the GEM atmospheric model. *Hydrology and Earth System Sciences*, 25, 4917–4945. https://doi.org/10.5194/hess-25-4917-2021
 - Khedhaouiria, D. et al. (2026). The Canadian Surface Reanalysis (CaSR) v3.2 precipitation dataset (preprint). https://doi.org/10.5194/egusphere-2026-620

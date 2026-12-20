@@ -296,8 +296,8 @@ NAEFS upgrades generally track upgrades to the parent ensembles; each major GEFS
 - EMC NAEFS verification (states current version): https://emc.ncep.noaa.gov/users/verification/global/naefs/prod/main.php
 - NCO production code (naefs.v7.0.3): https://www.nco.ncep.noaa.gov/pmb/codes/nwprod/naefs.v7.0.3/
 - NWS Service Change Notice 23-104 (NAEFS v7.0): https://www.weather.gov/media/notification/pdf_2023_24/scn23-104_naefs_v7.0.pdf
-- ECCC NAEFS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_naefs/readme_naefs_en/
-- ECCC NAEFS Datamart XML page: https://eccc-msc.github.io/open-data/msc-data/nwp_naefs/readme_naefs-datamartxml_en/
-- ECCC Data Servers End-use Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- ECCC NAEFS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_naefs/readme_naefs/
+- ECCC NAEFS Datamart XML page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_naefs/readme_naefs-datamartxml/
+- ECCC Data Servers End-use Licence: https://eccc-msc.github.io/open-data/en/licence/
 - NOMADS NAEFS product directory: https://nomads.ncep.noaa.gov/pub/data/nccf/com/naefs/prod/
 - COMET MetEd Introduction to NAEFS (account required): https://learn.meted.ucar.edu/#/online-courses/d336c069-8e91-425a-9d10-5b8a89009609

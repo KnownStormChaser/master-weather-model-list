@@ -98,7 +98,7 @@ Deterministic regional wave forecasts (surface, GRIB2, one file per variable per
   - National (rotated composite): https://dd.weather.gc.ca/today/model_rdwps/national/2.5km/{HH}/
   - **Filename convention (lakes):** `{YYYYMMDD}T{HH}Z_MSC_RDWPS-Lake-{Name}_{VAR}_{LVL}_LatLon0.009x0.012_PT{hhh}H.grib2` (e.g. `..._MSC_RDWPS-Lake-Erie_HTSGW_Sfc_LatLon0.009x0.012_PT003H.grib2`)
   - **Filename convention (national):** `{YYYYMMDD}T{HH}Z_MSC_RDWPS_{VAR}_{LVL}_RLatLon0.0225_PT{hhh}H.grib2` (no domain token for the national grid)
-  - Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_rdwps/readme_rdwps-datamart_en/
+  - Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_rdwps/readme_rdwps-datamart/
 
 ---
 
@@ -164,16 +164,16 @@ The list runs from the start of ECCC's regional wave forecasting (1991) to the p
 ---
 
 ## Official documentation
-- RDWPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_rdwps/readme_rdwps_en/
-- RDWPS Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_rdwps/readme_rdwps-datamart_en/
+- RDWPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_rdwps/readme_rdwps/
+- RDWPS Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_rdwps/readme_rdwps-datamart/
 - Technical specifications (current, describes v4.2.0 config): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_RDWPS_e.pdf
 - Technical specifications (v4.2.0, version-pinned): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_RDWPS_4.2.0_e.pdf
 - Technical note (v4.2.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_notes/technote_rdwps-420_e.pdf
 - Factsheet: https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/fact_sheets/factsheet_rdwps_e.pdf
 - Diagram of system dependencies: https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_RDWPS_en.svg
-- RDWPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_rdwps/changelog_rdwps_en/
+- RDWPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_rdwps/changelog_rdwps/
 - Open Government Portal metadata (National): https://open.canada.ca/data/en/dataset/9a6594f9-ad0e-4421-ba9d-16338e5a9cbe
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 
 ### Key reference
 - Bernier, N. B., and Coauthors, 2016: Operational wave prediction system at Environment Canada: Going global to improve regional forecast skill. *Weather and Forecasting*, 31, 353–370. https://doi.org/10.1175/WAF-D-15-0087.1

@@ -3,7 +3,7 @@
 ## What this model is
 The High Resolution Deterministic Prediction System (HRDPS) is Canada's convection-permitting numerical weather prediction system, designed to forecast small-scale and rapidly evolving weather phenomena such as thunderstorms, localized wind patterns, and heavy precipitation.
 
-HRDPS is a limited-area (LAM) configuration of the Global Environmental Multiscale (GEM) model running at ~2.5 km horizontal resolution over a pan-Canadian domain. It is piloted by the GDPS 10 km uncoupled component (GDPS-9.0.0 G0) for lateral and upper boundary conditions, takes its surface initial conditions from a coupled 2.5 km configuration of the Canadian Land Data Assimilation System (CaLDAS), and runs its own 4DEnVar atmospheric assimilation in a continuous cycle. Together with [GDPS](../../global/canada/gem-global.md) and [RDPS](./rdps.md), HRDPS is one of the main sources of NWP guidance at the Meteorological Service of Canada for forecast days 1 and 2.
+HRDPS is a limited-area (LAM) configuration of the Global Environmental Multiscale (GEM) model running at ~2.5 km horizontal resolution over a pan-Canadian domain. It is piloted by the GDPS 10 km uncoupled component (GDPS-9.0.0 G0) for lateral and upper boundary conditions, takes its surface initial conditions from a coupled 2.5 km configuration of the Canadian Land Data Assimilation System (CaLDAS), and runs its own 4DEnVar atmospheric assimilation in a continuous cycle. Together with [GDPS](../../global/canada/gdps.md) and [RDPS](./rdps.md), HRDPS is one of the main sources of NWP guidance at the Meteorological Service of Canada for forecast days 1 and 2.
 
 ---
 
@@ -87,7 +87,7 @@ HRDPS is Canada's highest-resolution operational deterministic forecast system a
 
 ## Data availability
 - **Is the data free?** Yes (no registration required for MSC Open Data)
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB2
 - **Distribution channels:**
@@ -95,7 +95,7 @@ HRDPS is Canada's highest-resolution operational deterministic forecast system a
   - **MSC GeoMet:** Geospatial web services (WMS, WCS, OGC API)
   - **MSC AniMet:** Visualization service
 - **Official download location:** https://dd.weather.gc.ca/today/model_hrdps/continental/2.5km/
-- **Open data documentation:** https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/readme_hrdps-datamart_en/
+- **Open data documentation:** https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps/readme_hrdps-datamart/
 
 ---
 
@@ -222,13 +222,13 @@ Data-assimilation-only updates while at v6.0.0:
 ---
 
 ## Official documentation
-- HRDPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/readme_hrdps_en/
-- HRDPS Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/readme_hrdps-datamart_en/
-- HRDPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/changelog_hrdps_en/
-- CaLDAS-HRDPS changelog: linked from the HRDPS open data page (https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps/readme_hrdps_en/)
+- HRDPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps/readme_hrdps/
+- HRDPS Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps/readme_hrdps-datamart/
+- HRDPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps/changelog_hrdps/
+- CaLDAS-HRDPS changelog: linked from the HRDPS open data page (https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps/readme_hrdps/)
 - Technical specifications (current): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_HRDPS_e.pdf
-- ECCC operational systems changelog: https://eccc-msc.github.io/open-data/msc-data/changelog_multisystems_en/
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- ECCC operational systems changelog: https://eccc-msc.github.io/open-data/en/msc-data/changelog_multisystems/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 
 ### Key references
 - Buehner, M., et al. (2015). Implementation of Deterministic Weather Forecasting Systems Based on Ensemble–Variational Data Assimilation at Environment Canada. Part I: The Global System. *Mon. Wea. Rev.*, 144, 2532–2559.

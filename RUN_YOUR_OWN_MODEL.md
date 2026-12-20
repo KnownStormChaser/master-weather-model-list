@@ -163,7 +163,7 @@ Environment and Climate Change Canada's operational model, used for its global, 
 - **Starting data:** Analyses from a global model, prepared into GEM's input format
 - **Documentation:** https://github.com/ECCC-ASTD-MRD/gem (README and wiki)
 - **Source:** https://github.com/ECCC-ASTD-MRD/gem
-- **In this catalog:** [GDPS / GEM Global](./models/nwp_models/global/canada/gem-global.md), [RDPS](./models/nwp_models/regional/canada/rdps.md), [HRDPS](./models/nwp_models/regional/canada/hrdps.md)
+- **In this catalog:** [GDPS / GEM Global](./models/nwp_models/global/canada/gdps.md), [RDPS](./models/nwp_models/regional/canada/rdps.md), [HRDPS](./models/nwp_models/regional/canada/hrdps.md)
 
 ### OpenIFS
 The forecast model from ECMWF's Integrated Forecasting System (IFS), packaged for use outside ECMWF. It gives the same forecast capability as the IFS without the data assimilation system, and has been open source since March 2026. Only the GitHub release is covered by the open-source licence; earlier copies obtained under the old OpenIFS licence agreement are not.

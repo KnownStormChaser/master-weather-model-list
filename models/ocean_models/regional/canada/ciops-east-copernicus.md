@@ -236,9 +236,9 @@ There is no prior version history — this is a new Copernicus product. The unde
 - Product page: https://data.marine.copernicus.eu/product/NWATL_ANALYSISFORECAST_PHY_ICE_017_001/description
 - **Product User Manual (Issue 1.0, July 2026):** https://documentation.marine.copernicus.eu/PUM/CMEMS-COLAB-PUM-017-001.pdf
 - DOI: https://doi.org/10.48670/mds-00381
-- **ECCC CIOPS documentation (the actual modelling system):** https://eccc-msc.github.io/open-data/msc-data/nwp_ciops/readme_ciops_en/
-- ECCC CIOPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_ciops/changelog_ciops_en/
-- ECCC licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- **ECCC CIOPS documentation (the actual modelling system):** https://eccc-msc.github.io/open-data/en/msc-data/nwp_ciops/readme_ciops/
+- ECCC CIOPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_ciops/changelog_ciops/
+- ECCC licence: https://eccc-msc.github.io/open-data/en/licence/
 - NOW Systems: https://nologin.es/
 - CESGA: https://www.cesga.es/
 - Copernicus Marine Service: https://marine.copernicus.eu/

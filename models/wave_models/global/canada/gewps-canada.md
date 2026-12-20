@@ -77,7 +77,7 @@ Probabilistic global wave forecasts (surface, GRIB2, all 21 members per file). L
   https://dd.weather.gc.ca/today/model_gewps/25km/
   - **Path template:** `https://dd.weather.gc.ca/today/model_gewps/25km/{HH}/` — `{HH}` = run (`00`/`12`)
   - **Filename convention:** `{YYYYMMDD}T{HH}Z_MSC_GEWPS_{VAR}_Sfc_LatLon0.25_PT{hhh}H.grib2` (e.g. `20260724T00Z_MSC_GEWPS_HTSGW_Sfc_LatLon0.25_PT015H.grib2`) — members are inside the file, not in the name
-  - Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_gewps/readme_gewps-datamart_en/
+  - Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gewps/readme_gewps-datamart/
 
 ---
 
@@ -118,13 +118,13 @@ The list runs from the experimental start (November 2020) to the present, newest
 ---
 
 ## Official documentation
-- GEWPS open data page: https://eccc-msc.github.io/open-data/msc-data/nwp_gewps/readme_gewps_en/
-- GEWPS Datamart documentation: https://eccc-msc.github.io/open-data/msc-data/nwp_gewps/readme_gewps-datamart_en/
+- GEWPS open data page: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gewps/readme_gewps/
+- GEWPS Datamart documentation: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gewps/readme_gewps-datamart/
 - Technical specifications (current, describes v1.3.0 config): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_GEWPS_e.pdf
 - Technical specifications (v1.3.0, version-pinned): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_specifications/tech_specifications_GEWPS_1.3.0_e.pdf
 - Technical note (v1.3.0): https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/tech_notes/technote_gewps-130_e.pdf
 - Factsheet: https://collaboration.cmc.ec.gc.ca/cmc/cmoi/product_guide/docs/fact_sheets/factsheet_gewps_e.pdf
 - Diagram of system dependencies: https://collaboration.cmc.ec.gc.ca/cmc/cmos/public_doc/msc-data/nwep-dependency-diagrams/system_GEWPS_en.svg
-- GEWPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_gewps/changelog_gewps_en/
+- GEWPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_gewps/changelog_gewps/
 - Open Government Portal metadata: https://open.canada.ca/data/en/dataset/214499e5-99c6-401f-9d7e-c16611680719
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/

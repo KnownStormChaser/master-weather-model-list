@@ -150,15 +150,15 @@ CAPS is intended for high-latitude marine and atmospheric forecasting where atmo
 
 ## Data availability
 - **Is the data free?** Yes (no registration required for MSC Open Data)
-- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/licence/readme_en/
+- **License:** Environment and Climate Change Canada Data Servers End-use Licence (attribution required; commercial use permitted) — https://eccc-msc.github.io/open-data/en/licence/
 - **Is the data downloadable?** Yes
 - **Data formats:** GRIB2
 - **Distribution channels:**
   - **MSC Datamart:** Direct file access — primary download channel
   - **AniMet:** Visualization service (deployment expected by Fall 2025 per the v3.0.0 specifications document)
 - **Official download location:** https://dd.weather.gc.ca/today/model_caps/3km/
-- **Documentation:** https://eccc-msc.github.io/open-data/msc-data/nwp_caps/readme_caps_en/
-- **Changelog:** https://eccc-msc.github.io/open-data/msc-data/nwp_caps/changelog_caps_en/
+- **Documentation:** https://eccc-msc.github.io/open-data/en/msc-data/nwp_caps/readme_caps/
+- **Changelog:** https://eccc-msc.github.io/open-data/en/msc-data/nwp_caps/changelog_caps/
 
 ---
 
@@ -245,7 +245,7 @@ CAPS occupies a distinctive position in ECCC's operational and experimental fore
 - **HRDPS-North (decommissioned):** The uncoupled predecessor (Dec 2021 – Jun 2025) and the original predecessor before 2018. The atmospheric configuration of CAPS is inherited directly from HRDPS-North 2.1.0. See [Version history](#version-history) for the alternation between the two names.
 - **[HRDPS-West](./hrdps-west.md):** Experimental kilometric-scale system over Southern BC; atmosphere-only.
 - **[RIOPS](../../../ocean_models/regional/canada/riops.md):** Provides initial and boundary conditions for the CAPS ice-ocean components. CAPS shares NEMO and CICE versions with RIOPS.
-- **[GDPS](../../global/canada/gem-global.md):** Provides atmospheric initial and boundary conditions (G0 component) and ice-ocean lateral boundary conditions (G1 component).
+- **[GDPS](../../global/canada/gdps.md):** Provides atmospheric initial and boundary conditions (G0 component) and ice-ocean lateral boundary conditions (G1 component).
 
 CAPS is the only ECCC system in this repository that provides **coupled atmosphere-ocean-sea ice forecasts** at convection-permitting atmospheric resolution. This makes it methodologically more similar to research configurations like NOAA's HAFS (which couples FV3 atmosphere with HYCOM ocean and WAVEWATCH III) than to standalone atmospheric or ocean operational systems.
 
@@ -265,12 +265,12 @@ CAPS is the only ECCC system in this repository that provides **coupled atmosphe
 ---
 
 ## Official documentation
-- CAPS open data page (English): https://eccc-msc.github.io/open-data/msc-data/nwp_caps/readme_caps_en/
-- CAPS changelog: https://eccc-msc.github.io/open-data/msc-data/nwp_caps/changelog_caps_en/
-- HRDPS-North changelog (covers Dec 2021 – Jun 2025): https://eccc-msc.github.io/open-data/msc-data/nwp_hrdps-north/changelog_hrdps-north_en/
+- CAPS open data page (English): https://eccc-msc.github.io/open-data/en/msc-data/nwp_caps/readme_caps/
+- CAPS changelog: https://eccc-msc.github.io/open-data/en/msc-data/nwp_caps/changelog_caps/
+- HRDPS-North changelog (covers Dec 2021 – Jun 2025): https://eccc-msc.github.io/open-data/en/msc-data/nwp_hrdps-north/changelog_hrdps-north/
 - Technical specifications (CAPS 3.0.0): https://collaboration.cmc.ec.gc.ca/cmc/CMOI/product_guide/docs/tech_specifications/tech_specifications_CAPS_e.pdf
-- ECCC operational systems changelog: https://eccc-msc.github.io/open-data/msc-data/changelog_multisystems_en/
-- Licence: https://eccc-msc.github.io/open-data/licence/readme_en/
+- ECCC operational systems changelog: https://eccc-msc.github.io/open-data/en/msc-data/changelog_multisystems/
+- Licence: https://eccc-msc.github.io/open-data/en/licence/
 - CAPS v3.0.0 technical note (in preparation as of the v3.0.0 specifications document)
 
 ### Key references
