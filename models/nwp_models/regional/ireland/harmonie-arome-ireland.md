@@ -205,14 +205,14 @@ These are not duplicate forecasts; they are repackagings of the same UWC-West mo
 - **DINI is the same model run distributed by other UWC-West partners.** The Met Éireann distribution, DMI's [DINI distribution](../denmark/harmonie-dmi.md), KNMI's [P3 European dataset](../netherlands/harmonie-knmi.md), and KNMI's [P1 Dutch dataset](../netherlands/harmonie-arome-netherlands.md) are all packaged independently from the same UWC-West cy43 model run on the Aurora supercomputer in Iceland. Underlying model state is identical; **grid extents are not** — see the grid geometry section above.
 - **DINI vs MEPS:** UWC-West (Ireland, Denmark, Iceland, Netherlands) and MetCoOp ([MEPS](../norway/meps.md): MET Norway, SMHI, FMI, ESTEA, LEGMC) are the two regional UWC clusters running parallel HARMONIE-AROME productions. The two clusters target a common UWC NWP production by ~2027.
 - **Relationship to siblings in the HARMONIE-AROME family:** The UWC-West HARMONIE production shares the same dynamical core and physics as other ACCORD-consortium HARMONIE-AROME and AROME deployments. See [MEPS](../norway/meps.md), [AROME-Arctic](../norway/arome-arctic.md), [AROME France](../france/arome-france.md), [AROME Hungary](../hungary/arome-hungary.md), and other family members.
-- **Cycle 46 upgrade pending.** The UWC-West cy43 production is scheduled for replacement by HARMONIE-AROME cycle 46h1.1.1 in **October 2026**, which changes output encoding from FA to FullPOS (WMO) GRIB2 among other changes. Re-verify this entry's GRIB structure, parameter codes, and grid definition after the changeover.
+- **Cycle 46 upgrade pending.** The UWC-West cy43 production is being replaced by HARMONIE-AROME cycle 46h1.1.1, which changes output encoding from FA to FullPOS (WMO) GRIB2 among other changes. The switch was first planned for October 2026. UWC-West partner KNMI has now set **16 March 2027** ([notice of 17 December 2026](https://english.knmidata.nl/latest/news/2026/12/17/transition-to-harmonie-46-in-march-2027)), and DMI expects its files to change in Q2 2027. No Met Éireann date was found (checked 26 December 2026). Re-verify this entry's GRIB structure, parameter codes, and grid definition after the changeover.
 - **GRIB edition:** All Met Éireann HARMONIE-AROME output is GRIB2.
 
 ---
 
 ## Recent version history
 
-### Pending — Cycle 46 (operational October 2026)
+### Pending — Cycle 46 (KNMI: 16 March 2027; no Met Éireann date found)
 See Notes above. The encoding change from FA to FullPOS GRIB2 is likely to resolve several of the local-table decoding problems documented here.
 
 ### September 2024 — UWC-West Aurora supercomputer becomes operational

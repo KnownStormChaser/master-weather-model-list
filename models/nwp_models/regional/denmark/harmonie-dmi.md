@@ -149,12 +149,34 @@ Output appears one time-step at a time in chronological order, so users needing 
 
 ## Recent version history
 
-### Upcoming — Cycle 46 (UWC-West switch postponed to mid-January 2027; no DMI date announced)
+### Upcoming — Cycle 46 (DMI: Q2 2027; KNMI: 16 March 2027)
 The UWC-West cy43 production is being replaced by **HARMONIE-AROME cycle 46h1.1.1** (configuration approved summer 2025; real-time d-suites running since September 2025). The upgrade keeps the 2 km / 90-level configuration but changes the model's output encoding — moving from FA to **FullPOS (WMO) GRIB2** — and introduces new physiography and lakes, scale-aware shallow convection, a windfarm parametrization, ECUME6 sea-surface fluxes, in-forecast SST/SIC updates, and assimilation of screen-level T2/RH2 and low-peaking microwave radiances.
 
-The switch was first planned for October 2026, then November 2026. On 15 October 2026 KNMI, a UWC-West partner, **postponed it to "a date from mid-January 2027"**, with no exact date. DMI has not published its own date or switchover notice. Because DINI is a shared UWC-West run, DMI's DINI files are expected to change at about the same time, but this is not confirmed. The UWC-West Cy46 evaluation report also lists **a new, larger IG domain** as an outstanding task, so the IG grid below may change too.
+**Dates.** DMI says the format of its HARMONIE files is **expected to change in Q2 2027**, with no exact date. KNMI, a UWC-West partner, has set its own switch for **16 March 2027** ([notice of 17 December 2026](https://english.knmidata.nl/latest/news/2026/12/17/transition-to-harmonie-46-in-march-2027)), after earlier plans for October 2026, November 2026 and mid-January 2027.
 
-**Status check, 14 December 2026:** not live in DMI's open data. DMI's HARMONIE documentation still states "cycle 43h", and the S3 files are unchanged (DINI 1906 × 1606 and IG 1339 × 1589, 93 and 91 surface messages per step, `generatingProcessIdentifier` 80). KNMI publishes public **test-phase** Cy46 feeds for the Dutch domain (`harmonie_arome_cy46_p1`, since August 2026) and the DINI domain (`harmonie_arome_cy46_p3` / `_p5`, since 11 September 2026). Expect the GRIB encoding (and possibly the parameter set) of the DMI files to change when it goes live — re-verify then. See the [status tracker](../../../../STATUS.md).
+**Announced file changes.** DMI's [conversion guide](https://www.dmi.dk/friedata/dokumentation/guides/converting-harmonie-dini-and-ig-model-files) lists three for the SF, PL and ML files, and says no others are expected but some may still occur:
+- **Grid definition template 3.33** instead of 3.30. ecCodes reports this as `gridType` `lambert_lam` instead of `lambert`. DMI's tests found this to be the main cause of problems. `grib_set -s gridType=lambert in.grib out.grib` converts it back.
+- **CCSDS packing** instead of simple packing. `grib_set -s packingType=grid_simple in.grib out.grib` converts it back.
+- **A larger IG area.**
+
+**What DMI's sample files show.** The [cycle 46 samples](https://download.dmi.dk/public/opendata/cycle46/) (one file per level type and domain, run of 20 November 2026 06 UTC) were compared with the live files of 26 December 2026 by reading the GRIB headers. Several differences are not in the guide:
+
+| | Cycle 43 (live) | Cycle 46 (sample) |
+|---|---|---|
+| DINI grid | 1906 × 1606, first point 39.671°N, 25.422°W | **1909 × 1609**, first point 39.639°N, 25.447°W |
+| IG grid | 1339 × 1589, first point 55.776°N, 57.124°W | **1717 × 1909**, first point 50.233°N, 63.278°W |
+| IG projection | 72°N / 36°W | **70°N / 40°W** |
+| `centre` | 94 (Copenhagen) | 85 (Toulouse) |
+| `generatingProcessIdentifier` | 80 | 46 |
+
+- **Cropping does not restore the old IG grid.** DMI suggests cutting the area with cdo, but the IG projection changes too, so matching the old grid points needs regridding.
+- **The DINI grid changes size as well**, by three points in each direction, so stored grid coordinates and index offsets must be refreshed.
+- **Many surface fields change level type.** Accumulated precipitation and radiation, for example, move from `heightAboveGround` 0 (type 103) to the ground surface (type 1). Filters on `typeOfLevel` will miss them.
+- **DINI pressure-level files lack geometric vertical velocity** (67 messages, against 82 now). IG pressure-level files have the same 73.
+- **The surface samples hold fewer fields:** 52 messages for DINI and 53 for IG, against 93 and 91 now. The DINI sample even lacks instantaneous 2 m temperature, so the samples may be incomplete. Do not treat them as the final field list.
+- **Files are smaller** in the samples, for example 202 MB against 502 MB for a DINI pressure-level file.
+
+**Status check, 14 December 2026:** not live in DMI's open data. DMI's HARMONIE documentation still states "cycle 43h", and the S3 files are unchanged (DINI 1906 × 1606 and IG 1339 × 1589, 93 and 91 surface messages per step, `generatingProcessIdentifier` 80). KNMI publishes public **test-phase** Cy46 feeds for the Dutch domain (`harmonie_arome_cy46_p1`, since August 2026) and the DINI domain (`harmonie_arome_cy46_p3` / `_p5`, since 11 September 2026). Re-verify this entry's grids, field lists and encoding when it goes live. See the [status tracker](../../../../STATUS.md).
 
 ### 2024 — UWC-West operational go-live (19 March 2024)
 UWC-West operational NWP went live on **19 March 2024** on the Aurora HPE supercomputer at the Icelandic Met Office. Pre-operational milestones: the IG deterministic suite ran from September 2023 and DINI-EPS from December 2023. (Distinct from the 20 June 2024 changeover at which the cy43 Aurora run replaced KNMI's legacy Cy40 P3 production — see below.)
@@ -165,6 +187,12 @@ The lineage of the IG domain traces back to the **IGA** (Iceland-Greenland-Atlan
 ---
 
 ## Official documentation
+- DMI: *Converting HARMONIE DINI and IG model files* (cycle 46 format changes)
+  https://www.dmi.dk/friedata/dokumentation/guides/converting-harmonie-dini-and-ig-model-files
+- DMI: cycle 46 sample files
+  https://download.dmi.dk/public/opendata/cycle46/
+- DMI: *Documentation for DMI Open data* (carries the Q2 2027 format-change notice)
+  https://www.dmi.dk/friedata/dokumentation-paa-engelsk
 - DMI: *Forecast Data Weather Model (HARMONIE) for DINI and IG*
   https://www.dmi.dk/friedata/dokumentation/data/forecast-data-weather-model-harmonie-for-dini-and-ig
 - DMI: *Forecast Data Availability*

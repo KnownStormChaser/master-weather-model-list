@@ -40,7 +40,7 @@ The dataset documented here — `harmonie_arome_cy43_bes` — is the **current**
 - **Model system / core:** HARMONIE-AROME
 - **Dynamical formulation:** Non-hydrostatic
 - **Convection-allowing:** Mixed — the two 2.8 km nests (BEN, BOV) are effectively convection-permitting; the 5.5 km wide domain (BESS) is not, and relies on parameterised deep convection
-- **Model version:** Cycle 43 (Cy43); the current Caribbean dataset has been published since 18 June 2024 and replaced an earlier Cy40 BES product. Unlike P1, P3, P5 and L20, there is **no Cy46 test stream** for the Caribbean domains (`harmonie_arome_cy46_bes` did not exist on 14 December 2026), and KNMI has not said whether they switch at the mid-January 2027 UWC-West cutover
+- **Model version:** Cycle 43 (Cy43); the current Caribbean dataset has been published since 18 June 2024 and replaced an earlier Cy40 BES product. Unlike P1, P3, P5 and L20, there is **no Cy46 test stream** for the Caribbean domains (`harmonie_arome_cy46_bes` did not exist on 26 December 2026), and KNMI has not said whether they switch at the 16 March 2027 UWC-West cutover
 - **Horizontal resolution:** 0.025° (~2.7 km) for BEN and BOV; 0.05° (~5.5 km) for BESS — all on **regular** lat-lon grids, bi-linearly interpolated from the native Lambert conformal model grid (lineage: "Bi-linear interpolation from lambert to regular lat-lon")
 - **Vertical levels:** 90 model levels (native model configuration); the public files distribute near-surface/boundary-layer/pressure-level subsets rather than the full column — see *What it provides*
 - **Forecast length:** 0–60 h (verified: 61 hourly steps per run, all three domains)

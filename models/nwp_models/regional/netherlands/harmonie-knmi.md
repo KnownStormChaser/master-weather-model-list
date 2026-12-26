@@ -39,7 +39,7 @@ Both are packaged from the same UWC-West Cy43 run on an identical rotated lat-lo
 - **Model system / core:** HARMONIE-AROME
 - **Dynamical formulation:** Non-hydrostatic
 - **Convection-allowing:** Yes (at the native 2 km scale; note the public grid is regridded coarser — see resolution)
-- **Model version:** Cycle 43 (Cy43); operational at UWC-West since 20 June 2024 after a one-year test period, replacing the deprecated KNMI-only Cy40 datasets. **Cy46 is due to replace it from mid-January 2027**; see [Upcoming changes](#upcoming-changes-cy46-from-mid-january-2027)
+- **Model version:** Cycle 43 (Cy43); operational at UWC-West since 20 June 2024 after a one-year test period, replacing the deprecated KNMI-only Cy40 datasets. **Cy46 is due to replace it on 16 March 2027**; see [Upcoming changes](#upcoming-changes-cy46-on-16-march-2027)
 - **Native horizontal resolution:** ~2 km (Lambert conformal)
 - **Public distribution grid (P3 & P5):** ~0.05° on a **rotated** lat-lon grid — bi-linear interpolation from the native Lambert conformal grid (lineage: "Bi-linear interpolation from lambert to rotated lat-lon")
 - **Grid dimensions (verified from GRIB):** 676 × 564 points (Ni × Nj), 0.05° × 0.05° increments
@@ -129,8 +129,8 @@ dataplatform/file/v1/harmonie_arome_cy43_p5/1.0/#
 
 ---
 
-## Upcoming changes: Cy46 from mid-January 2027
-UWC-West is moving HARMONIE-AROME from Cycle 43 to Cycle 46. KNMI postponed the switch from November 2026 to **"a date from mid-January 2027"**, and no exact date has been published (still none as of 14 December 2026). **The Cy43 datasets are phased out one month after the switch**, so both run in parallel for about a month. This entry will be revised at cutover. See the [status tracker](../../../../STATUS.md) for the full item.
+## Upcoming changes: Cy46 on 16 March 2027
+UWC-West is moving HARMONIE-AROME from Cycle 43 to Cycle 46. KNMI has set the switch for **16 March 2027** (notice of 17 December 2026), after earlier dates in November 2026 and mid-January 2027. No run time is given. **The Cy43 datasets continue in parallel until 16 April 2027**, then stop. This entry will be revised at cutover. See the [status tracker](../../../../STATUS.md) for the full item.
 
 Test streams are already live as [`harmonie_arome_cy46_p3`](https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p3-1-0) and [`harmonie_arome_cy46_p5`](https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p5-1-0) (published 11 September 2026), with the same licence, API, MQTT access and retention. Compared with these datasets (checked 2026-11-04; message counts re-checked 2026-12-14):
 
@@ -166,8 +166,8 @@ Test streams are already live as [`harmonie_arome_cy46_p3`](https://dataplatform
   https://developer.dataplatform.knmi.nl/
 - KNMI HARMONIE overview and parameter tables:
   https://english.knmidata.nl/open-data/harmonie
-- KNMI news, Transition to Harmonie 46 in early 2027 (15 October 2026):
-  https://english.knmidata.nl/latest/news/2026/10/14/transition-to-harmonie-46-in-early-2027
+- KNMI news, Transition to Harmonie 46 in March 2027 (17 December 2026):
+  https://english.knmidata.nl/latest/news/2026/12/17/transition-to-harmonie-46-in-march-2027
 - Cy46 test datasets and their technical documentation:
   - P3: https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p3-1-0 · https://dataplatform.knmi.nl/dataset/docs/harmonie-arome-cy46-p3-1-0
   - P5: https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p5-1-0 · https://dataplatform.knmi.nl/dataset/docs/harmonie-arome-cy46-p5-1-0

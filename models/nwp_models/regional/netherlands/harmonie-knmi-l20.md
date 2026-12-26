@@ -64,8 +64,8 @@ Each forecast step holds **16 GRIB1 messages** (decoded 14 December 2026, KNMI l
 
 ---
 
-## Upcoming changes: Cy46 from mid-January 2027
-UWC-West is moving HARMONIE-AROME from Cycle 43 to Cycle 46. KNMI has postponed the switch to **"a date from mid-January 2027"**, with no exact date published (still none as of 14 December 2026), and phases out the Cy43 datasets one month after the switch. See the [status tracker](../../../../STATUS.md) for the full item.
+## Upcoming changes: Cy46 on 16 March 2027
+UWC-West is moving HARMONIE-AROME from Cycle 43 to Cycle 46. KNMI has set the switch for **16 March 2027** and continues the Cy43 data in parallel until **16 April 2027** (notice of 17 December 2026). The notice names P1–P5 but not L20, so it is assumed, not confirmed, that L20 follows the same dates. See the [status tracker](../../../../STATUS.md) for the full item.
 
 A test stream is live as [`harmonie_arome_cy46_l20`](https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-l20-1-0) ("[TEST PHASE DATA] HARMONIE-AROME/DINI Cy46 data for North Sea applications", published 10 November 2026, data from 9 November), with the same licence, API access and stated 72-hour retention. Compared with this dataset (checked 2026-12-14, 12 UTC run):
 
@@ -89,4 +89,4 @@ A test stream is live as [`harmonie_arome_cy46_l20`](https://dataplatform.knmi.n
 - KNMI Open Data API documentation: https://developer.dataplatform.knmi.nl/open-data-api
 - KNMI HARMONIE overview and parameter tables: https://english.knmidata.nl/open-data/harmonie
 - Cy46 L20 test dataset: https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-l20-1-0
-- KNMI news, Transition to Harmonie 46 in early 2027 (15 October 2026): https://english.knmidata.nl/latest/news/2026/10/14/transition-to-harmonie-46-in-early-2027
+- KNMI news, Transition to Harmonie 46 in March 2027 (17 December 2026): https://english.knmidata.nl/latest/news/2026/12/17/transition-to-harmonie-46-in-march-2027

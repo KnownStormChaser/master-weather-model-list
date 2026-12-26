@@ -35,7 +35,7 @@ The dataset documented here — `harmonie_arome_cy43_p1` — is the **Dutch-doma
 - **Model system / core:** HARMONIE-AROME
 - **Dynamical formulation:** Non-hydrostatic
 - **Convection-allowing:** Yes (native ~2 km)
-- **Model version:** Cycle 43 (Cy43); operational at UWC-West since 20 June 2024 after a one-year test period, replacing the deprecated KNMI-only Cy40 P1 dataset. **Cy46 is due to replace it from mid-January 2027**; see [Upcoming changes](#upcoming-changes-cy46-from-mid-january-2027)
+- **Model version:** Cycle 43 (Cy43); operational at UWC-West since 20 June 2024 after a one-year test period, replacing the deprecated KNMI-only Cy40 P1 dataset. **Cy46 is due to replace it on 16 March 2027**; see [Upcoming changes](#upcoming-changes-cy46-on-16-march-2027)
 - **Native horizontal resolution:** ~2 km (Lambert conformal)
 - **Public distribution grid (P1):** ~0.029° longitude × ~0.018° latitude on a **regular** lat-lon grid (verified: iDirectionIncrement 0.029°, jDirectionIncrement 0.018°) — bi-linear interpolation from the native Lambert conformal grid (lineage: "Bi-linear interpolation from lambert to regular lat-lon"). At Dutch latitudes this is ~2 km in both directions, i.e. close to native resolution.
 - **Vertical levels:** 90 model levels (native model configuration; increased from 65 in the previous Cy40 configuration). Note P1 itself distributes only near-surface/boundary-layer fields, not the full model column — see *What it provides*.
@@ -138,8 +138,8 @@ KNMI also publishes near-surface fields from the same UWC-West run over the same
 
 ---
 
-## Upcoming changes: Cy46 from mid-January 2027
-UWC-West is moving HARMONIE-AROME from Cycle 43 to Cycle 46. KNMI postponed the switch from November 2026 to **"a date from mid-January 2027"**, and no exact date has been published (still none as of 14 December 2026). **The Cy43 dataset is phased out one month after the switch**, so both run in parallel for about a month. This entry will be revised at cutover. See the [status tracker](../../../../STATUS.md) for the full item.
+## Upcoming changes: Cy46 on 16 March 2027
+UWC-West is moving HARMONIE-AROME from Cycle 43 to Cycle 46. KNMI has set the switch for **16 March 2027** (notice of 17 December 2026), after earlier dates in November 2026 and mid-January 2027. No run time is given. **The Cy43 dataset continues in parallel until 16 April 2027**, then stops. This entry will be revised at cutover. See the [status tracker](../../../../STATUS.md) for the full item.
 
 A test stream is already live as [`harmonie_arome_cy46_p1`](https://dataplatform.knmi.nl/dataset/harmonie-arome-cy46-p1-1-0), with the same licence, API and MQTT access. Compared with this dataset (checked 2026-11-04):
 
@@ -177,8 +177,8 @@ The archive policy for Cy46 has not been stated. So far the test stream has not 
   https://developer.dataplatform.knmi.nl/
 - KNMI HARMONIE overview and parameter tables:
   https://english.knmidata.nl/open-data/harmonie
-- KNMI news, Transition to Harmonie 46 in early 2027 (15 October 2026):
-  https://english.knmidata.nl/latest/news/2026/10/14/transition-to-harmonie-46-in-early-2027
+- KNMI news, Transition to Harmonie 46 in March 2027 (17 December 2026):
+  https://english.knmidata.nl/latest/news/2026/12/17/transition-to-harmonie-46-in-march-2027
 - `uwcw-ha-det-nl-s1` NetCDF dataset page:
   https://dataplatform.knmi.nl/dataset/uwcw-ha-det-nl-s1-1-0
 - Cy46 P1 test dataset and its technical documentation:

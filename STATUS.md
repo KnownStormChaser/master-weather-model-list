@@ -243,12 +243,13 @@ A bug-fix release for the station products of NOAA's extra-tropical storm surge 
 - **Data impact:** SHEF data from before the fix has wrong times at about 21–23 of 451 stations. The [P-ETSS notes](./models/storm_surge_models/regional/usa/petss.md#notes) list them.
 - **Verification note:** Both bugs were present in v1.4.5 output on 2026-12-21. All seven cycles from 00 UTC on December 25 to 12 UTC on December 26 have the fixes: all 451 stations carry 103 SHEF values that match the CSV exactly, with no jump at hour 101. No implementation confirmation was found, and NOMADS keeps only two days, so the exact first cycle couldn't be checked.
 
-### HARMONIE-AROME Cy43 → Cy46 (KNMI / UWC-West) — postponed to mid-January 2027
+### HARMONIE-AROME Cy43 → Cy46 (KNMI / UWC-West) — scheduled for March 16, 2027
 UWC-West's shared HARMONIE-AROME configuration moves from Cycle 43 to Cycle 46. **KNMI
-postponed the transition from November 2026 to "a date from mid-January 2027"**, citing
-technical challenges and requests from several major users. **Cy43 is phased out one
-month after the transition**, so the two streams overlap for about a month. KNMI had not
-previously said whether they would overlap. The headline change for data users is the
+has set the transition for 16 March 2027**, replacing its earlier "from mid-January 2027".
+A full pre-operational run (e-suite), including the ensemble, has been running at UWC-West
+since 14 December 2026, and KNMI's procedures require three months of it. **Cy43 data
+continues in parallel until 16 April 2027.** DMI, which distributes the same model, expects
+its own file format to change in **Q2 2027** (see *Format and distribution changes*). The headline change for data users is the
 encoding: Cy46 writes WMO-compliant **GRIB2** directly, replacing Cy43's GRIB1 with KNMI
 local table 253. The test streams also show **undocumented content changes**, most
 importantly relative humidity and cloud cover moving from fractions to percent (see
@@ -263,21 +264,20 @@ Test-phase data streams are live on the KNMI Data Platform for **P1** (Netherlan
 11 September 2026, `harmonie_arome_cy46_p3` and `harmonie_arome_cy46_p5`), and since 10 November 2026 also for
 **L20** (North Sea forcing, native DINI grid, `harmonie_arome_cy46_l20`). All four use
 CC BY 4.0 and the same Open Data API and MQTT access as the operational datasets. **The
-ensemble packages P2 and P4, and the Caribbean BES domains, have no test stream yet**
-(re-checked 14 December 2026). No separate entry is catalogued for
+ensemble packages (P2a, P2b, P4a, P4b) are due on the platform from 15 January 2027**, which
+KNMI describes as an aim. They and the Caribbean BES domains had no test stream yet when
+re-checked on 26 December 2026. No separate entry is catalogued for
 the test streams; the existing entries will be revised at cutover.
 
-- **Entries:** [HARMONIE-AROME Netherlands (P1)](./models/nwp_models/regional/netherlands/harmonie-arome-netherlands.md) · [HARMONIE-AROME Europe/DINI (P3/P5)](./models/nwp_models/regional/netherlands/harmonie-knmi.md) · [HARMONIE-AROME North Sea Forcing (L20)](./models/nwp_models/regional/netherlands/harmonie-knmi-l20.md) · [HARMONIE-AROME EPS Netherlands (P2a)](./models/ensemble_models/regional/netherlands/harmonie-eps-knmi-nl.md) · [HARMONIE-AROME EPS Europe (P4a)](./models/ensemble_models/regional/netherlands/harmonie-eps-knmi-eu.md) · [HARMONIE DINI and IG (DMI)](./models/nwp_models/regional/denmark/harmonie-dmi.md) (no DMI date announced) · [DINI-EPS derived products (DMI)](./models/ensemble_models/regional/denmark/harmonie-dini-eps-dmi.md)
-- **Authority:** KNMI Data Platform news, [Transition to Harmonie 46 in early 2027](https://english.knmidata.nl/latest/news/2026/10/14/transition-to-harmonie-46-in-early-2027) (15 October 2026, current schedule), [Test data available for Harmonie 46](https://english.knmidata.nl/latest/news/2026/04/15/test-data-available-for-harmonie-46) (15 April 2026, superseded schedule) and [Test data stream available for Harmonie 46](https://english.knmidata.nl/latest/news/2026/08/11/test-data-stream-available-for-harmonie-46) (11 August 2026); UWC-West "HARMONIE CY46 Evaluation" verification report and P1/P3 content manifests, https://surfdrive.surf.nl/s/4XGmiN9i68PPjZy; HIRLAM [Harmonie 46h1.1 release notes](https://github.com/Hirlam/Harmonie/wiki/Harmonie-46h1.1-release-notes)
-- **Verification note:** KNMI's revised schedule (15 October 2026) gives testing
-  April–December 2026, transition mid-January 2027, and follow-up January–March 2027.
-  **No exact date has been published.** "From mid-January" sets the earliest date, not a
-  firm one. The schedule has now slipped three times: autumn 2025, then April 2026, then
-  November 2026. Treat mid-January as directional. Re-checked 14 December 2026: no newer KNMI notice, and the
-  Cy43 and Cy46 P3/P5 streams are both still publishing hourly. Whether the KNMI-operated Caribbean
-  (BES) domains move on the same date is not stated in any published source. The verification report also lists DINI-EPS with
-  updated SPP settings and a new, larger IG domain as outstanding tasks, so the EPS entries
-  may need geometry changes beyond the encoding switch.
+- **Entries:** [HARMONIE-AROME Netherlands (P1)](./models/nwp_models/regional/netherlands/harmonie-arome-netherlands.md) · [HARMONIE-AROME Europe/DINI (P3/P5)](./models/nwp_models/regional/netherlands/harmonie-knmi.md) · [HARMONIE-AROME North Sea Forcing (L20)](./models/nwp_models/regional/netherlands/harmonie-knmi-l20.md) · [HARMONIE-AROME EPS Netherlands (P2a)](./models/ensemble_models/regional/netherlands/harmonie-eps-knmi-nl.md) · [HARMONIE-AROME EPS Europe (P4a)](./models/ensemble_models/regional/netherlands/harmonie-eps-knmi-eu.md) · [HARMONIE DINI and IG (DMI)](./models/nwp_models/regional/denmark/harmonie-dmi.md) (Q2 2027) · [DINI-EPS derived products (DMI)](./models/ensemble_models/regional/denmark/harmonie-dini-eps-dmi.md) · [HARMONIE-AROME Ireland (Met Éireann)](./models/nwp_models/regional/ireland/harmonie-arome-ireland.md) (no date found)
+- **Authority:** KNMI Data Platform news, [Transition to Harmonie 46 in March 2027](https://english.knmidata.nl/latest/news/2026/12/17/transition-to-harmonie-46-in-march-2027) (17 December 2026, current schedule), [Transition to Harmonie 46 in early 2027](https://english.knmidata.nl/latest/news/2026/10/14/transition-to-harmonie-46-in-early-2027) (15 October 2026, superseded schedule), [Test data available for Harmonie 46](https://english.knmidata.nl/latest/news/2026/04/15/test-data-available-for-harmonie-46) (15 April 2026, superseded schedule) and [Test data stream available for Harmonie 46](https://english.knmidata.nl/latest/news/2026/08/11/test-data-stream-available-for-harmonie-46) (11 August 2026); UWC-West "HARMONIE CY46 Evaluation" verification report and P1/P3 content manifests, https://surfdrive.surf.nl/s/4XGmiN9i68PPjZy; HIRLAM [Harmonie 46h1.1 release notes](https://github.com/Hirlam/Harmonie/wiki/Harmonie-46h1.1-release-notes)
+- **Verification note:** KNMI's schedule of 17 December 2026 gives testing until 16 March
+  2027, transition from 16 March to 16 April, and follow-up from March to May. It gives no run
+  time for the switch. The date has slipped four times: from autumn 2025, April 2026, November
+  2026 and mid-January 2027. Unlike the last one, this is an exact date. The notice does not
+  mention L20 or the KNMI-operated Caribbean (BES) domains, so whether they move on the same
+  date is not confirmed. The verification report also lists DINI-EPS with updated SPP settings
+  as an outstanding task, so the EPS entries may need changes beyond the encoding switch.
 
 ### GFSv17 — moved to late 2027
 NOAA's coupled GFS/GDAS v17 upgrade is no longer planned for October 2026. The updated PNS 26-29 (AAA, October 28, 2026) ties the implementation to the move of NWS high-performance computing operations to the commercial cloud, **now anticipated in late 2027**. The science package is unchanged in outline:
@@ -590,7 +590,21 @@ The GloFAS datasets switched to v5.0 on December 10. **API requests written for 
 - **Entries:** [GloFAS Forecast](./models/hydrological_models/global/eu/cems-glofas-forecast.md) · [GloFAS Sub-seasonal](./models/hydrological_models/global/eu/cems-glofas-subseasonal.md) · [GloFAS Seasonal](./models/hydrological_models/global/eu/cems-glofas-seasonal.md)
 - **Authority:** EWDS catalogue records, request forms, constraints and dataset messages, checked December 10, 2026; earlier EWDS notices of November 26, 2026
 
-### KNMI HARMONIE-AROME — GRIB1 to GRIB2 at the Cy46 cutover (postponed to mid-January 2027)
+### NOMADS — moving to the cloud at a new address, from January 2027
+NCEP is moving NOMADS to cloud infrastructure and a new address, from `nomads.ncep.noaa.gov` to **`nomads.hpc.noaa.gov`**, starting in January 2027. No exact date is set. Both sites will run in parallel for a period whose length hasn't been announced. **Nothing needs to change yet, but every script and bookmark using the old address will eventually have to move.**
+- **Still to come:** a Service Change Notice will give the launch date, GRIB Filter variable additions, updated rate limits and other technical details.
+- **Not stated:** whether directory paths and retention stay the same, and when the old address shuts down.
+- **Entries:** all entries that list NOMADS as a source. Their links stay on the old address until the new site is live and its paths are checked.
+- **Authority:** [NWS PNS 26-81](https://www.weather.gov/media/notification/pdf_2026/pns26-81_NOMADS_to_Cloud.pdf) (December 22, 2026)
+- **Verification note:** On 2026-12-26, https://nomads.hpc.noaa.gov/ showed only a placeholder page saying NOMADS will soon be available there.
+
+### HRRR and HRRRDAS `nwges/` files on NOMADS — 08 UTC replaced by 17 UTC, January 26, 2027 (12 UTC)
+On or about January 26, 2027, NOMADS starts carrying the 1-hour HRRR surface file and the 36 HRRRDAS member files from the **17 UTC** cycle, and stops carrying the **08 UTC** set. The available cycles go from 02/08/14/20 UTC to **02/14/17/20 UTC**, each kept for about 12 hours. Paths and file names are unchanged, and the regular HRRR forecast output is not affected.
+- **Entry:** [HRRR](./models/nwp_models/regional/usa/hrrr.md#distribution-channels)
+- **Authority:** [NWS SCN 26-113 AAA](https://www.weather.gov/media/notification/pdf_2026/scn26-113_UPDATED_HRRR_HRRRDAS_NOMADS_Prod_Changes_aaa.pdf) (December 21, 2026; corrected the effective date). Proposed in PNS 26-70 (September 30, 2026).
+- **Verification note:** On 2026-12-21, AWS carried the same four cycles as NOMADS, as did GCS and Azure for the surface files. The notice doesn't mention the cloud mirrors, so whether they will switch too is TBD.
+
+### KNMI HARMONIE-AROME — GRIB1 to GRIB2 at the Cy46 cutover, March 16, 2027
 Every KNMI HARMONIE dataset currently ships GRIB **edition 1** with KNMI local
 `table2Version` 253, meaning parameters resolve as `unknown` under stock ecCodes and
 require KNMI's published code table. Cy46 output is GRIB **edition 2** (master tables v35)
@@ -658,19 +672,14 @@ on 2026-11-04 for P1, P3 and P5**, comparing the 16 UTC run of 4 November from b
   10 fields) and a GRIB1 file (`_GB_`, the u/v momentum fluxes), and the Cy43 sea/lake
   flux levels 760 and 770 are dropped. See the [L20 entry](./models/nwp_models/regional/netherlands/harmonie-knmi-l20.md).
 
-### NOMADS — moving to the cloud at a new address, from January 2027
-NCEP is moving NOMADS to cloud infrastructure and a new address, from `nomads.ncep.noaa.gov` to **`nomads.hpc.noaa.gov`**, starting in January 2027. No exact date is set. Both sites will run in parallel for a period whose length hasn't been announced. **Nothing needs to change yet, but every script and bookmark using the old address will eventually have to move.**
-- **Still to come:** a Service Change Notice will give the launch date, GRIB Filter variable additions, updated rate limits and other technical details.
-- **Not stated:** whether directory paths and retention stay the same, and when the old address shuts down.
-- **Entries:** all entries that list NOMADS as a source. Their links stay on the old address until the new site is live and its paths are checked.
-- **Authority:** [NWS PNS 26-81](https://www.weather.gov/media/notification/pdf_2026/pns26-81_NOMADS_to_Cloud.pdf) (December 22, 2026)
-- **Verification note:** On 2026-12-26, https://nomads.hpc.noaa.gov/ showed only a placeholder page saying NOMADS will soon be available there.
-
-### HRRR and HRRRDAS `nwges/` files on NOMADS — 08 UTC replaced by 17 UTC, January 26, 2027 (12 UTC)
-On or about January 26, 2027, NOMADS starts carrying the 1-hour HRRR surface file and the 36 HRRRDAS member files from the **17 UTC** cycle, and stops carrying the **08 UTC** set. The available cycles go from 02/08/14/20 UTC to **02/14/17/20 UTC**, each kept for about 12 hours. Paths and file names are unchanged, and the regular HRRR forecast output is not affected.
-- **Entry:** [HRRR](./models/nwp_models/regional/usa/hrrr.md#distribution-channels)
-- **Authority:** [NWS SCN 26-113 AAA](https://www.weather.gov/media/notification/pdf_2026/scn26-113_UPDATED_HRRR_HRRRDAS_NOMADS_Prod_Changes_aaa.pdf) (December 21, 2026; corrected the effective date). Proposed in PNS 26-70 (September 30, 2026).
-- **Verification note:** On 2026-12-21, AWS carried the same four cycles as NOMADS, as did GCS and Azure for the surface files. The notice doesn't mention the cloud mirrors, so whether they will switch too is TBD.
+### DMI HARMONIE (DINI and IG) — new GRIB2 grid template, packing and grids at cycle 46, expected Q2 2027
+DMI expects the format of its HARMONIE SF, PL and ML files to change in Q2 2027, with no exact date. Its guide lists grid definition template **3.33** instead of 3.30, **CCSDS** instead of simple packing, and a larger IG area, with `grib_set` commands to convert the first two back. DMI's sample files show more that the guide does not mention:
+- **IG gets a new projection** as well as a larger grid (1339 × 1589 → 1717 × 1909, centred on 70°N / 40°W instead of 72°N / 36°W). Cropping does not bring back the old grid points.
+- **DINI grows slightly** (1906 × 1606 → 1909 × 1609).
+- **Many surface fields change level type**, so filters on `typeOfLevel` will miss them.
+- **Entry:** [HARMONIE DINI and IG (DMI)](./models/nwp_models/regional/denmark/harmonie-dmi.md#recent-version-history)
+- **Authority:** DMI, [Converting HARMONIE DINI and IG model files](https://www.dmi.dk/friedata/dokumentation/guides/converting-harmonie-dini-and-ig-model-files) and [Documentation for DMI Open data](https://www.dmi.dk/friedata/dokumentation-paa-engelsk) (both undated, read 2026-12-26); [sample files](https://download.dmi.dk/public/opendata/cycle46/)
+- **Verification note:** Sample headers (run of 20 November 2026 06 UTC) compared with live files on 2026-12-26. The surface samples hold about half the current fields and may be incomplete, so the final field list is TBD.
 
 ### IFS Cycle 50r2 — postponed to Q2 2027
 ECMWF's migration page now gives **Q2 2027** for Cycle 50r2, which it describes as the move to "full GRIB2 data only". It previously said Q4 2026. The cycle completes ECMWF's migration to GRIB2-native **parameter encoding**. All Open Data files are already GRIB edition 2 with CCSDS packing. The change concerns the six IFS `oper` parameters still described with ECMWF local tables: `tp`, `sf`, `sd`, `tcc`, `ro` and `asn`. **`tp` is among them**, so filters keyed on local-table numbers will break, while `shortName` matching should survive. It affects the 0.25° and 0.1° tiers equally. The IFS wave streams and all AIFS streams already use WMO-standard encoding and are unaffected.
