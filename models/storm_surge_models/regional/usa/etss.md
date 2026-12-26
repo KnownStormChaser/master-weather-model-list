@@ -12,7 +12,7 @@ Three distinct water level quantities are distributed, and the distinction matte
 
 ETSS is initialised with a water level anomaly derived per computational domain from the average of station 5-day anomalies, where a station's 5-day anomaly is the mean hourly difference between observation and modelled surge-plus-tide. Post-processing then combines the raw surge guidance with station-based tidal predictions and observations, where available, to produce bias-corrected total water level guidance at stations.
 
-> **ETSS no longer has an independent version number.** Under SCN 23-80 (effective 15 August 2023), MDL merged ETSS v2.5 into the **P-ETSS** package, stating that going forward ETSS would be part of the P-ETSS system with no separate version. This is why ETSS is distributed from the `petss/prod` directory rather than a directory of its own, and why the current release is identified as **P-ETSS v1.4.5**. ETSS and [P-ETSS](petss.md) are separate models — one deterministic, one ensemble — sharing a single software package, a single distribution path, and identical distribution grids.
+> **ETSS no longer has an independent version number.** Under SCN 23-80 (effective 15 August 2023), MDL merged ETSS v2.5 into the **P-ETSS** package, stating that going forward ETSS would be part of the P-ETSS system with no separate version. This is why ETSS is distributed from the `petss/prod` directory rather than a directory of its own, and why the current release is identified as **P-ETSS v1.4.6**. ETSS and [P-ETSS](petss.md) are separate models — one deterministic, one ensemble — sharing a single software package, a single distribution path, and identical distribution grids.
 
 ETSS should be used as guidance for extra-tropical systems. Every station bulletin it produces carries the literal header line `NOT VALID FOR TROPICAL STORMS`. For tropical cyclones, NOAA directs users to P-Surge instead.
 
@@ -134,7 +134,7 @@ These are **bit-identical to the [P-ETSS](petss.md) grids**. The `con2p5km` grid
 
 Live-verified counts. The `prvi` total of 14 matches the 14 PR/VI stations named in SCN 26-63. The `goam` code reflects the Gulf naming change applied in P-ETSS v1.3.8 (SCN 25-25, March 2025).
 
-**SHEF** — `etss.tCCz.shef.tar.gz` unpacks to six regional bulletins named `shef.etss.tCCz.totalwater.<RGN>`, covering **451 unique stations**. Storm tide only (`STORM SURGE + TIDE`), referenced to **MLLW in feet**, hourly (`DIH01`), physical element `HMIFV`, WMO header `SRUS70 KWNO TIDTWE`. Station identifiers are NWS Handbook-5 (e.g. `NLHC3`), not the CO-OPS numerics used in the text products.
+**SHEF** — `etss.tCCz.shef.tar.gz` unpacks to six regional bulletins named `shef.etss.tCCz.totalwater.<RGN>`, covering **451 unique stations**. Storm tide only (`STORM SURGE + TIDE`), referenced to **MLLW in feet**, hourly (`DIH01`) for hours 0–102 (0–101 before P-ETSS v1.4.6), physical element `HMIFV`. WMO headers are `SRUS70 KWNO` with `TIDTWE` (east), `TIDTWG` (goam), `TIDTWP` (west) or `TIDTWV` (prvi), and `SRAK70 KWNO` with `TIDTWB` (nwak) or `TIDTWC` (goak). Station identifiers are NWS Handbook-5 (e.g. `NLHC3`), not the CO-OPS numerics used in the text products.
 
 **CSV** — `etss.tCCz.csv.tar.gz`, station output in CSV
 
@@ -237,6 +237,8 @@ File naming: `etss.tCCz.PRODUCT.GRID.grib2` for grids, `etss.tCCz.PRODUCT.RGN.tx
 
 - **Physics deliberately excluded, then restored statistically.** The hydrodynamic model does not represent waves, river flooding, sea level rise, or model bias. All four are handled by the station post-processing. This means the station products carry corrections that the gridded products do not, and neither is a complete picture on its own.
 
+- **Station SHEF and CSV data from before P-ETSS v1.4.6 (December 2026) has two errors.** At stations using the Fourier-based (FFT) bias correction, the SHEF times ran one hour early, and hours 101–102 used the plain 5-day average bias in both CSV and SHEF. On 2026-12-21 the time shift affected 23 of 451 stations at 00 UTC and 22 at 12 UTC: the 21 listed in the [P-ETSS notes](petss.md#notes), plus `PRIN6` in both cycles and `PTAW1` at 00 UTC only. Add one hour to the SHEF times at affected stations, or use the CSV, whose times are correct.
+
 - **Relationship to other systems:**
   - Ensemble sibling: [P-ETSS](petss.md) — same package, same distribution directory, same SLOSH configuration, same four distribution grids, but driven by a 52-member GEFS + GEPS ensemble rather than deterministic GFS. P-ETSS publishes probability and exceedance products plus above-ground-level inundation, but no gridded surge-only or tide product.
   - Tropical counterpart: P-Surge — SLOSH driven by NHC advisory error statistics, run only when a tropical cyclone is active. ETSS should not be used for tropical systems.
@@ -253,7 +255,7 @@ One item remains open: **the vertical datum of the gridded products**. The GRIB2
 ## Upcoming changes
 
 ### P-ETSS v1.5 — proposed, not yet scheduled
-**PNS 26-32** (16 April 2026) solicited public comment on proposed upgrades to P-ETSS v1.5 through 16 May 2026. Because ETSS ships inside the P-ETSS package, a v1.5 implementation would change ETSS as well. As of 24 July 2026 no Service Change Notice had been issued and no implementation date announced; the current operational release remains **v1.4.5**. A draft science briefing on the v1.5 improvements is linked from the MDL public notices page.
+**PNS 26-32** (16 April 2026) solicited public comment on proposed upgrades to P-ETSS v1.5 through 16 May 2026. Because ETSS ships inside the P-ETSS package, a v1.5 implementation would change ETSS as well. As of 24 July 2026 no Service Change Notice had been issued and no implementation date announced; v1.4.6 (December 2026) was a separate bug-fix release. A draft science briefing on the v1.5 improvements is linked from the MDL public notices page.
 
 ---
 
@@ -263,6 +265,7 @@ Since August 2023, ETSS carries the P-ETSS package version.
 
 | Version | Date | Notes |
 |---|---|---|
+| P-ETSS v1.4.6 | 22 Dec 2026 (scheduled) | SCN 26-115. Station products only: SHEF extended to 0–102 h from 0–101 h; one-hour SHEF time shift and hour 101–102 bias error fixed at FFT bias-corrected stations. Confirmed live in every cycle from 00 UTC on 25 December. The exact first cycle couldn't be checked. |
 | P-ETSS v1.4.5 | 7 Jul 2026 | SCN 26-63. Bias-calculation toggled off for 36 stations; bias correction added for 9 Eastern Region and 4 Alaska Region stations; SHEF support for 8 Alaska and 14 Puerto Rico / USVI stations; datum information updated for 17 stations. |
 | P-ETSS v1.4.4 | 10 Nov 2025 | Station output fixes; Kipnuk, AK anomaly calculation corrected. |
 | P-ETSS v1.4.3 | 2 Sep 2025 | SCN 25-57. Domain upgrades for Seattle, San Francisco, Puerto Rico, USVI, Fort Myers and Kotzebue; West Coast tidal constituents upgraded; **corrected a two-degree westward shift in East Coast wind interpolation**; **ETSS and P-ETSS removed from the NDGD**. |
@@ -288,6 +291,7 @@ Since August 2023, ETSS carries the P-ETSS package version.
 - MDL storm surge FAQ (datum discussion): https://vlab.noaa.gov/web/mdl/faq-storm-surge
 - MDL SLOSH page: https://vlab.noaa.gov/web/mdl/slosh
 - NOMADS production directory: https://nomads.ncep.noaa.gov/pub/data/nccf/com/petss/prod/
+- SCN 26-115 — P-ETSS v1.4.6, effective 22 December 2026: https://www.weather.gov/media/notification/pdf_2026/scn26-115__PETSS_v1.4.6.pdf
 - SCN 26-63 — P-ETSS v1.4.5, effective 7 July 2026: https://www.weather.gov/media/notification/pdf_2026/scn26-63_petss_v1.4.5.pdf
 - PNS 26-32 — P-ETSS v1.5 comment solicitation: https://www.weather.gov/media/notification/pdf_2026/pns26-32_P-ETSS_v1.5.pdf
 - SCN 25-57 — P-ETSS v1.4.3, NDGD removal: https://www.weather.gov/media/notification/pdf_2025/scn25-57_PETSS_v1.4.0.pdf

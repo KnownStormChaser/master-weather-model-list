@@ -12,7 +12,7 @@ Two kinds of probabilistic product come out of that:
 
 Like ETSS, P-ETSS is initialised from a per-basin water level anomaly derived from station 5-day anomalies — here computed against the ensemble mean — and its station output is bias-corrected against tidal predictions and observations in post-processing.
 
-> **P-ETSS is the parent package.** Since SCN 23-80 (August 2023) ETSS has shipped inside the P-ETSS package and no longer carries its own version number. The two models are distributed side by side from the same directory as `petss.YYYYMMDD/` and `etss.YYYYMMDD/`. The current release is **P-ETSS v1.4.5** (7 July 2026).
+> **P-ETSS is the parent package.** Since SCN 23-80 (August 2023) ETSS has shipped inside the P-ETSS package and no longer carries its own version number. The two models are distributed side by side from the same directory as `petss.YYYYMMDD/` and `etss.YYYYMMDD/`. The current release is **P-ETSS v1.4.6** (December 2026).
 
 ---
 
@@ -180,7 +180,7 @@ Lambert parameters: LaD 25.0°N, LoV 265.0°E. Alaska polar stereographic: LaD 6
 **Bundled station output**
 - `csv.tar.gz` — NAEFS station output in CSV
 - `gefs_csv.tar.gz` — GEFS-only station output in CSV
-- `shef.tar.gz` — SHEF-encoded station bulletins
+- `shef.tar.gz` — SHEF-encoded station bulletins: `shef.petss.tCCz.{e10,e90,mean}.totalwater.<RGN>` for the six regions, 451 stations, with hourly values for hours 0–102 (0–101 before v1.4.6)
 
 **Diagnostic**
 - `init_wl.txt` — per-basin initial water level anomaly in feet, with basin abbreviations
@@ -259,6 +259,10 @@ Shared with [ETSS](etss.md) as `etss.YYYYMMDD/`. Retention is approximately **tw
 
 - **The incremental products drop points from the mask at later steps.** In `stormtide_gt1_6hr_inc_agl`, points valid at the first window return 9999 at later windows, so the valid mask is step-dependent. The cumulative product keeps a fixed mask. Compute masks per step for `inc` products rather than once per file.
 
+- **Station SHEF and CSV data from before v1.4.6 (December 2026) has two errors.** Both affected stations using the Fourier-based (FFT) bias correction, and SCN 26-115 describes both. Found in v1.4.5 output by comparing SHEF with CSV at all 451 stations:
+  - **SHEF times one hour early.** On 2026-12-21 (00 and 12 UTC cycles) this affected 21 stations: `ACFS1` `AMEM3` `ASPS1` `ATKA2` `BLMN4` `CHYW1` `COLN7` `CPCS1` `CPTW1` `EBSW1` `EMWN7` `FRDW1` `GLTA2` `KIAS1` `MEYC1` `PTWW1` `RTYC1` `SAQG1` `TCNW1` `WRCS1` `WRIS1`. The other 430 matched the CSV exactly. Add one hour to the SHEF times at affected stations, or use the CSV, whose times are correct. The list can change between cycles, so compare SHEF with CSV if you hold both.
+  - **Wrong bias at hours 101–102, in both CSV and SHEF.** The last two hours used the plain 5-day average bias, which causes a jump at hour 101. At `KIAS1`, for example, the bias went from 1.12 to −0.29 ft. In the shifted SHEF series these are the final two values, stamped hours 100–101.
+
 - **Relationship to other systems:**
   - Deterministic sibling: [ETSS](etss.md) — same package, same directory, same SLOSH configuration, driven by deterministic GFS instead of an ensemble. ETSS publishes gridded storm surge and a tide product; P-ETSS publishes neither.
   - Tropical counterpart: P-Surge — SLOSH driven by NHC advisory error statistics, event-triggered. P-ETSS covers extra-tropical systems and *weaker* tropical systems; P-Surge covers tropical cyclones proper.
@@ -271,7 +275,7 @@ Shared with [ETSS](etss.md) as `etss.YYYYMMDD/`. Retention is approximately **tw
 ## Upcoming changes
 
 ### P-ETSS v1.5 — proposed, not yet scheduled
-**PNS 26-32** (16 April 2026) solicited public comment on proposed upgrades to P-ETSS v1.5 through 16 May 2026, with a draft science briefing linked from the MDL public notices page. As of 24 July 2026 no Service Change Notice had been issued and no implementation date announced; the operational release remains **v1.4.5**. Because [ETSS](etss.md) ships in the same package, a v1.5 implementation would change both models.
+**PNS 26-32** (16 April 2026) solicited public comment on proposed upgrades to P-ETSS v1.5 through 16 May 2026, with a draft science briefing linked from the MDL public notices page. As of 24 July 2026 no Service Change Notice had been issued and no implementation date announced; v1.4.6 (December 2026) was a separate bug-fix release. Because [ETSS](etss.md) ships in the same package, a v1.5 implementation would change both models.
 
 ---
 
@@ -279,6 +283,7 @@ Shared with [ETSS](etss.md) as `etss.YYYYMMDD/`. Retention is approximately **tw
 
 | Version | Date | Notes |
 |---|---|---|
+| v1.4.6 | 22 Dec 2026 (scheduled) | SCN 26-115. Station products only: SHEF extended to 0–102 h from 0–101 h; SHEF series no longer run one hour early at FFT bias-corrected stations; FFT bias correction now covers hours 101–102 in CSV and SHEF. Confirmed live in every cycle from 00 UTC on 25 December. The exact first cycle couldn't be checked, because NOMADS keeps only two days. |
 | v1.4.5 | 7 Jul 2026 | SCN 26-63. Bias-calculation toggled off for 36 stations; bias correction added for 9 Eastern Region and 4 Alaska Region stations; SHEF support for 8 Alaska and 14 Puerto Rico / USVI stations; datum information updated for 17 stations. |
 | v1.4.4 | 10 Nov 2025 | Corrected an inconsistency in the 06Z/18Z **NAEFS** station output caused by failing to skip the initial 0–6 h period when using 6-hour-delayed GEPS; Kipnuk, AK anomaly calculation corrected. |
 | v1.4.3 | 2 Sep 2025 | SCN 25-57. Domain upgrades for Seattle, San Francisco, Puerto Rico, USVI, Fort Myers and Kotzebue; West Coast tidal constituents upgraded; corrected a two-degree westward shift in East Coast wind interpolation; **ETSS and P-ETSS removed from the NDGD**. |
@@ -302,6 +307,7 @@ Shared with [ETSS](etss.md) as `etss.YYYYMMDD/`. Retention is approximately **tw
 - MDL storm surge public notices and full change log: https://vlab.noaa.gov/web/mdl/technical-notices-storm-surge
 - MDL storm surge FAQ (datum discussion): https://vlab.noaa.gov/web/mdl/faq-storm-surge
 - NOMADS production directory: https://nomads.ncep.noaa.gov/pub/data/nccf/com/petss/prod/
+- SCN 26-115 — P-ETSS v1.4.6, effective 22 December 2026: https://www.weather.gov/media/notification/pdf_2026/scn26-115__PETSS_v1.4.6.pdf
 - SCN 26-63 — P-ETSS v1.4.5, effective 7 July 2026: https://www.weather.gov/media/notification/pdf_2026/scn26-63_petss_v1.4.5.pdf
 - PNS 26-32 — P-ETSS v1.5 comment solicitation: https://www.weather.gov/media/notification/pdf_2026/pns26-32_P-ETSS_v1.5.pdf
 - SCN 25-57 — P-ETSS v1.4.3, NDGD removal: https://www.weather.gov/media/notification/pdf_2025/scn25-57_PETSS_v1.4.0.pdf

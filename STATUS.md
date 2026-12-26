@@ -233,6 +233,16 @@ NCEP updated the `rdrag.dat` fix files of the GEFS aerosol (`chem/`) run to corr
 - **Authority:** [NWS SCN 26-107](https://www.weather.gov/media/notification/pdf_2026/scn26-107_GEFS_12.3.25.pdf) (December 9, 2026)
 - **Data impact:** Dust and AOD time series have a discontinuity at this date.
 
+### P-ETSS v1.4.6 (with ETSS) — operational December 2026 (scheduled for December 22, 12 UTC)
+A bug-fix release for the station products of NOAA's extra-tropical storm surge models. The notice lists no changes to the gridded GRIB2 products.
+- **SHEF window:** extended from 0–101 to 0–102 hours, so each station now has 103 values instead of 102.
+- **SHEF time shift:** series that ran one hour early at stations using the FFT bias correction are fixed.
+- **Hours 101–102:** the same stations no longer fall back to the 5-day average bias in CSV and SHEF.
+- **Entries:** [P-ETSS](./models/storm_surge_models/regional/usa/petss.md) · [ETSS](./models/storm_surge_models/regional/usa/etss.md)
+- **Authority:** [NWS SCN 26-115](https://www.weather.gov/media/notification/pdf_2026/scn26-115__PETSS_v1.4.6.pdf) (December 21, 2026)
+- **Data impact:** SHEF data from before the fix has wrong times at about 21–23 of 451 stations. The [P-ETSS notes](./models/storm_surge_models/regional/usa/petss.md#notes) list them.
+- **Verification note:** Both bugs were present in v1.4.5 output on 2026-12-21. All seven cycles from 00 UTC on December 25 to 12 UTC on December 26 have the fixes: all 451 stations carry 103 SHEF values that match the CSV exactly, with no jump at hour 101. No implementation confirmation was found, and NOMADS keeps only two days, so the exact first cycle couldn't be checked.
+
 ### HARMONIE-AROME Cy43 → Cy46 (KNMI / UWC-West) — postponed to mid-January 2027
 UWC-West's shared HARMONIE-AROME configuration moves from Cycle 43 to Cycle 46. **KNMI
 postponed the transition from November 2026 to "a date from mid-January 2027"**, citing
@@ -647,6 +657,20 @@ on 2026-11-04 for P1, P3 and P5**, comparing the 16 UTC run of 4 November from b
   `harmonie_arome_cy46_l20` test stream). Each step is split into a GRIB2 file (`_G2_`,
   10 fields) and a GRIB1 file (`_GB_`, the u/v momentum fluxes), and the Cy43 sea/lake
   flux levels 760 and 770 are dropped. See the [L20 entry](./models/nwp_models/regional/netherlands/harmonie-knmi-l20.md).
+
+### NOMADS — moving to the cloud at a new address, from January 2027
+NCEP is moving NOMADS to cloud infrastructure and a new address, from `nomads.ncep.noaa.gov` to **`nomads.hpc.noaa.gov`**, starting in January 2027. No exact date is set. Both sites will run in parallel for a period whose length hasn't been announced. **Nothing needs to change yet, but every script and bookmark using the old address will eventually have to move.**
+- **Still to come:** a Service Change Notice will give the launch date, GRIB Filter variable additions, updated rate limits and other technical details.
+- **Not stated:** whether directory paths and retention stay the same, and when the old address shuts down.
+- **Entries:** all entries that list NOMADS as a source. Their links stay on the old address until the new site is live and its paths are checked.
+- **Authority:** [NWS PNS 26-81](https://www.weather.gov/media/notification/pdf_2026/pns26-81_NOMADS_to_Cloud.pdf) (December 22, 2026)
+- **Verification note:** On 2026-12-26, https://nomads.hpc.noaa.gov/ showed only a placeholder page saying NOMADS will soon be available there.
+
+### HRRR and HRRRDAS `nwges/` files on NOMADS — 08 UTC replaced by 17 UTC, January 26, 2027 (12 UTC)
+On or about January 26, 2027, NOMADS starts carrying the 1-hour HRRR surface file and the 36 HRRRDAS member files from the **17 UTC** cycle, and stops carrying the **08 UTC** set. The available cycles go from 02/08/14/20 UTC to **02/14/17/20 UTC**, each kept for about 12 hours. Paths and file names are unchanged, and the regular HRRR forecast output is not affected.
+- **Entry:** [HRRR](./models/nwp_models/regional/usa/hrrr.md#distribution-channels)
+- **Authority:** [NWS SCN 26-113 AAA](https://www.weather.gov/media/notification/pdf_2026/scn26-113_UPDATED_HRRR_HRRRDAS_NOMADS_Prod_Changes_aaa.pdf) (December 21, 2026; corrected the effective date). Proposed in PNS 26-70 (September 30, 2026).
+- **Verification note:** On 2026-12-21, AWS carried the same four cycles as NOMADS, as did GCS and Azure for the surface files. The notice doesn't mention the cloud mirrors, so whether they will switch too is TBD.
 
 ### IFS Cycle 50r2 — postponed to Q2 2027
 ECMWF's migration page now gives **Q2 2027** for Cycle 50r2, which it describes as the move to "full GRIB2 data only". It previously said Q4 2026. The cycle completes ECMWF's migration to GRIB2-native **parameter encoding**. All Open Data files are already GRIB edition 2 with CCSDS packing. The change concerns the six IFS `oper` parameters still described with ECMWF local tables: `tp`, `sf`, `sd`, `tcc`, `ro` and `asn`. **`tp` is among them**, so filters keyed on local-table numbers will break, while `shortName` matching should survive. It affects the 0.25° and 0.1° tiers equally. The IFS wave streams and all AIFS streams already use WMO-standard encoding and are unaffected.
