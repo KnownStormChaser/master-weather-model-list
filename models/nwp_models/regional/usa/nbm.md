@@ -5,7 +5,7 @@ The National Blend of Models (NBM) is a statistically post-processed forecast sy
 
 Rather than running its own atmospheric simulation, the NBM applies bias correction, weighting, and blending techniques to both NWS and non-NWS model guidance to produce a highly skillful starting point for official National Weather Service forecasts and the National Digital Forecast Database (NDFD).
 
-The current operational version is **NBM v5.1**, implemented with the 12 UTC run on **November 3, 2026**. It brings in the newly operational [RRFS](./rrfs.md) and [REFS](../../../ensemble_models/regional/usa/refs.md) as inputs and drops the retired NAM, HiResW (except Guam) and HREF. See [Version history](#version-history).
+The current operational version is **NBM v5.1**, implemented with the 12 UTC run on **November 3, 2026**. It brings in the newly operational [RRFS](./rrfs.md) and [REFS](../../../ensemble_models/regional/usa/refs.md) as inputs and drops the retired NAM, HiResW (except Guam) and HREF. **NBM v5.2 is scheduled for January 25, 2027**; see [Upcoming changes](#upcoming-changes) and [Version history](#version-history).
 
 ---
 
@@ -113,6 +113,7 @@ The mix of inputs differs from element to element and regionally. For which inpu
 - **The Guam exception is not shown.** MDL's v5.1 briefing says that, since RRFS/REFS do not cover Guam, the NBM **continues to use the two HiResW Guam members** there (ARW and FV3; see [HiresW Guam](./hiresw-guam.md)). The inputs table omits HiResW entirely.
 - **HAFS-A and HAFS-B have replaced HWRF and HMON** as the tropical-cyclone inputs. The v5.0-era table listed HWRF and HMON at 1.5 km. When the switch happened is not recorded (TBD). The table credits HAFS to AOML. HAFS is run operationally by NCEP and was co-developed with AOML, so read "agency" here as the development partner. See [HAFS](../../../tropical_cyclone_models/hafs.md).
 - **The resolution discrepancies flagged at v5.0 are resolved.** The table now shows the SCN 26-24 values for ECMWFD (0.10°), ECMWFE (0.20°), GDPS (15 km) and REPS (10 km), and AIGFS at 0.25°.
+- **ACCESS-G and ACCESS-GE are on the way out.** v5.0.14 (July 2026) already removed them from the quantile-mapped temperature and dew point fields. v5.2 removes them from all NBM fields, which ends BoM's contribution to the blend.
 - **Not in the table:**
   - the ten Canadian members (a GDPS/GEPS/RDPS/REPS mix) that v5.0 added to the winter suite;
   - the RTOFS/RIOPS ocean/ice inputs and the NHC wTCM wind module that earlier revisions of this entry listed. Whether NBM still uses them is unconfirmed (TBD).
@@ -156,16 +157,16 @@ The general principle was to take the weight from the removed systems and spread
 - **Data formats:** GRIB2, Cloud-Optimized GeoTIFF (COG), and ASCII/text bulletins (NBH/NBS/NBE/NBX/NBP)
 - **Official download locations:**
   - **AWS — operational GRIB2:** `s3://noaa-nbm-grib2-pds/` — real-time plus an archive back to 2020-05-18. Organized by date (`blend.YYYYMMDD/`), with each cycle holding `core/`, `qmd/` and `text/`. Registry: https://registry.opendata.aws/noaa-nbm/
-  - **AWS — operational COG:** `s3://noaa-nbm-pds/` — Cloud-Optimized GeoTIFF, one file per element and valid time. Organized by version, then domain, then date (`blendv3.2/` … `blendv5.0/`). Registry: https://registry.opendata.aws/noaa-nbm/
+  - **AWS — operational COG:** `s3://noaa-nbm-pds/` — Cloud-Optimized GeoTIFF, one file per element and valid time. Organized by version, then domain, then date (`blendv3.2/` … `blendv5.1/`). Registry: https://registry.opendata.aws/noaa-nbm/
   - **AWS — parallel (pre-operational test stream):** `s3://noaa-nbm-para-pds/` — GRIB2 only (`core/` + `qmd/`, no text bulletins). It keeps a rolling window of about 5 days, with no archive, and carries the next-version candidate ahead of operational implementation. Registry: https://registry.opendata.aws/noaa-nbm-parallel/
   - **NOMADS:** https://nomads.ncep.noaa.gov/pub/data/nccf/com/blend/prod/ — real-time GRIB2 and text; about 2 days' retention, with no archive or parallel stream. Directory listings need `curl --http1.1` (see the [RRFS entry](./rrfs.md#data-availability)).
 
-> ⚠️ **The COG stream has stopped at the v5.1 cutover (checked 2026-11-03, ~22 UTC).**
-> - Every domain under `blendv5.0/` ends with the **11 UTC cycle of November 3**; the global domain ends with its 00 UTC cycle.
-> - No `blendv5.1/` prefix has any content yet.
-> - The GRIB2 bucket and NOMADS are unaffected and current.
+> ⚠️ **The COG archive has a six-day gap at the v5.1 cutover (checked 2026-12-28).**
+> - `blendv5.0/` ends with the **11 UTC cycle of November 3, 2026**.
+> - `blendv5.1/` starts with the **12 UTC cycle of November 9, 2026**, on all seven domains, and is current.
+> - The cycles in between were not backfilled. Use the GRIB2 bucket for that period.
 >
-> Previous version changes opened a new `blendvX.Y/` prefix, so a `blendv5.1/` tree is the likely successor. Whether it appears, and whether the gap is backfilled, is not yet known (TBD). Until then, use GRIB2.
+> Each version change opens a new `blendvX.Y/` prefix, so expect the path to change again at v5.2.
 
 ### Text bulletin products
 | Label | Product | Time step | Forecast hours |
@@ -175,6 +176,8 @@ The general principle was to take the weight from the removed systems and spread
 | NBE | Extended | 12-hourly | 24–192 h |
 | NBX | Super-Extended | 12-hourly | 204–264 h |
 | NBP | Probabilistic (Extended) | 12-hourly | 24–264 h |
+
+**Header quirks in v5.1.** From the 12 UTC cycle of November 3, 2026, the version number is missing from the station header line (`NBM  NBH GUIDANCE`, where v5.0 had `NBM V5.0 NBH GUIDANCE`). SCN 26-116 also says leading spaces were wrongly removed from the NBE, NBX and NBP bulletins sent under WMO headers, which misaligned their column headers. v5.2 fixes both, so parsers should accept the header with or without a version number.
 
 ---
 
@@ -190,12 +193,38 @@ The general principle was to take the weight from the removed systems and spread
 
 ---
 
+## Upcoming changes
+
+### NBM v5.2 — scheduled for January 25, 2027 (12 UTC)
+Announced in [SCN 26-116](https://www.weather.gov/media/notification/pdf_2026/scn26-116_NBMv5.2.pdf) (December 28, 2026). The notice says "Tuesday, January 25 2027", but January 25 is a **Monday**, so the date may be corrected to Tuesday, January 26. If that day is a Critical Weather Day or Enhanced Caution Event, or significant weather is occurring or expected, it moves to 12 UTC on the next suitable weekday.
+
+- **Snow and ice percentiles (24, 48 and 72 h):** the spread was too narrow, because gaps in inputs that don't cover the whole window were filled with the mean. They are now filled from another input that does cover it.
+- **6-hour precipitation (CONUS and Alaska):** raw precipitation from the convection-allowing models, reduced in v5.0, is restored to fix a dry bias. Those models contribute only raw amounts for the first 24 hours, and quantile-mapped amounts are phased in after that. A bug that added to the dry bias is fixed. Totals built from the 6-hour fields change too.
+- **Consistency checks removed:** 6-hour precipitation and 6- and 12-hour PoP are no longer checked against the 1-hour fields, so they may not agree exactly.
+- **Guam:** 6-hour precipitation and 6- and 12-hour PoP now come from the quantile-mapped Oceanic fields. The day 5–7 minimum temperature product at 19 UTC adds hours 89–101 (header `YHAF24 KWEM`).
+- **Wind:**
+  - NHC's gridded tropical cyclone forecast (GTCM) sets the 10 m wind direction wherever it is available.
+  - Hawaii uses it at all forecast hours. Until now it was left out of the first 36 hours.
+  - Guam and Oceanic wind speeds and gusts are limited to the 20th–70th percentile range.
+  - Oceanic U and V are calculated from wind speed and direction instead of being blended separately.
+- **Inputs:** ACCESS (deterministic and ensemble) is removed from all fields.
+- **Timing:** winter products arrive up to 10 minutes later. The [affected SBN headers](https://vlab.noaa.gov/documents/6609493/54599042/Winter_Headers_NBM_v5_2.pdf) number 3,441.
+- **Text bulletins:** two header errors are fixed (see [Text bulletin products](#text-bulletin-products)).
+
+> **v5.2 can be tested now.** The parallel bucket `s3://noaa-nbm-para-pds/` already behaves as the notice describes. Checked against the operational files for the 12 UTC cycle of December 28, 2026:
+> - **Oceanic winds:** U matches the value implied by speed and direction to within rounding (median difference 0.02 m/s, against 0.4–0.6 m/s in v5.1).
+> - **6-hour precipitation is wetter.** The domain mean is 5–28% higher over CONUS and 1.3–2.4 times as high over Alaska, at eight lead times from 12 to 72 h. This is one cycle, not a verification.
+> - **GRIB2 inventory:** the CONUS core file at 48 h has the same 191 records in both feeds.
+> - The wider 24–72 h snow and ice spread was not checked.
+
+---
+
 ## Planned future versions
 
-> **Status:** Unofficial. No NWS Service Change Notice or PNS exists for either item below as of November 3, 2026. The details come from NOAA/NWS presentation decks and should be treated as a planning signal, not a commitment.
+> **Status:** Unofficial. No NWS Service Change Notice or PNS exists for either item below as of December 28, 2026. The details come from NOAA/NWS presentation decks and should be treated as a planning signal, not a commitment.
 
 ### Winter-guidance and Southwest Pacific package (unnumbered)
-In the February and April 2026 decks this package was described as "NBM v5.1". **That number has since gone to the RRFS/REFS input release of November 3, 2026**, so this package now has no version label. Its planned scope:
+In the February and April 2026 decks this package was described as "NBM v5.1". **That number has since gone to the RRFS/REFS input release of November 3, 2026**, and v5.2 to the January 2027 release above, so this package now has no version label. v5.2 fixes one of the remaining winter issues (percentile spread), but its notice mentions none of the other items. Planned scope:
 - **12-hour winter products** added to the winter suite
 - Continued work on **remaining winter-weather guidance issues** left after v5.0
 - Fixes for **"blocky" percentile fields** and **precipitation-type (ptype) fields**
@@ -257,7 +286,7 @@ Input changes in v5.0:
 - **SREF dropped as an input.** That removed SREF's last major downstream consumer and let SREF's retirement be folded into the November 2026 RRFSv1 cutover.
 
 Patch releases on v5.0:
-- **v5.0.14** (July 28, 2026; SCN 26-70) — improved temperature guidance during seasonal transition periods, including anomalous temperature and dewpoint values.
+- **v5.0.14** (July 28, 2026; SCN 26-70) — improved temperature guidance during seasonal transition periods, including anomalous temperature and dewpoint values. Also removed the ACCESS inputs from the quantile-mapped temperature and dew point fields.
 - **v5.0.15** (August 21, 2026; SCN 26-74) — fixed the NBM's use of the NHC gridded tropical cyclone forecast, effective immediately.
 
 ### NBM v4.3 (operational May 27, 2025)
@@ -323,6 +352,8 @@ The first operational NBM, developed after Congress mandated a blended-model app
 - NBM Model Inputs: https://vlab.noaa.gov/web/mdl/nbm-model-inputs
 - NBM Versions (includes the v5.1 "NBM changes for RRFS/REFS usage" briefing and the v4.2 upgrades document): https://vlab.noaa.gov/web/mdl/nbm-versions
 - NBM Weather Elements: https://vlab.noaa.gov/web/mdl/nbm-weather-elements
+- NWS SCN 26-116 (December 28, 2026; NBM v5.2, scheduled for January 25, 2027): https://www.weather.gov/media/notification/pdf_2026/scn26-116_NBMv5.2.pdf
+- NBM v5.2 winter product headers: https://vlab.noaa.gov/documents/6609493/54599042/Winter_Headers_NBM_v5_2.pdf
 - NWS SCN 26-89 (October 2, 2026; NBM inputs switch from NAM/HiResW to RRFS/REFS; DRYTPROB and `YYA*** KWEI` discontinued; effective November 3, 2026): https://www.weather.gov/media/notification/pdf_2026/scn26-89_RRFS_Downstream.pdf
 - NWS SCN 26-74 (NBM v5.0.15, August 21, 2026): https://www.weather.gov/media/notification/pdf_2026/scn26-74_NBMv5.0.15.pdf
 - NWS SCN 26-70 (NBM v5.0.14, July 28, 2026): https://www.weather.gov/media/notification/pdf_2026/scn26-70_nbmv5.0.14.pdf

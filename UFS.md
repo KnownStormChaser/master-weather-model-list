@@ -141,6 +141,7 @@ These are the most operationally significant UFS transitions that are either imm
 - **v5.1 added the RRFSv1-era inputs:**
   - **RRFS and REFS in; NAM (parent and nest) and the three HiResW members out**, on the CONUS, Alaska, Hawaii and Puerto Rico domains. The formal notice is [SCN 26-89](https://www.weather.gov/media/notification/pdf_2026/scn26-89_RRFS_Downstream.pdf) (October 2, 2026), which gives no version number; the v5.1 label is MDL's. "REFS" here means the five RRFS ensemble members, without REFS time-lagging. Guam keeps its two HiResW members, since RRFS does not reach it.
   - **HAFS-A and HAFS-B are now the NBM's tropical-cyclone inputs**, in place of HWRF and HMON, per MDL's current inputs table. That puts a second UFS system (HAFS) into the blend. When the switch happened is not recorded (TBD).
+- **v5.2 is scheduled for January 25, 2027** ([SCN 26-116](https://www.weather.gov/media/notification/pdf_2026/scn26-116_NBMv5.2.pdf)). It changes no UFS inputs, but restores raw convection-allowing model precipitation (which includes RRFS and REFS) in the 6-hour CONUS and Alaska fields, and drops the Australian ACCESS inputs.
 - **Notes:** NBM's evolving input set tracks the UFS rollout indirectly. The one checkable product consequence of v5.1, removal of the CONUS core `DRYTPROB` record, is confirmed from the 12 UTC cycle. GFSv17 has no equivalent notice yet. See the [NBM entry](./models/nwp_models/regional/usa/nbm.md#nbm-v51-operational-november-3-2026) for the input table and the RRFS/REFS weighting.
 
 ---

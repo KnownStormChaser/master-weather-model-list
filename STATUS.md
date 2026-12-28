@@ -103,7 +103,7 @@ The National Blend of Models moved to v5.1 on the RRFS/REFS cutover cycle. The r
   - **The input switch itself cannot be seen in the distributed files.**
   - **The NBM Model Inputs table now reflects v5.1.** RRFS and REFS are present, and NAM, HiResW, HREF and NAM MOS are absent. That answers the two points SCN 26-89 left open: HREF and NAM MOS are no longer inputs.
   - **The table has three oddities.** It omits the HiResW Guam members that the briefing says are kept. Its footer still says "v5.0". And it now lists HAFS-A/B as the tropical-cyclone inputs in place of HWRF/HMON, on a date not recorded (TBD).
-  - **Separately, the NBM COG stream on AWS stopped at the cutover;** see *Format and distribution changes*.
+  - **Separately, the NBM COG stream on AWS stopped at the cutover and resumed on November 9;** see *Format and distribution changes*.
 
 ### Other SCN 26-89 changes (ObsProc, MAG) — in effect November 3, 2026 (12 UTC)
 SCN 26-89 also covers two non-NBM knock-on changes from the RRFS implementation and the NAM/SREF/HiresW/HREF retirements, on the same cycle:
@@ -243,6 +243,17 @@ A bug-fix release for the station products of NOAA's extra-tropical storm surge 
 - **Data impact:** SHEF data from before the fix has wrong times at about 21–23 of 451 stations. The [P-ETSS notes](./models/storm_surge_models/regional/usa/petss.md#notes) list them.
 - **Verification note:** Both bugs were present in v1.4.5 output on 2026-12-21. All seven cycles from 00 UTC on December 25 to 12 UTC on December 26 have the fixes: all 451 stations carry 103 SHEF values that match the CSV exactly, with no jump at hour 101. No implementation confirmation was found, and NOMADS keeps only two days, so the exact first cycle couldn't be checked.
 
+### NBM v5.2 — scheduled for January 25, 2027 (12 UTC)
+An upgrade of the National Blend of Models that targets winter spread, short-range precipitation and the Pacific domains.
+- **Winter:** wider spread in the 24, 48 and 72 h snow and ice percentiles. Winter products arrive up to 10 minutes later.
+- **6-hour precipitation (CONUS and Alaska):** raw convection-allowing model precipitation is restored to fix a dry bias.
+- **Guam, Hawaii and Oceanic:** changes to precipitation, PoP and wind, with more use of NHC's gridded tropical cyclone forecast.
+- **ACCESS (BoM) is removed** as an input to all fields.
+- **Text bulletins:** the version number, missing since v5.1, returns to the station header line.
+- **Entry:** [NBM](./models/nwp_models/regional/usa/nbm.md#upcoming-changes)
+- **Authority:** [NWS SCN 26-116](https://www.weather.gov/media/notification/pdf_2026/scn26-116_NBMv5.2.pdf) (December 28, 2026). The notice says "Tuesday, January 25 2027", but January 25 is a **Monday**, so the date may be corrected to Tuesday, January 26. It moves to a later weekday in the event of a Critical Weather Day, Enhanced Caution Event or significant weather.
+- **Verification note:** The parallel feed on AWS (`s3://noaa-nbm-para-pds/`) already carries the change. For the 12 UTC cycle of December 28, 2026, oceanic U wind there matches speed and direction as described, and 6-hour precipitation is higher than in v5.1 over CONUS and Alaska.
+
 ### HARMONIE-AROME Cy43 → Cy46 (KNMI / UWC-West) — scheduled for March 16, 2027
 UWC-West's shared HARMONIE-AROME configuration moves from Cycle 43 to Cycle 46. **KNMI
 has set the transition for 16 March 2027**, replacing its earlier "from mid-January 2027".
@@ -290,13 +301,13 @@ There is no SCN yet. **See [UFS.md](./UFS.md).**
 - **Authority:** [NWS PNS 26-29 AAA](https://www.weather.gov/media/notification/pdf_2026/pns26-29_Updated_Science_for_GFSv17_aaa.pdf) (October 28, 2026); original [PNS 26-29](https://www.weather.gov/media/notification/pdf_2026/pns26-29_Science_for_GFSv17.pdf) (April 15, 2026)
 
 ### NBM winter-guidance and Southwest Pacific package — planned, unnumbered, no formal schedule
-The next planned NBM methodology release. Its planned scope:
+A later NBM package, expected after v5.2. Its planned scope:
 - 12-hour winter products
 - fixes for "blocky" percentile and precipitation-type (ptype) fields
 - remaining post-v5.0 winter-weather guidance work
 - a new Southwest Pacific domain, a coverage expansion rather than a methodology change
 
-**The early-2026 decks called this package "v5.1", but that number has since gone to the RRFS/REFS input release of November 3, 2026** (see the NBM v5.1 item above), so the package currently has no version label. No NWS Service Change Notice or PNS has been issued and it does not appear on the NBM versions page. This is a planning signal only, and no implementation date is recorded here until a formal notice is issued.
+**The early-2026 decks called this package "v5.1", but that number has since gone to the RRFS/REFS input release of November 3, 2026** (see the NBM v5.1 item above), and v5.2 is the January 2027 release above, so the package currently has no version label. SCN 26-116 (v5.2) mentions none of the scope listed here except winter guidance, where it fixes the percentile spread. No NWS Service Change Notice or PNS has been issued and it does not appear on the NBM versions page. This is a planning signal only, and no implementation date is recorded here until a formal notice is issued.
 - **Entry:** [NBM](./models/nwp_models/regional/usa/nbm.md#planned-future-versions)
 - **Source:** NBM user webinar (April 15, 2026) and WPC/HMT "NBMv5 Winter Overview" (February 10, 2026) — presentation decks, not authoritative notices
 
@@ -495,16 +506,14 @@ One channel difference **predates the cutover but was not recorded until now**. 
 
   The S3 pause was established from object `LastModified` times. The rewritten cycles carry the backfill timestamps, so `LastModified` on that bucket cannot be used to date when those cycles actually ran.
 
-### NBM COG stream stopped at the v5.1 cutover, November 3, 2026
-The Cloud-Optimized GeoTIFF NBM feed on AWS, `s3://noaa-nbm-pds/`, has written nothing since the implementation of NBM v5.1:
-- **Where it stops:** every domain under `blendv5.0/` (CONUS, Alaska, Hawaii, Puerto Rico, Guam, Oceanic) ends with the **11 UTC cycle of November 3**, the last v5.0 cycle. The global domain ends with its 00 UTC cycle that day.
-- **No v5.1 data:** a `blendv5.1/` prefix has no content.
-- **Not affected:** the GRIB2 bucket `s3://noaa-nbm-grib2-pds/` and NOMADS are current and unaffected.
-
-Earlier version changes each opened a new `blendvX.Y/` tree in this bucket (`blendv3.2/` through `blendv5.0/`), so a `blendv5.1/` tree is the likely successor. No notice mentions the COG stream. Whether it resumes, and whether the gap is backfilled, is unknown (TBD). Users of the COG products should switch to GRIB2 for now.
+### NBM COG stream — six-day gap at the v5.1 cutover, resumed November 9, 2026
+The Cloud-Optimized GeoTIFF NBM feed on AWS, `s3://noaa-nbm-pds/`, stopped when NBM v5.1 was implemented and came back under a new `blendv5.1/` prefix:
+- **Gap:** `blendv5.0/` ends with the **11 UTC cycle of November 3**, and `blendv5.1/` starts with the **12 UTC cycle of November 9** on all seven domains. The cycles in between were not backfilled.
+- **Path change:** scripts that still point at `blendv5.0/` get no new data. Expect another new prefix at v5.2.
+- **Not affected:** the GRIB2 bucket `s3://noaa-nbm-grib2-pds/` and NOMADS, which can fill the gap.
 - **Entry:** [NBM](./models/nwp_models/regional/usa/nbm.md#data-availability)
-- **Authority:** Direct listing of `s3://noaa-nbm-pds/`
-- **Verification note:** Checked twice on 2026-11-03, at about 22:00 and 22:18 UTC, with the same result. Re-check before treating the gap as permanent.
+- **Authority:** Direct listing of `s3://noaa-nbm-pds/`; no notice mentions the COG stream.
+- **Verification note:** Stop checked on 2026-11-03; restart, start cycles and gap checked on 2026-12-28.
 
 ### GeoSphere Austria — v1 (2.5 km) to v2 (1 km) endpoint migration, November 4, 2026
 Anyone still pulling `nwp-v1-1h-2500m` or `ensemble-v1-1h-2500m` must move to `nwp-v2-1h-1km` and `ensemble-v2-1h-1km`. This is not a drop-in path change. Per GeoSphere's migration help document and the files themselves:
